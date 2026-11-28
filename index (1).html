@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ensayos PAES M1 por eje</title>
+<style>
+:root{--bg:#eef6ef;--card:#ffffff;--ink:#14301f;--accent:#1f7a43;--accent2:#d6ecdc;--line:#b9d6c2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c14;--card:#16281c;--ink:#e3f2e7;--accent:#5fcf8b;--accent2:#1f3a29;--line:#2b4a37;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+header{background:var(--accent);color:#fff;padding:24px 20px 0}
+header h1{margin:0 auto;max-width:760px;font-size:1.5rem}
+nav{max-width:760px;margin:14px auto 0;display:flex;gap:6px;flex-wrap:wrap}
+nav button{font:inherit;font-family:system-ui,sans-serif;font-size:.95rem;border:0;background:rgba(255,255,255,.18);color:#fff;padding:10px 16px;border-radius:10px 10px 0 0;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--bg);color:var(--accent);font-weight:600}
+nav button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+.q{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:16px 18px;margin:0 0 16px}
+.q h2{font-size:1.05rem;margin:0 0 10px;font-weight:600}
+.q h2 b,label span b{color:var(--accent)}
+label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:4px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+label:hover{background:var(--accent2)}
+label:has(input:checked){background:var(--accent2);border-color:var(--accent)}
+input{accent-color:var(--accent);margin-top:5px}
+label span b{margin-right:6px}
+</style>
+</head>
+<body>
+<header><h1>Ensayos PAES M1 · por eje</h1><nav id="t" role="tablist"></nav></header>
+<main id="m"></main>
+<script>
+var E=[
+["Números",[
+["Al calcular 12 − 7 + 3 · 2, se obtiene",["16","11","30","1"]],
+["El resultado de 1/2 + 1/3 es",["2/5","1/6","5/6","2/6"]],
+["El resultado de 3/5 − 1/10 es",["1/2","2/5","1/5","7/10"]],
+["¿Cuál es el 10 % de 350?",["3,5","35","350","3.500"]],
+["¿Cuál es el 20 % de 150?",["15","20","30","75"]],
+["El valor de 2⁵ es",["10","16","25","32"]],
+["El producto 3² · 3³ es igual a",["3⁵","3⁶","9⁵","27"]],
+["El valor de √81 es",["18","3","27","9"]],
+["El valor de (−3)² es",["−9","6","9","−6"]],
+["La fracción equivalente a 0,25 es",["1/25","1/4","2/5","1/5"]],
+["Al calcular 5 − 3 · (−2) + 4, se obtiene",["15","0","7","21"]],
+["El resultado de 2/3 · 9/4 es",["11/7","3/2","2/3","18/7"]],
+["¿Cuál es el 35 % de 400?",["35","14","350","140"]],
+["El sueldo de una persona es $600.000 y aumenta un 8 %. ¿Cuál es su nuevo sueldo?",["$608.000","$680.000","$648.000","$480.000"]],
+["El valor de (5²)³ ÷ 5⁴ es",["25","5","125","625"]],
+["El valor de √72 es equivalente a",["2√6","18√2","6√2","36"]],
+["Tras un alza del 25 %, un producto cuesta $75.000. ¿Cuál era su precio original?",["$56.250","$60.000","$93.750","$50.000"]],
+["El valor de 2⁻³ + 2⁻² es",["1/12","1/32","−5","3/8"]],
+["El valor de √18 · √2 es",["3","6","9","36"]],
+["Una población de 2.000 habitantes aumenta un 10 % cada año. ¿Cuántos habitantes habrá después de 2 años?",["2.400","2.200","2.420","2.440"]],
+["Camila pagó $16.000 por una polera con un 20 % de descuento. ¿Cuál era el precio original de la polera?",["$19.200","$20.000","$32.000","$12.800"]],
+["Un precio aumenta un 20 % y luego disminuye un 20 %. Respecto del precio inicial, el precio final",["es igual","es 4 % mayor","es 20 % menor","es 4 % menor"]],
+["El valor de (2⁴)² ÷ (2³ · 2²) es",["16","64","8","2"]],
+["El valor de √12 + √27 es",["5√3","√39","6√3","13"]],
+["El resultado de 5/6 ÷ 10/3 es",["25/9","1/2","4","1/4"]],
+["Un auto recorre 150 km con 12 litros de bencina. Con el mismo rendimiento, ¿cuántos kilómetros recorre con 20 litros?",["180","200","250","300"]],
+["Al aumentar un número en un 30 %, se obtiene 91. ¿Cuál es el número?",["70","63,7","118,3","121"]],
+["El resultado de 0,2 · 0,03 es",["0,6","0,06","0,006","0,0006"]],
+["El número 45.000.000 escrito en notación científica es",["4,5 · 10⁶","4,5 · 10⁷","45 · 10⁷","4,5 · 10⁸"]],
+["Un artículo de $50.000 tiene dos descuentos sucesivos: primero un 10 % y luego un 20 % sobre el nuevo precio. ¿Cuál es el precio final?",["$35.000","$40.000","$36.000","$30.000"]]
+]],
+["Álgebra y funciones",[
+["¿Cuál es el valor de x en la ecuación 2x + 6 = 14?",["4","10","8","20"]],
+["El valor de 3a − 2b, si a = 4 y b = 5, es",["22","2","−2","7"]],
+["Al reducir 4x + 3x − 2x se obtiene",["9x","24x","5x","5x²"]],
+["La expresión 2(x − 3) es equivalente a",["2x − 3","2x + 6","x − 6","2x − 6"]],
+["Si f(x) = 2x + 5, entonces f(3) es",["11","16","8","30"]],
+["¿Cuál es el conjunto de valores de x que cumple x − 5 &gt; 2?",["x &gt; 3","x &gt; 7","x &lt; 7","x &lt; 3"]],
+["Si x + y = 5 y x − y = 1, ¿cuál es el valor de x?",["2","1","3","4"]],
+["La pendiente de la recta y = 3x − 1 es",["−1","1/3","−3","3"]],
+["La recta y = −2x + 7 intersecta al eje Y en el punto",["(0, 7)","(7, 0)","(0, −2)","(−2, 0)"]],
+["Si f(x) = x² + 1, entonces f(−2) es",["−3","3","−5","5"]],
+["¿Cuál es el valor de x en la ecuación 4x − 3 = 2x + 9?",["3","12","6","2"]],
+["El producto (x − 4)(x + 4) es igual a",["x² − 16","x² + 16","x² − 8","x² − 8x − 16"]],
+["La expresión x² − 7x + 12 se factoriza como",["(x + 3)(x + 4)","(x − 2)(x − 6)","(x − 3)(x − 4)","(x − 1)(x − 12)"]],
+["¿Cuál es el conjunto de valores de x que cumple 3x − 5 &gt; 7?",["x &lt; 4","x &gt; 4","x &gt; 2","x &gt; 12"]],
+["¿Cuál es la solución del sistema x + 2y = 7 y 3x − 2y = 5, en la forma (x, y)?",["(2, 3)","(1, 3)","(5, 1)","(3, 2)"]],
+["Un cuaderno y un lápiz cuestan $1.200 juntos. Dos cuadernos y tres lápices cuestan $2.900. ¿Cuál es el precio de un cuaderno?",["$700","$500","$600","$900"]],
+["Una recta pasa por los puntos (0, 4) y (2, 0). Su ecuación es",["y = 2x + 4","y = −x + 4","y = 4x − 2","y = −2x + 4"]],
+["Un plan de internet cuesta C(x) = 8.000 + 200x pesos, donde x es la cantidad de GB usados. ¿Cuántos GB se usaron si se pagaron $12.000?",["10","20","40","60"]],
+["¿En qué puntos la parábola f(x) = x² − 2x − 3 intersecta al eje X?",["(−1, 0) y (3, 0)","(1, 0) y (−3, 0)","(1, 0) y (3, 0)","(−1, 0) y (−3, 0)"]],
+["La altura de un proyectil está dada por h(t) = −2t² + 12t, con t en segundos. ¿En qué instante alcanza su altura máxima?",["2 s","6 s","3 s","12 s"]],
+["¿Cuál es el valor de x en la ecuación x/2 + x/3 = 10?",["6","12","5","60"]],
+["¿Cuál es el conjunto solución de la ecuación x² − 4x = 0?",["{0, 4}","{4}","{−4, 0}","{2}"]],
+["¿Cuál es la suma de las soluciones de la ecuación (x − 2)(x + 5) = 0?",["3","7","−3","−7"]],
+["La suma de tres números enteros consecutivos es 51. ¿Cuál es el mayor de ellos?",["16","17","19","18"]],
+["5 manzanas y 3 peras cuestan $2.100; 2 manzanas y 3 peras cuestan $1.200. ¿Cuál es el precio de una pera?",["$100","$200","$300","$600"]],
+["El pago por agua es P(x) = 2.500 + 800x pesos, donde x es la cantidad de m³ consumidos. Si se pagaron $10.500, ¿cuántos m³ se consumieron?",["8","13","10","16"]],
+["¿Cuál es el conjunto de valores de x que cumple 2(x − 1) ≤ 3x + 4?",["x ≥ −6","x ≤ −6","x ≥ 6","x ≤ 6"]],
+["¿Cuál es el valor mínimo de la función f(x) = x² − 6x + 8?",["1","3","8","−1"]],
+["¿Cuál es el valor máximo de la función f(x) = −x² + 4x − 1?",["−1","3","2","4"]],
+["El producto de dos números positivos consecutivos es 56. ¿Cuál es el menor de ellos?",["6","8","7","14"]]
+]],
+["Geometría",[
+["Un ángulo mide 120°. ¿Cuánto mide su ángulo suplementario?",["60°","30°","240°","90°"]],
+["Un cuadrado tiene lado de 7 cm. ¿Cuál es su perímetro?",["14 cm","28 cm","49 cm","21 cm"]],
+["Un cuadrado tiene lado de 9 cm. ¿Cuál es su área?",["18 cm²","36 cm²","81 cm²","27 cm²"]],
+["Un rectángulo mide 7 cm de largo y 4 cm de ancho. ¿Cuál es su área?",["11 cm²","22 cm²","14 cm²","28 cm²"]],
+["En un triángulo, dos ángulos miden 90° y 35°. ¿Cuánto mide el tercer ángulo?",["55°","45°","65°","125°"]],
+["¿Cuál es el área de un círculo de radio 5 cm?",["10π cm²","25π cm²","5π cm²","50π cm²"]],
+["Un triángulo rectángulo tiene catetos de 9 cm y 12 cm. ¿Cuánto mide su hipotenusa?",["21 cm","225 cm","15 cm","√63 cm"]],
+["Un triángulo equilátero tiene lado de 8 cm. ¿Cuál es su perímetro?",["16 cm","32 cm","64 cm","24 cm"]],
+["Un paralelogramo tiene base de 9 cm y altura de 5 cm. ¿Cuál es su área?",["45 cm²","14 cm²","90 cm²","20 cm²"]],
+["Tres ángulos de un cuadrilátero miden 90°, 80° y 100°. ¿Cuánto mide el cuarto ángulo?",["70°","80°","100°","90°"]],
+["Dos ángulos interiores de un triángulo miden 50° y 60°. ¿Cuánto mide el tercer ángulo?",["70°","80°","110°","130°"]],
+["Un rectángulo mide 8 cm de largo y 5 cm de ancho. ¿Cuál es su perímetro?",["13 cm","26 cm","40 cm","80 cm"]],
+["Un triángulo tiene base 10 cm y altura 6 cm. ¿Cuál es su área?",["60 cm²","16 cm²","30 cm²","15 cm²"]],
+["¿Cuál es la longitud de una circunferencia de radio 7 cm?",["49π cm","7π cm","28π cm","14π cm"]],
+["En un triángulo rectángulo, la hipotenusa mide 10 cm y un cateto mide 6 cm. ¿Cuánto mide el otro cateto?",["8 cm","4 cm","16 cm","64 cm"]],
+["Un trapecio tiene bases de 6 cm y 10 cm, y altura de 4 cm. ¿Cuál es su área?",["24 cm²","32 cm²","40 cm²","64 cm²"]],
+["La diagonal de un cuadrado mide 6√2 cm. ¿Cuánto mide su lado?",["12 cm","3√2 cm","6 cm","36 cm"]],
+["Un poste de 2 m proyecta una sombra de 3 m. A la misma hora, un árbol proyecta una sombra de 12 m. ¿Cuál es la altura del árbol?",["6 m","18 m","24 m","8 m"]],
+["Un rectángulo tiene 12 cm de largo y su diagonal mide 13 cm. ¿Cuál es su área?",["25 cm²","60 cm²","156 cm²","30 cm²"]],
+["En el triángulo ABC, el punto D está en AB y el punto E está en AC, con DE paralela a BC. Si AD = 4 cm, DB = 2 cm y AE = 6 cm, ¿cuánto mide EC?",["12 cm","9 cm","4 cm","3 cm"]],
+["Un triángulo isósceles tiene dos lados de 13 cm y la base de 10 cm. ¿Cuál es su área?",["65 cm²","60 cm²","120 cm²","50 cm²"]],
+["La longitud de una circunferencia es 10π cm. ¿Cuál es su área?",["5π cm²","10π cm²","25π cm²","100π cm²"]],
+["Un triángulo de lados 3 cm, 4 cm y 5 cm es semejante a otro cuyo lado mayor mide 15 cm. ¿Cuál es el perímetro del segundo triángulo?",["24 cm","45 cm","60 cm","36 cm"]],
+["Un cuadrado tiene perímetro 40 cm. ¿Cuánto mide su diagonal?",["10√2 cm","10 cm","20 cm","20√2 cm"]],
+["Dos rectas paralelas son cortadas por una transversal. Dos ángulos correspondientes miden (2x + 10)° y 70°. ¿Cuál es el valor de x?",["20","35","30","60"]],
+["Un rombo tiene diagonales de 12 cm y 16 cm. ¿Cuál es su área?",["28 cm²","192 cm²","80 cm²","96 cm²"]],
+["Dos circunferencias concéntricas tienen radios de 5 cm y 3 cm. ¿Cuál es el área de la región comprendida entre ambas?",["16π cm²","2π cm²","4π cm²","34π cm²"]],
+["Una escalera de 10 m está apoyada en un muro vertical, con su base a 6 m del muro. ¿A qué altura del suelo toca el muro?",["4 m","8 m","12 m","√136 m"]],
+["Un rectángulo tiene perímetro 30 cm y área 56 cm². ¿Cuánto mide su lado mayor?",["6 cm","7 cm","8 cm","9 cm"]],
+["Un triángulo rectángulo tiene catetos de 6 cm y 8 cm. ¿Cuánto mide la altura trazada desde el vértice del ángulo recto hasta la hipotenusa?",["5 cm","7 cm","10 cm","4,8 cm"]]
+]]
+];
+var L="ABCD",t=document.getElementById("t"),m=document.getElementById("m");
+function show(k){
+Array.prototype.forEach.call(t.children,function(b,i){b.setAttribute("aria-selected",i===k)});
+var h="";
+E[k][1].forEach(function(q,i){
+h+='<section class="q"><h2><b>'+(i+1)+'.</b> '+q[0]+'</h2>';
+q[1].forEach(function(o,j){h+='<label><input type="radio" name="e'+k+'q'+i+'"><span><b>'+L[j]+')</b>'+o+'</span></label>';});
+h+='</section>';});
+m.innerHTML=h;window.scrollTo(0,0);}
+E.forEach(function(e,k){var b=document.createElement("button");b.textContent=e[0];b.setAttribute("role","tab");b.onclick=function(){show(k)};t.appendChild(b);});
+show(0);
+</script>
+</body>
+</html>
