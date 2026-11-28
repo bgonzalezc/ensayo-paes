@@ -3,32 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ensayos PAES M1 por eje</title>
+<title>Desafío de matemáticas</title>
 <style>
-:root{--bg:#eef6ef;--card:#ffffff;--ink:#14301f;--accent:#1f7a43;--accent2:#d6ecdc;--line:#b9d6c2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c14;--card:#16281c;--ink:#e3f2e7;--accent:#5fcf8b;--accent2:#1f3a29;--line:#2b4a37;color-scheme:dark}}
+:root{font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#24304a;background:#f3f5ff;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#24304a;--muted:#66718b;--purple:#6857d9;--line:rgba(111,120,165,.18);--glass:rgba(255,255,255,.72);--shadow:0 18px 55px rgba(67,73,125,.12);box-sizing:border-box}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
-header{background:var(--accent);color:#fff;padding:24px 20px 0}
-header h1{margin:0 auto;max-width:760px;font-size:1.5rem}
-nav{max-width:760px;margin:14px auto 0;display:flex;gap:6px;flex-wrap:wrap}
-nav button{font:inherit;font-family:system-ui,sans-serif;font-size:.95rem;border:0;background:rgba(255,255,255,.18);color:#fff;padding:10px 16px;border-radius:10px 10px 0 0;cursor:pointer}
-nav button[aria-selected="true"]{background:var(--bg);color:var(--accent);font-weight:600}
-nav button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-.q{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:10px;padding:16px 18px;margin:0 0 16px}
-.q h2{font-size:1.05rem;margin:0 0 10px;font-weight:600}
-.q h2 b,label span b{color:var(--accent)}
-label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:4px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer}
-label:hover{background:var(--accent2)}
-label:has(input:checked){background:var(--accent2);border-color:var(--accent)}
-input{accent-color:var(--accent);margin-top:5px}
-label span b{margin-right:6px}
+html{scroll-padding-top:24px}
+body{min-width:320px;min-height:100vh;margin:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);background:radial-gradient(ellipse at 10% 12%,rgba(255,204,226,.58),transparent 35%),radial-gradient(ellipse at 90% 20%,rgba(190,221,255,.7),transparent 34%),linear-gradient(145deg,#f9f6ff 0%,#edf6ff 52%,#f3f7ff 100%);color:var(--ink);line-height:1.55}
+button,input{font:inherit}
+.hero{position:relative;overflow:hidden;padding:38px 20px 28px}
+.hero:before,.hero:after{position:absolute;z-index:-1;border-radius:50%;content:""}
+.hero:before{width:230px;height:230px;top:-125px;left:8%;background:rgba(255,255,255,.48);filter:blur(2px)}
+.hero:after{width:190px;height:190px;right:5%;bottom:-120px;background:rgba(203,193,255,.3);filter:blur(1px)}
+.hero-inner{max-width:820px;margin:0 auto;text-align:center}
+.brand-mark{display:grid;width:54px;height:54px;margin:0 auto 12px;place-items:center;border:1px solid rgba(255,255,255,.85);border-radius:19px;background:rgba(255,255,255,.58);box-shadow:0 8px 24px rgba(79,74,151,.12);backdrop-filter:blur(18px);font-size:1.75rem;color:#705ee2}
+.eyebrow{margin:0 0 4px;color:#6658c8;font-size:.78rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.hero h1{margin:0;font-size:clamp(2rem,6vw,3rem);letter-spacing:-.055em;line-height:1.12}
+.hero-copy{max-width:450px;margin:12px auto 0;color:var(--muted);font-size:1rem}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px auto 0}
+nav button{min-height:46px;padding:10px 17px;border:1px solid rgba(255,255,255,.85);border-radius:16px;background:rgba(255,255,255,.48);box-shadow:0 5px 18px rgba(67,73,125,.06);backdrop-filter:blur(16px);color:#505b76;font-weight:700;cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),background 160ms ease,box-shadow 160ms ease}
+nav button[aria-pressed="true"]{border-color:rgba(255,255,255,.95);background:rgba(255,255,255,.88);box-shadow:0 8px 24px rgba(92,78,190,.16);color:#5848c8}
+nav button:active,.submit-button:active{transform:scale(.97)}
+nav button:focus-visible,.submit-button:focus-visible,input:focus-visible+span{outline:3px solid #8879f0;outline-offset:3px}
+main{max-width:820px;margin:0 auto;padding:10px 18px 56px}
+.quiz-head{margin:0 0 18px;padding:20px 22px;border:1px solid rgba(255,255,255,.9);border-radius:24px;background:var(--glass);box-shadow:var(--shadow);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.quiz-title-row{display:flex;align-items:center;gap:14px}
+.section-icon{display:grid;flex:0 0 52px;width:52px;height:52px;place-items:center;border-radius:18px;background:linear-gradient(145deg,#e7e2ff,#f6e5ff);font-size:1.65rem}
+.quiz-head h2{margin:0;font-size:1.25rem;letter-spacing:-.025em}
+.quiz-subtitle{margin:2px 0 0;color:var(--muted);font-size:.91rem}
+.progress-row{display:flex;justify-content:space-between;gap:12px;margin:18px 0 7px;color:var(--muted);font-size:.83rem;font-weight:700}
+.progress-track{height:9px;overflow:hidden;border-radius:99px;background:#e8e9f4}
+.progress-fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8978f1,#60c9d6);transition:width 180ms ease-out}
+.question-card{margin:0 0 14px;padding:19px;border:1px solid rgba(255,255,255,.92);border-radius:22px;background:var(--glass);box-shadow:0 10px 35px rgba(67,73,125,.08);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.question-card h3{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;font-size:1.02rem;line-height:1.5}
+.question-number{display:grid;flex:0 0 30px;width:30px;height:30px;place-items:center;border-radius:11px;background:#eeebff;color:#6251d0;font-size:.87rem;font-weight:800}
+.option{display:flex;gap:11px;align-items:flex-start;margin:7px 0;padding:11px 13px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.42);cursor:pointer;transition:transform 150ms ease-out,background 150ms ease-out,border-color 150ms ease-out}
+.option:active{transform:scale(.99)}
+.option:hover{border-color:rgba(104,87,217,.35);background:rgba(255,255,255,.82)}
+.option:has(input:checked){border-color:rgba(104,87,217,.55);background:rgba(236,232,255,.86)}
+.option input{flex:0 0 auto;width:17px;height:17px;margin:3px 0 0;accent-color:var(--purple)}
+.option-letter{margin-right:5px;color:#6251d0;font-weight:800}
+.question-card.is-reviewed .option{cursor:default}
+.question-card.is-reviewed .option:active{transform:none}
+.option.is-correct{border-color:#5bbd91;background:rgba(224,249,237,.92)}
+.option.is-correct .option-letter{color:#168452}
+.option.is-wrong{border-color:#ed8e9a;background:rgba(255,232,235,.92)}
+.answer-note{margin:12px 0 0;padding:10px 12px;border-radius:13px;background:rgba(255,255,255,.6);color:#44506b;font-size:.91rem;font-weight:650}
+.answer-note.is-right{background:rgba(224,249,237,.8);color:#146a45}
+.answer-note.is-wrong{background:rgba(255,232,235,.78);color:#9e3f52}
+.submit-wrap{padding:10px 0 0;text-align:center}
+.submit-button{min-height:52px;padding:13px 25px;border:0;border-radius:17px;background:linear-gradient(135deg,#7464e5,#8f7cf2);box-shadow:0 10px 24px rgba(104,87,217,.25);color:#fff;font-weight:800;cursor:pointer;transition:transform 150ms ease-out,box-shadow 150ms ease-out}
+.submit-button:hover{box-shadow:0 13px 28px rgba(104,87,217,.32)}
+.form-message{min-height:1.5em;margin:10px 0 0;color:#a33e57;font-size:.9rem;font-weight:700}
+.result-card{margin:0 0 16px;padding:19px 22px;border:1px solid rgba(255,255,255,.9);border-radius:22px;background:rgba(255,255,255,.82);box-shadow:var(--shadow);text-align:center}
+.result-card h2{margin:0;color:#5142bb;font-size:1.5rem}
+.result-card p{margin:4px 0 0;color:var(--muted)}
+@media(max-width:520px){.hero{padding:28px 16px 22px}.hero-copy{font-size:.94rem}nav{gap:7px;margin-top:20px}nav button{padding:9px 12px;font-size:.87rem}main{padding:8px 12px 40px}.quiz-head{padding:17px;border-radius:20px}.question-card{padding:15px;border-radius:19px}.question-card h3{font-size:.98rem}.option{padding:10px 11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<header><h1>Ensayos PAES M1 · por eje</h1><nav id="t" role="tablist"></nav></header>
+<header class="hero">
+<div class="hero-inner">
+<div class="brand-mark" aria-hidden="true">✦</div>
+<p class="eyebrow">¡Vamos paso a paso!</p>
+<h1>Desafío de matemáticas</h1>
+<p class="hero-copy">Elige un tema, responde con calma y descubre cómo te fue al final.</p>
+<nav id="t" aria-label="Elige un tema"></nav>
+</div>
+</header>
 <main id="m"></main>
 <script>
 var E=[
@@ -129,16 +171,56 @@ var E=[
 ["Un triángulo rectángulo tiene catetos de 6 cm y 8 cm. ¿Cuánto mide la altura trazada desde el vértice del ángulo recto hasta la hipotenusa?",["5 cm","7 cm","10 cm","4,8 cm"]]
 ]]
 ];
-var L="ABCD",t=document.getElementById("t"),m=document.getElementById("m");
+var L="ABCD",icons=["🔢","✨","📐"],answers=[
+[1,2,0,1,2,3,0,3,2,1,0,1,3,2,0,2,1,3,1,2,1,3,2,0,3,2,0,2,1,2],
+[0,1,2,3,0,1,2,3,0,3,2,0,2,1,3,0,3,1,0,2,1,0,2,3,1,2,0,3,1,2],
+[0,1,2,3,0,1,2,3,0,3,0,1,2,3,0,1,2,3,1,3,1,2,3,0,2,3,0,1,2,3]
+],t=document.getElementById("t"),m=document.getElementById("m");
 function show(k){
-Array.prototype.forEach.call(t.children,function(b,i){b.setAttribute("aria-selected",i===k)});
-var h="";
+Array.prototype.forEach.call(t.children,function(b,i){b.setAttribute("aria-pressed",i===k)});
+var h='<section class="quiz-head" aria-label="Progreso del tema"><div class="quiz-title-row"><span class="section-icon" aria-hidden="true">'+icons[k]+'</span><div><h2>'+E[k][0]+'</h2><p class="quiz-subtitle">Un reto a la vez. ¡Tú puedes!</p></div></div><div class="progress-row"><span id="progress-label">0 de '+E[k][1].length+' respondidas</span><span>Tu progreso</span></div><div class="progress-track" role="progressbar" aria-label="Preguntas respondidas" aria-valuemin="0" aria-valuemax="'+E[k][1].length+'" aria-valuenow="0"><div class="progress-fill"></div></div></section><form id="quiz-form" novalidate>';
 E[k][1].forEach(function(q,i){
-h+='<section class="q"><h2><b>'+(i+1)+'.</b> '+q[0]+'</h2>';
-q[1].forEach(function(o,j){h+='<label><input type="radio" name="e'+k+'q'+i+'"><span><b>'+L[j]+')</b>'+o+'</span></label>';});
+ h+='<section class="question-card" data-question="'+i+'"><h3><span class="question-number">'+(i+1)+'</span><span>'+q[0]+'</span></h3>';
+q[1].forEach(function(o,j){h+='<label class="option"><input type="radio" name="e'+k+'q'+i+'" value="'+j+'"><span><span class="option-letter">'+L[j]+')</span>'+o+'</span></label>';});
 h+='</section>';});
-m.innerHTML=h;window.scrollTo(0,0);}
-E.forEach(function(e,k){var b=document.createElement("button");b.textContent=e[0];b.setAttribute("role","tab");b.onclick=function(){show(k)};t.appendChild(b);});
+h+='<div class="submit-wrap"><button class="submit-button" type="submit">Revisar mis respuestas <span aria-hidden="true">→</span></button><p class="form-message" id="form-message" role="status" aria-live="polite"></p></div></form>';
+m.innerHTML=h;
+var form=document.getElementById("quiz-form"),progress=m.querySelector(".progress-track"),fill=m.querySelector(".progress-fill"),progressLabel=document.getElementById("progress-label"),message=document.getElementById("form-message");
+form.addEventListener("change",function(){
+var count=form.querySelectorAll("input:checked").length,total=E[k][1].length;
+progress.setAttribute("aria-valuenow",count);fill.style.width=(count/total*100)+"%";progressLabel.textContent=count+" de "+total+" respondidas";
+});
+form.addEventListener("submit",function(event){
+event.preventDefault();
+var selected=form.querySelectorAll("input:checked");
+if(selected.length!==E[k][1].length){
+var cards=form.querySelectorAll(".question-card"),missing=null;
+for(var i=0;i<cards.length;i++){if(!cards[i].querySelector("input:checked")){missing=cards[i];break;}}
+message.textContent="¡Ya casi! Responde las "+(E[k][1].length-selected.length)+" preguntas que faltan.";
+if(missing){missing.querySelector("input").focus();missing.scrollIntoView({behavior:"smooth",block:"center"});}
+return;
+}
+var score=0;
+E[k][1].forEach(function(q,i){
+var card=form.querySelector('[data-question="'+i+'"]'),chosen=card.querySelector("input:checked"),correct=answers[k][i],isRight=Number(chosen.value)===correct;
+if(isRight){score++;}
+card.classList.add("is-reviewed");
+Array.prototype.forEach.call(card.querySelectorAll(".option"),function(option,j){
+if(j===correct){option.classList.add("is-correct");}
+if(j===Number(chosen.value)&&!isRight){option.classList.add("is-wrong");}
+option.querySelector("input").disabled=true;
+});
+var note=document.createElement("p");note.className="answer-note "+(isRight?"is-right":"is-wrong");
+note.textContent=isRight?"¡Muy bien! Esa es la respuesta correcta.":"La respuesta correcta es "+card.querySelectorAll(".option")[correct].textContent.trim()+".";
+card.appendChild(note);
+});
+var result=document.createElement("section");result.className="result-card";result.setAttribute("role","status");result.setAttribute("aria-live","polite");
+result.innerHTML="<h2>¡Terminaste! 🎉</h2><p>Tu resultado: <strong>"+score+" de "+E[k][1].length+"</strong> respuestas correctas. Las respuestas correctas están marcadas en verde.</p>";
+form.insertBefore(result,form.firstChild);form.querySelector(".submit-wrap").remove();
+result.scrollIntoView({behavior:"smooth",block:"center"});
+});
+window.scrollTo(0,0);}
+E.forEach(function(e,k){var b=document.createElement("button");b.type="button";b.textContent=e[0];b.setAttribute("aria-pressed","false");b.onclick=function(){show(k)};t.appendChild(b);});
 show(0);
 </script>
 </body>
