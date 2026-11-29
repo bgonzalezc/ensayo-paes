@@ -3,95 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#171915">
-<title>VISAQ STUDIOS · Archivo M1</title>
+<meta name="theme-color" content="#000000">
+<title>Archivo M1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Anonymous+Pro:wght@400;700&family=Zilla+Slab:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{font-family:"Courier New",Courier,monospace;color:#24271f;background:#171915;font-synthesis:none;text-rendering:optimizeLegibility;--paper:#f1ebd4;--paper-dark:#e5ddc1;--ink:#25271f;--muted:#696957;--red:#e32b20;--blue:#234bd8;--green:#107d68;--yellow:#f2d627;--purple:#672b70;--cyan:#34bfd0;box-sizing:border-box}
+:root{--paper:#f3e9d0;--paper-dark:#e6d9b8;--ink:#2b2118;--muted:#6b5b47;--line:#b9a784;--red:#c4452b;--blue:#2e6a8a;--green:#5a6a22;--mustard:#e2a82a;--bg:#000;--display:"Shrikhand",Georgia,"Times New Roman",serif;--serif:"Zilla Slab",Georgia,"Times New Roman",serif;--mono:"Anonymous Pro","Courier New",Courier,monospace;font-family:var(--mono);color:var(--ink);background:var(--bg);box-sizing:border-box;--safe-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-html{scroll-padding-top:55px}
-body{min-width:320px;min-height:100vh;margin:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);background-color:#171915;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 1px,transparent 4px),radial-gradient(ellipse at 50% 0,#292b24,#171915 65%);color:#f3f0de;line-height:1.5}
+html{scroll-padding-top:calc(60px + var(--safe-top))}
+body{min-width:320px;min-height:100%;margin:0;padding:var(--safe-top) 0 env(safe-area-inset-bottom,0px);background:var(--bg);color:#f3e9d0;line-height:1.55}
 button,input{font:inherit}
 button{color:inherit}
-.scroll-progress{position:sticky;z-index:20;top:0;display:grid;min-height:34px;grid-template-columns:1fr minmax(100px,28%);align-items:center;gap:16px;padding:4px 22px;border-bottom:1px solid #44463a;background:#171915;color:#e8e2c9;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
-.scroll-track{height:5px;background:#34362e}
-.scroll-fill{display:block;width:0;height:100%;background:var(--yellow);transition:width 100ms linear}
-.hero{max-width:1100px;margin:0 auto;padding:26px 22px 18px}
-.hero-top{display:flex;align-items:center;gap:17px}
-.brand-symbol{position:relative;display:grid;width:67px;height:67px;flex:0 0 67px;place-items:center;border:2px solid #ece8d5;background:#24261f;color:#f5f0d8;font-family:Arial,Helvetica,sans-serif;font-size:1.85rem;font-weight:900;letter-spacing:-.13em;text-shadow:2px 2px 0 var(--red),-2px -2px 0 var(--blue)}
-.brand-symbol:after{position:absolute;right:9px;bottom:7px;left:9px;height:5px;background:linear-gradient(90deg,var(--red) 0 24%,var(--cyan) 24% 48%,var(--yellow) 48% 72%,#58b85f 72%);content:"";transform:skewX(-18deg)}
-.brand-lights{position:absolute;top:-8px;right:4px;display:flex;gap:4px}
-.brand-lights i{width:8px;height:8px;border-radius:50%;background:var(--red)}
-.brand-lights i:nth-child(2){background:var(--yellow)}
+.scroll-progress{position:sticky;z-index:20;top:var(--safe-top);display:grid;min-height:36px;grid-template-columns:minmax(0,1fr) minmax(90px,28%);align-items:center;gap:14px;padding:4px 22px;border-bottom:2px solid #333;background:var(--bg);color:#e8d9b6;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase}
+.scroll-progress span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.scroll-track{height:6px;background:#2a2a2a}
+.scroll-fill{display:block;width:0;height:100%;background:var(--mustard);transition:width 100ms linear}
+.hero{max-width:1100px;margin:0 auto;padding:26px 22px 0}
+.hero-top{display:flex;align-items:center;gap:20px}
+.brand-symbol{position:relative;display:grid;width:76px;height:76px;flex:0 0 76px;place-items:center;border:3px solid #f3e9d0;background:#3a2b20;color:#f3e9d0;font-family:Arial,Helvetica,sans-serif;font-size:2.1rem;font-weight:900;letter-spacing:-.13em;text-shadow:2px 2px 0 var(--red),-2px -2px 0 var(--blue);box-shadow:5px 5px 0 #4a382a}
+.brand-symbol:after{position:absolute;right:10px;bottom:8px;left:10px;height:5px;background:linear-gradient(90deg,var(--red) 0 25%,#34bfd0 25% 50%,var(--mustard) 50% 75%,#58b85f 75%);content:"";transform:skewX(-18deg)}
+.brand-lights{position:absolute;top:-9px;right:6px;display:flex;gap:4px}
+.brand-lights i{width:9px;height:9px;border-radius:50%;background:var(--red);border:1px solid #2a1f17}
+.brand-lights i:nth-child(2){background:var(--mustard)}
 .brand-lights i:nth-child(3){background:#58b85f}
-.brand-lights i:nth-child(4){background:var(--cyan)}
-.brand-copy{min-width:0}
-.brand-name{margin:0;color:#f4efda;font-family:Arial,Helvetica,sans-serif;font-size:clamp(1.6rem,5vw,2.7rem);font-weight:900;letter-spacing:.035em;line-height:1;text-shadow:2px 2px 0 #515248}
-.brand-name span{color:var(--yellow)}
-.brand-subtitle{margin:7px 0 0;color:#b9b49c;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
-.hero-intro{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:22px 0 0}
-.hero-intro h1{margin:0;color:#f1ebd4;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.35rem,3vw,2rem);font-weight:400}
-.hero-intro p{max-width:440px;margin:0;color:#aaa993;font-size:.8rem;text-align:right}
-.topic-tabs{display:flex;align-items:end;gap:7px;margin:24px 0 0;padding:0 10px}
-.topic-tab{position:relative;min-height:48px;padding:11px 20px 10px;border:0;border-radius:13px 13px 0 0;background:var(--tab-color);color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:1.02rem;cursor:pointer;transition:filter 140ms ease-out,transform 140ms ease-out}
-.topic-tab:before{position:absolute;right:12px;bottom:100%;left:0;height:8px;border-radius:11px 11px 0 0;background:inherit;content:""}
+.brand-lights i:nth-child(4){background:#34bfd0}
+.hero-copy{min-width:0}
+.hero-copy h1{margin:0;color:#f3e9d0;font-family:var(--display);font-size:clamp(1.5rem,4.2vw,2.5rem);font-weight:400;line-height:1.1;letter-spacing:.01em}
+.hero-copy p{max-width:520px;margin:8px 0 0;color:#c2b192;font-size:.8rem}
+.topic-tabs{display:flex;align-items:flex-end;gap:6px;margin:26px 0 0;padding:0 8px;overflow-x:auto;scrollbar-width:thin}
+.topic-tab{position:relative;flex:0 0 auto;min-height:46px;padding:10px 18px;border:2px solid #0f0a06;border-bottom:0;border-radius:10px 10px 0 0;background:var(--tab-color);color:#fff8e6;font-family:var(--display);font-size:.98rem;line-height:1.2;cursor:pointer;opacity:.78;transition:opacity 140ms ease-out,min-height 140ms ease-out}
 .topic-tab[data-topic="0"]{--tab-color:var(--red)}
 .topic-tab[data-topic="1"]{--tab-color:var(--blue)}
 .topic-tab[data-topic="2"]{--tab-color:var(--green)}
-.topic-tab[aria-pressed="true"]{min-height:56px;filter:brightness(1.08);transform:translateY(1px)}
-.topic-tab:focus-visible,.folder-link:focus-visible,.submit-button:focus-visible,.new-attempt:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-.topic-tab:active,.submit-button:active,.new-attempt:active{transform:scale(.98)}
+.topic-tab[data-topic="3"]{--tab-color:#a66b19}
+.topic-tab[data-mode="simulation"]{--tab-color:#5a4776}
+.topic-tab:hover{opacity:.92}
+.topic-tab[aria-pressed="true"]{min-height:54px;opacity:1}
+.topic-tab:focus-visible,.folder-link:focus-visible,.submit-button:focus-visible,.new-attempt:focus-visible,.option input:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+.topic-tab:active,.submit-button:active,.new-attempt:active{transform:translateY(1px)}
 main{max-width:1100px;margin:0 auto;padding:0 22px 64px}
-.archive-board{--folder-color:var(--red);overflow:hidden;border:2px solid var(--folder-color);border-top-width:10px;background:var(--paper);color:var(--ink);box-shadow:0 14px 0 rgba(0,0,0,.24)}
-.archive-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 24px 15px;border-bottom:1px dashed #b8b096}
-.archive-heading h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1.65rem;font-weight:400}
+.archive-board{--folder-color:var(--red);overflow:hidden;border:3px solid #0f0a06;border-top:12px solid var(--folder-color);background:var(--paper);color:var(--ink);box-shadow:8px 8px 0 #4a382a}
+.archive-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;padding:20px 24px 15px;border-bottom:2px dashed var(--line)}
+.archive-heading h2{margin:0;font-family:var(--display);font-size:1.7rem;font-weight:400;line-height:1.15}
 .archive-heading p{margin:4px 0 0;color:var(--muted);font-size:.75rem}
-.archive-stamp{flex:0 0 auto;padding:7px 9px;border:1px solid var(--folder-color);color:var(--folder-color);font-size:.67rem;font-weight:700;letter-spacing:.08em;text-align:center;text-transform:uppercase;transform:rotate(2deg)}
-.stats-panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr);gap:20px;padding:17px 24px;border-bottom:1px dashed #b8b096;background:rgba(255,255,255,.24)}
-.stats-panel h3{margin:0 0 7px;color:#484a3d;font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;font-weight:400}
-.stats-note{margin:0;color:var(--muted);font-size:.72rem}
-.attempt-list,.reinforce-list{display:grid;gap:5px;margin:9px 0 0;padding:0;list-style:none}
-.attempt-list li,.reinforce-list li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dotted #c7c0a7;color:#454739;font-size:.72rem}
+.archive-stamp{flex:0 0 auto;padding:6px 10px;border:2px solid var(--folder-color);color:var(--folder-color);font-size:.68rem;font-weight:600;letter-spacing:.08em;text-align:center;text-transform:uppercase;transform:rotate(-2deg)}
+.stats-panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;padding:17px 24px;border-bottom:2px dashed var(--line);background:rgba(255,255,255,.28)}
+.stats-panel h3{margin:0 0 7px;color:#4a3b2a;font-family:var(--serif);font-size:1rem;font-weight:700}
+.attempt-list,.reinforce-list{display:grid;gap:4px;margin:9px 0 0;padding:0;list-style:none}
+.attempt-list li,.reinforce-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:5px 0;border-bottom:1px dotted #bfae8a;color:#46382a;font-size:.73rem}
+.attempt-breakdown{flex:1 0 100%;color:var(--muted);font-size:.64rem}
 .reinforce-list li{justify-content:flex-start}
-.empty-stat{margin:8px 0 0;color:var(--muted);font-size:.75rem}
-.storage-warning{margin:0;padding:8px 24px;border-bottom:1px dashed #b8b096;background:#fff0bf;color:#553f00;font-size:.75rem}
-.quiz-meta{display:flex;justify-content:space-between;gap:12px;padding:14px 24px 0;color:#656552;font-size:.72rem}
-.answer-progress{padding:7px 24px 16px}
-.answer-progress-label{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;color:#656552;font-size:.7rem}
-.answer-track{height:7px;background:#ded7bb}
+.empty-stat{margin:8px 0 0;color:var(--muted);font-size:.76rem}
+.storage-warning{margin:0;padding:9px 24px;border-bottom:2px dashed var(--line);background:#f6dc8e;color:#4d3600;font-size:.76rem}
+.quiz-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:14px 24px 0;color:var(--muted);font-size:.73rem}
+.answer-progress{padding:8px 24px 16px}
+.answer-progress-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;margin-bottom:6px;color:var(--muted);font-size:.71rem}
+.answer-track{height:9px;border:1.5px solid #0f0a06;background:var(--paper-dark)}
 .answer-fill{width:0;height:100%;background:var(--folder-color);transition:width 160ms ease-out}
-.folder-index{display:flex;gap:7px;overflow:auto;padding:0 24px 17px;scrollbar-color:#b9b196 transparent}
-.folder-link{flex:0 0 auto;padding:5px 9px;border:1px solid #aaa58f;border-radius:2px;background:#e8e1c8;color:#494b3d;font-size:.67rem;text-decoration:none}
-.folder-link:hover{background:#fff8df}
-.file-folder{position:relative;margin:20px 24px 25px;padding:13px 15px 9px;border:1px solid #b5ae93;border-top:5px solid var(--folder-color);background:rgba(255,255,255,.24);scroll-margin-top:54px}
-.file-folder:before{position:absolute;top:-21px;left:-1px;width:min(210px,70%);height:17px;border:1px solid #b5ae93;border-bottom:0;border-radius:9px 9px 0 0;background:var(--folder-color);content:""}
-.file-heading{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;margin:-20px 0 5px;color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:.82rem}
-.file-heading span:last-child{font-family:"Courier New",Courier,monospace;font-size:.64rem}
-.question-card{padding:14px 4px 15px;border-bottom:1px dashed #bbb49b;scroll-margin-top:55px}
+.folder-index{display:flex;flex-wrap:wrap;gap:7px;padding:0 24px 8px}
+.folder-link{padding:5px 10px;border:1.5px solid #0f0a06;background:var(--paper-dark);color:var(--ink);font-size:.69rem;text-decoration:none}
+.folder-link:hover{background:#fff6dc}
+.file-folder{position:relative;margin:44px 24px 26px;padding:16px 16px 8px;border:2px solid #0f0a06;background:rgba(255,255,255,.34);scroll-margin-top:calc(80px + var(--safe-top))}
+.file-heading{position:absolute;bottom:100%;left:-2px;display:flex;align-items:center;gap:12px;max-width:calc(100% - 16px);margin:0;padding:5px 12px 4px;border:2px solid #0f0a06;border-bottom:0;border-radius:9px 9px 0 0;background:var(--folder-color);color:#fff8e6;font-family:var(--display);font-size:.82rem;font-weight:400;line-height:1.3}
+.file-heading span:first-child{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.file-heading span:last-child{flex:0 0 auto;font-family:var(--mono);font-size:.62rem;letter-spacing:.04em}
+.question-card{padding:14px 2px 16px;border-bottom:1px dashed #bfae8a;scroll-margin-top:calc(80px + var(--safe-top))}
 .question-card:last-child{border-bottom:0}
-.question-card h3{display:flex;gap:11px;align-items:flex-start;margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-size:1rem;font-weight:600;line-height:1.5}
-.question-number{display:inline-grid;width:28px;height:25px;flex:0 0 28px;place-items:center;background:var(--folder-color);color:#fff;font-family:"Courier New",Courier,monospace;font-size:.71rem}
-.option{display:flex;gap:9px;align-items:flex-start;margin:5px 0;padding:7px 9px;border:1px solid transparent;color:#33362c;cursor:pointer;font-size:.83rem}
-.option:hover{border-color:#b8b096;background:rgba(255,255,255,.48)}
-.option input{width:15px;height:15px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--folder-color)}
-.option-letter{margin-right:4px;color:#5a5d4c;font-weight:700}
-.option.is-correct{border-color:#17805e;background:#d8e9d8;color:#173c2e}
-.option.is-wrong{border-color:#d5483d;background:#f8d9cb;color:#632c22}
-.option.is-correct .option-letter{color:#176247}
+.question-card h3{display:flex;gap:11px;align-items:flex-start;margin:0 0 10px;font-family:var(--serif);font-size:.96rem;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.question-meta{margin:-4px 0 8px 41px;color:var(--muted);font-size:.65rem;letter-spacing:.03em;text-transform:capitalize}
+.question-number{display:inline-grid;min-width:30px;height:26px;flex:0 0 30px;place-items:center;background:var(--folder-color);color:#fff8e6;font-family:var(--mono);font-size:.72rem;font-weight:600}
+.option{display:flex;gap:9px;align-items:flex-start;margin:5px 0;padding:8px 10px;border:1.5px solid transparent;color:#35291d;cursor:pointer;font-size:.84rem;overflow-wrap:anywhere}
+.option:hover{border-color:var(--line);background:rgba(255,255,255,.55)}
+.option input{width:16px;height:16px;flex:0 0 auto;margin:3px 0 0;accent-color:var(--folder-color)}
+.option-letter{margin-right:4px;color:#5c4c38;font-weight:600}
+.option.is-correct{border-color:#2f6b43;background:#d9e6c9;color:#1d3a26}
+.option.is-wrong{border-color:#b8392a;background:#f4d3c0;color:#5c2218}
+.option.is-correct .option-letter{color:#1f5232}
 .question-card.is-reviewed .option{cursor:default}
-.answer-note{margin:8px 0 0;padding:7px 9px;border-left:3px solid #17805e;background:#d8e9d8;color:#173c2e;font-size:.75rem}
-.answer-note.is-wrong{border-color:#d5483d;background:#f8d9cb;color:#632c22}
-.submit-wrap{padding:15px 24px 21px;text-align:center}
-.submit-button,.new-attempt{min-height:42px;padding:10px 17px;border:0;background:#20231c;color:#f3eed8;font-weight:700;cursor:pointer}
-.submit-button:hover,.new-attempt:hover{background:#45483b}
-.form-message{min-height:1.4em;margin:8px 0 0;color:#a3271f;font-size:.77rem;font-weight:700}
-.result-card{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:16px 24px 2px;padding:14px 16px;border:1px solid #7d765f;background:#e4ddc1}
-.result-card h3{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1.18rem;font-weight:400}
-.result-card p{margin:3px 0 0;color:#5d5c4c;font-size:.72rem}
-.score-stamp{flex:0 0 auto;color:var(--folder-color);font-size:1.3rem;font-weight:700}
-.new-attempt{flex:0 0 auto;background:var(--folder-color);font-size:.72rem}
-.new-attempt:hover{filter:brightness(.9)}
-.site-footer{max-width:1100px;margin:0 auto;padding:18px 22px 32px;color:#8f907d;font-size:.67rem;text-align:center}
-@media(max-width:680px){.hero{padding:20px 15px 14px}.brand-symbol{width:56px;height:56px;flex-basis:56px;font-size:1.55rem}.brand-name{font-size:1.6rem}.hero-intro{align-items:flex-start;flex-direction:column;gap:5px;margin-top:18px}.hero-intro p{text-align:left}.topic-tabs{gap:4px;margin-top:19px;padding:0 4px}.topic-tab{min-height:43px;padding:9px 11px;font-size:.86rem}.topic-tab[aria-pressed="true"]{min-height:49px}main{padding:0 10px 42px}.archive-heading{padding:15px 14px 12px}.archive-heading h2{font-size:1.35rem}.archive-stamp{font-size:.56rem}.stats-panel{grid-template-columns:1fr;gap:14px;padding:13px 14px}.quiz-meta{padding:12px 14px 0;font-size:.64rem}.answer-progress{padding:7px 14px 13px}.folder-index{padding:0 14px 15px}.file-folder{margin:19px 12px 23px;padding:11px 10px 7px}.file-heading{font-size:.76rem}.question-card h3{font-size:.94rem}.option{font-size:.78rem}.submit-wrap{padding-right:14px;padding-left:14px}.result-card{align-items:flex-start;flex-wrap:wrap;margin-right:12px;margin-left:12px}.new-attempt{margin-left:auto}.scroll-progress{grid-template-columns:1fr 100px;padding-right:12px;padding-left:12px;font-size:.61rem}}
+.answer-note{margin:8px 0 0;padding:7px 10px;border-left:4px solid #2f6b43;background:#d9e6c9;color:#1d3a26;font-size:.76rem}
+.answer-note.is-wrong{border-color:#b8392a;background:#f4d3c0;color:#5c2218}
+.submit-wrap{padding:15px 24px 22px;text-align:center}
+.submit-button,.new-attempt{min-height:44px;padding:10px 18px;border:2px solid #0f0a06;background:var(--mustard);color:#2a1f17;font-weight:600;cursor:pointer;box-shadow:3px 3px 0 #0f0a06}
+.submit-button:hover,.new-attempt:hover{background:#f0bb45}
+.form-message{min-height:1.4em;margin:10px 0 0;color:#a3271f;font-size:.78rem;font-weight:600}
+.result-card{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;margin:16px 24px 2px;padding:14px 16px;border:2px solid #0f0a06;background:var(--paper-dark)}
+.simulation-intro{margin:16px 24px 0;padding:14px 16px;border:2px solid #0f0a06;background:#fff8e6;color:#35291d}
+.simulation-intro p{margin:4px 0;color:#5a4a36;font-size:.78rem}
+.simulation-intro a{color:#254f72;font-weight:700}
+.simulation-timer{display:inline-block;padding:6px 10px;border:2px solid #0f0a06;background:#2b2118;color:#fff8e6;font-size:1.1rem;font-weight:700;letter-spacing:.06em}
+.simulation-result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 16px;margin:10px 0 0;padding:10px 12px;border:1px dashed var(--line);background:rgba(255,255,255,.48);font-size:.76rem}
+.simulation-result strong{color:#423324}
+.simulation-mode .file-folder{margin-top:42px}
+.timer-expired{color:#a3271f;font-weight:700}
+.result-card>div{flex:1 1 220px;min-width:0}
+.result-card h3{margin:0;font-family:var(--display);font-size:1.15rem;font-weight:400}
+.result-card p{margin:3px 0 0;color:#5a4a36;font-size:.73rem}
+.score-stamp{flex:0 0 auto;color:var(--folder-color);font-family:var(--display);font-size:1.5rem}
+.new-attempt{flex:0 0 auto;background:var(--folder-color);color:#fff8e6;font-size:.74rem}
+.new-attempt:hover{filter:brightness(.92);background:var(--folder-color)}
+.scratch{margin:10px 0 2px}
+.scratch-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-bottom:5px}
+.scratch-title{color:var(--muted);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+.scratch-tools{display:flex;gap:5px}
+.scratch-btn{padding:3px 10px;border:1.5px solid #0f0a06;background:var(--paper-dark);color:var(--ink);font-size:.7rem;cursor:pointer}
+.scratch-btn:hover{background:#fff6dc}
+.scratch-btn.is-on{background:var(--folder-color);color:#fff8e6}
+.scratch-btn:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.scratch-paper{border:1.5px dashed var(--line);background-color:#fbf5e3;background-image:linear-gradient(#e6d9b8 1px,transparent 1px),linear-gradient(90deg,#e6d9b8 1px,transparent 1px);background-size:20px 20px}
+.scratch-canvas{display:block;width:100%;height:170px;touch-action:none;cursor:crosshair}
+.site-footer{max-width:1100px;margin:0 auto;padding:18px 22px 32px;color:#a39578;font-size:.68rem;text-align:center}
+@media(max-width:680px){.hero{padding:20px 14px 0}.hero-top{gap:14px}.brand-symbol{width:60px;height:60px;flex-basis:60px;font-size:1.6rem}.topic-tabs{gap:4px;margin-top:20px;padding:0 2px}.topic-tab{min-height:42px;padding:8px 9px;font-size:.72rem}.topic-tab[data-topic="3"]{max-width:112px;font-size:.65rem;white-space:normal}main{padding:0 10px 42px}.archive-board{box-shadow:5px 5px 0 #4a382a}.archive-heading{padding:15px 14px 12px}.archive-heading h2{font-size:1.35rem}.stats-panel{grid-template-columns:1fr;gap:14px;padding:13px 14px}.quiz-meta{padding:12px 14px 0}.answer-progress{padding:8px 14px 13px}.folder-index{padding:0 14px 6px}.file-folder{margin:42px 8px 24px;padding:14px 8px 6px}.file-heading{font-size:.74rem}.question-card h3{font-size:.92rem}.question-meta{margin-left:39px}.option{font-size:.79rem;padding:8px 6px}.submit-wrap{padding-right:14px;padding-left:14px}.result-card{margin-right:12px;margin-left:12px}.simulation-intro{margin-right:12px;margin-left:12px}.simulation-result{grid-template-columns:1fr}.scroll-progress{grid-template-columns:minmax(0,1fr) 90px;padding-right:12px;padding-left:12px;font-size:.6rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -102,14 +124,13 @@ main{max-width:1100px;margin:0 auto;padding:0 22px 64px}
 </div>
 <header class="hero">
 <div class="hero-top">
-<div class="brand-symbol" aria-hidden="true"><span>VS</span><span class="brand-lights"><i></i><i></i><i></i><i></i></span></div>
-<div class="brand-copy"><p class="brand-name">VISAQ <span>STUDIOS</span></p><p class="brand-subtitle">Aprender también deja huella</p></div>
+<div class="brand-symbol" role="img" aria-label="Logo VS"><span aria-hidden="true">VS</span><span class="brand-lights" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+<div class="hero-copy"><h1>Ejercicios M1</h1><p>Practica por archivadores o mide tu avance en Simulación.</p></div>
 </div>
-<div class="hero-intro"><h1>Archivo de desafíos · M1</h1><p>Elige un archivador, resuelve 20 fichas y revisa qué tema conviene practicar.</p></div>
 <nav id="t" class="topic-tabs" aria-label="Archivadores por tema"></nav>
 </header>
 <main id="m"></main>
-<footer class="site-footer">VISAQ STUDIOS · Tus resultados se guardan en este navegador.</footer>
+<footer class="site-footer">Tus resultados se guardan en este navegador.</footer>
 <script>
 var E=[
 ["Números",[
@@ -207,37 +228,16 @@ var E=[
 ["Una escalera de 10 m está apoyada en un muro vertical, con su base a 6 m del muro. ¿A qué altura del suelo toca el muro?",["4 m","8 m","12 m","√136 m"]],
 ["Un rectángulo tiene perímetro 30 cm y área 56 cm². ¿Cuánto mide su lado mayor?",["6 cm","7 cm","8 cm","9 cm"]],
 ["Un triángulo rectángulo tiene catetos de 6 cm y 8 cm. ¿Cuánto mide la altura trazada desde el vértice del ángulo recto hasta la hipotenusa?",["5 cm","7 cm","10 cm","4,8 cm"]]
-]]
+]],
+["Probabilidad y Estadística",[]]
 ];
-var L="ABCD",topicKeys=["numeros","algebra","geometria"],topicColors=["#e32b20","#234bd8","#107d68"],answers=[
+var L="ABCD",topicKeys=["numeros","algebra","geometria","estadistica"],topicColors=["#c4452b","#2e6a8a","#5a6a22","#a66b19"],answers=[
 [1,2,0,1,2,3,0,3,2,1,0,1,3,2,0,2,1,3,1,2,1,3,2,0,3,2,0,2,1,2],
 [0,1,2,3,0,1,2,3,0,3,2,0,2,1,3,0,3,1,0,2,1,0,2,3,1,2,0,3,1,2],
-[0,1,2,3,0,1,2,3,0,3,0,1,2,3,0,1,2,3,1,3,1,2,3,0,2,3,0,1,2,3]
+[0,1,2,3,0,1,2,3,0,3,0,1,2,3,0,1,2,3,1,3,1,2,3,0,2,3,0,1,2,3],
+[]
 ],t=document.getElementById("t"),m=document.getElementById("m");
-var BASE_SEED=272211,STORAGE_KEY="visaq-studios-m1-stats-v1",storageWarning="",quizzes=[];
-function skillFor(k,prompt){
-var text=prompt.toLowerCase();
-if(k===0){
-if(/%|por ciento|descuento|sueldo|aumenta|alza|precio original|precio final|población/.test(text)){return "Porcentajes";}
-if(/fracción|\/|÷|0,\d/.test(text)){return "Fracciones y decimales";}
-if(/√|²|³|⁻|potencia|notación científica/.test(text)){return "Potencias y raíces";}
-if(/km|litros|rendimiento|habitantes/.test(text)){return "Proporcionalidad";}
-return "Operaciones y números";
-}
-if(k===1){
-if(/conjunto de valores|&gt;|≤|≥/.test(text)){return "Inecuaciones";}
-if(/sistema|cuestan|cuaderno|manzanas|peras/.test(text)){return "Sistemas y problemas";}
-if(/parábola|función|f\(x\)|recta|pendiente|intersecta|valor mínimo|valor máximo|altura máxima/.test(text)){return "Funciones y gráficas";}
-if(/factor|producto|x²|soluciones/.test(text)){return "Factorización y ecuaciones";}
-return "Expresiones algebraicas";
-}
-if(/circunferencia|círculo/.test(text)){return "Círculo y circunferencia";}
-if(/hipotenusa|triángulo rectángulo|escalera/.test(text)){return "Teorema de Pitágoras";}
-if(/semejante|paralela|sombra/.test(text)){return "Semejanza";}
-if(/ángulo/.test(text)){return "Ángulos";}
-if(/perímetro/.test(text)){return "Perímetro";}
-return "Áreas y figuras";
-}
+var BASE_SEED=272211,STORAGE_KEY="visaq-studios-m1-stats-v1",SIMULATION_QUESTIONS=65,SIMULATION_SECONDS=8400,storageWarning="",quizzes=[],simulationQuiz=null,simulationTimer=null,currentMode="topic";
 function seededRandom(seed){
 var state=seed>>>0;
 return function(){
@@ -256,135 +256,188 @@ result[i]=result[j];result[j]=temp;
 }
 return result;
 }
-function addGeneratedQuestion(k,prompt,correct,distractors,skill,random){
-var answer=String(correct),options=[answer];
-distractors.forEach(function(value){
-value=String(value);
-if(options.indexOf(value)===-1){options.push(value);}
+var questionDetails=[
+[
+["Operaciones y enteros","básica","Se respeta la prioridad: 3 · 2 = 6; luego 12 − 7 + 6 = 11."],
+["Fracciones","básica","Con denominador común 6: 1/2 + 1/3 = 3/6 + 2/6 = 5/6."],
+["Fracciones","básica","3/5 = 6/10; entonces 6/10 − 1/10 = 1/2."],
+["Porcentajes","básica","10 % de 350 es 0,10 · 350 = 35."],
+["Porcentajes","básica","20 % de 150 es 0,20 · 150 = 30."],
+["Potencias","básica","2⁵ = 2 · 2 · 2 · 2 · 2 = 32."],
+["Potencias","intermedia","Al multiplicar potencias de igual base se suman exponentes: 3² · 3³ = 3⁵."],
+["Raíces","básica","La raíz cuadrada principal de 81 es 9, pues 9² = 81."],
+["Enteros","básica","El exponente par hace positivo el resultado: (−3)² = 9."],
+["Fracciones y decimales","básica","0,25 = 25/100 = 1/4."],
+["Operaciones y enteros","básica","Primero 3 · (−2) = −6; así, 5 − (−6) + 4 = 15."],
+["Fracciones","básica","2/3 · 9/4 = 18/12 = 3/2."],
+["Porcentajes","básica","35 % de 400 es 0,35 · 400 = 140."],
+["Porcentajes","intermedia","El nuevo sueldo es 600.000 · 1,08 = 648.000."],
+["Potencias","intermedia","(5²)³ ÷ 5⁴ = 5⁶ ÷ 5⁴ = 5² = 25."],
+["Raíces","intermedia","√72 = √(36 · 2) = 6√2."],
+["Porcentajes","intermedia","$75.000 representa 125 % del precio inicial; 75.000 ÷ 1,25 = $60.000."],
+["Potencias","intermedia","2⁻³ + 2⁻² = 1/8 + 1/4 = 3/8."],
+["Raíces","básica","√18 · √2 = √36 = 6."],
+["Porcentajes","intermedia","Después de dos alzas: 2.000 · 1,1² = 2.420 habitantes."],
+["Porcentajes","intermedia","$16.000 es el 80 % del precio original; 16.000 ÷ 0,8 = $20.000."],
+["Porcentajes","intermedia","El cambio neto es 1,20 · 0,80 = 0,96: el precio final es 4 % menor."],
+["Potencias","intermedia","(2⁴)² ÷ (2³ · 2²) = 2⁸ ÷ 2⁵ = 2³ = 8."],
+["Raíces","intermedia","√12 + √27 = 2√3 + 3√3 = 5√3."],
+["Fracciones","intermedia","5/6 ÷ 10/3 = 5/6 · 3/10 = 1/4."],
+["Proporcionalidad","intermedia","El rendimiento es 150 ÷ 12 = 12,5 km/L; con 20 L recorre 250 km."],
+["Porcentajes","intermedia","Si x aumenta 30 %, 1,3x = 91; por tanto x = 70."],
+["Fracciones y decimales","básica","0,2 · 0,03 = 2 · 3 milésimas = 0,006."],
+["Potencias y notación científica","básica","Se mueve la coma siete posiciones: 45.000.000 = 4,5 · 10⁷."],
+["Porcentajes","intermedia","Los descuentos sucesivos multiplican el precio por 0,9 · 0,8; $50.000 · 0,72 = $36.000."]
+],
+[
+["Ecuaciones lineales","básica","2x + 6 = 14 implica 2x = 8 y x = 4."],
+["Evaluación de expresiones","básica","3a − 2b = 3 · 4 − 2 · 5 = 2."],
+["Reducción de términos","básica","4x + 3x − 2x = (4 + 3 − 2)x = 5x."],
+["Productos algebraicos","básica","Al distribuir 2: 2(x − 3) = 2x − 6."],
+["Funciones","básica","f(3) = 2 · 3 + 5 = 11."],
+["Inecuaciones","básica","Sumar 5 a ambos lados da x > 7."],
+["Sistemas de ecuaciones","intermedia","Al sumar las ecuaciones se obtiene 2x = 6; por tanto x = 3."],
+["Funciones lineales","básica","En y = mx − 1, la pendiente es el coeficiente m = 3."],
+["Funciones lineales","básica","En el eje Y, x = 0; entonces y = 7."],
+["Evaluación de funciones","básica","f(−2) = (−2)² + 1 = 5."],
+["Ecuaciones lineales","básica","4x − 3 = 2x + 9 conduce a 2x = 12, así que x = 6."],
+["Productos algebraicos","intermedia","Es una diferencia de cuadrados: (x − 4)(x + 4) = x² − 16."],
+["Factorización","intermedia","Se buscan dos números que multipliquen 12 y sumen −7: −3 y −4."],
+["Inecuaciones","básica","3x − 5 > 7 equivale a 3x > 12 y x > 4."],
+["Sistemas de ecuaciones","intermedia","Al sumar se obtiene 4x = 12; x = 3 y, al sustituir, y = 2."],
+["Sistemas de ecuaciones","alta","Restar el doble de la primera ecuación de la segunda da el lápiz a $500; el cuaderno cuesta $700."],
+["Funciones lineales","intermedia","La pendiente es (0 − 4)/(2 − 0) = −2 y el intercepto es 4: y = −2x + 4."],
+["Modelación lineal","intermedia","12.000 = 8.000 + 200x; así, x = 20 GB."],
+["Funciones cuadráticas","intermedia","x² − 2x − 3 = (x − 3)(x + 1); las intersecciones son x = 3 y x = −1."],
+["Funciones cuadráticas","intermedia","La coordenada del vértice es t = −12/(2 · −2) = 3 s."],
+["Ecuaciones con fracciones","intermedia","x/2 + x/3 = 5x/6 = 10; por tanto x = 12."],
+["Ecuaciones cuadráticas","básica","x² − 4x = x(x − 4) = 0, de modo que x = 0 o x = 4."],
+["Ecuaciones cuadráticas","básica","Las soluciones son 2 y −5; su suma es −3."],
+["Modelación algebraica","intermedia","Los enteros son 16, 17 y 18, cuya suma es 51; el mayor es 18."],
+["Sistemas de ecuaciones","alta","Restar las ecuaciones da 3 manzanas = $900; entonces las peras cuestan $200 cada una."],
+["Modelación lineal","intermedia","10.500 = 2.500 + 800x; luego 800x = 8.000 y x = 10."],
+["Inecuaciones","básica","2x − 2 ≤ 3x + 4 equivale a −6 ≤ x, es decir, x ≥ −6."],
+["Funciones cuadráticas","intermedia","f(x) = (x − 3)² − 1; su mínimo es −1."],
+["Funciones cuadráticas","intermedia","f(x) = −(x − 2)² + 3; su máximo es 3."],
+["Modelación algebraica","intermedia","n(n + 1) = 56 se cumple para 7 · 8; el menor es 7."]
+],
+[
+["Ángulos","básica","Los suplementarios suman 180°; 180° − 120° = 60°."],
+["Perímetro","básica","El perímetro del cuadrado es 4 · 7 = 28 cm."],
+["Área de figuras","básica","El área del cuadrado es 9² = 81 cm²."],
+["Área de figuras","básica","Área del rectángulo: 7 · 4 = 28 cm²."],
+["Ángulos","básica","La suma interior es 180°; el ángulo restante mide 180° − 90° − 35° = 55°."],
+["Círculo y circunferencia","básica","El área es πr² = 25π cm²."],
+["Teorema de Pitágoras","básica","La hipotenusa mide √(9² + 12²) = √225 = 15 cm."],
+["Perímetro","básica","El perímetro equilátero es 3 · 8 = 24 cm."],
+["Área de figuras","básica","Área del paralelogramo: base · altura = 9 · 5 = 45 cm²."],
+["Ángulos","básica","Los ángulos interiores suman 360°; el cuarto mide 360° − 270° = 90°."],
+["Ángulos","básica","El tercer ángulo mide 180° − 50° − 60° = 70°."],
+["Perímetro","básica","El perímetro es 2(8 + 5) = 26 cm."],
+["Área de figuras","básica","El área del triángulo es (10 · 6)/2 = 30 cm²."],
+["Círculo y circunferencia","básica","La longitud es 2πr = 14π cm."],
+["Teorema de Pitágoras","intermedia","El otro cateto mide √(10² − 6²) = √64 = 8 cm."],
+["Área de figuras","intermedia","Área del trapecio: (6 + 10) · 4/2 = 32 cm²."],
+["Área de figuras","intermedia","La diagonal de un cuadrado es lado · √2; por ello, el lado mide 6 cm."],
+["Semejanza","intermedia","Las alturas y sombras son proporcionales: h/12 = 2/3; h = 8 m."],
+["Teorema de Pitágoras","intermedia","El ancho es √(13² − 12²) = 5 cm; el área es 12 · 5 = 60 cm²."],
+["Semejanza","alta","AB = 6 y AD/AB = AE/AC = 2/3; entonces AC = 9 y EC = 3 cm."],
+["Área de figuras","intermedia","La altura parte la base en dos tramos de 5; h = √(13² − 5²) = 12 y el área es 60 cm²."],
+["Círculo y circunferencia","intermedia","10π = 2πr da r = 5; el área es 25π cm²."],
+["Semejanza","intermedia","El factor es 15/5 = 3; el perímetro original 12 se amplía a 36 cm."],
+["Área de figuras","intermedia","El lado mide 40/4 = 10 cm; la diagonal es 10√2 cm."],
+["Ángulos","intermedia","Los correspondientes son iguales: 2x + 10 = 70, así que x = 30."],
+["Área de figuras","básica","El área del rombo es (12 · 16)/2 = 96 cm²."],
+["Círculo y circunferencia","intermedia","El área anular es π(5² − 3²) = 16π cm²."],
+["Teorema de Pitágoras","intermedia","La altura es √(10² − 6²) = 8 m."],
+["Área y perímetro","alta","Si los lados son a y b, a + b = 15 y ab = 56; son 7 y 8, por lo que el mayor es 8."],
+["Teorema de Pitágoras","alta","La hipotenusa mide 10; el área es 6 · 8/2 = 24. También es (10 · h)/2, así h = 4,8 cm."]
+]
+];
+function addQuestion(k,prompt,options,correct,skill,explanation,difficulty){
+E[k][1].push([prompt,options,skill,explanation,difficulty]);
+answers[k].push(correct);
+}
+function initializeQuestionBank(){
+questionDetails.forEach(function(details,k){
+details.forEach(function(detail,i){
+E[k][1][i][2]=detail[0];
+E[k][1][i][3]=detail[2];
+E[k][1][i][4]=detail[1];
 });
-if(options.length!==4){throw new Error("Una pregunta generada no tiene cuatro alternativas distintas: "+prompt);}
-options=shuffled(options,random);
-E[k][1].push([prompt,options,skill]);
-answers[k].push(options.indexOf(answer));
-}
-function decimalText(value){
-return value.toFixed(4).replace(/0+$/,"").replace(/\.$/,"").replace(".",",");
-}
-function pesoText(value){
-return "$"+String(value).replace(/\B(?=(\d{3})+(?!\d))/g,".");
-}
-function createQuestionBank(){
-var random=seededRandom(BASE_SEED+5171);
+});
+addQuestion(0,"Un estanque está lleno hasta 5/8 de su capacidad. Al agregar 12 litros, queda lleno hasta 3/4. ¿Cuál es la capacidad del estanque?",["48 L","72 L","96 L","120 L"],2,"Fracciones en contexto","La diferencia entre 3/4 y 5/8 es 1/8. Si 1/8 son 12 L, la capacidad completa es 8 · 12 = 96 L.","intermedia");
+addQuestion(0,"Una botella contiene 2/3 de litro. Se sirve 3/4 de lo que contiene. ¿Cuánto se sirve?",["1/2 L","5/7 L","2/9 L","3/8 L"],0,"Operaciones con fracciones","Se calcula el producto: 3/4 · 2/3 = 6/12 = 1/2 L.","intermedia");
+addQuestion(0,"Un artículo cuesta $14.000 después de aplicar un descuento de 30 %. ¿Cuál era su precio antes del descuento?",["$18.200","$20.000","$42.000","$10.000"],1,"Porcentajes","El precio rebajado corresponde al 70 % del original: 14.000 ÷ 0,70 = $20.000.","intermedia");
+addQuestion(0,"¿Cuál es el valor de (−2)³ + 3√16?",["−20","4","20","−4"],1,"Enteros y raíces","(−2)³ = −8 y √16 = 4; entonces −8 + 3 · 4 = 4.","intermedia");
+addQuestion(0,"¿Cuál es el valor de (2⁸ ÷ 2³) · 2?",["16","32","64","128"],2,"Potencias","Primero 2⁸ ÷ 2³ = 2⁵ = 32; luego 32 · 2 = 64.","intermedia");
+addQuestion(0,"¿A qué expresión equivale √75 − √12?",["√63","3√3","7√3","4√3"],1,"Simplificación de raíces","√75 = 5√3 y √12 = 2√3; la diferencia es 3√3.","intermedia");
+addQuestion(0,"¿Qué fracción irreducible representa 0,045?",["9/20","9/200","1/20","1/45"],1,"Fracciones y decimales","0,045 = 45/1.000; al dividir numerador y denominador por 5 queda 9/200.","intermedia");
+addQuestion(0,"Dos cantidades están en razón 2 : 3 y suman 40. ¿Cuánto vale la menor?",["14","16","24","26"],1,"Razones y proporciones","La razón tiene 5 partes; cada parte vale 40/5 = 8. La menor cantidad es 2 · 8 = 16.","intermedia");
+addQuestion(0,"¿Cuál es el resultado de 1,2 · 0,75?",["0,09","0,9","9","0,009"],1,"Fracciones y decimales","1,2 · 0,75 = 12 · 75/1.000 = 900/1.000 = 0,9.","básica");
+addQuestion(0,"Un precio aumenta 25 % y luego disminuye 20 % del nuevo precio. Comparado con el precio inicial, el precio final",["es igual","es 4 % menor","es 5 % mayor","es 10 % menor"],0,"Variaciones porcentuales","Los cambios multiplican el precio por 1,25 · 0,80 = 1; por tanto, vuelve al valor inicial.","alta");
+addQuestion(0,"Tras un descuento de 10 %, una chaqueta cuesta $18.900. ¿Cuál era su precio original?",["$20.000","$21.000","$18.900","$23.000"],1,"Porcentajes","$18.900 corresponde al 90 % del precio inicial; 18.900 ÷ 0,9 = $21.000.","intermedia");
+addQuestion(0,"Una localidad de 12.000 habitantes disminuye su población en 15 %. ¿Cuántos habitantes quedan?",["10.200","10.800","11.800","1.200"],0,"Variaciones porcentuales","Queda el 85 % de la población: 12.000 · 0,85 = 10.200.","intermedia");
+addQuestion(0,"¿Cuál es el resultado de 3/8 + 5/12?",["8/20","19/24","2/3","5/20"],1,"Operaciones con fracciones","Con denominador común 24: 3/8 + 5/12 = 9/24 + 10/24 = 19/24.","básica");
+addQuestion(0,"¿Cuál es el valor de 4/5 − (1/2 · 3/4)?",["17/40","3/10","7/20","1/2"],0,"Jerarquía de operaciones","Primero 1/2 · 3/4 = 3/8; luego 4/5 − 3/8 = 32/40 − 15/40 = 17/40.","alta");
+addQuestion(0,"¿Qué número representa 3,6 · 10⁵?",["36.000","360.000","3.600.000","36.000.000"],1,"Potencias y notación científica","Multiplicar 3,6 por 10⁵ desplaza la coma cinco lugares: 360.000.","básica");
+
+addQuestion(3,"En 4 días se registró 1 viaje en bicicleta por día; en 3 días, 2 viajes por día; y en 1 día, 5 viajes. ¿Cuál fue el promedio diario en los 8 días?",["1,5","15/8","2","2,5"],1,"Promedio en tabla de frecuencias","El total es 4 · 1 + 3 · 2 + 1 · 5 = 15 viajes; el promedio es 15/8 por día.","intermedia");
+addQuestion(3,"El promedio de cuatro controles fue 6,5. Tres notas fueron 5, 7 y 8. ¿Cuál fue la cuarta nota?",["4","5","6","8"],2,"Promedio","Las cuatro notas suman 4 · 6,5 = 26; la nota faltante es 26 − 5 − 7 − 8 = 6.","intermedia");
+addQuestion(3,"Los tiempos, en minutos, de siete recorridos fueron 12, 8, 10, 9, 15, 11 y 7. ¿Cuál es la mediana?",["9","10","11","12"],1,"Mediana","Ordenados quedan 7, 8, 9, 10, 11, 12, 15; el valor central es 10.","básica");
+addQuestion(3,"¿Cuál es la mediana de los datos 2, 3, 8 y 11?",["3","5,5","8","6"],1,"Mediana","Al haber cuatro datos ordenados, se promedian los dos centrales: (3 + 8)/2 = 5,5.","básica");
+addQuestion(3,"Las temperaturas máximas registradas durante cinco días fueron 18, 21, 24, 28 y 23 °C. ¿Cuál es el rango?",["5 °C","10 °C","18 °C","28 °C"],1,"Rango","El rango es máximo menos mínimo: 28 − 18 = 10 °C.","básica");
+addQuestion(3,"En una encuesta, 12 personas eligieron bus, 18 metro y 10 bicicleta. ¿Qué porcentaje eligió metro?",["30 %","40 %","45 %","60 %"],2,"Frecuencia relativa","Respondieron 40 personas; 18/40 = 0,45, es decir, 45 %.","básica");
+addQuestion(3,"Una tabla muestra que 24 de 80 estudiantes prefieren leer novelas. ¿Qué fracción del total representan?",["3/10","3/8","8/3","24/100"],0,"Frecuencia relativa","La fracción es 24/80; al simplificar dividiendo por 8 se obtiene 3/10.","básica");
+addQuestion(3,"En un gráfico circular, un sector mide 72°. ¿Qué porcentaje del total representa?",["10 %","20 %","25 %","72 %"],1,"Interpretación de gráficos","El sector representa 72/360 = 1/5 del círculo, equivalente a 20 %.","intermedia");
+addQuestion(3,"Una biblioteca registró 14 préstamos el lunes, 19 el martes, 17 el miércoles y 10 el jueves. ¿Qué día tuvo más préstamos?",["Lunes","Martes","Miércoles","Jueves"],1,"Lectura de datos","Al comparar las cuatro frecuencias, 19 es el mayor valor y corresponde al martes.","básica");
+addQuestion(3,"El promedio de cinco números es 8. Si se agrega un sexto número igual a 14, ¿cuál es el nuevo promedio?",["8","9","9 1/3","11"],1,"Cambio del promedio","Los cinco datos suman 5 · 8 = 40; al añadir 14, el promedio es 54/6 = 9.","intermedia");
+addQuestion(3,"Un conjunto de datos tiene mínimo 4 y máximo 19. Si se agrega el dato 23, ¿qué ocurre con el rango?",["Aumenta en 4","Aumenta en 19","Disminuye en 4","No cambia"],0,"Rango","El rango original es 19 − 4 = 15; el nuevo es 23 − 4 = 19, por lo que aumenta en 4.","intermedia");
+addQuestion(3,"En 50 lanzamientos de una tachuela, cayó con la punta hacia arriba 35 veces. ¿Cuál fue la frecuencia relativa observada de ese resultado?",["0,35","0,5","0,7","1,5"],2,"Frecuencia relativa","La frecuencia relativa es 35/50 = 0,7.","básica");
+addQuestion(3,"Al lanzar un dado equilibrado, ¿cuál es la probabilidad de obtener un número par o mayor que 4?",["1/2","2/3","5/6","1/3"],1,"Regla aditiva de probabilidades","Los resultados favorables son {2, 4, 5, 6}; son 4 de 6 equiprobables, así que la probabilidad es 2/3.","intermedia");
+addQuestion(3,"Se lanza un dado rojo y uno azul, ambos equilibrados. ¿Cuál es la probabilidad de que la suma de sus puntajes sea 7?",["1/12","1/6","1/4","7/12"],1,"Espacio muestral","Los 36 pares ordenados son equiprobables; 6 dan suma 7, por lo que la probabilidad es 6/36 = 1/6.","intermedia");
+addQuestion(3,"Se lanzan tres monedas equilibradas. ¿Cuál es la probabilidad de obtener exactamente una cara?",["1/8","3/8","1/2","5/8"],1,"Regla multiplicativa de probabilidades","Hay 2³ = 8 resultados equiprobables y 3 con exactamente una cara; la probabilidad es 3/8.","intermedia");
+addQuestion(3,"Una bolsa contiene 3 fichas rojas y 2 azules. Se extraen dos fichas sin reposición. ¿Cuál es la probabilidad de que ambas sean rojas?",["1/5","3/10","2/5","3/5"],1,"Regla multiplicativa de probabilidades","La probabilidad es 3/5 en la primera extracción y 2/4 en la segunda: 3/5 · 2/4 = 3/10.","intermedia");
+addQuestion(3,"Una cafetería ofrece 3 sándwiches, 2 jugos y 4 postres. Si se elige uno de cada tipo, ¿cuántas combinaciones distintas hay?",["9","12","24","36"],2,"Principio multiplicativo","Por cada elección de sándwich hay 2 jugos y 4 postres: 3 · 2 · 4 = 24 combinaciones.","básica");
+addQuestion(3,"Se elige al azar un entero del 1 al 10. ¿Cuál es la probabilidad de que sea múltiplo de 3 o mayor que 8?",["1/5","2/5","1/2","3/5"],1,"Regla aditiva de probabilidades","La unión es {3, 6, 9, 10}: 4 resultados de 10, por lo que la probabilidad es 2/5.","intermedia");
+addQuestion(3,"Se lanzan dos monedas equilibradas. ¿Cuál es la probabilidad de obtener al menos una cara?",["1/4","1/2","3/4","1"],2,"Evento complementario","Es más simple excluir ninguna cara: P(al menos una) = 1 − P(dos sellos) = 1 − 1/4 = 3/4.","intermedia");
+addQuestion(3,"En una tabla, los valores 1, 2 y 3 aparecen 2, 5 y 3 veces, respectivamente. ¿Cuál es el promedio?",["1,8","2","2,1","2,3"],2,"Promedio en tabla de frecuencias","El promedio ponderado es (1 · 2 + 2 · 5 + 3 · 3)/(2 + 5 + 3) = 21/10 = 2,1.","intermedia");
+addQuestion(3,"En un curso de 40 estudiantes, 10 prefieren fútbol, 14 básquetbol y el resto vóleibol. ¿Cuántos prefieren vóleibol?",["12","14","16","18"],2,"Interpretación de tablas","Las frecuencias deben sumar 40; 40 − 10 − 14 = 16 estudiantes prefieren vóleibol.","básica");
+addQuestion(3,"Un gráfico muestra que las ventas de una tienda fueron 20, 25, 18 y 27 unidades en cuatro semanas. ¿Cuántas unidades más se vendieron en la cuarta que en la tercera semana?",["2","7","9","45"],2,"Lectura de gráficos","La diferencia entre las frecuencias es 27 − 18 = 9 unidades.","básica");
+addQuestion(3,"En una encuesta, el 35 % de 200 personas eligió una opción. ¿Cuántas personas la eligieron?",["35","65","70","135"],2,"Frecuencia relativa y porcentaje","El 35 % de 200 es 0,35 · 200 = 70 personas.","básica");
+addQuestion(3,"Un conjunto de seis datos tiene promedio 10. Se reemplaza uno de los datos, 8, por 14. ¿Cuánto aumenta el promedio?",["1","2","6","8"],0,"Cambio del promedio","La suma aumenta en 14 − 8 = 6; repartido entre seis datos, el promedio aumenta en 6/6 = 1.","alta");
+addQuestion(3,"Se elige al azar una tarjeta numerada del 1 al 8. ¿Cuál es la probabilidad de obtener un número menor que 3 o mayor que 6?",["1/4","3/8","1/2","5/8"],2,"Regla aditiva de probabilidades","Los casos favorables son {1, 2, 7, 8}; 4 de 8 equivalen a 1/2.","intermedia");
+addQuestion(3,"Una clave se forma con un dígito del 1 al 4 seguido de otro dígito del 1 al 4, y se permite repetir. ¿Cuántas claves distintas se pueden formar?",["8","12","16","24"],2,"Principio multiplicativo","Hay 4 opciones para cada posición; por el principio multiplicativo, 4 · 4 = 16 claves.","básica");
+addQuestion(3,"Una caja contiene 4 bolas verdes y 6 amarillas. Se extrae una al azar. ¿Cuál es la probabilidad de que no sea amarilla?",["2/5","3/5","4/6","1/5"],0,"Evento complementario","No ser amarilla equivale a ser verde: 4 de 10, que se simplifica a 2/5.","básica");
+addQuestion(3,"En una tabla, las frecuencias de cuatro categorías son 7, 11, 11 y 5. ¿Cuál es la frecuencia total?",["22","29","34","35"],2,"Frecuencia absoluta","La frecuencia total se obtiene sumando todas las categorías: 7 + 11 + 11 + 5 = 34.","básica");
+addQuestion(3,"En un experimento, un evento ocurrió 18 veces en 60 intentos. ¿Cuál fue su frecuencia relativa?",["0,18","0,3","0,6","3"],1,"Frecuencia relativa","La frecuencia relativa observada es 18/60 = 0,3.","básica");
+addQuestion(3,"Cinco datos ordenados son 4, 9, 12, 15 y 20. Si el último dato se reemplaza por 30, ¿qué ocurre con la mediana?",["Aumenta a 15","Disminuye a 9","Se mantiene en 12","No se puede determinar"],2,"Mediana","La mediana de cinco datos es el tercero al ordenarlos; los tres primeros no cambian, así que sigue siendo 12.","intermedia");
 E.forEach(function(section,k){
-section[1].forEach(function(question){question[2]=question[2]||skillFor(k,question[0]);});
-});
-for(var i=0;i<70;i++){
-var n=i%10,family=Math.floor(i/10),a,b,c,answer,skill;
-if(family===0){
-a=6+n;b=2+n%5;c=3+n%4;answer=a+b*c;
-addGeneratedQuestion(0,"Al calcular "+a+" + "+b+" · "+c+", se obtiene",answer,[a+b+c,(a+b)*c,answer+1],"Operaciones combinadas",random);
-}else if(family===1){
-var denominator=5+n;
-addGeneratedQuestion(0,"¿Cuánto es 2/"+denominator+" + 1/"+denominator+"?", "3/"+denominator,["1/"+denominator,"2/"+denominator,"4/"+denominator],"Fracciones",random);
-}else if(family===2){
-var percent=10+n*5,amount=200+n*100;
-answer=amount*percent/100;
-addGeneratedQuestion(0,"¿Cuánto es el "+percent+" % de "+amount+"?",answer,[answer+amount/10,answer-amount/10,answer+percent],"Porcentajes",random);
-}else if(family===3){
-var exponent=3+n;
-answer=Math.pow(2,exponent);
-addGeneratedQuestion(0,"¿Cuál es el valor de 2^"+exponent+"?",answer,[exponent*2,Math.pow(2,exponent+1),answer-1],"Potencias",random);
-}else if(family===4){
-var unit=900+n*100,count=3+n%4;
-answer=(count+1)*unit;
-addGeneratedQuestion(0,"Si "+count+" cuadernos cuestan "+pesoText(count*unit)+", ¿cuánto cuestan "+(count+1)+" al mismo precio unitario?",pesoText(answer),[pesoText(unit),pesoText(count*unit),pesoText(answer+unit)],"Proporcionalidad",random);
-}else if(family===5){
-a=2+n;b=3+n;answer=a*b/1000;
-addGeneratedQuestion(0,"Al calcular 0,"+a+" · 0,"+("0"+b).slice(-2)+", se obtiene",decimalText(answer),[decimalText(answer*10),decimalText(answer/10),decimalText(a/10+b/100)],"Decimales",random);
-}else{
-var root=5+n;
-addGeneratedQuestion(0,"¿Cuál es el valor de √("+root+"²)?",root,[root*2,root*root,root+2],"Raíces",random);
-}
-}
-for(i=0;i<70;i++){
-n=i%10;family=Math.floor(i/10);
-if(family===0){
-a=2+n%5;var x=n+2,b=3+n%7,c=a*x+b;
-addGeneratedQuestion(1,"¿Cuál es el valor de x en "+a+"x + "+b+" = "+c+"?",x,[x+1,x-1,x+2],"Ecuaciones lineales",random);
-}else if(family===1){
-x=n+2;answer=3*x-2;
-addGeneratedQuestion(1,"Si x = "+x+", ¿cuánto vale 3x − 2?",answer,[answer+1,answer+2,answer+3],"Evaluación de expresiones",random);
-}else if(family===2){
-a=2+n%5;b=2+n;
-addGeneratedQuestion(1,"¿Cuál es la expresión equivalente a "+a+"(x − "+b+")?",a+"x − "+a*b,[
-a+"x − "+b,a+"x + "+a*b,(a+b)+"x − "+a*b],"Productos algebraicos",random);
-}else if(family===3){
-a=2+n%4;x=n+2;b=4+n%5;c=a*x+b;
-addGeneratedQuestion(1,"¿Qué valores cumple "+a+"x + "+b+" > "+c+"?","x > "+x,["x > "+(x+1),"x < "+x,"x > "+(x-1)],"Inecuaciones",random);
-}else if(family===4){
-var slope=n+2,intercept=4+n%6;
-addGeneratedQuestion(1,"En la recta y = "+slope+"x + "+intercept+", ¿cuál es la pendiente?",slope,[slope+1,slope+2,slope-1],"Funciones y pendiente",random);
-}else if(family===5){
-var first=n+2,second=first+2,sum=first+second,product=first*second;
-addGeneratedQuestion(1,"¿Cuáles son las soluciones de x² − "+sum+"x + "+product+" = 0?","x = "+first+" o x = "+second,[
-"x = "+first+" o x = "+(second+1),"x = "+(first+1)+" o x = "+(second+1),"x = "+(first-1)+" o x = "+second],"Ecuaciones cuadráticas",random);
-}else{
-a=2+n%5;x=n+2;b=3+n%6;answer=a*x+b;
-addGeneratedQuestion(1,"Si f(x) = "+a+"x + "+b+", ¿cuánto vale f("+x+")?",answer,[answer+1,answer+2,answer+3],"Funciones lineales",random);
-}
-}
-var triples=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10]];
-for(i=0;i<70;i++){
-n=i%10;family=Math.floor(i/10);
-if(family===0){
-var length=n+4,width=3+n%5;
-answer=length*width;
-addGeneratedQuestion(2,"Un rectángulo mide "+length+" cm por "+width+" cm. ¿Cuál es su área?",answer+" cm²",[(length+width)+" cm²",(answer+length)+" cm²",(answer+width)+" cm²"],"Área de figuras",random);
-}else if(family===1){
-a=35+n%4*5;b=40+n%5*5;answer=180-a-b;
-addGeneratedQuestion(2,"Dos ángulos de un triángulo miden "+a+"° y "+b+"°. ¿Cuánto mide el tercer ángulo?",answer+"°",[(answer+5)+"°",(answer-5)+"°",(180-a)+"°"],"Ángulos",random);
-}else if(family===2){
-var radius=n+3;
-if(n%2===0){
-answer=(radius*radius)+"π cm²";
-addGeneratedQuestion(2,"¿Cuál es el área de un círculo de radio "+radius+" cm?",answer,[radius+"π cm²",(2*radius)+"π cm²",(radius*radius+2)+"π cm²"],"Círculo y circunferencia",random);
-}else{
-answer=(2*radius)+"π cm";
-addGeneratedQuestion(2,"¿Cuál es la longitud de una circunferencia de radio "+radius+" cm?",answer,[radius+"π cm",(radius*radius)+"π cm",(2*radius+2)+"π cm"],"Círculo y circunferencia",random);
-}
-}else if(family===3){
-var triple=triples[n%triples.length],scale=1+Math.floor(n/5);
-answer=triple[2]*scale;
-addGeneratedQuestion(2,"Un triángulo rectángulo tiene catetos de "+(triple[0]*scale)+" cm y "+(triple[1]*scale)+" cm. ¿Cuánto mide la hipotenusa?",answer+" cm",[((triple[0]+triple[1])*scale)+" cm",(answer-scale)+" cm",(answer+scale)+" cm"],"Teorema de Pitágoras",random);
-}else if(family===4){
-var side=n+3,factor=2+n%3;
-answer=side*factor;
-addGeneratedQuestion(2,"Un lado de "+side+" cm se amplía con factor "+factor+". ¿Cuánto mide el lado correspondiente?",answer+" cm",[(side+factor)+" cm",(side*(factor+1))+" cm",(answer+1)+" cm"],"Semejanza",random);
-}else if(family===5){
-side=n+5;answer=4*side;
-addGeneratedQuestion(2,"¿Cuál es el perímetro de un cuadrado de lado "+side+" cm?",answer+" cm",[(answer+side)+" cm",(answer+2*side)+" cm",(answer+3*side)+" cm"],"Perímetro",random);
-}else{
-a=2+n;b=3+n%4;c=4+n%3;answer=a*b*c;
-addGeneratedQuestion(2,"Una caja mide "+a+" × "+b+" × "+c+" cm. ¿Cuál es su volumen?",answer+" cm³",[(answer+a)+" cm³",(answer+2*a)+" cm³",(answer+3*a)+" cm³"],"Volumen",random);
-}
-}
-E.forEach(function(section,k){
-if(section[1].length!==100||answers[k].length!==100){throw new Error("El banco de "+section[0]+" debe tener 100 preguntas.");}
-section[1].forEach(function(question,i){
-if(answers[k][i]<0||answers[k][i]>=question[1].length){throw new Error("La respuesta correcta de "+section[0]+" pregunta "+(i+1)+" no es válida.");}
+if(section[1].length!==answers[k].length){throw new Error("Cantidad de claves incorrecta en "+section[0]+".");}
+section[1].forEach(function(question,index){
+if(question[1].length!==4||new Set(question[1]).size!==4){throw new Error(section[0]+" pregunta "+(index+1)+" debe tener cuatro alternativas distintas.");}
+if(!Number.isInteger(answers[k][index])||answers[k][index]<0||answers[k][index]>3){throw new Error("Clave inválida en "+section[0]+" pregunta "+(index+1)+".");}
+if(!question[2]||!question[3]||["básica","intermedia","alta"].indexOf(question[4])===-1){throw new Error("Falta habilidad, dificultad o explicación en "+section[0]+" pregunta "+(index+1)+".");}
 });
 });
 }
+initializeQuestionBank();
 function emptyStats(){
-return {numeros:[],algebra:[],geometria:[]};
+return {numeros:[],algebra:[],geometria:[],estadistica:[],simulation:[]};
 }
 function loadStats(){
 try{
 var saved=window.localStorage.getItem(STORAGE_KEY);
 if(!saved){return emptyStats();}
 var parsed=JSON.parse(saved);
-topicKeys.forEach(function(key){if(!parsed||!Array.isArray(parsed[key])){throw new Error("Historial incompleto");}});
-return parsed;
+if(!parsed||typeof parsed!=="object"||Array.isArray(parsed)){throw new Error("Formato de historial inválido");}
+["numeros","algebra","geometria"].forEach(function(key){if(!Array.isArray(parsed[key])){throw new Error("Historial incompleto");}});
+if(parsed.estadistica!==undefined&&!Array.isArray(parsed.estadistica)){throw new Error("Historial de estadística inválido");}
+if(parsed.simulation!==undefined&&!Array.isArray(parsed.simulation)){throw new Error("Historial de simulación inválido");}
+var result=emptyStats();
+topicKeys.forEach(function(key){result[key]=Array.isArray(parsed[key])?parsed[key]:[];});
+result.simulation=Array.isArray(parsed.simulation)?parsed.simulation:[];
+return result;
 }catch(error){
 storageWarning="No pudimos leer el historial guardado. Este intento seguirá funcionando, pero las estadísticas anteriores no están disponibles.";
 return emptyStats();
@@ -402,10 +455,60 @@ function createQuiz(k){
 var attempt=stats[topicKeys[k]].length;
 var indices=E[k][1].map(function(question,index){return index;});
 indices=shuffled(indices,seededRandom(BASE_SEED+(k+1)*1000003+attempt*104729)).slice(0,20);
-return {indices:indices,responses:Object.create(null),completed:false,attempt:attempt+1};
+return {indices:indices,responses:Object.create(null),drawings:Object.create(null),completed:false,attempt:attempt+1};
+}
+function createSimulation(){
+var attempt=stats.simulation.length,counts=[17,16,16,16],random=seededRandom(BASE_SEED+7919+attempt*104729),items=[];
+E.forEach(function(section,k){
+var indices=section[1].map(function(question,index){return index;});
+shuffled(indices,random).slice(0,counts[k]).forEach(function(index){
+items.push({topic:k,index:index,key:k+"-"+index});
+});
+});
+items=shuffled(items,random);
+var now=Date.now();
+return {items:items,indices:items.map(function(item){return item.key;}),responses:Object.create(null),drawings:Object.create(null),completed:false,attempt:attempt+1,startedAt:now,deadline:now+SIMULATION_SECONDS*1000};
 }
 function countAnswered(quiz){
 return quiz.indices.filter(function(index){return quiz.responses[index]!==undefined;}).length;
+}
+function formatTime(seconds){
+var minutes=Math.floor(seconds/60),remaining=seconds%60;
+return (minutes<10?"0":"")+minutes+":"+(remaining<10?"0":"")+remaining;
+}
+function stopSimulationTimer(){
+if(simulationTimer){clearInterval(simulationTimer);simulationTimer=null;}
+}
+function finishSimulation(expired){
+if(!simulationQuiz||simulationQuiz.completed){return;}
+var byTopic={},skills={},score=0,elapsed=Math.min(SIMULATION_SECONDS,Math.floor((Date.now()-simulationQuiz.startedAt)/1000));
+E.forEach(function(section,k){byTopic[k]={score:0,total:0};skills[k]={};});
+simulationQuiz.items.forEach(function(item){
+var question=E[item.topic][1][item.index],correct=answers[item.topic][item.index],response=simulationQuiz.responses[item.key],result=byTopic[item.topic],skill=question[2];
+result.total++;
+var bucket=skills[item.topic][skill]||(skills[item.topic][skill]={seen:0,wrong:0});
+bucket.seen++;
+if(response===correct){result.score++;score++;}else{bucket.wrong++;}
+});
+simulationQuiz.completed=true;
+simulationQuiz.expired=expired;
+simulationQuiz.score=score;
+simulationQuiz.elapsed=elapsed;
+var record={date:new Date().toISOString(),score:score,total:SIMULATION_QUESTIONS,elapsed:elapsed,byTopic:byTopic,skills:skills};
+stats.simulation.push(record);
+saveStats();
+stopSimulationTimer();
+if(currentMode==="simulation"){renderSimulation(expired);}
+}
+function startSimulationTimer(){
+stopSimulationTimer();
+simulationTimer=setInterval(function(){
+if(!simulationQuiz||simulationQuiz.completed){stopSimulationTimer();return;}
+var seconds=Math.max(0,Math.ceil((simulationQuiz.deadline-Date.now())/1000));
+var timer=document.getElementById("simulation-clock");
+if(timer){timer.textContent=formatTime(seconds);}
+if(seconds===0){finishSimulation(true);}
+},1000);
 }
 function renderStats(k){
 var attempts=stats[topicKeys[k]],skillSummary={},historyRows="";
@@ -440,6 +543,82 @@ return "<li><strong>"+skill+"</strong> · "+item.wrong+" de "+item.seen+" por pr
 }
 return '<section class="stats-panel" aria-label="Estadísticas de '+E[k][0]+'"><div><h3>Historial de intentos</h3>'+(attempts.length?'<ul class="attempt-list">'+historyRows+'</ul>':historyRows)+'</div><div><h3>Para reforzar</h3>'+reinforce+'</div></section>';
 }
+function renderSimulation(){
+if(!simulationQuiz){simulationQuiz=createSimulation();}
+var quiz=simulationQuiz,groups=E.map(function(section,index){return {topic:index,items:[]};}),h="",count=countAnswered(quiz),displayStep=0;
+quiz.items.forEach(function(item){groups[item.topic].items.push(item);});
+h='<section class="archive-board simulation-mode" style="--folder-color:#5a4776"><div class="archive-heading"><div><h2>Simulación</h2><p>65 preguntas · cuatro ejes · selección aleatoria reproducible</p></div><span class="archive-stamp">Modo examen</span></div>';
+h+='<div class="simulation-intro"><p><strong>Formato PAES M1:</strong> 65 preguntas de selección única, con 4 alternativas y 2 h 20 min. DEMRE considera 60 para el puntaje oficial.</p><p>Esta práctica corrige las 65; no se identifican aquí las 5 preguntas experimentales.</p><p><a href="https://demre.cl/publicaciones/pdf/2027-26-03-19-temario-paes-regular-m1.pdf" target="_blank" rel="noopener noreferrer">Consultar temario oficial DEMRE</a></p>'+(quiz.completed?'':'<span class="simulation-timer" id="simulation-clock" role="timer" aria-live="off">'+formatTime(Math.max(0,Math.ceil((quiz.deadline-Date.now())/1000)))+'</span>')+'</div>';
+if(storageWarning){h+='<p class="storage-warning" role="status">'+storageWarning+'</p>';}
+h+='<div class="quiz-meta"><span>Simulación '+quiz.attempt+'</span><span>Muestra equilibrada del banco para practicar los cuatro ejes</span></div>';
+h+='<div class="answer-progress"><div class="answer-progress-label"><span id="answer-count">'+count+' de 65 respondidas</span><span>Progreso del intento</span></div><div class="answer-track" role="progressbar" aria-label="Preguntas respondidas" aria-valuemin="0" aria-valuemax="65" aria-valuenow="'+count+'"><div class="answer-fill" id="answer-fill" style="width:'+(count/SIMULATION_QUESTIONS*100)+'%"></div></div></div>';
+if(!quiz.completed&&stats.simulation.length){
+var previous=stats.simulation.slice(-4).reverse();
+h+='<section class="stats-panel"><div><h3>Historial de simulaciones</h3><ul class="attempt-list">'+previous.map(function(record,index){
+var breakdown=E.map(function(section,k){var result=record.byTopic&&record.byTopic[k];return section[0]+": "+(result?result.score+"/"+result.total:"—");}).join(" · ");
+return '<li><span>Intento '+(stats.simulation.length-index)+' · '+new Date(record.date).toLocaleDateString("es-CL")+'</span><strong>'+record.score+'/65 · '+formatTime(record.elapsed)+'</strong><span class="attempt-breakdown">'+breakdown+'</span></li>';
+}).join("")+'</ul></div><div><h3>Por revisar</h3><p class="empty-stat">Al finalizar podrás comparar aciertos y habilidades por eje.</p></div></section>';
+}
+if(quiz.completed){
+var record=stats.simulation[stats.simulation.length-1],reinforcement="";
+reinforcement=E.map(function(section,k){
+var errors=Object.keys(record.skills[k]||{}).filter(function(skill){return record.skills[k][skill].wrong>0;});
+return '<div><strong>'+section[0]+': '+record.byTopic[k].score+'/'+record.byTopic[k].total+'</strong>'+(errors.length?'<br>Reforzar: '+errors.map(function(skill){var item=record.skills[k][skill];return skill+' ('+item.wrong+'/'+item.seen+')';}).join(', '):'<br>Sin errores en este eje')+'</div>';
+}).join("");
+h+='<section class="result-card" role="status" aria-live="polite"><div><h3>'+(simulationQuiz.expired?'Tiempo terminado':'Revisión de la simulación')+'</h3><p>Las respuestas correctas aparecen en verde; cada ficha incluye su explicación.</p><div class="simulation-result"><strong>Puntaje de práctica: '+record.score+'/65</strong><strong>Tiempo utilizado: '+formatTime(record.elapsed)+'</strong>'+reinforcement+'</div></div><button class="new-attempt" type="button" id="new-simulation">Nueva simulación</button></section>';
+}
+h+='<form id="simulation-form" novalidate>';
+groups.forEach(function(group){
+if(!group.items.length){return;}
+h+='<section class="file-folder" id="simulation-folder-'+group.topic+'" style="--folder-color:'+topicColors[group.topic]+'"><h3 class="file-heading"><span>'+E[group.topic][0]+'</span><span>'+group.items.length+' PREGUNTAS</span></h3>';
+group.items.forEach(function(item){
+displayStep++;
+var question=E[item.topic][1][item.index],correct=answers[item.topic][item.index],response=quiz.responses[item.key],right=response===correct;
+h+='<article class="question-card'+(quiz.completed?' is-reviewed':'')+'" data-question="'+item.key+'" data-step="'+displayStep+'"><h3><span class="question-number">'+("0"+displayStep).slice(-2)+'</span><span>'+question[0]+'</span></h3>';
+h+='<p class="question-meta">Habilidad: '+question[2]+' · Dificultad '+question[4]+'</p>';
+question[1].forEach(function(option,j){
+var optionClass="option";
+if(quiz.completed&&j===correct){optionClass+=" is-correct";}
+if(quiz.completed&&response===j&&!right){optionClass+=" is-wrong";}
+h+='<label class="'+optionClass+'"><input type="radio" name="question-'+item.key+'" data-question="'+item.key+'" value="'+j+'"'+(response===j?' checked':'')+(quiz.completed?' disabled':'')+'><span><span class="option-letter">'+L[j]+')</span>'+option+'</span></label>';
+});
+if(quiz.completed){
+var note=(right?"¡Correcto! ":"Respuesta correcta: "+L[correct]+") "+question[1][correct]+". ")+(question[3]||"");
+h+='<p class="answer-note'+(right?'':' is-wrong')+'">'+note+'</p>';
+}
+h+=scratchHtml(item.key)+'</article>';
+});
+h+='</section>';
+});
+if(!quiz.completed){h+='<div class="submit-wrap"><button class="submit-button" type="submit">Finalizar simulación</button><p class="form-message" id="form-message" role="status" aria-live="polite"></p></div>';}
+h+='</form></section>';
+m.innerHTML=h;
+setupScratch(quiz);
+var form=document.getElementById("simulation-form");
+if(!quiz.completed){
+form.addEventListener("change",function(event){
+var input=event.target;
+if(!input||!input.hasAttribute("data-question")){return;}
+quiz.responses[input.getAttribute("data-question")]=Number(input.value);
+var answered=countAnswered(quiz);
+document.getElementById("answer-count").textContent=answered+" de 65 respondidas";
+var progress=m.querySelector(".answer-track");
+progress.setAttribute("aria-valuenow",answered);
+document.getElementById("answer-fill").style.width=(answered/SIMULATION_QUESTIONS*100)+"%";
+document.getElementById("form-message").textContent="";
+});
+form.addEventListener("submit",function(event){
+event.preventDefault();
+var missing=SIMULATION_QUESTIONS-countAnswered(quiz);
+if(missing&&!window.confirm("Quedan "+missing+" preguntas sin responder. ¿Quieres finalizar igualmente?")){return;}
+finishSimulation(false);
+});
+}
+var newSimulation=document.getElementById("new-simulation");
+if(newSimulation){newSimulation.onclick=function(){simulationQuiz=createSimulation();renderSimulation();window.scrollTo(0,0);updateReadingProgress();};}
+if(!quiz.completed){startSimulationTimer();}
+updateReadingProgress();
+}
 function updateReadingProgress(){
 var fill=document.getElementById("scroll-fill"),label=document.getElementById("scroll-label"),track=fill&&fill.parentNode;
 if(!fill||!label){return;}
@@ -453,8 +632,55 @@ for(var i=0;i<cards.length;i++){
 var rect=cards[i].getBoundingClientRect();
 if(rect.top<=marker&&rect.bottom>marker){current=Number(cards[i].getAttribute("data-step"));break;}
 }
-label.textContent=cards.length?"Pregunta "+current+" de 20 · "+E[activeTopic][0]:"Archivo · inicio";
+label.textContent=cards.length?"Pregunta "+current+" de "+(currentMode==="simulation"?SIMULATION_QUESTIONS:20)+" · "+(currentMode==="simulation"?"Simulación":E[activeTopic][0]):"Archivo · inicio";
 }
+var scratchFits=[],scratchTimer=null;
+function scratchHtml(index){
+return '<div class="scratch" data-scratch="'+index+'"><div class="scratch-bar"><span class="scratch-title">Espacio para rayar</span><span class="scratch-tools"><button type="button" class="scratch-btn is-on" data-tool="pen" aria-pressed="true">Lápiz</button><button type="button" class="scratch-btn" data-tool="eraser" aria-pressed="false">Borrador</button><button type="button" class="scratch-btn" data-tool="clear">Limpiar</button></span></div><div class="scratch-paper"><canvas class="scratch-canvas" aria-label="Espacio para rayar esta ficha"></canvas></div></div>';
+}
+function setupScratch(quiz){
+scratchFits=[];
+Array.prototype.forEach.call(m.querySelectorAll('.scratch'),function(box){
+var index=box.getAttribute('data-scratch'),canvas=box.querySelector('canvas'),ctx=canvas.getContext('2d'),tool='pen',drawing=false,last=null;
+function fit(force){
+var ratio=window.devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;
+if(!w){return;}
+var nw=Math.round(w*ratio),nh=Math.round(h*ratio);
+if(!force&&canvas.width===nw&&canvas.height===nh){return;}
+canvas.width=nw;canvas.height=nh;
+ctx.setTransform(ratio,0,0,ratio,0,0);ctx.lineCap='round';ctx.lineJoin='round';
+var saved=quiz.drawings[index];
+if(saved){var img=new Image();img.onload=function(){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.drawImage(img,0,0,canvas.width,canvas.height);ctx.restore();};img.src=saved;}
+}
+function point(e){var r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+function stroke(a,b){
+ctx.globalCompositeOperation=tool==='eraser'?'destination-out':'source-over';
+ctx.strokeStyle='#2b2118';ctx.lineWidth=tool==='eraser'?16:2.2;
+ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+}
+function end(){if(!drawing){return;}drawing=false;quiz.drawings[index]=canvas.toDataURL();}
+canvas.addEventListener('pointerdown',function(e){
+if(e.pointerType==='mouse'&&e.button!==0){return;}
+drawing=true;last=point(e);
+try{canvas.setPointerCapture(e.pointerId);}catch(err){}
+stroke(last,last);e.preventDefault();
+});
+canvas.addEventListener('pointermove',function(e){if(!drawing){return;}var p=point(e);stroke(last,p);last=p;e.preventDefault();});
+canvas.addEventListener('pointerup',end);
+canvas.addEventListener('pointercancel',end);
+box.querySelector('.scratch-tools').addEventListener('click',function(e){
+var btn=e.target.closest('button');
+if(!btn){return;}
+var choice=btn.getAttribute('data-tool');
+if(choice==='clear'){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,canvas.width,canvas.height);ctx.restore();delete quiz.drawings[index];return;}
+tool=choice;
+Array.prototype.forEach.call(box.querySelectorAll('[data-tool]:not([data-tool="clear"])'),function(b){var on=b.getAttribute('data-tool')===tool;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on);});
+});
+fit(true);
+scratchFits.push(fit);
+});
+}
+window.addEventListener('resize',function(){clearTimeout(scratchTimer);scratchTimer=setTimeout(function(){scratchFits.forEach(function(f){f(false);});},150);});
 function renderTopic(k){
 var quiz=quizzes[k],groups=[],groupMap=Object.create(null),h="",displayStep=0;
 quiz.indices.forEach(function(index){
@@ -462,10 +688,10 @@ var skill=E[k][1][index][2];
 if(!groupMap[skill]){groupMap[skill]=[];groups.push({name:skill,items:groupMap[skill]});}
 groupMap[skill].push({index:index});
 });
-h='<section class="archive-board" style="--folder-color:'+topicColors[k]+'"><div class="archive-heading"><div><h2>'+E[k][0]+'</h2><p>100 fichas disponibles · 20 preguntas por intento</p></div><span class="archive-stamp">ARCHIVO 0'+(k+1)+'<br>SEMILLA '+BASE_SEED+'</span></div>';
+h='<section class="archive-board" style="--folder-color:'+topicColors[k]+'"><div class="archive-heading"><div><h2>'+E[k][0]+'</h2><p>'+E[k][1].length+' fichas originales · 20 preguntas por intento</p></div><span class="archive-stamp">Archivo 0'+(k+1)+'</span></div>';
 h+=renderStats(k);
 if(storageWarning){h+='<p class="storage-warning" role="status">'+storageWarning+'</p>';}
-h+='<div class="quiz-meta"><span>Intento '+quiz.attempt+'</span><span>Muestra aleatoria · '+BASE_SEED+'</span></div>';
+h+='<div class="quiz-meta"><span>Intento '+quiz.attempt+'</span><span>Muestra aleatoria</span></div>';
 h+='<div class="answer-progress"><div class="answer-progress-label"><span id="answer-count">'+countAnswered(quiz)+' de 20 respondidas</span><span>Progreso del intento</span></div><div class="answer-track" role="progressbar" aria-label="Preguntas respondidas" aria-valuemin="0" aria-valuemax="20" aria-valuenow="'+countAnswered(quiz)+'"><div class="answer-fill" id="answer-fill" style="width:'+(countAnswered(quiz)/20*100)+'%"></div></div></div>';
 if(groups.length){
 h+='<nav class="folder-index" aria-label="Secciones de este archivador">';
@@ -483,6 +709,7 @@ group.items.forEach(function(item){
 displayStep++;
 var question=E[k][1][item.index],correct=answers[k][item.index],response=quiz.responses[item.index],right=response===correct;
 h+='<article class="question-card'+(quiz.completed?' is-reviewed':'')+'" data-question="'+item.index+'" data-step="'+displayStep+'"><h3><span class="question-number">'+("0"+displayStep).slice(-2)+'</span><span>'+question[0]+'</span></h3>';
+h+='<p class="question-meta">Habilidad: '+question[2]+' · Dificultad '+question[4]+'</p>';
 question[1].forEach(function(option,j){
 var optionClass="option";
 if(quiz.completed&&j===correct){optionClass+=" is-correct";}
@@ -490,16 +717,17 @@ if(quiz.completed&&response===j&&!right){optionClass+=" is-wrong";}
 h+='<label class="'+optionClass+'"><input type="radio" name="question-'+item.index+'" data-question="'+item.index+'" value="'+j+'"'+(response===j?' checked':'')+(quiz.completed?' disabled':'')+'><span><span class="option-letter">'+L[j]+')</span>'+option+'</span></label>';
 });
 if(quiz.completed){
-var note=right?"¡Correcto!":"Respuesta correcta: "+L[correct]+") "+question[1][correct]+".";
+var note=(right?"¡Correcto! ":"Respuesta correcta: "+L[correct]+") "+question[1][correct]+". ")+(question[3]||"");
 h+='<p class="answer-note'+(right?'':' is-wrong')+'">'+note+'</p>';
 }
-h+='</article>';
+h+=scratchHtml(item.index);h+='</article>';
 });
 h+='</section>';
 });
 if(!quiz.completed){h+='<div class="submit-wrap"><button class="submit-button" type="submit">Revisar las 20 respuestas</button><p class="form-message" id="form-message" role="status" aria-live="polite"></p></div>';}
 h+='</form></section>';
 m.innerHTML=h;
+setupScratch(quiz);
 var form=document.getElementById("quiz-form");
 if(!quiz.completed){
 form.addEventListener("change",function(event){
@@ -545,21 +773,32 @@ if(newAttempt){newAttempt.onclick=function(){quizzes[k]=createQuiz(k);renderTopi
 updateReadingProgress();
 }
 function show(k){
+currentMode="topic";
 activeTopic=k;
-Array.prototype.forEach.call(t.children,function(button,index){button.setAttribute("aria-pressed",index===k);});
+Array.prototype.forEach.call(t.children,function(button){button.setAttribute("aria-pressed",button.getAttribute("data-mode")==="topic"&&Number(button.getAttribute("data-topic"))===k);});
 if(!quizzes[k]){quizzes[k]=createQuiz(k);}
 renderTopic(k);
 window.scrollTo(0,0);
 updateReadingProgress();
 }
+function showSimulation(){
+currentMode="simulation";
+Array.prototype.forEach.call(t.children,function(button){button.setAttribute("aria-pressed",button.getAttribute("data-mode")==="simulation");});
+if(!simulationQuiz){simulationQuiz=createSimulation();}
+renderSimulation();
+window.scrollTo(0,0);
+updateReadingProgress();
+}
 var stats=loadStats(),activeTopic=0;
-createQuestionBank();
 E.forEach(function(section,k){
 var button=document.createElement("button");
-button.type="button";button.className="topic-tab";button.textContent=section[0];button.setAttribute("data-topic",k);button.setAttribute("aria-pressed","false");
+button.type="button";button.className="topic-tab";button.textContent=section[0];button.setAttribute("data-topic",k);button.setAttribute("data-mode","topic");button.setAttribute("aria-pressed","false");
 button.onclick=function(){show(k);};
 t.appendChild(button);
 });
+var simulationButton=document.createElement("button");
+simulationButton.type="button";simulationButton.className="topic-tab";simulationButton.textContent="Simulación";simulationButton.setAttribute("data-mode","simulation");simulationButton.setAttribute("aria-pressed","false");simulationButton.onclick=showSimulation;
+t.appendChild(simulationButton);
 window.addEventListener("scroll",function(){window.requestAnimationFrame(updateReadingProgress);},{passive:true});
 show(0);
 </script>
