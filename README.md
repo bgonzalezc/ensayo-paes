@@ -2,6 +2,8 @@
 
 Aplicación estática, sin frameworks ni dependencias externas. Abre `index.html` directamente en el navegador o publícala en GitHub Pages.
 
+Sitio publicado: https://bgonzalezc.github.io/ensayo-paes
+
 ## Contenido
 
 - 210 preguntas: 45 de Números, 45 de Álgebra y funciones, 45 de Geometría y 75 de Probabilidad y estadística. Las primeras 180 corresponden al banco original; se agregan 30 preguntas originales de probabilidad.
