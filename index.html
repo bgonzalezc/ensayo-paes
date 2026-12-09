@@ -28,11 +28,11 @@
 
   <!-- Barra superior flotante (Liquid Glass) -->
   <div class="scroll-progress glass" aria-label="Progreso de lectura">
-    <a class="topbar-brand" href="./" aria-label="Jitaku, inicio">
+    <a class="topbar-brand" href="#/" data-route="" aria-label="Jitaku, inicio">
       <img src="assets/jitaku-marca.svg" alt="" width="30" height="30">
       <span>Jitaku</span>
     </a>
-    <span id="scroll-label" class="topbar-label">Jitaku · inicio</span>
+    <span id="scroll-label" class="topbar-label">Preparación PAES</span>
     <div class="scroll-track" role="progressbar" aria-label="Avance al recorrer el cuestionario" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <span class="scroll-fill" id="scroll-fill"></span>
     </div>
@@ -47,21 +47,17 @@
       <img class="hero-emblem" src="assets/emblema.svg" alt="Emblema de Jitaku: una casa en la cima de un camino, bajo una estrella" width="132" height="132">
       <div class="hero-copy">
         <h1>Jitaku</h1>
-        <p class="exam-kicker" id="exam-title">Ensayo PAES M1</p>
-        <p class="hero-lede">Practica por eje con corrección al instante o rinde un ensayo completo cronometrado. Tu avance se guarda en este navegador.</p>
-        <label class="exam-picker">
-          <span>Prueba</span>
-          <select id="exam-select" aria-label="Elegir prueba PAES"></select>
-        </label>
+        <p class="hero-lede">Practica la PAES eje por eje, rinde ensayos con cronómetro y mira cómo avanzas.</p>
+        <button type="button" class="hero-cta" id="hero-cta">
+          Empezar
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 13l6 6 6-6"/></svg>
+        </button>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
       <img src="assets/paisaje.svg" alt="" width="1200" height="330">
     </div>
   </header>
-
-  <!-- Pestañas flotantes (Liquid Glass) -->
-  <nav id="topic-tablist" class="topic-tabs glass" role="tablist" aria-label="Práctica por eje y ensayo"></nav>
 
   <main id="main-container"></main>
   <footer class="site-footer" id="site-footer">Jitaku · Preparación PAES. El historial y las respuestas en curso se guardan en este navegador.</footer>

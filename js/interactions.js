@@ -293,8 +293,9 @@ function bindCommonInteractions(session, mode) {
     });
   }
 
-  const practiceErrorsBtn = document.getElementById("btn-practice-errors");
-  if (practiceErrorsBtn) {
+  ["btn-practice-errors", "btn-practice-errors-2"].forEach(id => {
+    const practiceErrorsBtn = document.getElementById(id);
+    if (!practiceErrorsBtn) return;
     practiceErrorsBtn.addEventListener("click", () => {
       const key = TOPICS[activeTopicIndex].key;
       appStore.activeQuizzes[key] = createTopicSession(activeTopicIndex, { onlyErrors: true });
@@ -302,12 +303,12 @@ function bindCommonInteractions(session, mode) {
       renderTopicView(activeTopicIndex);
       window.scrollTo(0, 0);
     });
-  }
+  });
 
   const newSimBtn = document.getElementById("btn-new-simulation");
   if (newSimBtn) {
     newSimBtn.addEventListener("click", () => {
-      appStore.activeSimulation = createSimulationSession();
+      appStore.activeSimulation = null; // vuelve a la pantalla de inicio del ensayo
       saveStore();
       renderSimulationView();
       window.scrollTo(0, 0);

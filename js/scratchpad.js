@@ -9,7 +9,7 @@ function buildScratchpadHtml(questionId, session) {
   return `
     <details class="scratch-details" data-scratch-id="${escapeHtml(questionId)}"${hasInk ? " open" : ""}>
       <summary>
-        <span>Espacio para rayar ${hasInk ? `(${strokes.length} trazos)` : "(abrir hoja de cálculo)"}</span>
+        <span>Hoja para calcular${hasInk ? ` · ${strokes.length} trazos` : ""}</span>
         <span aria-hidden="true">▾</span>
       </summary>
       <div class="scratch-inner">
@@ -82,8 +82,8 @@ function initScratchpad(detailsEl, session) {
     const summarySpan = detailsEl.querySelector("summary span:first-child");
     if (summarySpan) {
       summarySpan.textContent = strokes.length
-        ? `Espacio para rayar (${strokes.length} trazos)`
-        : "Espacio para rayar (abrir hoja de cálculo)";
+        ? `Hoja para calcular · ${strokes.length} trazos`
+        : "Hoja para calcular";
     }
   }
 

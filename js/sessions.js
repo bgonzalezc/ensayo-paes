@@ -123,6 +123,15 @@ function getOrCreateTopicSession(topicIndex) {
   return created;
 }
 
+// El ensayo en curso (o el último terminado), sin crear uno nuevo.
+function peekSimulationSession() {
+  const existing = appStore.activeSimulation;
+  if (existing && Array.isArray(existing.items) && existing.items.length > 0 && existing.items.every(it => QUESTION_BY_ID[it.id])) {
+    return existing;
+  }
+  return null;
+}
+
 function getOrCreateSimulationSession() {
   const existing = appStore.activeSimulation;
   if (existing && Array.isArray(existing.items) && existing.items.length > 0 && existing.items.every(it => QUESTION_BY_ID[it.id])) {
@@ -154,16 +163,16 @@ function recordQuestionOutcome(questionId, isCorrect) {
 /* ============================================================================
    7. CRONÓMETRO DE SIMULACIÓN Y CONTROL DE TIEMPO POR PREGUNTA
    ============================================================================ */
-let currentMode = "topic";
+let currentMode = "home";
 let activeTopicIndex = 0;
 let focusedQuestionId = null;
 let mainTicker = null;
 
 function getCurrentSession() {
-  if (currentMode === "progress") return null;
-  return currentMode === "simulation"
-    ? getOrCreateSimulationSession()
-    : getOrCreateTopicSession(activeTopicIndex);
+  // El ensayo no se crea solo: empieza cuando el estudiante toca «Comenzar».
+  if (currentMode === "simulation") return peekSimulationSession();
+  if (currentMode === "topic") return getOrCreateTopicSession(activeTopicIndex);
+  return null;
 }
 
 function startTimers() {

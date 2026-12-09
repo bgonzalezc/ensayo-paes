@@ -12,6 +12,8 @@ const PAES_EXAMS = {
     key: "m1",
     name: "PAES M1",
     shortName: "M1 · Matemática 1",
+    code: "M1",
+    blurb: "Obligatoria. Números, álgebra, geometría y datos.",
     simTotal: 65, // preguntas del ensayo oficial; el validador lo comprueba
     fullName: "Competencia Matemática 1",
     ready: true,
@@ -30,16 +32,18 @@ const PAES_EXAMS = {
     storageKey: "visaq-studios-m1-stats-v2",
     legacyStorageKey: "visaq-studios-m1-stats-v1",
     topics: [
-      { key: "numeros", name: "Números", color: "#b83920", simQuota: 17 },
-      { key: "algebra", name: "Álgebra y funciones", color: "#245a78", simQuota: 16 },
-      { key: "geometria", name: "Geometría", color: "#4a5a18", simQuota: 16 },
-      { key: "probabilidad", name: "Probabilidad y estadística", color: "#9e6212", simQuota: 16 }
+      { key: "numeros", name: "Números", desc: "Enteros, fracciones, porcentajes, potencias y raíces.", color: "#b83920", simQuota: 17 },
+      { key: "algebra", name: "Álgebra y funciones", desc: "Expresiones, ecuaciones, sistemas y funciones.", color: "#245a78", simQuota: 16 },
+      { key: "geometria", name: "Geometría", desc: "Figuras, áreas, volúmenes, vectores y transformaciones.", color: "#4a5a18", simQuota: 16 },
+      { key: "probabilidad", name: "Probabilidad y estadística", desc: "Tablas, gráficos, medidas y probabilidad.", color: "#9e6212", simQuota: 16 }
     ]
   },
   m2: {
     key: "m2",
     name: "PAES M2",
     shortName: "M2 · Matemática 2",
+    code: "M2",
+    blurb: "Electiva para carreras científicas: matemática más avanzada.",
     simTotal: 55,
     fullName: "Competencia Matemática 2",
     ready: true,
@@ -47,16 +51,18 @@ const PAES_EXAMS = {
     // Sin tabla oficial publicada: el puntaje se estima de forma lineal (100–1.000).
     temarioUrl: "https://portaldemre.demre.cl/publicaciones/pdf/2026-25-03-20-temario-paes-regular-m2.pdf",
     topics: [
-      { key: "numeros", name: "Números", color: "#b83920", simQuota: 14 },
-      { key: "algebra", name: "Álgebra y funciones", color: "#245a78", simQuota: 14 },
-      { key: "geometria", name: "Geometría", color: "#4a5a18", simQuota: 13 },
-      { key: "probabilidad", name: "Probabilidad y estadística", color: "#9e6212", simQuota: 14 }
+      { key: "numeros", name: "Números", desc: "Números reales, logaritmos y matemática financiera.", color: "#b83920", simQuota: 14 },
+      { key: "algebra", name: "Álgebra y funciones", desc: "Sistemas, ecuación cuadrática y funciones exponencial, logarítmica y potencia.", color: "#245a78", simQuota: 14 },
+      { key: "geometria", name: "Geometría", desc: "Razones trigonométricas y circunferencia.", color: "#4a5a18", simQuota: 13 },
+      { key: "probabilidad", name: "Probabilidad y estadística", desc: "Combinatoria, probabilidad condicional y modelo binomial.", color: "#9e6212", simQuota: 14 }
     ]
   },
   lectora: {
     key: "lectora",
     name: "PAES Lectora",
     shortName: "Competencia Lectora",
+    code: "CL",
+    blurb: "Obligatoria. Comprender, interpretar y evaluar textos.",
     fullName: "Competencia Lectora (versión inicial)",
     ready: true,
     // La prueba real tiene 65 preguntas en 150 minutos; el banco inicial tiene 54,
@@ -65,37 +71,41 @@ const PAES_EXAMS = {
     groupBy: "passage",
     extraFiles: ["data/lectora/textos.js"],
     topics: [
-      { key: "localizar", name: "Localizar", color: "#245a78", simQuota: 18 },
-      { key: "interpretar", name: "Interpretar", color: "#b83920", simQuota: 18 },
-      { key: "evaluar", name: "Evaluar", color: "#4a5a18", simQuota: 18 }
+      { key: "localizar", name: "Localizar", desc: "Encontrar información explícita en el texto.", color: "#245a78", simQuota: 18 },
+      { key: "interpretar", name: "Interpretar", desc: "Inferir ideas, sentidos y relaciones.", color: "#b83920", simQuota: 18 },
+      { key: "evaluar", name: "Evaluar", desc: "Juzgar propósito, recursos y confiabilidad.", color: "#4a5a18", simQuota: 18 }
     ]
   },
   ciencias: {
     key: "ciencias",
     name: "PAES Ciencias",
     shortName: "Ciencias",
+    code: "CS",
+    blurb: "Electiva. Biología, química y física.",
     fullName: "Ciencias (versión inicial)",
     ready: true,
     // Banco inicial de 30 preguntas: el ensayo dura lo proporcional (60 minutos).
     seconds: 60 * 60,
     topics: [
-      { key: "biologia", name: "Biología", color: "#4a5a18", simQuota: 10 },
-      { key: "quimica", name: "Química", color: "#245a78", simQuota: 10 },
-      { key: "fisica", name: "Física", color: "#b83920", simQuota: 10 }
+      { key: "biologia", name: "Biología", desc: "Célula, genética, fotosíntesis y sistemas del cuerpo.", color: "#4a5a18", simQuota: 10 },
+      { key: "quimica", name: "Química", desc: "Materia, reacciones, disoluciones y química orgánica.", color: "#245a78", simQuota: 10 },
+      { key: "fisica", name: "Física", desc: "Movimiento, fuerzas, energía, ondas, calor y electricidad.", color: "#b83920", simQuota: 10 }
     ]
   },
   historia: {
     key: "historia",
     name: "PAES Historia",
     shortName: "Historia y C. Sociales",
+    code: "HC",
+    blurb: "Electiva. Historia, ciudadanía y economía.",
     fullName: "Historia y Ciencias Sociales (versión inicial)",
     ready: true,
     // Ensayo de 30 preguntas (10 por eje, elegidas del banco): 45 minutos.
     seconds: 45 * 60,
     topics: [
-      { key: "historia", name: "Historia", color: "#9e6212", simQuota: 10 },
-      { key: "ciudadania", name: "Formación ciudadana", color: "#245a78", simQuota: 10 },
-      { key: "economia", name: "Sistema económico", color: "#4a5a18", simQuota: 10 }
+      { key: "historia", name: "Historia", desc: "Procesos de Chile, América y el mundo.", color: "#9e6212", simQuota: 10 },
+      { key: "ciudadania", name: "Formación ciudadana", desc: "Democracia, Estado y derechos.", color: "#245a78", simQuota: 10 },
+      { key: "economia", name: "Sistema económico", desc: "Mercado, dinero y finanzas personales.", color: "#4a5a18", simQuota: 10 }
     ]
   }
 };
@@ -128,6 +138,7 @@ function loadExamScripts() {
     "js/scratchpad.js",
     "js/views.js",
     "js/progress.js",
+    "js/home.js",
     "js/interactions.js",
     "js/main.js",
     "js/cloud.js"
