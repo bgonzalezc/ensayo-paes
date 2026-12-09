@@ -291,6 +291,7 @@ function bindCommonInteractions(session, mode) {
   if (newAttemptBtn) {
     newAttemptBtn.addEventListener("click", () => {
       const key = TOPICS[activeTopicIndex].key;
+      if (typeof Access !== "undefined" && !Access.canStartPractice(key)) { Access.openPaywall("practice", TOPICS[activeTopicIndex].name); return; }
       appStore.activeQuizzes[key] = createTopicSession(activeTopicIndex);
       saveStore();
       renderTopicView(activeTopicIndex);
@@ -303,6 +304,8 @@ function bindCommonInteractions(session, mode) {
     if (!practiceErrorsBtn) return;
     practiceErrorsBtn.addEventListener("click", () => {
       const key = TOPICS[activeTopicIndex].key;
+      const cur = appStore.activeQuizzes[key];
+      if (cur && cur.completed && typeof Access !== "undefined" && !Access.canStartPractice(key)) { Access.openPaywall("practice", TOPICS[activeTopicIndex].name); return; }
       appStore.activeQuizzes[key] = createTopicSession(activeTopicIndex, { onlyErrors: true });
       saveStore();
       renderTopicView(activeTopicIndex);

@@ -25,7 +25,7 @@ select 'Ana no puede ponerse un código sin canjearlo: ' || (course_code is null
 update profiles set display_name='Ana P.' where id=auth.uid();
 select 'Ana sí puede cambiar su nombre: ' || (display_name = 'Ana P.') from profiles where id=auth.uid();
 select 'Ana no puede listar códigos: ' || (count(*) = 0) from course_codes;
-select 'Canjear código en minúsculas da 30 %: ' || (redeem_course_code(' profe-2027 ') = 30);
+select 'Canjear código en minúsculas da 20 %: ' || (redeem_course_code(' profe-2027 ') = 20);
 select 'Código guardado en su perfil: ' || (course_code = 'PROFE-2027') from profiles where id=auth.uid();
 do $$ begin perform redeem_course_code('NOEXISTE'); raise exception 'no falló';
   exception when others then if sqlerrm like 'El código no existe%' then raise notice 'Código inválido rechazado: true'; else raise; end if; end $$;

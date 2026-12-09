@@ -122,6 +122,12 @@ function createSimulationSession() {
   };
 }
 
+// La práctica guardada de un eje (en curso o terminada), sin crear una nueva.
+function peekTopicSession(topicIndex) {
+  const existing = appStore.activeQuizzes[TOPICS[topicIndex].key];
+  return existing && Array.isArray(existing.items) && existing.items.length > 0 && existing.items.every(it => QUESTION_BY_ID[it.id]) ? existing : null;
+}
+
 function getOrCreateTopicSession(topicIndex) {
   const key = TOPICS[topicIndex].key;
   const existing = appStore.activeQuizzes[key];

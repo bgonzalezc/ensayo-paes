@@ -126,6 +126,7 @@ function renderExamView() {
         </a>
         ${typeof teacherEntryCardHtml === "function" ? teacherEntryCardHtml(TOPICS.length + 3) : ""}
       </div>
+      ${typeof planStripHtml === "function" ? planStripHtml() : ""}
     </section>`;
 }
 

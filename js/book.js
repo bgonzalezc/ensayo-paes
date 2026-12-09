@@ -139,7 +139,15 @@ function downloadBookPdf() {
   }
 }
 
-const reader = { pages: [], view: 0, perView: 1, pageW: 0, gap: 0, atomPage: {}, sectionLastAtom: {}, cleanup: null };
+const reader = { pages: [], view: 0, perView: 1, pageW: 0, gap: 0, atomPage: {}, sectionLastAtom: {}, lockedSection: {}, cleanup: null };
+
+// Página de una sección; si su capítulo está bloqueado (plan gratis), la página del aviso.
+function sectionPage(secId) {
+  const own = reader.atomPage[`s-${secId}`];
+  if (own !== undefined) return own;
+  const lock = reader.lockedSection[secId];
+  return lock ? reader.atomPage[lock] : undefined;
+}
 
 function buildBookAtoms(book, narrow = false, print = false) {
   const atoms = [];
@@ -176,8 +184,10 @@ function buildBookAtoms(book, narrow = false, print = false) {
       </ol>`, { chapter: "" }));
   });
 
-  book.chapters.filter(ch => ch.units.length).forEach(ch => {
+  reader.lockedSection = {};
+  book.chapters.filter(ch => ch.units.length).forEach((ch, chIdx) => {
     const chLabel = `Capítulo ${ch.roman} · ${ch.title}`;
+    const locked = !print && typeof Access !== "undefined" && !Access.bookChapterOpen(chIdx);
     add(`ch-${ch.key}`, `
       <div class="pg-chapter">
         <span class="pg-chapter-num">Capítulo ${ch.roman}</span>
@@ -186,6 +196,13 @@ function buildBookAtoms(book, narrow = false, print = false) {
         <ol class="pg-chapter-units">${ch.units.map(u => `<li><span>${u.n}</span>${escapeHtml(u.title)}</li>`).join("")}</ol>
         <img class="pg-chapter-art" src="assets/paisaje.svg" alt="" width="1200" height="330">
       </div>`, { full: true, chapter: chLabel });
+
+    if (locked) {
+      // Plan gratis: el capítulo muestra su portada y un aviso en vez del contenido.
+      add(`lock-${ch.key}`, `<div class="pg-lock">${Access.paywallHtml("book")}</div>`, { full: true, chapter: chLabel });
+      ch.units.forEach(u => u.sections.forEach(sec => { reader.lockedSection[sec.id] = `lock-${ch.key}`; }));
+      return;
+    }
 
     ch.units.forEach(u => {
       add(`u-${ch.key}-${u.n}`, `<div class="pg-unit"><span>Unidad ${u.n}</span><h3>${escapeHtml(u.title)}</h3></div>`, { chapter: chLabel, keep: true, breakBefore: true });
@@ -383,8 +400,10 @@ function renderBookView(target) {
 
   // números de página del índice
   track.querySelectorAll("[data-toc-page]").forEach(el => {
-    const n = reader.atomPage[`s-${el.getAttribute("data-toc-page")}`];
+    const id = el.getAttribute("data-toc-page");
+    const n = sectionPage(id);
     el.textContent = n === undefined ? "" : String(n + 1);
+    if (reader.lockedSection[id]) el.closest(".toc-row").classList.add("is-locked");
   });
   track.querySelectorAll("[data-go-section]").forEach(btn => {
     if (isRead(btn.getAttribute("data-go-section"))) btn.classList.add("is-read");
@@ -552,13 +571,14 @@ function renderBookView(target) {
 
   track.addEventListener("click", e => {
     const go = e.target.closest("[data-go-section]");
-    if (go) { show(reader.atomPage[`s-${go.getAttribute("data-go-section")}`]); return; }
+    if (go) { show(sectionPage(go.getAttribute("data-go-section"))); return; }
     const pr = e.target.closest("[data-practice-topic]");
     if (pr) {
       const [chKey, uN] = pr.getAttribute("data-practice-unit").split(":");
       const ch = book.chapters.find(c => c.key === chKey);
       const unit = ch.units.find(u => String(u.n) === uN);
       const topicIdx = Number(pr.getAttribute("data-practice-topic"));
+      if (typeof Access !== "undefined" && !Access.canStartPractice(TOPICS[topicIdx].key)) { Access.openPaywall("practice", TOPICS[topicIdx].name); return; }
       appStore.activeQuizzes[TOPICS[topicIdx].key] = createTopicSession(topicIdx, { onlySkills: unit.skills, focusLabel: unit.title });
       saveStore();
       selectTab("topic", topicIdx);
@@ -649,6 +669,7 @@ function renderBookView(target) {
   // página inicial: la sección pedida, o donde quedó, o la portada
   let startAtom = target ? `s-${target}` : appStore.bookPos;
   let start = startAtom && reader.atomPage[startAtom] !== undefined ? reader.atomPage[startAtom] : 0;
+  if (target && reader.atomPage[startAtom] === undefined && sectionPage(target) !== undefined) start = sectionPage(target);
   show(start, false);
   }
 }
