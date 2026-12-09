@@ -20,5 +20,8 @@ jobs:
       - name: Revisar que los archivos JavaScript no tengan errores de sintaxis
         run: for f in js/*.js data/*/*.js tools/*.js; do node --check "$f"; done
 
+      - name: Instalar KaTeX para revisar las fórmulas
+        run: npm install --no-save --no-package-lock katex@0.16.9
+
       - name: Validar las preguntas de todas las pruebas listas
         run: node tools/validar-banco.js
