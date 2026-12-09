@@ -33,6 +33,7 @@ function updateReadingProgress() {
   if (currentMode === "home") label.textContent = "Preparación PAES";
   else if (currentMode === "exam") label.textContent = EXAM.shortName || EXAM.name;
   else if (currentMode === "progress") label.textContent = "Mi progreso";
+  else if (currentMode === "teacher") label.textContent = "Panel del profesor";
   else if (currentMode === "book") return; // el lector actualiza su propia etiqueta
   else if (!cards.length) label.textContent = title;
   else label.textContent = currentStep ? `${title} · ${currentStep} de ${totalQ}` : `${title} · ${totalQ} preguntas`;
@@ -49,6 +50,7 @@ function routeHash(mode, idx) {
   if (mode === "simulation") return "#/ensayo";
   if (mode === "progress") return "#/progreso";
   if (mode === "book") return idx ? `#/libro/${idx}` : "#/libro";
+  if (mode === "teacher") return idx ? `#/profe/${idx}` : "#/profe";
   return "#/";
 }
 
@@ -59,6 +61,9 @@ function parseRoute(hash) {
   if (parts[0] === "prueba") return { mode: "exam", idx: 0 };
   if (parts[0] === "ensayo") return { mode: "simulation", idx: 0 };
   if (parts[0] === "progreso") return { mode: "progress", idx: 0 };
+  if (parts[0] === "profe" && typeof renderTeacherView === "function") {
+    return { mode: "teacher", idx: parts.slice(1).filter(Boolean).join("/") };
+  }
   if (parts[0] === "libro") {
     if (typeof getBook !== "function" || !getBook()) return { mode: "exam", idx: 0 };
     return { mode: "book", idx: parts[1] ? decodeURIComponent(parts[1]) : "" };
@@ -86,6 +91,7 @@ function renderRoute(mode, idx = 0) {
     else if (mode === "simulation") renderSimulationView();
     else if (mode === "progress") renderProgressView();
     else if (mode === "book") renderBookView(idx);
+    else if (mode === "teacher") renderTeacherView(idx);
     else renderTopicView(idx);
     window.scrollTo(0, 0);
     updateReadingProgress();

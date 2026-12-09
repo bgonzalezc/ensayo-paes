@@ -56,6 +56,12 @@ const JitakuCloud = (function () {
   let otpSentAt = 0;
   const OTP_LENGTH = Number(cfg.otpLength) || 6; // largo del código (Supabase: Email OTP Length)
   const RESEND_SECONDS = 60;
+  // Perfil (rol y curso) del usuario con sesión
+  let profile = null;
+  let course = null;
+  let profileReady = null;
+  let pendingJoin = "";
+  let leaveArmed = false;
 
   function setStatus(text) {
     status = text;
@@ -96,11 +102,7 @@ const JitakuCloud = (function () {
         <h2 id="account-title">Mi cuenta</h2>
         <p>Sesión iniciada como <strong>${escapeHtml(user.email || "")}</strong>.</p>
         <p class="account-status" id="account-status" role="status">${escapeHtml(status)}</p>
-        <form id="code-form" class="account-form">
-          <label for="code-input">Código de curso (descuento para estudiantes)</label>
-          <input id="code-input" name="code" autocomplete="off" placeholder="EJ: PROFE-2027" maxlength="32" required>
-          <button type="submit" class="action-btn">Canjear código</button>
-        </form>
+        ${courseSectionHtml()}
         <div class="account-actions">
           <button type="button" class="action-btn" id="btn-sync-now">Sincronizar ahora</button>
           <button type="button" class="action-btn" id="btn-logout">Cerrar sesión</button>
@@ -206,11 +208,36 @@ const JitakuCloud = (function () {
       });
       modal.querySelector("#btn-otp-change").addEventListener("click", () => { otpEmail = ""; status = ""; openModal(loginIntro); });
     }
-    const codeForm = modal.querySelector("#code-form");
-    if (codeForm) codeForm.addEventListener("submit", async e => {
+    const joinForm = modal.querySelector("#join-form");
+    if (joinForm) joinForm.addEventListener("submit", async e => {
       e.preventDefault();
-      const { data, error } = await client.rpc("redeem_course_code", { p_code: codeForm.code.value });
-      setStatus(error ? (error.message || "No se pudo canjear el código.") : `Código aplicado: tienes ${data} % de descuento en los pases.`);
+      const btn = joinForm.querySelector("button[type=submit]");
+      btn.disabled = true;
+      setStatus("Uniéndote al curso…");
+      const { data, error } = await client.rpc("join_course", { p_code: joinForm.code.value, p_name: joinForm.name.value });
+      btn.disabled = false;
+      if (error) { setStatus(error.message || "No se pudo unir al curso."); return; }
+      const row = Array.isArray(data) ? data[0] : data;
+      pendingJoin = "";
+      await loadProfile();
+      status = `¡Listo! Te uniste a «${(row && row.label) || joinForm.code.value.toUpperCase()}»` +
+        (row && row.discount_pct ? ` y tienes ${row.discount_pct} % de descuento en los pases.` : ".");
+      openModal();
+    });
+    const leaveBtn = modal.querySelector("#btn-leave-course");
+    if (leaveBtn) leaveBtn.addEventListener("click", async () => {
+      if (!leaveArmed) {
+        leaveArmed = true;
+        leaveBtn.textContent = "¿Seguro? Toca de nuevo para salir del curso";
+        leaveBtn.classList.add("is-danger");
+        return;
+      }
+      leaveArmed = false;
+      const { error } = await client.rpc("leave_course");
+      if (error) { setStatus("No se pudo salir del curso. Inténtalo de nuevo."); return; }
+      await loadProfile();
+      status = "Saliste del curso. Tu profesor ya no ve tu progreso.";
+      openModal();
     });
     const syncBtn = modal.querySelector("#btn-sync-now");
     if (syncBtn) syncBtn.addEventListener("click", () => pullAndMerge());
@@ -223,6 +250,52 @@ const JitakuCloud = (function () {
 
     const first = modal.querySelector("#otp-input") || modal.querySelector("input, button");
     if (first) first.focus();
+  }
+
+  // Curso del estudiante (o acceso al panel, si es profesor) dentro de «Mi cuenta».
+  function courseSectionHtml() {
+    leaveArmed = false;
+    if (profile && profile.role === "teacher") {
+      return `
+        <div class="account-course is-teacher">
+          <p class="account-course-kicker">Cuenta de profesor</p>
+          <p>Crea cursos, comparte su código y sigue el avance de tus alumnos.</p>
+          <a class="action-btn is-accent" href="#/profe" data-route="" data-close>Abrir el panel del profesor</a>
+        </div>`;
+    }
+    if (course) {
+      return `
+        <div class="account-course">
+          <p class="account-course-kicker">Tu curso</p>
+          <p><strong>${escapeHtml(course.label || course.code)}</strong>${course.teacher_name ? ` · prof. ${escapeHtml(course.teacher_name)}` : ""}</p>
+          <p class="account-note">Tu profesor puede ver tu nombre y tu progreso en Jitaku, pero no tu correo.</p>
+          <button type="button" class="link-btn" id="btn-leave-course">Salir del curso</button>
+        </div>`;
+    }
+    const name = profile && profile.display_name && profile.course_code ? profile.display_name : "";
+    return `
+      <form id="join-form" class="account-form account-course">
+        <p class="account-course-kicker">Unirme a un curso</p>
+        <label for="join-name">Tu nombre y apellido</label>
+        <input id="join-name" name="name" autocomplete="name" maxlength="60" required placeholder="Ej: Camila Rojas" value="${escapeHtml(name)}">
+        <label for="code-input">Código que te dio tu profesor</label>
+        <input id="code-input" name="code" autocomplete="off" autocapitalize="characters" placeholder="Ej: JTK-7QK2MP" maxlength="32" required value="${escapeHtml(pendingJoin)}">
+        <p class="account-note">Al unirte, tu profesor podrá ver tu nombre y tu progreso (no tu correo). Puedes salir cuando quieras. El curso también te da descuento en los pases.</p>
+        <button type="submit" class="action-btn">Unirme al curso</button>
+      </form>`;
+  }
+
+  async function loadProfile() {
+    if (!client || !user) { profile = null; course = null; window.dispatchEvent(new CustomEvent("jitaku:profile")); return; }
+    const { data } = await client.from("profiles").select("role,display_name,course_code").eq("id", user.id).maybeSingle();
+    profile = data || null;
+    course = null;
+    if (profile && profile.course_code && profile.role !== "teacher") {
+      const res = await client.rpc("my_course");
+      const row = res && Array.isArray(res.data) ? res.data[0] : null;
+      course = row || { code: profile.course_code, label: "", teacher_name: "" };
+    }
+    window.dispatchEvent(new CustomEvent("jitaku:profile"));
   }
 
   // Ventana simple con un mensaje (misma apariencia que la de la cuenta).
@@ -311,7 +384,7 @@ const JitakuCloud = (function () {
       Object.keys(appStore).forEach(k => delete appStore[k]);
       Object.assign(appStore, merged);
       window.localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(appStore));
-      selectTab(currentMode, activeTopicIndex);
+      if (currentMode !== "teacher" && currentMode !== "book") selectTab(currentMode, activeTopicIndex);
     }
     await pushNow();
   }
@@ -324,6 +397,16 @@ const JitakuCloud = (function () {
 
   async function init() {
     if (!enabled) return;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const join = params.get("unirse");
+      if (join && /^[A-Za-z0-9-]{4,32}$/.test(join)) {
+        pendingJoin = join.toUpperCase();
+        params.delete("unirse");
+        const qs = params.toString();
+        history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+      }
+    } catch (_) {}
     let markReady;
     ready = new Promise(res => { markReady = res; });
     const bar = document.querySelector(".scroll-progress");
@@ -349,17 +432,38 @@ const JitakuCloud = (function () {
       const wasUser = user;
       user = session ? session.user : null;
       renderAccountButton();
-      if (user && (!wasUser || wasUser.id !== user.id)) pullAndMerge();
+      if (user && (!wasUser || wasUser.id !== user.id)) {
+        pullAndMerge();
+        profileReady = loadProfile().then(() => { if (pendingJoin) openModal(); });
+      }
+      if (!user && wasUser) { profile = null; course = null; window.dispatchEvent(new CustomEvent("jitaku:profile")); }
     });
     const { data } = await client.auth.getSession();
     user = data.session ? data.session.user : null;
+    profileReady = loadProfile();
     markReady();
     renderAccountButton();
     if (user) pullAndMerge();
+    // Enlace de invitación a un curso: ?unirse=CODIGO
+    if (pendingJoin) {
+      await profileReady;
+      if (!user) openModal(`Inicia sesión para unirte al curso ${pendingJoin}. Te enviaremos un código a tu correo.`);
+      else if (profile && profile.role !== "teacher") openModal();
+    }
     window.addEventListener("pagehide", () => { if (user) pushNow(); });
   }
 
-  return { enabled, init, scheduleSync, mergeStores, downloadProtected, openModal };
+  // Acceso de solo lectura para el panel del profesor.
+  async function whenProfile() {
+    if (ready) await ready;
+    if (profileReady) await profileReady;
+  }
+  return {
+    enabled, init, scheduleSync, mergeStores, downloadProtected, openModal, whenProfile,
+    db: () => client,
+    getUser: () => user,
+    isTeacher: () => Boolean(profile && profile.role === "teacher")
+  };
 })();
 
 window.JitakuCloud = JitakuCloud;
