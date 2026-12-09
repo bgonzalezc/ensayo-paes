@@ -2,7 +2,7 @@
 """Genera el PDF descargable del libro de M1 con marca de agua del autor.
 
 Uso:  python3 tools/build_libro_pdf.py
-Después, súbelo en Supabase → Storage → libros, en la carpeta m1/ (mismo nombre).
+Después, súbelo en Supabase → Storage → libros, en la raíz y con el mismo nombre (reemplazando el anterior).
 El archivo no se publica en el sitio: solo se descarga con un pase vigente.
 Necesita Playwright y Google Chrome. Sirve la app localmente, abre el libro en
 modo impresión (?imprimir=1), espera a que se paginen las hojas A4 y lo
@@ -12,7 +12,7 @@ import os, subprocess, sys, time
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# No va al sitio público: se sube a Supabase → Storage → libros → m1/
+# No va al sitio público: se sube a Supabase → Storage → libros (raíz)
 OUT = os.path.join(ROOT, "tools", "salida", "Libro-M1-Benjamin-Gonzalez.pdf")
 AUTHOR = "Benjamín González"
 PORT = 8799

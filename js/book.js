@@ -130,7 +130,7 @@ function blockHtml(b, ctx) {
 // Lo usa tools/build_libro_pdf.py para generar el PDF descargable.
 const BOOK_PRINT = (() => { try { return new URLSearchParams(window.location.search).has("imprimir"); } catch (_) { return false; } })();
 // El PDF vive en el espacio privado «libros» de Supabase: solo se descarga con pase.
-const BOOK_PDF_PATH = "m1/Libro-M1-Benjamin-Gonzalez.pdf";
+const BOOK_PDF_PATH = "Libro-M1-Benjamin-Gonzalez.pdf"; // en la raíz del espacio «libros»
 const BOOK_PDF_NAME = "Libro M1 - Benjamin Gonzalez.pdf";
 
 function downloadBookPdf() {
