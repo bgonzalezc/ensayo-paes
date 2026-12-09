@@ -11,6 +11,7 @@ const PAES_EXAMS = {
   m1: {
     key: "m1",
     name: "PAES M1",
+    shortName: "M1 · Matemática 1",
     fullName: "Competencia Matemática 1",
     ready: true,
     seconds: 140 * 60,
@@ -37,6 +38,7 @@ const PAES_EXAMS = {
   m2: {
     key: "m2",
     name: "PAES M2",
+    shortName: "M2 · Matemática 2",
     fullName: "Competencia Matemática 2",
     ready: true,
     seconds: 140 * 60,
@@ -52,6 +54,7 @@ const PAES_EXAMS = {
   lectora: {
     key: "lectora",
     name: "PAES Lectora",
+    shortName: "Competencia Lectora",
     fullName: "Competencia Lectora (versión inicial)",
     ready: true,
     // La prueba real tiene 65 preguntas en 150 minutos; el banco inicial tiene 30,
@@ -68,6 +71,7 @@ const PAES_EXAMS = {
   ciencias: {
     key: "ciencias",
     name: "PAES Ciencias",
+    shortName: "Ciencias",
     fullName: "Ciencias (versión inicial)",
     ready: true,
     // Banco inicial de 30 preguntas: el ensayo dura lo proporcional (60 minutos).
@@ -81,6 +85,7 @@ const PAES_EXAMS = {
   historia: {
     key: "historia",
     name: "PAES Historia",
+    shortName: "Historia y C. Sociales",
     fullName: "Historia y Ciencias Sociales (versión inicial)",
     ready: true,
     // Banco inicial de 30 preguntas: el ensayo dura lo proporcional (45 minutos).

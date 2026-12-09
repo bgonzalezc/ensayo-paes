@@ -51,6 +51,26 @@ function computeProgress() {
   };
 }
 
+// Lee el historial guardado de cada prueba (cada una tiene su propia clave).
+function summarizeAllExams() {
+  return Object.values(PAES_EXAMS).filter(e => e.ready).map(exam => {
+    let store = null;
+    try {
+      const raw = window.localStorage.getItem(exam.storageKey || `paes-${exam.key}-stats-v2`);
+      store = raw ? JSON.parse(raw) : null;
+    } catch (_) {}
+    const hist = (store && store.history) || {};
+    const sims = Array.isArray(hist.simulation) ? hist.simulation : [];
+    const practices = exam.topics.reduce((n, t) => n + (Array.isArray(hist[t.key]) ? hist[t.key].length : 0), 0);
+    const last = sims[sims.length - 1];
+    return {
+      exam, practices, sims: sims.length,
+      estimate: last ? estimatePaesScore(last.score, last.total, exam) : null,
+      active: exam.key === EXAM.key
+    };
+  });
+}
+
 function renderProgressView() {
   focusedQuestionId = null;
   const p = computeProgress();
@@ -124,6 +144,19 @@ function renderProgressView() {
       <section class="file-folder">
         <h3 class="file-heading"><span>Avance por eje</span><span>Aciertos · banco visto</span></h3>
         ${axisRows}
+      </section>
+
+      <section class="file-folder">
+        <h3 class="file-heading"><span>Todas tus pruebas</span><span>Último ensayo</span></h3>
+        <ul class="exam-summary">
+          ${summarizeAllExams().map(r => `
+            <li${r.active ? ' class="is-active"' : ""}>
+              <div><strong>${escapeHtml(r.exam.shortName || r.exam.name)}</strong>
+                <span>${r.practices} práctica${r.practices === 1 ? "" : "s"} · ${r.sims} ensayo${r.sims === 1 ? "" : "s"}</span></div>
+              <span class="exam-summary-score">${r.estimate === null ? "—" : `~${r.estimate}`}</span>
+              ${r.active ? '<span class="exam-summary-tag">Viendo ahora</span>' : `<a class="action-btn" href="?prueba=${r.exam.key}">Abrir</a>`}
+            </li>`).join("")}
+        </ul>
       </section>
 
       <section class="stats-panel progress-panel">

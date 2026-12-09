@@ -133,7 +133,7 @@ function playViewEntrance() {
   Object.values(PAES_EXAMS).forEach(exam => {
     const opt = document.createElement("option");
     opt.value = exam.key;
-    opt.textContent = exam.ready ? `${exam.name} · ${exam.fullName}` : `${exam.name} (próximamente)`;
+    opt.textContent = exam.ready ? (exam.shortName || exam.name) : `${exam.name} (próximamente)`;
     opt.disabled = !exam.ready;
     opt.selected = exam.key === EXAM.key;
     select.appendChild(opt);

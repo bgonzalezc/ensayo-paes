@@ -1,14 +1,14 @@
 /* ============================================================================
    Jitaku · Estilo grabado: tinta cobalto sobre papel crema
-   - Tipografía: Cormorant Garamond (títulos) y Source Serif 4 (texto)
+   - Tipografía: EB Garamond (títulos) y Source Serif 4 (texto)
    - Liquid Glass solo en lo que flota: barra superior, pestañas,
      cronómetro y ventanas. Las preguntas quedan sobre papel.
    - Animaciones: solo transform y opacity, curvas ease-out fuertes,
      y movimiento reducido para quien lo pida.
    ============================================================================ */
 
-@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2")}
-@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/eb-garamond-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/eb-garamond-latin-600-normal.woff2") format("woff2")}
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/source-serif-4-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url("assets/fonts/source-serif-4-latin-400-italic.woff2") format("woff2")}
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/source-serif-4-latin-600-normal.woff2") format("woff2")}
@@ -26,7 +26,7 @@
   --tint:#E6ECFA;
   --seal:#A8322A;
   --seal-tint:#F7E3DE;
-  --display:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --display:"EB Garamond",Garamond,"Times New Roman",serif;
   --serif:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
   --ease-out:cubic-bezier(.23,1,.32,1);
   --ease-in-out:cubic-bezier(.77,0,.175,1);
@@ -111,7 +111,7 @@ a{color:var(--ink)}
 .hero-main{position:relative;z-index:1;display:flex;align-items:center;gap:22px;padding:22px 0 0}
 .hero-emblem{flex:0 0 auto;width:132px;height:132px;display:block}
 .hero-copy{min-width:0}
-.hero-copy h1{margin:0;color:var(--ink);font-family:var(--display);font-weight:600;font-size:clamp(52px,9vw,84px);line-height:.92;letter-spacing:-.01em}
+.hero-copy h1{margin:0;color:var(--ink);font-family:var(--display);font-weight:600;font-size:clamp(48px,8.4vw,78px);line-height:.95;letter-spacing:-.015em}
 .exam-kicker{margin:6px 0 0;color:var(--ink);font-size:13px;letter-spacing:.22em;text-transform:uppercase}
 .hero-lede{max-width:520px;margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
 .exam-picker{display:inline-flex;align-items:center;gap:10px;margin-top:14px;color:var(--ink);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
@@ -406,6 +406,15 @@ main[data-enter] .file-folder:nth-of-type(n+3){animation-delay:170ms}
 .weak-list li div{display:flex;flex-direction:column;min-width:0}
 .weak-list strong{color:var(--ink);font-weight:600}
 .weak-list span{color:var(--muted);font-size:13px}
+.exam-summary{display:grid;margin:0;padding:0;list-style:none}
+.exam-summary li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.exam-summary li:last-child{border-bottom:0}
+.exam-summary li div{display:flex;flex-direction:column;min-width:0}
+.exam-summary strong{color:var(--ink);font-family:var(--display);font-size:22px;font-weight:600;line-height:1.15}
+.exam-summary li div span{color:var(--muted);font-size:13px}
+.exam-summary-score{color:var(--ink);font-family:var(--display);font-size:30px;font-weight:600;font-variant-numeric:lining-nums}
+.exam-summary-tag{min-width:92px;color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.exam-summary .action-btn{min-width:92px}
 .progress-panel{border-bottom:0;margin-top:26px;border-top:1px solid var(--ink)}
 @media (max-width:680px){
   .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}

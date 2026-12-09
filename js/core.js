@@ -107,9 +107,9 @@ function formatTime(seconds) {
   return (minutes < 10 ? "0" : "") + minutes + ":" + (remaining < 10 ? "0" : "") + remaining;
 }
 
-function estimatePaesScore(score, total) {
+function estimatePaesScore(score, total, exam = EXAM) {
   if (!total) return 100;
-  const scale = EXAM.scale;
+  const scale = exam.scale;
   if (!scale) {
     // Sin tabla oficial: aproximación lineal 100–1.000.
     return Math.round(100 + (score / total) * 900);
