@@ -59,6 +59,8 @@ La app funciona sin cuentas mientras `js/config.js` esté vacío. Para activarla
 2. En SQL Editor, ejecuta `supabase/schema.sql` completo.
 3. Copia la Project URL y la anon key (Project Settings → API) en `js/config.js`. Nunca uses la service_role key en la app.
 4. En Authentication → URL Configuration, agrega la dirección del sitio como Site URL y Redirect URL.
+5. Inicio de sesión con código de 6 dígitos: en Authentication → Emails, la plantilla «Magic Link» debe incluir `{{ .Token }}` (el código). El largo del código está en Authentication → Providers → Email → Email OTP Length (6). Si se cambia, ajusta `otpLength` en `js/config.js`.
+6. Google es opcional: para mostrar el botón, configura el proveedor en Supabase y agrega `googleLogin: true` en `js/config.js`.
 
 Tablas: `profiles`, `course_codes` (códigos de profesor con descuento), `passes` (pases pagados; solo los crea el servidor de pagos) y `progress` (historial por prueba). Todas con Row Level Security; las pruebas de seguridad están en `supabase/tests/`.
 
