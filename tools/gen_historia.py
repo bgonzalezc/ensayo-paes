@@ -73,6 +73,43 @@ ECO = [
   "A un precio bajo, los consumidores quieren comprar más de lo que los productores ofrecen: falta producto y hay exceso de demanda.", lambda: True),
 ]
 
+HIS += [
+ ("¿En qué año llegó Cristóbal Colón a América?", ["1810","1541","1492","1789"], 2, "Descubrimiento y conquista", "básica",
+  "Colón llegó a América en 1492. En 1541 Pedro de Valdivia fundó Santiago.", lambda: True),
+ ("¿Quién fundó la ciudad de Santiago en 1541?", ["Diego de Almagro","Bernardo O'Higgins","José de San Martín","Pedro de Valdivia"], 3, "Descubrimiento y conquista", "básica",
+  "Pedro de Valdivia fundó Santiago del Nuevo Extremo el 12 de febrero de 1541.", lambda: True),
+ ("¿En qué año terminó la Segunda Guerra Mundial?", ["1945","1918","1939","1950"], 0, "Siglo XX", "básica",
+  "La Segunda Guerra Mundial se extendió de 1939 a 1945. 1918 marca el fin de la Primera.", lambda: True),
+ ("¿Quién inició la Reforma protestante en 1517?", ["Juan Calvino","Martín Lutero","Enrique VIII","Erasmo de Róterdam"], 1, "Edad Moderna", "intermedia",
+  "Martín Lutero publicó sus 95 tesis en 1517, lo que inició la Reforma protestante.", lambda: True),
+ ("¿Qué organización internacional se creó en 1945 para mantener la paz y la seguridad entre los países?", ["La Organización de las Naciones Unidas (ONU)","La Unión Europea","La OTAN","La Sociedad de las Naciones"], 0, "Siglo XX", "intermedia",
+  "La ONU se fundó en 1945, tras la Segunda Guerra Mundial. La Sociedad de las Naciones fue su antecesora, creada después de la Primera.", lambda: True),
+]
+CIU += [
+ ("¿Qué es un plebiscito?", ["Una reunión del gabinete","Una votación en que la ciudadanía aprueba o rechaza una propuesta","Un juicio político","Un tipo de impuesto"], 1, "Participación ciudadana", "básica",
+  "En un plebiscito, los ciudadanos votan para aprobar o rechazar una decisión o propuesta concreta.", lambda: True),
+ ("¿Cuál es una función de los partidos políticos en democracia?", ["Dictar sentencias judiciales","Administrar el Banco Central","Agrupar a personas con ideas comunes para participar en la vida política","Reemplazar a las elecciones"], 2, "Participación ciudadana", "básica",
+  "Los partidos reúnen a ciudadanos con ideas afines, proponen programas y presentan candidatos a las elecciones.", lambda: True),
+ ("¿Qué es la Convención sobre los Derechos del Niño?", ["Una ley chilena sobre educación","Un reglamento escolar","Un acuerdo entre colegios","Un tratado internacional de la ONU que reconoce derechos a niños, niñas y adolescentes"], 3, "Derechos humanos", "intermedia",
+  "Es un tratado internacional adoptado por la ONU en 1989, que reconoce a niños, niñas y adolescentes como sujetos de derechos.", lambda: True),
+ ("¿Cuál es la función principal del Poder Legislativo?", ["Elaborar y aprobar las leyes","Juzgar delitos","Dirigir las Fuerzas Armadas","Recaudar impuestos"], 0, "Organización del Estado", "básica",
+  "El Congreso Nacional discute, elabora y aprueba las leyes, y fiscaliza ciertos actos del Gobierno.", lambda: True),
+ ("¿Cuál de las siguientes opciones es un deber ciudadano?", ["Expresar libremente las opiniones","Respetar la ley","Asociarse sin permiso previo","Elegir la religión que se desee"], 1, "Ciudadanía", "básica",
+  "Respetar la ley es un deber. Expresarse, asociarse y elegir religión son derechos.", lambda: True),
+]
+ECO += [
+ ("Si aumenta el precio de un bien y lo demás se mantiene, ¿qué ocurre con la cantidad ofrecida?", ["Disminuye","No cambia","Aumenta","Se vuelve cero"], 2, "Oferta y demanda", "básica",
+  "Según la ley de la oferta, a mayor precio los productores están dispuestos a ofrecer más.", lambda: True),
+ ("Una familia gana $\\$900.000$ al mes y gasta $\\$720.000$. ¿Qué porcentaje de sus ingresos ahorra?", ["18 %","25 %","80 %","20 %"], 3, "Presupuesto", "intermedia",
+  "Ahorro: $900.000 - 720.000 = 180.000$, que es $\\frac{180.000}{900.000} = 20$ % de los ingresos.", lambda: isclose((900000 - 720000) / 900000 * 100, 20)),
+ ("Si se depositan $\\$500.000$ a un interés simple del 4 % anual, ¿cuánto interés se gana en un año?", ["$20.000","$4.000","$200.000","$40.000"], 0, "Finanzas personales", "básica",
+  "Interés = $500.000 \\cdot 0,04 = 20.000$.", lambda: isclose(500000 * 0.04, 20000)),
+ ("Las impresoras y la tinta son bienes complementarios. Si sube mucho el precio de las impresoras, ¿qué se espera que pase con la demanda de tinta?", ["Aumente","Disminuya","No cambie","Se duplique"], 1, "Oferta y demanda", "intermedia",
+  "Los bienes complementarios se usan juntos: si se venden menos impresoras, también se demanda menos tinta.", lambda: True),
+ ("¿Cuándo un país tiene superávit en su balanza comercial?", ["Cuando importa más de lo que exporta","Cuando no tiene comercio exterior","Cuando sus exportaciones superan a sus importaciones","Cuando sube la inflación"], 2, "Comercio internacional", "intermedia",
+  "Hay superávit comercial cuando el valor de lo que el país vende al exterior es mayor que el de lo que compra.", lambda: True),
+]
+
 def emit(items, prefix, topic):
     out = []
     for i, (q, opts, c, skill, level, why, check) in enumerate(items, 1):

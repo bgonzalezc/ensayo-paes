@@ -83,6 +83,44 @@ FIS = [
   "$Q = m \\cdot c \\cdot \\Delta T = 2 \\cdot 4.200 \\cdot 10 = 84.000$ J.", lambda: 2 * 4200 * 10 == 84000),
 ]
 
+BIO += [
+ ("¿Qué molécula transporta el oxígeno en la sangre?", ["Insulina","Queratina","Hemoglobina","Glucosa"], 2, "Sistema circulatorio", "básica",
+  "La hemoglobina, presente en los glóbulos rojos, se une al oxígeno en los pulmones y lo lleva a los tejidos.", lambda: True),
+ ("¿Qué tipo de célula no tiene un núcleo delimitado por membrana?", ["Célula animal","Célula vegetal","Célula de un hongo","Célula procariota, como una bacteria"], 3, "Célula", "intermedia",
+  "En las células procariotas (bacterias) el material genético está libre en el citoplasma, sin envoltura nuclear.", lambda: True),
+ ("¿Qué órgano produce la bilis?", ["Hígado","Vesícula biliar","Páncreas","Estómago"], 0, "Sistema digestivo", "intermedia",
+  "La bilis se produce en el hígado y se almacena en la vesícula biliar; ayuda a digerir las grasas.", lambda: True),
+ ("Se cruza un individuo AA con uno aa. ¿Qué genotipo tendrá su descendencia?", ["50 % AA y 50 % aa","100 % Aa","75 % AA y 25 % aa","100 % aa"], 1, "Genética mendeliana", "intermedia",
+  "Cada hijo recibe un alelo A de un progenitor y un alelo a del otro: todos son Aa.",
+  lambda: set(cruce("AA", "aa")) == {"Aa"}),
+ ("Según la teoría de la selección natural, ¿qué individuos tienden a dejar más descendencia?", ["Los de mayor tamaño","Los que se esfuerzan más durante su vida","Los que tienen características que les dan ventaja en su ambiente","Los que viven más cerca del agua"], 2, "Evolución", "intermedia",
+  "Los individuos con rasgos heredables favorables en su ambiente sobreviven y se reproducen más, por lo que esos rasgos se vuelven más frecuentes.", lambda: True),
+]
+QUI += [
+ ("¿Qué tienen en común dos isótopos de un mismo elemento?", ["El mismo número de neutrones","El mismo número másico","La misma masa","El mismo número de protones"], 3, "Estructura atómica", "intermedia",
+  "Los isótopos tienen igual número de protones (mismo elemento) y distinto número de neutrones, por lo que su masa difiere.", lambda: True),
+ ("¿Cuántos moles hay en 11 g de dióxido de carbono ($\\text{CO}_2$)? (Masa molar = 44 g/mol)", ["0,25 mol","4 mol","0,5 mol","2,5 mol"], 0, "Estequiometría", "intermedia",
+  "Moles = $\\frac{11}{44} = 0,25$ mol.", lambda: 11 / 44 == 0.25),
+ ("¿Qué pH tiene una solución neutra a 25 °C?", ["0","7","14","1"], 1, "Ácidos y bases", "básica",
+  "A 25 °C, una solución neutra tiene pH 7; menor que 7 es ácida y mayor, básica.", lambda: True),
+ ("¿Qué ocurre en un enlace covalente?", ["Un átomo cede electrones a otro","Los átomos se repelen","Los átomos comparten electrones","Los núcleos se fusionan"], 2, "Enlace químico", "básica",
+  "En el enlace covalente, dos átomos (generalmente no metales) comparten uno o más pares de electrones.", lambda: True),
+ ("Se diluyen 100 mL de una solución al 20 % m/v hasta completar 400 mL. ¿Cuál es la nueva concentración?", ["80 %","10 %","4 %","5 %"], 3, "Disoluciones", "alta",
+  "La masa de soluto no cambia: $C_1 V_1 = C_2 V_2$, así que $20 \\cdot 100 = C_2 \\cdot 400$ y $C_2 = 5$ %.", lambda: 20 * 100 / 400 == 5),
+]
+FIS += [
+ ("Un auto viaja a 72 km/h durante 30 minutos. ¿Qué distancia recorre?", ["36 km","72 km","144 km","24 km"], 0, "Movimiento", "básica",
+  "30 minutos son 0,5 h: $d = 72 \\cdot 0,5 = 36$ km.", lambda: 72 * 0.5 == 36),
+ ("¿A cuántos metros por segundo equivalen 72 km/h?", ["7,2 m/s","20 m/s","72 m/s","259,2 m/s"], 1, "Movimiento", "intermedia",
+  "$72 \\text{ km/h} = \\frac{72.000 \\text{ m}}{3.600 \\text{ s}} = 20$ m/s.", lambda: 72000 / 3600 == 20),
+ ("Una fuerza de 50 N desplaza una caja 4 m en su misma dirección. ¿Qué trabajo realiza?", ["12,5 J","54 J","200 J","46 J"], 2, "Energía", "básica",
+  "$W = F \\cdot d = 50 \\cdot 4 = 200$ J.", lambda: 50 * 4 == 200),
+ ("Un motor realiza un trabajo de 600 J en 3 s. ¿Cuál es su potencia?", ["1.800 W","3 W","603 W","200 W"], 3, "Energía", "intermedia",
+  "$P = \\frac{W}{t} = \\frac{600}{3} = 200$ W.", lambda: 600 / 3 == 200),
+ ("Tres resistencias de 2 Ω, 3 Ω y 5 Ω se conectan en serie a una fuente de 20 V. ¿Qué corriente circula?", ["2 A","10 A","4 A","0,5 A"], 0, "Electricidad", "alta",
+  "En serie, $R = 2 + 3 + 5 = 10$ Ω. Por la ley de Ohm: $I = \\frac{20}{10} = 2$ A.", lambda: 20 / (2 + 3 + 5) == 2),
+]
+
 def emit(items, prefix, topic):
     out = []
     for i, (q, opts, c, skill, level, why, check) in enumerate(items, 1):
