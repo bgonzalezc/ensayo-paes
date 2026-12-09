@@ -14,6 +14,7 @@ function createEmptyStore() {
     activeQuizzes: {}, // { [topicKey]: sessionObj }
     activeSimulation: null,
     bookRead: {}, // { [id de sección del libro]: fecha en que se leyó }
+    levels: {}, // { [eje]: { r: nivel, n: preguntas, peak, log: [[fecha, nivel]] } }
     preferences: {
       instantFeedback: false,
       singleViewSim: false,
@@ -60,6 +61,7 @@ function loadStore() {
         }
         base.preferences = Object.assign(base.preferences, parsed.preferences || {});
         base.bookRead = parsed.bookRead && typeof parsed.bookRead === "object" ? parsed.bookRead : {};
+        base.levels = parsed.levels && typeof parsed.levels === "object" ? parsed.levels : {};
         base.bookPos = typeof parsed.bookPos === "string" ? parsed.bookPos : "";
         return base;
       }

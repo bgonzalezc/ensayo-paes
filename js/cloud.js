@@ -31,6 +31,12 @@ function mergeStores(local, remote) {
   merged.activeSimulation = local.activeSimulation || remote.activeSimulation || null;
   merged.preferences = Object.assign({}, remote.preferences || {}, local.preferences || {});
   merged.bookRead = Object.assign({}, remote.bookRead || {}, local.bookRead || {});
+  // Nivel por eje: gana la copia con más preguntas respondidas.
+  const levels = Object.assign({}, remote.levels || {});
+  Object.entries(local.levels || {}).forEach(([k, lv]) => {
+    if (!levels[k] || (lv.n || 0) >= (levels[k].n || 0)) levels[k] = lv;
+  });
+  merged.levels = levels;
   return merged;
 }
 
