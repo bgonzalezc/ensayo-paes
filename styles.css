@@ -96,6 +96,14 @@ a{color:var(--ink)}
   transition:transform 160ms var(--ease-out),background-color 160ms ease;
 }
 .account-btn:active{transform:scale(.97)}
+.install-btn{
+  flex:0 0 auto;min-height:40px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;
+  background:transparent;color:var(--ink);font-size:14px;cursor:pointer;
+  transition:transform 160ms var(--ease-out),background-color 160ms ease;
+}
+.install-btn:active{transform:scale(.97)}
+.install-btn[hidden]{display:none}
+.install-tip{max-width:1100px;margin:-24px auto 0;padding:0 20px 32px;color:var(--muted);font-size:13px;text-align:center}
 
 /* ---------------------------------------------------------------- Encabezado */
 .hero{position:relative;max-width:1100px;margin:0 auto;padding:22px 20px 0;overflow:hidden}

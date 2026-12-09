@@ -126,6 +126,49 @@ function playViewEntrance() {
   });
 })();
 
+// App instalable: caché sin conexión y botón «Instalar».
+(function setupInstallableApp() {
+  if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (standalone) return;
+
+  const bar = document.querySelector(".scroll-progress");
+  let deferred = null;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "install-btn";
+  btn.textContent = "Instalar";
+  btn.hidden = true;
+  if (bar) bar.appendChild(btn);
+
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferred = e;
+    btn.hidden = false;
+  });
+  btn.addEventListener("click", async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    try { await deferred.userChoice; } catch (_) {}
+    deferred = null;
+    btn.hidden = true;
+  });
+  window.addEventListener("appinstalled", () => { btn.hidden = true; });
+
+  // iPhone y iPad no muestran el aviso de instalación: se explica cómo hacerlo.
+  const isIOS = /iPhone|iPad|iPod/.test(window.navigator.userAgent);
+  const footer = document.getElementById("site-footer");
+  if (isIOS && footer && !document.getElementById("ios-install-tip")) {
+    const tip = document.createElement("p");
+    tip.id = "ios-install-tip";
+    tip.className = "install-tip";
+    tip.textContent = "Para instalar Jitaku en tu iPhone: toca Compartir y luego «Agregar a inicio».";
+    footer.after(tip);
+  }
+})();
+
 window.addEventListener("scroll", () => window.requestAnimationFrame(updateReadingProgress), { passive: true });
 startTimers();
 selectTab("topic", 0);
