@@ -4,7 +4,7 @@
    (stale-while-revalidate). Al cambiar VERSION se limpia la caché anterior. */
 "use strict";
 
-const VERSION = "jitaku-v13";
+const VERSION = "jitaku-v14";
 const CORE = [
   "./",
   "index.html",
@@ -56,7 +56,8 @@ const CDN_HOSTS = ["cdnjs.cloudflare.com"];
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(VERSION)
-      .then(cache => cache.addAll(CORE))
+      // cache: "reload" evita copiar archivos viejos desde la caché del navegador
+      .then(cache => cache.addAll(CORE.map(url => new Request(url, { cache: "reload" }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -69,6 +70,8 @@ self.addEventListener("activate", event => {
   );
 });
 
+// Archivos propios: primero la red (siempre la versión publicada) y, sin
+// conexión, la copia guardada. Fórmulas de la CDN: primero la copia guardada.
 self.addEventListener("fetch", event => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -77,15 +80,27 @@ self.addEventListener("fetch", event => {
   // Nunca guardar llamadas a la base de datos ni al inicio de sesión.
   if (!sameOrigin && !CDN_HOSTS.includes(url.hostname)) return;
 
+  if (sameOrigin) {
+    event.respondWith(
+      caches.open(VERSION).then(cache =>
+        fetch(req).then(res => {
+          if (res && res.ok) cache.put(req, res.clone());
+          return res;
+        }).catch(() =>
+          cache.match(req, { ignoreSearch: true })
+            .then(hit => hit || (req.mode === "navigate" ? cache.match("index.html") : undefined))
+        )
+      )
+    );
+    return;
+  }
+
   event.respondWith(
     caches.open(VERSION).then(cache =>
-      cache.match(req, { ignoreSearch: sameOrigin && req.mode === "navigate" }).then(cached => {
-        const network = fetch(req).then(res => {
-          if (res && (res.ok || res.type === "opaque")) cache.put(req, res.clone());
-          return res;
-        }).catch(() => cached || (req.mode === "navigate" ? cache.match("index.html") : undefined));
-        return cached || network;
-      })
+      cache.match(req).then(cached => cached || fetch(req).then(res => {
+        if (res && (res.ok || res.type === "opaque")) cache.put(req, res.clone());
+        return res;
+      }))
     )
   );
 });
