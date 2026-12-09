@@ -3,6 +3,7 @@
 window.PAES_BOOK = {
  "exam": "m1",
  "title": "Libro de Matemática 1",
+ "author": "Benjamín González",
  "edition": "Jitaku · 2027",
  "chapters": [
   {
@@ -3070,16 +3071,1743 @@ window.PAES_BOOK = {
    "topic": "geometria",
    "roman": "III",
    "title": "Geometría",
-   "soon": true,
-   "units": []
+   "intro": "Figuras, cuerpos, movimientos en el plano y semejanza: medir y transformar el espacio.",
+   "units": [
+    {
+     "n": 11,
+     "title": "Figuras geométricas",
+     "skills": [
+      "Teorema de Pitágoras",
+      "Área de figuras",
+      "Perímetro",
+      "Círculo y circunferencia",
+      "Área y perímetro",
+      "Ángulos",
+      "Ángulos en polígonos"
+     ],
+     "sections": [
+      {
+       "id": "11.1",
+       "title": "Ángulos y polígonos",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Antes de medir figuras conviene recordar cómo se comportan sus ángulos. Con tres reglas se resuelve casi todo:"
+        },
+        {
+         "t": "list",
+         "items": [
+          "Los ángulos interiores de un <strong>triángulo</strong> suman $180^\\circ$.",
+          "Los ángulos interiores de un <strong>polígono de $n$ lados</strong> suman $(n - 2) \\cdot 180^\\circ$. Si es regular, cada uno mide eso dividido por $n$.",
+          "Un ángulo exterior de un triángulo es igual a la suma de los dos interiores no adyacentes.",
+          "Ángulos <strong>opuestos por el vértice</strong> son iguales; ángulos que forman una línea recta (<strong>suplementarios</strong>) suman $180^\\circ$."
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "¿Cuánto mide cada ángulo interior de un hexágono regular?",
+         "steps": [
+          "Suma de ángulos: $(6 - 2) \\cdot 180^\\circ = 720^\\circ$.",
+          "Son 6 ángulos iguales: $720^\\circ : 6$."
+         ],
+         "answer": "$120^\\circ$"
+        },
+        {
+         "t": "note",
+         "text": "Los ángulos exteriores de cualquier polígono convexo suman siempre $360^\\circ$."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Dos ángulos de un triángulo miden $48^\\circ$ y $67^\\circ$. ¿Cuánto mide el tercero?",
+           "a": "$65^\\circ$",
+           "sol": "$180 - 48 - 67$."
+          },
+          {
+           "q": "¿Cuánto suman los ángulos interiores de un octágono?",
+           "a": "$1.080^\\circ$",
+           "sol": "$(8 - 2) \\cdot 180$."
+          },
+          {
+           "q": "Cada ángulo interior de un polígono regular mide $150^\\circ$. ¿Cuántos lados tiene?",
+           "a": "12 lados",
+           "sol": "Cada exterior mide $30^\\circ$ y $360 : 30 = 12$."
+          },
+          {
+           "q": "En un triángulo isósceles, el ángulo distinto mide $40^\\circ$. ¿Cuánto miden los otros dos?",
+           "a": "$70^\\circ$ cada uno",
+           "sol": "$(180 - 40) : 2$."
+          },
+          {
+           "q": "Un ángulo y su suplementario están en razón $1 : 4$. ¿Cuánto mide el menor?",
+           "a": "$36^\\circ$",
+           "sol": "$x + 4x = 180$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "11.2",
+       "title": "Teorema de Pitágoras",
+       "blocks": [
+        {
+         "t": "def",
+         "title": "Teorema de Pitágoras",
+         "text": "En todo triángulo <strong>rectángulo</strong>, el cuadrado de la hipotenusa (el lado opuesto al ángulo recto, el más largo) es igual a la suma de los cuadrados de los catetos: $a^2 + b^2 = c^2$."
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 320 200\" role=\"img\" aria-label=\"Triángulo rectángulo con catetos a y b e hipotenusa c\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><polygon points=\"50,170 270,170 50,40\" fill=\"#E6ECFA\" stroke=\"#1D3A9A\" stroke-width=\"1.8\"/><polyline points=\"50,152 68,152 68,170\" fill=\"none\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><text x=\"160\" y=\"190\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">a (cateto)</text><text x=\"30\" y=\"110\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"end\" font-style=\"italic\">b</text><text x=\"180\" y=\"96\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">c (hipotenusa)</text></svg>",
+         "caption": "La hipotenusa $c$ está frente al ángulo recto."
+        },
+        {
+         "t": "table",
+         "head": [
+          "Tríos pitagóricos frecuentes",
+          "Comprobación"
+         ],
+         "rows": [
+          [
+           "$3,\\ 4,\\ 5$",
+           "$9 + 16 = 25$"
+          ],
+          [
+           "$5,\\ 12,\\ 13$",
+           "$25 + 144 = 169$"
+          ],
+          [
+           "$8,\\ 15,\\ 17$",
+           "$64 + 225 = 289$"
+          ],
+          [
+           "Múltiplos: $6,\\ 8,\\ 10$ o $9,\\ 12,\\ 15$",
+           "se multiplican los tres por lo mismo"
+          ]
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Una escalera de 5 m se apoya en un muro con su base a 1,4 m de la pared. ¿A qué altura llega?",
+         "steps": [
+          "La escalera es la hipotenusa: $1{,}4^2 + h^2 = 5^2$.",
+          "$h^2 = 25 - 1{,}96 = 23{,}04$.",
+          "$h = \\sqrt{23{,}04} = 4{,}8$."
+         ],
+         "answer": "4,8 m"
+        },
+        {
+         "t": "mistake",
+         "wrong": "Si los catetos miden 6 y 8, la hipotenusa mide 14.",
+         "right": "Mide $\\sqrt{36 + 64} = 10$.",
+         "why": "Se suman los <strong>cuadrados</strong>, no los lados."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Los catetos de un triángulo rectángulo miden 9 cm y 12 cm. ¿Cuánto mide la hipotenusa?",
+           "a": "15 cm",
+           "sol": "Trío 3-4-5 multiplicado por 3."
+          },
+          {
+           "q": "La hipotenusa mide 26 y un cateto 10. ¿Cuánto mide el otro cateto?",
+           "a": "$24$",
+           "sol": "$\\sqrt{676 - 100} = \\sqrt{576}$."
+          },
+          {
+           "q": "¿Cuánto mide la diagonal de un rectángulo de 20 cm por 15 cm?",
+           "a": "25 cm",
+           "sol": "$\\sqrt{400 + 225}$."
+          },
+          {
+           "q": "¿Cuánto mide la diagonal de un cuadrado de lado 7?",
+           "a": "$7\\sqrt{2}$",
+           "sol": "$\\sqrt{49 + 49} = \\sqrt{98}$."
+          },
+          {
+           "q": "¿Es rectángulo un triángulo de lados 7, 24 y 25?",
+           "a": "Sí",
+           "sol": "$49 + 576 = 625$."
+          },
+          {
+           "q": "Un poste de 12 m se sujeta con un cable que llega al suelo a 5 m de su base. ¿Cuánto mide el cable?",
+           "a": "13 m",
+           "sol": "Trío 5-12-13."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "11.3",
+       "title": "Perímetros y áreas de polígonos",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "El <strong>perímetro</strong> es el largo del borde: se suman los lados. El <strong>área</strong> es la superficie encerrada y se mide en unidades cuadradas ($\\text{cm}^2$, $\\text{m}^2$)."
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 360 300\" role=\"img\" aria-label=\"Rectángulo, paralelogramo, trapecio y triángulo con sus fórmulas de área\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><rect x=\"30\" y=\"40\" width=\"120\" height=\"70\" fill=\"#E6ECFA\" stroke=\"#1D3A9A\" stroke-width=\"1.6\"/><text x=\"90\" y=\"132\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">A = b · h</text><polygon points=\"200,110 300,110 330,40 230,40\" fill=\"#E6ECFA\" stroke=\"#1D3A9A\" stroke-width=\"1.6\"/><line x1=\"230\" y1=\"40\" x2=\"230\" y2=\"110\" stroke=\"#1D3A9A\" stroke-dasharray=\"4 3\"/><text x=\"238\" y=\"82\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"start\" font-style=\"italic\">h</text><text x=\"265\" y=\"132\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">A = b · h</text><polygon points=\"25,260 155,260 125,190 55,190\" fill=\"#E6ECFA\" stroke=\"#1D3A9A\" stroke-width=\"1.6\"/><line x1=\"55\" y1=\"190\" x2=\"55\" y2=\"260\" stroke=\"#1D3A9A\" stroke-dasharray=\"4 3\"/><text x=\"90\" y=\"184\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"90\" y=\"276\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"90\" y=\"294\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">A = (a + b) · h / 2</text><polygon points=\"205,260 325,260 245,190\" fill=\"#E6ECFA\" stroke=\"#1D3A9A\" stroke-width=\"1.6\"/><line x1=\"245\" y1=\"190\" x2=\"245\" y2=\"260\" stroke=\"#1D3A9A\" stroke-dasharray=\"4 3\"/><text x=\"253\" y=\"236\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"start\" font-style=\"italic\">h</text><text x=\"265\" y=\"294\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">A = b · h / 2</text><text x=\"90\" y=\"26\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"middle\">Rectángulo</text><text x=\"265\" y=\"26\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"middle\">Paralelogramo</text><text x=\"90\" y=\"162\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"middle\">Trapecio</text><text x=\"265\" y=\"162\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"middle\">Triángulo</text></svg>",
+         "caption": "En todas, $h$ es la altura: perpendicular a la base."
+        },
+        {
+         "t": "table",
+         "head": [
+          "Figura",
+          "Área"
+         ],
+         "rows": [
+          [
+           "Cuadrado de lado $a$",
+           "$a^2$"
+          ],
+          [
+           "Rectángulo",
+           "$b \\cdot h$"
+          ],
+          [
+           "Paralelogramo",
+           "$b \\cdot h$"
+          ],
+          [
+           "Triángulo",
+           "$\\dfrac{b \\cdot h}{2}$"
+          ],
+          [
+           "Trapecio de bases $a$ y $b$",
+           "$\\dfrac{(a + b) \\cdot h}{2}$"
+          ],
+          [
+           "Rombo de diagonales $D$ y $d$",
+           "$\\dfrac{D \\cdot d}{2}$"
+          ]
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Un trapecio tiene bases de 10 cm y 6 cm, y altura 4 cm. ¿Cuál es su área?",
+         "steps": [
+          "$A = \\frac{(10 + 6) \\cdot 4}{2}$.",
+          "$A = \\frac{64}{2}$."
+         ],
+         "answer": "$32\\ \\text{cm}^2$"
+        },
+        {
+         "t": "mistake",
+         "wrong": "La altura del paralelogramo es su lado inclinado.",
+         "right": "La altura es la distancia <strong>perpendicular</strong> entre las bases.",
+         "why": "El lado inclinado es más largo que la altura, así que el área daría de más."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Un rectángulo mide 12 cm por 7 cm. ¿Cuál es su perímetro y su área?",
+           "a": "38 cm y $84\\ \\text{cm}^2$",
+           "sol": "$2(12 + 7)$ y $12 \\cdot 7$."
+          },
+          {
+           "q": "Un triángulo tiene base 15 y altura 8. ¿Cuál es su área?",
+           "a": "$60$",
+           "sol": "$\\frac{15 \\cdot 8}{2}$."
+          },
+          {
+           "q": "Un rombo tiene diagonales de 10 cm y 24 cm. ¿Cuál es su área y su perímetro?",
+           "a": "$120\\ \\text{cm}^2$ y 52 cm",
+           "sol": "Cada lado: $\\sqrt{5^2 + 12^2} = 13$."
+          },
+          {
+           "q": "Un cuadrado tiene perímetro 36 cm. ¿Cuál es su área?",
+           "a": "$81\\ \\text{cm}^2$",
+           "sol": "Lado 9."
+          },
+          {
+           "q": "Si se duplican la base y la altura de un triángulo, ¿qué pasa con su área?",
+           "a": "Se multiplica por 4",
+           "sol": "$\\frac{2b \\cdot 2h}{2} = 4 \\cdot \\frac{bh}{2}$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "11.4",
+       "title": "Círculo y circunferencia",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "La <strong>circunferencia</strong> es el borde; el <strong>círculo</strong>, la superficie que encierra. Ambos dependen solo del radio $r$ (el diámetro es $d = 2r$)."
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 300 190\" role=\"img\" aria-label=\"Círculo de radio r\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><circle cx=\"150\" cy=\"95\" r=\"75\" fill=\"#E6ECFA\" stroke=\"#1D3A9A\" stroke-width=\"1.8\"/><circle cx=\"150\" cy=\"95\" r=\"3\" fill=\"#1D3A9A\"/><line x1=\"150\" y1=\"95\" x2=\"225\" y2=\"95\" stroke=\"#A8322A\" stroke-width=\"1.8\"/><text x=\"188\" y=\"88\" font-size=\"15\" fill=\"#A8322A\" text-anchor=\"middle\" font-style=\"italic\">r</text><line x1=\"75\" y1=\"140\" x2=\"225\" y2=\"140\" stroke=\"#1D3A9A\" stroke-dasharray=\"5 4\" opacity=\".0\"/></svg>",
+         "caption": "El radio va del centro a cualquier punto del borde."
+        },
+        {
+         "t": "math",
+         "lines": [
+          "\\text{Perímetro: } P = 2\\pi r \\qquad \\text{Área: } A = \\pi r^2"
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Una rueda tiene 30 cm de diámetro. ¿Cuánto avanza en una vuelta? (Usa $\\pi \\approx 3{,}14$)",
+         "steps": [
+          "Una vuelta recorre su perímetro: $P = \\pi \\cdot d$.",
+          "$P = 3{,}14 \\cdot 30$."
+         ],
+         "answer": "$94{,}2$ cm"
+        },
+        {
+         "t": "note",
+         "text": "Si el radio se multiplica por $k$, el perímetro se multiplica por $k$, pero el área por $k^2$. Una pizza del doble de diámetro tiene cuatro veces más superficie."
+        },
+        {
+         "t": "mistake",
+         "wrong": "$A = \\pi \\cdot d^2$",
+         "right": "$A = \\pi r^2$, con $r = \\frac{d}{2}$",
+         "why": "Si te dan el diámetro, divídelo por 2 antes de elevar al cuadrado."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "¿Cuál es el área de un círculo de radio 6 cm? (en términos de $\\pi$)",
+           "a": "$36\\pi\\ \\text{cm}^2$",
+           "sol": "$\\pi \\cdot 6^2$."
+          },
+          {
+           "q": "¿Cuál es el perímetro de una circunferencia de diámetro 10 m? (en términos de $\\pi$)",
+           "a": "$10\\pi$ m",
+           "sol": "$\\pi \\cdot d$."
+          },
+          {
+           "q": "Un círculo tiene área $49\\pi$. ¿Cuál es su radio?",
+           "a": "$7$",
+           "sol": "$r^2 = 49$."
+          },
+          {
+           "q": "¿Cuál es el área de un semicírculo de radio 4? (en términos de $\\pi$)",
+           "a": "$8\\pi$",
+           "sol": "$\\frac{\\pi \\cdot 16}{2}$."
+          },
+          {
+           "q": "Si el radio de un círculo se triplica, ¿cuántas veces aumenta su área?",
+           "a": "9 veces",
+           "sol": "$(3r)^2 = 9r^2$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "11.5",
+       "title": "Figuras compuestas",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Cuando una figura no tiene fórmula, se <strong>descompone</strong> en figuras conocidas: se suman las áreas de las partes, o se calcula una figura grande y se le <strong>restan</strong> los trozos que sobran."
+        },
+        {
+         "t": "example",
+         "statement": "Un cuadrado de lado 10 cm tiene un círculo inscrito (que toca sus cuatro lados). ¿Cuál es el área que queda fuera del círculo? (Usa $\\pi \\approx 3{,}14$)",
+         "steps": [
+          "Área del cuadrado: $10^2 = 100$.",
+          "El diámetro del círculo es 10, así que $r = 5$: área $= 3{,}14 \\cdot 25 = 78{,}5$.",
+          "Se resta: $100 - 78{,}5$."
+         ],
+         "answer": "$21{,}5\\ \\text{cm}^2$"
+        },
+        {
+         "t": "tip",
+         "text": "Para el perímetro de una figura compuesta, recorre <strong>solo el borde exterior</strong>: las líneas interiores que usaste para dividir no cuentan."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Una figura en forma de L se forma con un rectángulo de 8 por 3 y otro de 3 por 5 pegados sin superponerse. ¿Cuál es su área?",
+           "a": "$39$",
+           "sol": "$24 + 15$."
+          },
+          {
+           "q": "Un jardín rectangular de 12 m por 8 m tiene un camino de 1 m de ancho alrededor, por dentro. ¿Cuál es el área del camino?",
+           "a": "$36\\ \\text{m}^2$",
+           "sol": "$96 - 10 \\cdot 6$."
+          },
+          {
+           "q": "Una ventana es un rectángulo de 2 m de ancho y 1,5 m de alto con un semicírculo encima. ¿Cuál es su área? (Usa $\\pi \\approx 3{,}14$)",
+           "a": "$4{,}57\\ \\text{m}^2$",
+           "sol": "$3 + \\frac{3{,}14 \\cdot 1}{2}$."
+          },
+          {
+           "q": "A un cuadrado de lado 6 se le quita un triángulo rectángulo de catetos 6 y 3 en una esquina. ¿Qué área queda?",
+           "a": "$27$",
+           "sol": "$36 - 9$."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "title": "Cuerpos geométricos",
+     "skills": [
+      "Cuerpos geométricos"
+     ],
+     "sections": [
+      {
+       "id": "12.1",
+       "title": "Cubo y paralelepípedo",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Un <strong>paralelepípedo</strong> (una caja) tiene seis caras rectangulares. El <strong>cubo</strong> es el caso en que todas las aristas miden lo mismo."
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 520 190\" role=\"img\" aria-label=\"Paralelepípedo de aristas a, b y c, y cilindro de radio r y altura h\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><polygon points=\"40,70 170,70 170,160 40,160\" fill=\"#E6ECFA\" stroke=\"#1D3A9A\" stroke-width=\"1.6\"/><polygon points=\"40,70 80,40 210,40 170,70\" fill=\"#F3F6FD\" stroke=\"#1D3A9A\" stroke-width=\"1.6\"/><polygon points=\"170,70 210,40 210,130 170,160\" fill=\"#D6DFF5\" stroke=\"#1D3A9A\" stroke-width=\"1.6\"/><text x=\"105\" y=\"178\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">a</text><text x=\"198\" y=\"158\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">b</text><text x=\"222\" y=\"92\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">c</text><ellipse cx=\"390\" cy=\"50\" rx=\"62\" ry=\"16\" fill=\"#F3F6FD\" stroke=\"#1D3A9A\" stroke-width=\"1.6\"/><path d=\"M328 50 V150 A62 16 0 0 0 452 150 V50\" fill=\"#E6ECFA\" stroke=\"#1D3A9A\" stroke-width=\"1.6\"/><path d=\"M328 150 A62 16 0 0 1 452 150\" fill=\"none\" stroke=\"#1D3A9A\" stroke-dasharray=\"4 3\"/><line x1=\"390\" y1=\"50\" x2=\"452\" y2=\"50\" stroke=\"#A8322A\" stroke-width=\"1.6\"/><text x=\"420\" y=\"44\" font-size=\"14\" fill=\"#A8322A\" text-anchor=\"middle\" font-style=\"italic\">r</text><line x1=\"470\" y1=\"50\" x2=\"470\" y2=\"150\" stroke=\"#1D3A9A\" stroke-width=\"1.2\"/><text x=\"484\" y=\"105\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">h</text></svg>",
+         "caption": "Paralelepípedo y cilindro."
+        },
+        {
+         "t": "table",
+         "head": [
+          "Cuerpo",
+          "Área total",
+          "Volumen"
+         ],
+         "rows": [
+          [
+           "Paralelepípedo de aristas $a, b, c$",
+           "$2(ab + bc + ac)$",
+           "$a \\cdot b \\cdot c$"
+          ],
+          [
+           "Cubo de arista $a$",
+           "$6a^2$",
+           "$a^3$"
+          ]
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Una caja mide 30 cm de largo, 20 cm de ancho y 10 cm de alto. ¿Cuánto cartón se usa y cuánto cabe?",
+         "steps": [
+          "Área: $2(30 \\cdot 20 + 20 \\cdot 10 + 30 \\cdot 10) = 2(600 + 200 + 300)$.",
+          "Volumen: $30 \\cdot 20 \\cdot 10$."
+         ],
+         "answer": "$2.200\\ \\text{cm}^2$ de cartón y $6.000\\ \\text{cm}^3$ de capacidad"
+        },
+        {
+         "t": "note",
+         "text": "$1\\ \\text{dm}^3 = 1.000\\ \\text{cm}^3 = 1$ litro y $1\\ \\text{m}^3 = 1.000$ litros."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "¿Cuál es el volumen de un cubo de arista 5 cm?",
+           "a": "$125\\ \\text{cm}^3$",
+           "sol": "$5^3$."
+          },
+          {
+           "q": "¿Cuál es el área total de un cubo de arista 4 cm?",
+           "a": "$96\\ \\text{cm}^2$",
+           "sol": "$6 \\cdot 16$."
+          },
+          {
+           "q": "Un estanque mide 2 m por 1,5 m por 1 m. ¿Cuántos litros caben?",
+           "a": "3.000 litros",
+           "sol": "$3\\ \\text{m}^3$."
+          },
+          {
+           "q": "Un cubo tiene volumen $216\\ \\text{cm}^3$. ¿Cuál es su área total?",
+           "a": "$216\\ \\text{cm}^2$",
+           "sol": "Arista 6; $6 \\cdot 36$."
+          },
+          {
+           "q": "Si se duplica la arista de un cubo, ¿cuántas veces aumenta su volumen?",
+           "a": "8 veces",
+           "sol": "$(2a)^3 = 8a^3$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "12.2",
+       "title": "Cilindro",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Un cilindro tiene dos tapas circulares de radio $r$ y una cara lateral que, desenrollada, es un rectángulo de base $2\\pi r$ (el perímetro de la tapa) y altura $h$."
+        },
+        {
+         "t": "math",
+         "lines": [
+          "\\text{Área lateral} = 2\\pi r h \\qquad \\text{Área total} = 2\\pi r h + 2\\pi r^2 \\qquad V = \\pi r^2 h"
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Una lata tiene 4 cm de radio y 10 cm de alto. ¿Cuál es su volumen? (en términos de $\\pi$)",
+         "steps": [
+          "$V = \\pi \\cdot 4^2 \\cdot 10$.",
+          "$V = 160\\pi$."
+         ],
+         "answer": "$160\\pi\\ \\text{cm}^3$, unos $502{,}4\\ \\text{cm}^3$"
+        },
+        {
+         "t": "mistake",
+         "wrong": "El área lateral del cilindro es $\\pi r^2 h$.",
+         "right": "Es $2\\pi r h$; $\\pi r^2 h$ es el volumen.",
+         "why": "Piensa en la etiqueta de la lata: es un rectángulo de largo $2\\pi r$ y alto $h$."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "¿Cuál es el volumen de un cilindro de radio 3 y altura 5? (en términos de $\\pi$)",
+           "a": "$45\\pi$",
+           "sol": "$\\pi \\cdot 9 \\cdot 5$."
+          },
+          {
+           "q": "¿Cuál es el área lateral de un cilindro de radio 2 y altura 7? (en términos de $\\pi$)",
+           "a": "$28\\pi$",
+           "sol": "$2\\pi \\cdot 2 \\cdot 7$."
+          },
+          {
+           "q": "¿Cuál es el área total de un cilindro de radio 5 y altura 3? (en términos de $\\pi$)",
+           "a": "$80\\pi$",
+           "sol": "$30\\pi + 50\\pi$."
+          },
+          {
+           "q": "Un cilindro de radio 10 cm contiene $1.000\\pi\\ \\text{cm}^3$ de agua. ¿Qué altura alcanza el agua?",
+           "a": "10 cm",
+           "sol": "$100\\pi h = 1.000\\pi$."
+          },
+          {
+           "q": "Si se duplica el radio de un cilindro y se mantiene la altura, ¿cuántas veces aumenta su volumen?",
+           "a": "4 veces",
+           "sol": "El radio está al cuadrado."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "12.3",
+       "title": "Problemas de capacidad",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "En los problemas de cuerpos, pregúntate primero <strong>qué se pide</strong>: si es material para cubrir o pintar, es <strong>área</strong>; si es lo que cabe o se llena, es <strong>volumen</strong>. Y revisa que todas las medidas estén en la misma unidad."
+        },
+        {
+         "t": "example",
+         "statement": "Una piscina mide 8 m de largo, 4 m de ancho y 1,5 m de profundidad. Se llena a razón de 400 litros por minuto. ¿Cuánto demora?",
+         "steps": [
+          "Volumen: $8 \\cdot 4 \\cdot 1{,}5 = 48\\ \\text{m}^3 = 48.000$ litros.",
+          "Tiempo: $48.000 : 400 = 120$ minutos."
+         ],
+         "answer": "2 horas"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "¿Cuántos cubos de 2 cm de arista caben en una caja de 10 cm × 6 cm × 4 cm?",
+           "a": "30 cubos",
+           "sol": "$5 \\cdot 3 \\cdot 2$."
+          },
+          {
+           "q": "Se pintan las 4 paredes de una pieza de 4 m × 3 m y 2,5 m de alto (sin techo ni suelo). ¿Cuántos $\\text{m}^2$ se pintan?",
+           "a": "$35\\ \\text{m}^2$",
+           "sol": "$2(4 \\cdot 2{,}5) + 2(3 \\cdot 2{,}5)$."
+          },
+          {
+           "q": "Un vaso cilíndrico tiene radio 3 cm y altura 10 cm. ¿Cuántos vasos se llenan con 1 litro? (Usa $\\pi \\approx 3{,}14$)",
+           "a": "3 vasos completos",
+           "sol": "Cada vaso: $282{,}6\\ \\text{cm}^3$; $1.000 : 282{,}6 \\approx 3{,}5$."
+          },
+          {
+           "q": "Un acuario de 50 cm × 30 cm × 40 cm se llena hasta 5 cm del borde. ¿Cuántos litros tiene?",
+           "a": "52,5 litros",
+           "sol": "$50 \\cdot 30 \\cdot 35 = 52.500\\ \\text{cm}^3$."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "title": "Transformaciones isométricas",
+     "skills": [
+      "Transformaciones isométricas",
+      "Vectores"
+     ],
+     "sections": [
+      {
+       "id": "13.1",
+       "title": "Puntos y vectores en el plano",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Cada punto del plano cartesiano se identifica con un par ordenado $(x, y)$: primero cuánto se avanza en horizontal y luego en vertical."
+        },
+        {
+         "t": "def",
+         "title": "Vector",
+         "text": "Un vector $\\vec{v} = (a, b)$ indica un <strong>desplazamiento</strong>: $a$ unidades en horizontal y $b$ en vertical. El vector que va de $A(x_1, y_1)$ a $B(x_2, y_2)$ es $\\overrightarrow{AB} = (x_2 - x_1,\\ y_2 - y_1)$."
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 340 260\" role=\"img\" aria-label=\"Plano cartesiano\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"236\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"24.0\" y=\"189.42857142857144\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-2</text><line x1=\"60.5\" y1=\"24\" x2=\"60.5\" y2=\"236\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"60.5\" y=\"189.42857142857144\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-1</text><line x1=\"97.0\" y1=\"24\" x2=\"97.0\" y2=\"236\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><line x1=\"133.5\" y1=\"24\" x2=\"133.5\" y2=\"236\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"133.5\" y=\"189.42857142857144\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">1</text><line x1=\"170.0\" y1=\"24\" x2=\"170.0\" y2=\"236\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"170.0\" y=\"189.42857142857144\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">2</text><line x1=\"206.5\" y1=\"24\" x2=\"206.5\" y2=\"236\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"206.5\" y=\"189.42857142857144\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">3</text><line x1=\"243.0\" y1=\"24\" x2=\"243.0\" y2=\"236\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"243.0\" y=\"189.42857142857144\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">4</text><line x1=\"279.5\" y1=\"24\" x2=\"279.5\" y2=\"236\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"279.5\" y=\"189.42857142857144\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">5</text><line x1=\"316.0\" y1=\"24\" x2=\"316.0\" y2=\"236\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"316.0\" y=\"189.42857142857144\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">6</text><line x1=\"24\" y1=\"236.0\" x2=\"316\" y2=\"236.0\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"92.0\" y=\"240.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-2</text><line x1=\"24\" y1=\"205.7\" x2=\"316\" y2=\"205.7\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"92.0\" y=\"209.71428571428572\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-1</text><line x1=\"24\" y1=\"175.4\" x2=\"316\" y2=\"175.4\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><line x1=\"24\" y1=\"145.1\" x2=\"316\" y2=\"145.1\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"92.0\" y=\"149.14285714285717\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">1</text><line x1=\"24\" y1=\"114.9\" x2=\"316\" y2=\"114.9\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"92.0\" y=\"118.85714285714286\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">2</text><line x1=\"24\" y1=\"84.6\" x2=\"316\" y2=\"84.6\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"92.0\" y=\"88.57142857142856\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">3</text><line x1=\"24\" y1=\"54.3\" x2=\"316\" y2=\"54.3\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"92.0\" y=\"58.285714285714306\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">4</text><line x1=\"24\" y1=\"24.0\" x2=\"316\" y2=\"24.0\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"92.0\" y=\"28.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">5</text><line x1=\"18\" y1=\"175.4\" x2=\"322\" y2=\"175.4\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><line x1=\"97.0\" y1=\"242\" x2=\"97.0\" y2=\"18\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10z\" fill=\"#A8322A\"/></marker></defs><line x1=\"133.5\" y1=\"145.1\" x2=\"243.0\" y2=\"84.6\" stroke=\"#A8322A\" stroke-width=\"2\" marker-end=\"url(#ah)\"/><circle cx=\"133.5\" cy=\"145.1\" r=\"4\" fill=\"#A8322A\"/><text x=\"140.5\" y=\"138.14285714285717\" font-size=\"12\" fill=\"#A8322A\" text-anchor=\"start\">A(1, 1)</text><circle cx=\"243.0\" cy=\"84.6\" r=\"4\" fill=\"#A8322A\"/><text x=\"250.0\" y=\"77.57142857142856\" font-size=\"12\" fill=\"#A8322A\" text-anchor=\"start\">B(4, 3)</text></svg>",
+         "caption": "El vector $\\overrightarrow{AB} = (3, 2)$."
+        },
+        {
+         "t": "list",
+         "items": [
+          "Suma: $(a, b) + (c, d) = (a + c,\\ b + d)$.",
+          "Por un número: $k \\cdot (a, b) = (ka,\\ kb)$.",
+          "Módulo (largo): $|(a, b)| = \\sqrt{a^2 + b^2}$, por Pitágoras."
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Si $\\vec{u} = (2, -1)$ y $\\vec{v} = (-3, 4)$, calcula $2\\vec{u} + \\vec{v}$.",
+         "steps": [
+          "$2\\vec{u} = (4, -2)$.",
+          "$(4, -2) + (-3, 4) = (1, 2)$."
+         ],
+         "answer": "$(1, 2)$"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "¿Cuál es el vector que va de $A(2, 5)$ a $B(-1, 7)$?",
+           "a": "$(-3, 2)$",
+           "sol": "$(-1 - 2,\\ 7 - 5)$."
+          },
+          {
+           "q": "Calcula $(3, -2) - (1, 4)$.",
+           "a": "$(2, -6)$",
+           "sol": "Componente a componente."
+          },
+          {
+           "q": "¿Cuál es el módulo de $(6, 8)$?",
+           "a": "$10$",
+           "sol": "$\\sqrt{36 + 64}$."
+          },
+          {
+           "q": "¿En qué cuadrante está el punto $(-3, 2)$?",
+           "a": "En el segundo",
+           "sol": "$x$ negativo, $y$ positivo."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "13.2",
+       "title": "Traslación",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Una <strong>transformación isométrica</strong> mueve una figura sin cambiar su forma ni su tamaño. Hay tres: traslación, reflexión y rotación."
+        },
+        {
+         "t": "def",
+         "title": "Traslación",
+         "text": "Trasladar según el vector $(a, b)$ es sumar ese vector a cada punto: $(x, y) \\to (x + a,\\ y + b)$. La figura se desliza sin girar."
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 340 270\" role=\"img\" aria-label=\"Plano cartesiano\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"246\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"24.0\" y=\"164.85714285714286\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-4</text><line x1=\"60.5\" y1=\"24\" x2=\"60.5\" y2=\"246\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"60.5\" y=\"164.85714285714286\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-3</text><line x1=\"97.0\" y1=\"24\" x2=\"97.0\" y2=\"246\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"97.0\" y=\"164.85714285714286\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-2</text><line x1=\"133.5\" y1=\"24\" x2=\"133.5\" y2=\"246\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"133.5\" y=\"164.85714285714286\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-1</text><line x1=\"170.0\" y1=\"24\" x2=\"170.0\" y2=\"246\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><line x1=\"206.5\" y1=\"24\" x2=\"206.5\" y2=\"246\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"206.5\" y=\"164.85714285714286\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">1</text><line x1=\"243.0\" y1=\"24\" x2=\"243.0\" y2=\"246\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"243.0\" y=\"164.85714285714286\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">2</text><line x1=\"279.5\" y1=\"24\" x2=\"279.5\" y2=\"246\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"279.5\" y=\"164.85714285714286\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">3</text><line x1=\"316.0\" y1=\"24\" x2=\"316.0\" y2=\"246\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"316.0\" y=\"164.85714285714286\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">4</text><line x1=\"24\" y1=\"246.0\" x2=\"316\" y2=\"246.0\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"165.0\" y=\"250.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-3</text><line x1=\"24\" y1=\"214.3\" x2=\"316\" y2=\"214.3\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"165.0\" y=\"218.28571428571428\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-2</text><line x1=\"24\" y1=\"182.6\" x2=\"316\" y2=\"182.6\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"165.0\" y=\"186.57142857142858\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-1</text><line x1=\"24\" y1=\"150.9\" x2=\"316\" y2=\"150.9\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><line x1=\"24\" y1=\"119.1\" x2=\"316\" y2=\"119.1\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"165.0\" y=\"123.14285714285715\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">1</text><line x1=\"24\" y1=\"87.4\" x2=\"316\" y2=\"87.4\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"165.0\" y=\"91.42857142857142\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">2</text><line x1=\"24\" y1=\"55.7\" x2=\"316\" y2=\"55.7\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"165.0\" y=\"59.71428571428572\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">3</text><line x1=\"24\" y1=\"24.0\" x2=\"316\" y2=\"24.0\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"165.0\" y=\"28.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">4</text><line x1=\"18\" y1=\"150.9\" x2=\"322\" y2=\"150.9\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><line x1=\"170.0\" y1=\"252\" x2=\"170.0\" y2=\"18\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10z\" fill=\"#A8322A\"/></marker></defs><polygon points=\"60.5,119.1 133.5,119.1 97.0,55.7\" fill=\"#E6ECFA\" fill-opacity=\".55\" stroke=\"#1D3A9A\" stroke-width=\"1.8\"/><text x=\"97.0\" y=\"102.99999999999997\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"middle\">T</text><polygon points=\"206.5,182.6 279.5,182.6 243.0,119.1\" fill=\"#F7E3DE\" fill-opacity=\".55\" stroke=\"#A8322A\" stroke-width=\"1.8\"/><text x=\"243.0\" y=\"166.42857142857144\" font-size=\"14\" fill=\"#A8322A\" text-anchor=\"middle\">T′</text><line x1=\"97.0\" y1=\"55.7\" x2=\"243.0\" y2=\"119.1\" stroke=\"#A8322A\" stroke-width=\"2\" marker-end=\"url(#ah)\"/><text x=\"178.0\" y=\"81.42857142857144\" font-size=\"13\" fill=\"#A8322A\" text-anchor=\"start\" font-style=\"italic\">(4, −2)</text></svg>",
+         "caption": "El triángulo $T$ trasladado según $(4, -2)$."
+        },
+        {
+         "t": "example",
+         "statement": "El punto $P(-2, 5)$ se traslada según $(3, -4)$. ¿Dónde queda?",
+         "steps": [
+          "$(-2 + 3,\\ 5 - 4)$."
+         ],
+         "answer": "$P'(1, 1)$"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Traslada $A(4, -1)$ según $(-6, 2)$.",
+           "a": "$(-2, 1)$",
+           "sol": "Se suma el vector."
+          },
+          {
+           "q": "$B(1, 3)$ se trasladó y quedó en $B'(5, 0)$. ¿Cuál fue el vector?",
+           "a": "$(4, -3)$",
+           "sol": "$B' - B$."
+          },
+          {
+           "q": "Después de trasladar según $(2, 2)$ un punto quedó en $(0, 7)$. ¿Dónde estaba?",
+           "a": "$(-2, 5)$",
+           "sol": "Se resta el vector."
+          },
+          {
+           "q": "Se traslada un punto según $(1, 3)$ y luego según $(-4, 2)$. ¿Qué traslación única equivale?",
+           "a": "$(-3, 5)$",
+           "sol": "Se suman los vectores."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "13.3",
+       "title": "Reflexión",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Una <strong>reflexión</strong> es como un espejo: cada punto queda al otro lado de una recta (el eje de simetría), a la misma distancia."
+        },
+        {
+         "t": "table",
+         "head": [
+          "Reflexión respecto de…",
+          "El punto $(x, y)$ queda en"
+         ],
+         "rows": [
+          [
+           "el eje $x$",
+           "$(x, -y)$"
+          ],
+          [
+           "el eje $y$",
+           "$(-x, y)$"
+          ],
+          [
+           "el origen (simetría central)",
+           "$(-x, -y)$"
+          ],
+          [
+           "la recta $y = x$",
+           "$(y, x)$"
+          ]
+         ]
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Plano cartesiano\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"176\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"24.0\" y=\"159.6\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-5</text><line x1=\"55.2\" y1=\"24\" x2=\"55.2\" y2=\"176\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"55.2\" y=\"159.6\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-4</text><line x1=\"86.4\" y1=\"24\" x2=\"86.4\" y2=\"176\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"86.4\" y=\"159.6\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-3</text><line x1=\"117.6\" y1=\"24\" x2=\"117.6\" y2=\"176\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"117.6\" y=\"159.6\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-2</text><line x1=\"148.8\" y1=\"24\" x2=\"148.8\" y2=\"176\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"148.8\" y=\"159.6\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-1</text><line x1=\"180.0\" y1=\"24\" x2=\"180.0\" y2=\"176\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><line x1=\"211.2\" y1=\"24\" x2=\"211.2\" y2=\"176\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"211.2\" y=\"159.6\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">1</text><line x1=\"242.4\" y1=\"24\" x2=\"242.4\" y2=\"176\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"242.39999999999998\" y=\"159.6\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">2</text><line x1=\"273.6\" y1=\"24\" x2=\"273.6\" y2=\"176\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"273.6\" y=\"159.6\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">3</text><line x1=\"304.8\" y1=\"24\" x2=\"304.8\" y2=\"176\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"304.8\" y=\"159.6\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">4</text><line x1=\"336.0\" y1=\"24\" x2=\"336.0\" y2=\"176\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"336.0\" y=\"159.6\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">5</text><line x1=\"24\" y1=\"176.0\" x2=\"336\" y2=\"176.0\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"175.0\" y=\"180.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-1</text><line x1=\"24\" y1=\"145.6\" x2=\"336\" y2=\"145.6\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><line x1=\"24\" y1=\"115.2\" x2=\"336\" y2=\"115.2\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"175.0\" y=\"119.19999999999999\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">1</text><line x1=\"24\" y1=\"84.8\" x2=\"336\" y2=\"84.8\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"175.0\" y=\"88.8\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">2</text><line x1=\"24\" y1=\"54.4\" x2=\"336\" y2=\"54.4\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"175.0\" y=\"58.39999999999999\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">3</text><line x1=\"24\" y1=\"24.0\" x2=\"336\" y2=\"24.0\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"175.0\" y=\"28.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">4</text><line x1=\"18\" y1=\"145.6\" x2=\"342\" y2=\"145.6\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><line x1=\"180.0\" y1=\"182\" x2=\"180.0\" y2=\"18\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10z\" fill=\"#A8322A\"/></marker></defs><polygon points=\"211.2,115.2 304.8,115.2 304.8,54.4\" fill=\"#E6ECFA\" fill-opacity=\".55\" stroke=\"#1D3A9A\" stroke-width=\"1.8\"/><text x=\"273.6\" y=\"99.93333333333332\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"middle\">F</text><polygon points=\"148.8,115.2 55.2,115.2 55.2,54.4\" fill=\"#F7E3DE\" fill-opacity=\".55\" stroke=\"#A8322A\" stroke-width=\"1.8\"/><text x=\"86.4\" y=\"99.93333333333332\" font-size=\"14\" fill=\"#A8322A\" text-anchor=\"middle\">F′</text></svg>",
+         "caption": "Reflexión respecto del eje $y$: cambia el signo de $x$."
+        },
+        {
+         "t": "mistake",
+         "wrong": "Al reflejar respecto del eje $x$, cambia la coordenada $x$.",
+         "right": "Cambia la coordenada $y$: $(x, y) \\to (x, -y)$.",
+         "why": "El punto se mueve <strong>perpendicular</strong> al eje: si el eje es horizontal, se mueve en vertical."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Refleja $(3, -5)$ respecto del eje $x$.",
+           "a": "$(3, 5)$",
+           "sol": "Cambia el signo de $y$."
+          },
+          {
+           "q": "Refleja $(-2, 6)$ respecto del eje $y$.",
+           "a": "$(2, 6)$",
+           "sol": "Cambia el signo de $x$."
+          },
+          {
+           "q": "Refleja $(4, 1)$ respecto del origen.",
+           "a": "$(-4, -1)$",
+           "sol": "Cambian ambos signos."
+          },
+          {
+           "q": "Refleja $(2, 7)$ respecto de la recta $y = x$.",
+           "a": "$(7, 2)$",
+           "sol": "Se intercambian las coordenadas."
+          },
+          {
+           "q": "¿Cuántos ejes de simetría tiene un cuadrado?",
+           "a": "4",
+           "sol": "Dos diagonales y dos que pasan por los puntos medios de los lados."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "13.4",
+       "title": "Rotación",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Una <strong>rotación</strong> gira la figura en torno a un punto (el centro) en un cierto ángulo. Por convención, el sentido positivo es el <strong>antihorario</strong> (contrario a las agujas del reloj)."
+        },
+        {
+         "t": "table",
+         "head": [
+          "Rotación en torno al origen",
+          "El punto $(x, y)$ queda en"
+         ],
+         "rows": [
+          [
+           "$90^\\circ$ antihorario",
+           "$(-y, x)$"
+          ],
+          [
+           "$180^\\circ$",
+           "$(-x, -y)$"
+          ],
+          [
+           "$270^\\circ$ antihorario ($= 90^\\circ$ horario)",
+           "$(y, -x)$"
+          ]
+         ]
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 340 230\" role=\"img\" aria-label=\"Plano cartesiano\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"206\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"24.0\" y=\"189.66666666666666\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-4</text><line x1=\"56.4\" y1=\"24\" x2=\"56.4\" y2=\"206\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"56.44444444444444\" y=\"189.66666666666666\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-3</text><line x1=\"88.9\" y1=\"24\" x2=\"88.9\" y2=\"206\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"88.88888888888889\" y=\"189.66666666666666\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-2</text><line x1=\"121.3\" y1=\"24\" x2=\"121.3\" y2=\"206\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"121.33333333333333\" y=\"189.66666666666666\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-1</text><line x1=\"153.8\" y1=\"24\" x2=\"153.8\" y2=\"206\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><line x1=\"186.2\" y1=\"24\" x2=\"186.2\" y2=\"206\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"186.22222222222223\" y=\"189.66666666666666\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">1</text><line x1=\"218.7\" y1=\"24\" x2=\"218.7\" y2=\"206\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"218.66666666666666\" y=\"189.66666666666666\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">2</text><line x1=\"251.1\" y1=\"24\" x2=\"251.1\" y2=\"206\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"251.11111111111111\" y=\"189.66666666666666\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">3</text><line x1=\"283.6\" y1=\"24\" x2=\"283.6\" y2=\"206\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"283.55555555555554\" y=\"189.66666666666666\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">4</text><line x1=\"316.0\" y1=\"24\" x2=\"316.0\" y2=\"206\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"316.0\" y=\"189.66666666666666\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">5</text><line x1=\"24\" y1=\"206.0\" x2=\"316\" y2=\"206.0\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"148.77777777777777\" y=\"210.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-1</text><line x1=\"24\" y1=\"175.7\" x2=\"316\" y2=\"175.7\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><line x1=\"24\" y1=\"145.3\" x2=\"316\" y2=\"145.3\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"148.77777777777777\" y=\"149.33333333333334\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">1</text><line x1=\"24\" y1=\"115.0\" x2=\"316\" y2=\"115.0\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"148.77777777777777\" y=\"119.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">2</text><line x1=\"24\" y1=\"84.7\" x2=\"316\" y2=\"84.7\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"148.77777777777777\" y=\"88.66666666666667\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">3</text><line x1=\"24\" y1=\"54.3\" x2=\"316\" y2=\"54.3\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"148.77777777777777\" y=\"58.333333333333314\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">4</text><line x1=\"24\" y1=\"24.0\" x2=\"316\" y2=\"24.0\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"148.77777777777777\" y=\"28.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">5</text><line x1=\"18\" y1=\"175.7\" x2=\"322\" y2=\"175.7\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><line x1=\"153.8\" y1=\"212\" x2=\"153.8\" y2=\"18\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10z\" fill=\"#A8322A\"/></marker></defs><line x1=\"153.8\" y1=\"175.7\" x2=\"283.6\" y2=\"115.0\" stroke=\"#A8322A\" stroke-width=\"2\" marker-end=\"url(#ah)\"/><line x1=\"153.8\" y1=\"175.7\" x2=\"88.9\" y2=\"54.3\" stroke=\"#A8322A\" stroke-width=\"2\" marker-end=\"url(#ah)\"/><circle cx=\"283.6\" cy=\"115.0\" r=\"4\" fill=\"#A8322A\"/><text x=\"290.55555555555554\" y=\"108.0\" font-size=\"12\" fill=\"#A8322A\" text-anchor=\"start\">P(4, 2)</text><circle cx=\"88.9\" cy=\"54.3\" r=\"4\" fill=\"#A8322A\"/><text x=\"95.88888888888889\" y=\"47.333333333333314\" font-size=\"12\" fill=\"#A8322A\" text-anchor=\"start\">P′(−2, 4)</text></svg>",
+         "caption": "Rotar $P$ en $90^\\circ$ antihorario en torno al origen."
+        },
+        {
+         "t": "tip",
+         "text": "Para no confundirte, prueba con un punto fácil: $(1, 0)$ girado $90^\\circ$ antihorario debe quedar en $(0, 1)$, arriba."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Rota $(3, 1)$ en $90^\\circ$ antihorario en torno al origen.",
+           "a": "$(-1, 3)$",
+           "sol": "$(x, y) \\to (-y, x)$."
+          },
+          {
+           "q": "Rota $(-2, 5)$ en $180^\\circ$ en torno al origen.",
+           "a": "$(2, -5)$",
+           "sol": "Cambian ambos signos."
+          },
+          {
+           "q": "Rota $(4, -3)$ en $270^\\circ$ antihorario en torno al origen.",
+           "a": "$(-3, -4)$",
+           "sol": "$(x, y) \\to (y, -x)$."
+          },
+          {
+           "q": "¿Qué rotación en torno al origen equivale a reflejar respecto del origen?",
+           "a": "La de $180^\\circ$",
+           "sol": "Ambas llevan $(x, y)$ a $(-x, -y)$."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 14,
+     "title": "Semejanza",
+     "skills": [
+      "Semejanza",
+      "Homotecia",
+      "Teorema de Tales"
+     ],
+     "sections": [
+      {
+       "id": "14.1",
+       "title": "Figuras semejantes",
+       "blocks": [
+        {
+         "t": "def",
+         "title": "Semejanza",
+         "text": "Dos figuras son <strong>semejantes</strong> si tienen la misma forma: sus ángulos son iguales y sus lados correspondientes son proporcionales. El cociente entre lados correspondientes es la <strong>razón de semejanza</strong> $k$."
+        },
+        {
+         "t": "table",
+         "head": [
+          "Si la razón de semejanza es $k$…",
+          "entonces"
+         ],
+         "rows": [
+          [
+           "los lados",
+           "están en razón $k$"
+          ],
+          [
+           "los perímetros",
+           "están en razón $k$"
+          ],
+          [
+           "las áreas",
+           "están en razón $k^2$"
+          ],
+          [
+           "los volúmenes (cuerpos)",
+           "están en razón $k^3$"
+          ]
+         ]
+        },
+        {
+         "t": "p",
+         "text": "Para triángulos basta con menos: son semejantes si tienen <strong>dos ángulos iguales</strong>, o sus <strong>tres lados proporcionales</strong>, o dos lados proporcionales y el ángulo entre ellos igual."
+        },
+        {
+         "t": "example",
+         "statement": "Dos triángulos son semejantes con razón $3 : 1$. Si el pequeño tiene área $10\\ \\text{cm}^2$, ¿cuál es el área del grande?",
+         "steps": [
+          "Las áreas están en razón $k^2 = 9$.",
+          "$10 \\cdot 9$."
+         ],
+         "answer": "$90\\ \\text{cm}^2$"
+        },
+        {
+         "t": "mistake",
+         "wrong": "Si los lados se duplican, el área se duplica.",
+         "right": "El área se multiplica por 4.",
+         "why": "Al área la afectan dos dimensiones: $2 \\cdot 2 = 4$."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Un triángulo tiene lados 4, 6 y 8. Otro semejante tiene su lado menor de 10. ¿Cuánto mide su lado mayor?",
+           "a": "$20$",
+           "sol": "$k = \\frac{10}{4} = 2{,}5$; $8 \\cdot 2{,}5$."
+          },
+          {
+           "q": "Dos cuadrados tienen lados 3 y 12. ¿En qué razón están sus áreas?",
+           "a": "$1 : 16$",
+           "sol": "$k = 4$, $k^2 = 16$."
+          },
+          {
+           "q": "Dos figuras semejantes tienen perímetros 18 y 27. Si el área de la menor es 36, ¿cuál es el área de la mayor?",
+           "a": "$81$",
+           "sol": "$k = 1{,}5$; $36 \\cdot 2{,}25$."
+          },
+          {
+           "q": "Dos cubos semejantes tienen aristas 2 y 6. ¿Cuántas veces cabe el volumen del pequeño en el grande?",
+           "a": "27 veces",
+           "sol": "$k^3 = 27$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "14.2",
+       "title": "Teorema de Tales",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Si se corta un triángulo con una recta <strong>paralela</strong> a uno de sus lados, se forma un triángulo pequeño semejante al grande. De ahí salen proporciones muy útiles:"
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 340 210\" role=\"img\" aria-label=\"Triángulo ABC cortado por DE paralela a BC\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><line x1=\"40\" y1=\"190\" x2=\"300\" y2=\"190\" stroke=\"#1D3A9A\" stroke-width=\"1.6\"/><line x1=\"40\" y1=\"190\" x2=\"200\" y2=\"20\" stroke=\"#1D3A9A\" stroke-width=\"1.6\"/><line x1=\"300\" y1=\"190\" x2=\"200\" y2=\"20\" stroke=\"#1D3A9A\" stroke-width=\"1.6\"/><line x1=\"104\" y1=\"122\" x2=\"260\" y2=\"122\" stroke=\"#A8322A\" stroke-width=\"1.8\"/><text x=\"200\" y=\"14\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"middle\">A</text><text x=\"30\" y=\"200\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"middle\">B</text><text x=\"312\" y=\"200\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"middle\">C</text><text x=\"92\" y=\"122\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"middle\">D</text><text x=\"274\" y=\"122\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"middle\">E</text><text x=\"170\" y=\"116\" font-size=\"13\" fill=\"#A8322A\" text-anchor=\"middle\" font-style=\"italic\">DE ∥ BC</text></svg>",
+         "caption": "Si $DE \\parallel BC$, el triángulo $ADE$ es semejante al $ABC$."
+        },
+        {
+         "t": "math",
+         "lines": [
+          "\\frac{AD}{AB} = \\frac{AE}{AC} = \\frac{DE}{BC} \\qquad \\frac{AD}{DB} = \\frac{AE}{EC}"
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "En la figura, $AD = 4$, $DB = 6$ y $AE = 6$. ¿Cuánto mide $EC$?",
+         "steps": [
+          "Por Tales: $\\frac{AD}{DB} = \\frac{AE}{EC}$, es decir, $\\frac{4}{6} = \\frac{6}{EC}$.",
+          "$4 \\cdot EC = 36$."
+         ],
+         "answer": "$EC = 9$"
+        },
+        {
+         "t": "example",
+         "statement": "Un poste de 2 m proyecta una sombra de 3 m. A la misma hora, un árbol proyecta una sombra de 12 m. ¿Cuánto mide el árbol?",
+         "steps": [
+          "Los rayos de sol son paralelos: los triángulos poste-sombra y árbol-sombra son semejantes.",
+          "$\\frac{h}{12} = \\frac{2}{3}$."
+         ],
+         "answer": "8 m"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Con $DE \\parallel BC$: $AD = 3$, $AB = 9$ y $BC = 12$. ¿Cuánto mide $DE$?",
+           "a": "$4$",
+           "sol": "$\\frac{DE}{12} = \\frac{3}{9}$."
+          },
+          {
+           "q": "Con $DE \\parallel BC$: $AD = 5$, $DB = 10$ y $EC = 8$. ¿Cuánto mide $AE$?",
+           "a": "$4$",
+           "sol": "$\\frac{5}{10} = \\frac{AE}{8}$."
+          },
+          {
+           "q": "Una persona de 1,6 m proyecta una sombra de 2 m. Un edificio proyecta una sombra de 25 m. ¿Cuánto mide el edificio?",
+           "a": "20 m",
+           "sol": "$\\frac{h}{25} = \\frac{1{,}6}{2}$."
+          },
+          {
+           "q": "Con $DE \\parallel BC$: $AD = 2$, $DB = x$, $AE = 3$ y $EC = 6$. ¿Cuánto vale $x$?",
+           "a": "$x = 4$",
+           "sol": "$\\frac{2}{x} = \\frac{3}{6}$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "14.3",
+       "title": "Escalas y homotecia",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Los planos, mapas y maquetas son figuras semejantes a la realidad. La <strong>escala</strong> $1 : n$ indica que 1 unidad en el dibujo equivale a $n$ unidades reales."
+        },
+        {
+         "t": "def",
+         "title": "Homotecia",
+         "text": "Es una transformación que agranda o achica una figura desde un punto (el centro) multiplicando las distancias por una razón $k$. Si $|k| > 1$ la figura se agranda; si $|k| < 1$, se achica. La figura obtenida es semejante a la original. Con centro en el origen: $(x, y) \\to (kx, ky)$."
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 300 250\" role=\"img\" aria-label=\"Plano cartesiano\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><line x1=\"24.0\" y1=\"24\" x2=\"24.0\" y2=\"226\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"24.0\" y=\"206.33333333333334\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-1</text><line x1=\"66.0\" y1=\"24\" x2=\"66.0\" y2=\"226\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><line x1=\"108.0\" y1=\"24\" x2=\"108.0\" y2=\"226\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"108.0\" y=\"206.33333333333334\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">1</text><line x1=\"150.0\" y1=\"24\" x2=\"150.0\" y2=\"226\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"150.0\" y=\"206.33333333333334\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">2</text><line x1=\"192.0\" y1=\"24\" x2=\"192.0\" y2=\"226\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"192.0\" y=\"206.33333333333334\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">3</text><line x1=\"234.0\" y1=\"24\" x2=\"234.0\" y2=\"226\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"234.0\" y=\"206.33333333333334\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">4</text><line x1=\"276.0\" y1=\"24\" x2=\"276.0\" y2=\"226\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"276.0\" y=\"206.33333333333334\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">5</text><line x1=\"24\" y1=\"226.0\" x2=\"276\" y2=\"226.0\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"61.0\" y=\"230.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-1</text><line x1=\"24\" y1=\"192.3\" x2=\"276\" y2=\"192.3\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><line x1=\"24\" y1=\"158.7\" x2=\"276\" y2=\"158.7\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"61.0\" y=\"162.66666666666669\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">1</text><line x1=\"24\" y1=\"125.0\" x2=\"276\" y2=\"125.0\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"61.0\" y=\"129.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">2</text><line x1=\"24\" y1=\"91.3\" x2=\"276\" y2=\"91.3\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"61.0\" y=\"95.33333333333334\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">3</text><line x1=\"24\" y1=\"57.7\" x2=\"276\" y2=\"57.7\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"61.0\" y=\"61.66666666666666\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">4</text><line x1=\"24\" y1=\"24.0\" x2=\"276\" y2=\"24.0\" stroke=\"#1D3A9A\" stroke-opacity=\".09\"/><text x=\"61.0\" y=\"28.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">5</text><line x1=\"18\" y1=\"192.3\" x2=\"282\" y2=\"192.3\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><line x1=\"66.0\" y1=\"232\" x2=\"66.0\" y2=\"18\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10z\" fill=\"#A8322A\"/></marker></defs><polygon points=\"108.0,158.7 150.0,158.7 150.0,125.0\" fill=\"#E6ECFA\" fill-opacity=\".55\" stroke=\"#1D3A9A\" stroke-width=\"1.8\"/><polygon points=\"150.0,125.0 234.0,125.0 234.0,57.7\" fill=\"#F7E3DE\" fill-opacity=\".55\" stroke=\"#A8322A\" stroke-width=\"1.8\"/><circle cx=\"66.0\" cy=\"192.3\" r=\"4\" fill=\"#A8322A\"/><text x=\"73.0\" y=\"185.33333333333334\" font-size=\"12\" fill=\"#A8322A\" text-anchor=\"start\">O</text></svg>",
+         "caption": "Homotecia de centro $O$ y razón $k = 2$."
+        },
+        {
+         "t": "example",
+         "statement": "En un plano a escala $1 : 200$, una pieza mide 2,5 cm por 2 cm. ¿Cuál es su área real?",
+         "steps": [
+          "Medidas reales: $2{,}5 \\cdot 200 = 500$ cm $= 5$ m y $2 \\cdot 200 = 400$ cm $= 4$ m.",
+          "Área: $5 \\cdot 4$."
+         ],
+         "answer": "$20\\ \\text{m}^2$"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "En un mapa a escala $1 : 100.000$, dos ciudades están a 7 cm. ¿Cuál es la distancia real?",
+           "a": "7 km",
+           "sol": "$700.000$ cm."
+          },
+          {
+           "q": "Una maqueta a escala $1 : 50$ mide 30 cm de alto. ¿Cuánto mide el edificio real?",
+           "a": "15 m",
+           "sol": "$30 \\cdot 50 = 1.500$ cm."
+          },
+          {
+           "q": "Aplica una homotecia de centro en el origen y razón 3 al punto $(2, -1)$.",
+           "a": "$(6, -3)$",
+           "sol": "Se multiplican las coordenadas por 3."
+          },
+          {
+           "q": "Una foto de 10 cm × 15 cm se amplía con razón 2. ¿Cuántas veces mayor es su área?",
+           "a": "4 veces",
+           "sol": "$k^2 = 4$."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "key": "probabilidad",
    "topic": "probabilidad",
    "roman": "IV",
    "title": "Probabilidad y estadística",
-   "soon": true,
-   "units": []
+   "intro": "Tablas, gráficos, medidas de posición y probabilidades: leer datos y decidir con incertidumbre.",
+   "units": [
+    {
+     "n": 15,
+     "title": "Tablas, gráficos y promedio",
+     "skills": [
+      "Frecuencia relativa",
+      "Frecuencia absoluta",
+      "Frecuencia relativa y porcentaje",
+      "Promedio",
+      "Promedio en tabla de frecuencias",
+      "Cambio del promedio",
+      "Moda",
+      "Mediana",
+      "Rango",
+      "Interpretación de gráficos",
+      "Lectura de gráficos",
+      "Lectura de datos",
+      "Interpretación de tablas"
+     ],
+     "sections": [
+      {
+       "id": "15.1",
+       "title": "Tablas de frecuencia",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Cuando hay muchos datos, se ordenan en una tabla que dice cuántas veces aparece cada valor."
+        },
+        {
+         "t": "table",
+         "head": [
+          "Hermanos",
+          "$f$ (absoluta)",
+          "$F$ (acumulada)",
+          "$f_r$ (relativa)",
+          "%"
+         ],
+         "rows": [
+          [
+           "0",
+           "4",
+           "4",
+           "$\\frac{4}{20} = 0{,}2$",
+           "20 %"
+          ],
+          [
+           "1",
+           "9",
+           "13",
+           "$0{,}45$",
+           "45 %"
+          ],
+          [
+           "2",
+           "5",
+           "18",
+           "$0{,}25$",
+           "25 %"
+          ],
+          [
+           "3",
+           "2",
+           "20",
+           "$0{,}1$",
+           "10 %"
+          ],
+          [
+           "Total",
+           "20",
+           "",
+           "1",
+           "100 %"
+          ]
+         ]
+        },
+        {
+         "t": "list",
+         "items": [
+          "<strong>Frecuencia absoluta</strong> $f$: cuántas veces aparece el valor.",
+          "<strong>Frecuencia acumulada</strong> $F$: cuántos datos hay hasta ese valor (incluido).",
+          "<strong>Frecuencia relativa</strong> $f_r = \\frac{f}{n}$: qué fracción del total representa. Las relativas siempre suman 1 (o 100 %)."
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "En la tabla, ¿qué porcentaje de los estudiantes tiene a lo más 1 hermano?",
+         "steps": [
+          "«A lo más 1» es 0 o 1: la frecuencia acumulada hasta 1 es 13.",
+          "$\\frac{13}{20} = 0{,}65$."
+         ],
+         "answer": "$65\\,\\%$"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Con la tabla, ¿cuántos estudiantes tienen más de 1 hermano?",
+           "a": "7",
+           "sol": "$5 + 2$."
+          },
+          {
+           "q": "Con la tabla, ¿qué fracción de los estudiantes tiene exactamente 2 hermanos?",
+           "a": "$\\dfrac{1}{4}$",
+           "sol": "$\\frac{5}{20}$."
+          },
+          {
+           "q": "En una encuesta a 40 personas, la frecuencia relativa de «sí» es 0,35. ¿Cuántas dijeron que sí?",
+           "a": "14",
+           "sol": "$0{,}35 \\cdot 40$."
+          },
+          {
+           "q": "En una tabla, las frecuencias relativas de tres categorías son $0{,}2$; $0{,}5$ y $x$. ¿Cuánto vale $x$?",
+           "a": "$0{,}3$",
+           "sol": "Suman 1."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "15.2",
+       "title": "Gráficos",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Cada gráfico sirve para algo distinto. Antes de responder, lee el <strong>título</strong>, los <strong>ejes</strong> y la <strong>escala</strong>: muchos errores vienen de leer mal las unidades."
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 420 220\" role=\"img\" aria-label=\"Gráfico de barras\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><line x1=\"34\" y1=\"186\" x2=\"403.0\" y2=\"186\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><line x1=\"34\" y1=\"186\" x2=\"34\" y2=\"14\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><line x1=\"34\" y1=\"186.0\" x2=\"403.0\" y2=\"186.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><text x=\"28\" y=\"190.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">0</text><line x1=\"34\" y1=\"159.3\" x2=\"403.0\" y2=\"159.3\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><text x=\"28\" y=\"163.33333333333334\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">3</text><line x1=\"34\" y1=\"132.7\" x2=\"403.0\" y2=\"132.7\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><text x=\"28\" y=\"136.66666666666669\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">6</text><line x1=\"34\" y1=\"106.0\" x2=\"403.0\" y2=\"106.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><text x=\"28\" y=\"110.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">9</text><line x1=\"34\" y1=\"79.3\" x2=\"403.0\" y2=\"79.3\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><text x=\"28\" y=\"83.33333333333334\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">12</text><line x1=\"34\" y1=\"52.7\" x2=\"403.0\" y2=\"52.7\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><text x=\"28\" y=\"56.66666666666666\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">15</text><line x1=\"34\" y1=\"26.0\" x2=\"403.0\" y2=\"26.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><text x=\"28\" y=\"30.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">18</text><rect x=\"49.1\" y=\"79.3\" width=\"43.6\" height=\"106.7\" fill=\"#E6ECFA\" stroke=\"#1D3A9A\" stroke-width=\"1.4\"/><text x=\"70.9\" y=\"202\" font-size=\"12\" fill=\"#1D3A9A\" text-anchor=\"middle\">Lun</text><text x=\"70.9\" y=\"73.33333333333334\" font-size=\"12\" fill=\"#1D3A9A\" text-anchor=\"middle\">12</text><rect x=\"122.9\" y=\"26.0\" width=\"43.6\" height=\"160.0\" fill=\"#E6ECFA\" stroke=\"#1D3A9A\" stroke-width=\"1.4\"/><text x=\"144.7\" y=\"202\" font-size=\"12\" fill=\"#1D3A9A\" text-anchor=\"middle\">Mar</text><text x=\"144.7\" y=\"20.0\" font-size=\"12\" fill=\"#1D3A9A\" text-anchor=\"middle\">18</text><rect x=\"196.7\" y=\"106.0\" width=\"43.6\" height=\"80.0\" fill=\"#E6ECFA\" stroke=\"#1D3A9A\" stroke-width=\"1.4\"/><text x=\"218.5\" y=\"202\" font-size=\"12\" fill=\"#1D3A9A\" text-anchor=\"middle\">Mié</text><text x=\"218.5\" y=\"100.0\" font-size=\"12\" fill=\"#1D3A9A\" text-anchor=\"middle\">9</text><rect x=\"270.5\" y=\"52.7\" width=\"43.6\" height=\"133.3\" fill=\"#E6ECFA\" stroke=\"#1D3A9A\" stroke-width=\"1.4\"/><text x=\"292.3\" y=\"202\" font-size=\"12\" fill=\"#1D3A9A\" text-anchor=\"middle\">Jue</text><text x=\"292.3\" y=\"46.66666666666666\" font-size=\"12\" fill=\"#1D3A9A\" text-anchor=\"middle\">15</text><rect x=\"344.3\" y=\"132.7\" width=\"43.6\" height=\"53.3\" fill=\"#E6ECFA\" stroke=\"#1D3A9A\" stroke-width=\"1.4\"/><text x=\"366.09999999999997\" y=\"202\" font-size=\"12\" fill=\"#1D3A9A\" text-anchor=\"middle\">Vie</text><text x=\"366.09999999999997\" y=\"126.66666666666669\" font-size=\"12\" fill=\"#1D3A9A\" text-anchor=\"middle\">6</text></svg>",
+         "caption": "Gráfico de barras: estudiantes que usaron la biblioteca cada día."
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 380 200\" role=\"img\" aria-label=\"Gráfico circular\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><path d=\"M110 100 L110.0 20.0 A80 80 0 0 1 134.7 176.1 Z\" fill=\"#1D3A9A\" stroke=\"#FFFDF7\" stroke-width=\"2\"/><rect x=\"220\" y=\"40\" width=\"14\" height=\"14\" fill=\"#1D3A9A\" stroke=\"#1D3A9A\" stroke-width=\".8\"/><text x=\"242\" y=\"52\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"start\">Bus: 45 %</text><path d=\"M110 100 L134.7 176.1 A80 80 0 0 1 30.0 100.0 Z\" fill=\"#6C83C9\" stroke=\"#FFFDF7\" stroke-width=\"2\"/><rect x=\"220\" y=\"66\" width=\"14\" height=\"14\" fill=\"#6C83C9\" stroke=\"#1D3A9A\" stroke-width=\".8\"/><text x=\"242\" y=\"78\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"start\">Metro: 30 %</text><path d=\"M110 100 L30.0 100.0 A80 80 0 0 1 63.0 35.3 Z\" fill=\"#B9C6EB\" stroke=\"#FFFDF7\" stroke-width=\"2\"/><rect x=\"220\" y=\"92\" width=\"14\" height=\"14\" fill=\"#B9C6EB\" stroke=\"#1D3A9A\" stroke-width=\".8\"/><text x=\"242\" y=\"104\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"start\">A pie: 15 %</text><path d=\"M110 100 L63.0 35.3 A80 80 0 0 1 110.0 20.0 Z\" fill=\"#E6ECFA\" stroke=\"#FFFDF7\" stroke-width=\"2\"/><rect x=\"220\" y=\"118\" width=\"14\" height=\"14\" fill=\"#E6ECFA\" stroke=\"#1D3A9A\" stroke-width=\".8\"/><text x=\"242\" y=\"130\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"start\">Auto: 10 %</text></svg>",
+         "caption": "Gráfico circular: cómo llegan al colegio 20 estudiantes."
+        },
+        {
+         "t": "table",
+         "head": [
+          "Gráfico",
+          "Sirve para"
+         ],
+         "rows": [
+          [
+           "Barras",
+           "comparar cantidades entre categorías"
+          ],
+          [
+           "Circular",
+           "mostrar qué parte del total es cada categoría"
+          ],
+          [
+           "Líneas",
+           "ver cómo cambia algo en el tiempo"
+          ],
+          [
+           "Histograma",
+           "datos agrupados en intervalos (las barras van pegadas)"
+          ]
+         ]
+        },
+        {
+         "t": "note",
+         "text": "En un gráfico circular, cada categoría ocupa un ángulo proporcional a su frecuencia: $\\frac{f}{n} \\cdot 360^\\circ$."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "En el gráfico de barras, ¿cuántos estudiantes fueron a la biblioteca en toda la semana?",
+           "a": "60",
+           "sol": "$12 + 18 + 9 + 15 + 6$."
+          },
+          {
+           "q": "En el gráfico de barras, ¿qué porcentaje de las visitas fue el martes?",
+           "a": "$30\\,\\%$",
+           "sol": "$\\frac{18}{60}$."
+          },
+          {
+           "q": "En el gráfico circular, ¿qué ángulo corresponde a «Bus»?",
+           "a": "$162^\\circ$",
+           "sol": "$\\frac{9}{20} \\cdot 360^\\circ$."
+          },
+          {
+           "q": "Si en un gráfico circular una categoría ocupa $90^\\circ$, ¿qué porcentaje representa?",
+           "a": "$25\\,\\%$",
+           "sol": "$\\frac{90}{360}$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "15.3",
+       "title": "Promedio, mediana y moda",
+       "blocks": [
+        {
+         "t": "table",
+         "head": [
+          "Medida",
+          "Qué es",
+          "Con 2, 3, 3, 5, 7"
+         ],
+         "rows": [
+          [
+           "Promedio (media)",
+           "suma de los datos dividida por la cantidad de datos",
+           "$\\frac{20}{5} = 4$"
+          ],
+          [
+           "Mediana",
+           "el dato del centro, con los datos ordenados",
+           "$3$"
+          ],
+          [
+           "Moda",
+           "el dato que más se repite",
+           "$3$"
+          ],
+          [
+           "Rango",
+           "dato mayor menos dato menor",
+           "$7 - 2 = 5$"
+          ]
+         ]
+        },
+        {
+         "t": "p",
+         "text": "Si hay una cantidad <strong>par</strong> de datos, la mediana es el promedio de los dos del centro. En una tabla de frecuencias, el promedio se calcula multiplicando cada valor por su frecuencia:"
+        },
+        {
+         "t": "math",
+         "lines": [
+          "\\bar{x} = \\frac{x_1 f_1 + x_2 f_2 + \\dots + x_k f_k}{n}"
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "En la tabla de los hermanos (sección 15.1), ¿cuál es el promedio?",
+         "steps": [
+          "$0 \\cdot 4 + 1 \\cdot 9 + 2 \\cdot 5 + 3 \\cdot 2 = 0 + 9 + 10 + 6 = 25$.",
+          "$\\bar{x} = \\frac{25}{20}$."
+         ],
+         "answer": "$1{,}25$ hermanos"
+        },
+        {
+         "t": "tip",
+         "text": "Si a todos los datos se les suma una cantidad, el promedio aumenta en esa cantidad. Si se multiplican todos por un número, el promedio queda multiplicado por ese número."
+        },
+        {
+         "t": "mistake",
+         "wrong": "La mediana de 8, 2, 5 es 2.",
+         "right": "Primero se ordena: 2, 5, 8. La mediana es 5.",
+         "why": "La mediana se busca siempre en los datos <strong>ordenados</strong>."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Calcula el promedio de 4, 7, 9, 10 y 5.",
+           "a": "$7$",
+           "sol": "$\\frac{35}{5}$."
+          },
+          {
+           "q": "Calcula la mediana de 12, 5, 9, 20, 7 y 15.",
+           "a": "$10{,}5$",
+           "sol": "Ordenados: 5, 7, 9, 12, 15, 20; $\\frac{9 + 12}{2}$."
+          },
+          {
+           "q": "Las notas de Ana son 5,0; 6,2 y 5,8. ¿Qué nota necesita en la cuarta para tener promedio 6,0?",
+           "a": "$7{,}0$",
+           "sol": "Necesita sumar 24; tiene 17."
+          },
+          {
+           "q": "El promedio de 10 datos es 8. Si se agrega un dato igual a 19, ¿cuál es el nuevo promedio?",
+           "a": "$9$",
+           "sol": "$\\frac{80 + 19}{11}$."
+          },
+          {
+           "q": "¿Cuál es la moda de 3, 5, 5, 6, 8, 8, 8, 9?",
+           "a": "$8$",
+           "sol": "Aparece 3 veces."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 16,
+     "title": "Medidas de posición",
+     "skills": [
+      "Medidas de posición",
+      "Mediana"
+     ],
+     "sections": [
+      {
+       "id": "16.1",
+       "title": "Cuartiles y percentiles",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Las medidas de posición dividen los datos <strong>ordenados</strong> en partes con la misma cantidad de datos."
+        },
+        {
+         "t": "list",
+         "items": [
+          "Los <strong>cuartiles</strong> $Q_1$, $Q_2$ y $Q_3$ dividen los datos en cuatro partes iguales. $Q_2$ es la mediana.",
+          "Los <strong>percentiles</strong> dividen en cien partes: el percentil $P_k$ deja bajo él (o igual) aproximadamente el $k\\,\\%$ de los datos. Así, $Q_1 = P_{25}$, $Q_2 = P_{50}$ y $Q_3 = P_{75}$."
+         ]
+        },
+        {
+         "t": "p",
+         "text": "Una forma práctica de calcular los cuartiles: ordenar, buscar la mediana ($Q_2$), y luego la mediana de la mitad inferior ($Q_1$) y de la mitad superior ($Q_3$). Si la cantidad de datos es impar, la mediana no se incluye en las mitades."
+        },
+        {
+         "t": "example",
+         "statement": "Encuentra los cuartiles de: 3, 5, 6, 7, 8, 9, 10, 12, 13, 15, 18.",
+         "steps": [
+          "Son 11 datos ordenados; la mediana es el 6.º: $Q_2 = 9$.",
+          "Mitad inferior: 3, 5, 6, 7, 8; su mediana es $Q_1 = 6$.",
+          "Mitad superior: 10, 12, 13, 15, 18; su mediana es $Q_3 = 13$."
+         ],
+         "answer": "$Q_1 = 6$, $Q_2 = 9$, $Q_3 = 13$"
+        },
+        {
+         "t": "note",
+         "text": "Que un puntaje esté en el percentil 80 <strong>no</strong> significa que sacó 80 puntos ni el 80 % de las respuestas: significa que superó o igualó a cerca del 80 % de los que rindieron."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Encuentra la mediana y los cuartiles de: 2, 4, 4, 5, 7, 8, 9, 11.",
+           "a": "$Q_1 = 4$, $Q_2 = 6$, $Q_3 = 8{,}5$",
+           "sol": "Mitades: 2, 4, 4, 5 y 7, 8, 9, 11."
+          },
+          {
+           "q": "En un curso de 40 estudiantes, ¿cuántos tienen una estatura menor o igual al percentil 25, aproximadamente?",
+           "a": "10 estudiantes",
+           "sol": "El 25 % de 40."
+          },
+          {
+           "q": "Si el $P_{90}$ de un ensayo es 780 puntos, ¿qué significa?",
+           "a": "Cerca del 90 % obtuvo 780 puntos o menos",
+           "sol": "Solo el 10 % superó ese puntaje."
+          },
+          {
+           "q": "¿Qué cuartil coincide con la mediana?",
+           "a": "$Q_2$",
+           "sol": "Deja la mitad de los datos a cada lado."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "16.2",
+       "title": "Diagrama de cajón",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "El diagrama de cajón (o de caja y bigotes) resume un conjunto de datos con cinco números: <strong>mínimo, $Q_1$, mediana, $Q_3$ y máximo</strong>."
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 440 120\" role=\"img\" aria-label=\"Diagrama de cajón: mínimo 3, Q1 6, mediana 9, Q3 13, máximo 18\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><line x1=\"82.8\" y1=\"52\" x2=\"141.6\" y2=\"52\" stroke=\"#1D3A9A\" stroke-width=\"1.5\"/><line x1=\"278.8\" y1=\"52\" x2=\"376.8\" y2=\"52\" stroke=\"#1D3A9A\" stroke-width=\"1.5\"/><rect x=\"141.6\" y=\"32\" width=\"137.2\" height=\"40\" fill=\"#E6ECFA\" stroke=\"#1D3A9A\" stroke-width=\"1.6\"/><line x1=\"200.4\" y1=\"32\" x2=\"200.4\" y2=\"72\" stroke=\"#A8322A\" stroke-width=\"2.2\"/><line x1=\"82.8\" y1=\"42\" x2=\"82.8\" y2=\"62\" stroke=\"#1D3A9A\" stroke-width=\"1.5\"/><line x1=\"376.8\" y1=\"42\" x2=\"376.8\" y2=\"62\" stroke=\"#1D3A9A\" stroke-width=\"1.5\"/><line x1=\"24\" y1=\"90\" x2=\"416\" y2=\"90\" stroke=\"#1D3A9A\" stroke-opacity=\".5\"/><line x1=\"82.8\" y1=\"86\" x2=\"82.8\" y2=\"94\" stroke=\"#1D3A9A\"/><text x=\"82.8\" y=\"108\" font-size=\"11\" fill=\"#1D3A9A\" text-anchor=\"middle\">3</text><text x=\"82.8\" y=\"18\" font-size=\"11\" fill=\"#46558F\" text-anchor=\"middle\">mín</text><line x1=\"141.6\" y1=\"86\" x2=\"141.6\" y2=\"94\" stroke=\"#1D3A9A\"/><text x=\"141.6\" y=\"108\" font-size=\"11\" fill=\"#1D3A9A\" text-anchor=\"middle\">6</text><text x=\"141.6\" y=\"18\" font-size=\"11\" fill=\"#46558F\" text-anchor=\"middle\">Q₁</text><line x1=\"200.4\" y1=\"86\" x2=\"200.4\" y2=\"94\" stroke=\"#1D3A9A\"/><text x=\"200.4\" y=\"108\" font-size=\"11\" fill=\"#1D3A9A\" text-anchor=\"middle\">9</text><text x=\"200.4\" y=\"18\" font-size=\"11\" fill=\"#A8322A\" text-anchor=\"middle\">Q₂</text><line x1=\"278.8\" y1=\"86\" x2=\"278.8\" y2=\"94\" stroke=\"#1D3A9A\"/><text x=\"278.8\" y=\"108\" font-size=\"11\" fill=\"#1D3A9A\" text-anchor=\"middle\">13</text><text x=\"278.8\" y=\"18\" font-size=\"11\" fill=\"#46558F\" text-anchor=\"middle\">Q₃</text><line x1=\"376.8\" y1=\"86\" x2=\"376.8\" y2=\"94\" stroke=\"#1D3A9A\"/><text x=\"376.8\" y=\"108\" font-size=\"11\" fill=\"#1D3A9A\" text-anchor=\"middle\">18</text><text x=\"376.8\" y=\"18\" font-size=\"11\" fill=\"#46558F\" text-anchor=\"middle\">máx</text></svg>",
+         "caption": "Diagrama de cajón de los datos de la sección anterior."
+        },
+        {
+         "t": "list",
+         "items": [
+          "La <strong>caja</strong> va de $Q_1$ a $Q_3$ y contiene el 50 % central de los datos.",
+          "La raya dentro de la caja es la <strong>mediana</strong>.",
+          "Los <strong>bigotes</strong> llegan al mínimo y al máximo.",
+          "El <strong>rango intercuartil</strong> $Q_3 - Q_1$ mide qué tan dispersos están los datos del centro."
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Con el diagrama, ¿cuál es el rango y el rango intercuartil?",
+         "steps": [
+          "Rango: $18 - 3 = 15$.",
+          "Rango intercuartil: $13 - 6 = 7$."
+         ],
+         "answer": "Rango 15 y rango intercuartil 7"
+        },
+        {
+         "t": "tip",
+         "text": "Para comparar dos grupos con diagramas de cajón, compara sus medianas (quién está más arriba) y el largo de sus cajas (cuál es más parejo)."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Un diagrama de cajón tiene mín 20, $Q_1 = 35$, mediana 42, $Q_3 = 50$ y máx 70. ¿Cuál es el rango intercuartil?",
+           "a": "$15$",
+           "sol": "$50 - 35$."
+          },
+          {
+           "q": "En el mismo diagrama, ¿qué porcentaje de los datos está entre 35 y 70?",
+           "a": "$75\\,\\%$",
+           "sol": "Desde $Q_1$ hasta el máximo."
+          },
+          {
+           "q": "En el mismo diagrama, ¿qué porcentaje de los datos es menor o igual a 42?",
+           "a": "$50\\,\\%$",
+           "sol": "42 es la mediana."
+          },
+          {
+           "q": "El curso A tiene mediana 5,8 y caja de 5,2 a 6,3; el B, mediana 5,5 y caja de 4,1 a 6,5. ¿Cuál tuvo resultados más parejos?",
+           "a": "El curso A",
+           "sol": "Su caja es más corta: rango intercuartil 1,1 contra 2,4."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 17,
+     "title": "Probabilidades",
+     "skills": [
+      "Regla aditiva de probabilidades",
+      "Regla multiplicativa de probabilidades",
+      "Evento complementario",
+      "Espacio muestral",
+      "Principio multiplicativo"
+     ],
+     "sections": [
+      {
+       "id": "17.1",
+       "title": "Experimentos y espacio muestral",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Un experimento es <strong>aleatorio</strong> si no se puede predecir su resultado aunque se repita en las mismas condiciones: lanzar un dado, sacar una carta, elegir a alguien al azar."
+        },
+        {
+         "t": "def",
+         "title": "Espacio muestral",
+         "text": "Es el conjunto de <strong>todos los resultados posibles</strong>. Al lanzar una moneda dos veces: $\\Omega = \\{CC, CS, SC, SS\\}$. Un <strong>evento</strong> es cualquier subconjunto: «sale al menos una cara» $= \\{CC, CS, SC\\}$."
+        },
+        {
+         "t": "def",
+         "title": "Principio multiplicativo",
+         "text": "Si una acción se puede hacer de $m$ formas y otra de $n$ formas, ambas juntas se pueden hacer de $m \\cdot n$ formas."
+        },
+        {
+         "t": "example",
+         "statement": "¿Cuántos resultados tiene el experimento de lanzar un dado y una moneda?",
+         "steps": [
+          "El dado tiene 6 resultados y la moneda 2.",
+          "$6 \\cdot 2$."
+         ],
+         "answer": "12 resultados"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "¿Cuántos elementos tiene el espacio muestral de lanzar 3 monedas?",
+           "a": "8",
+           "sol": "$2 \\cdot 2 \\cdot 2$."
+          },
+          {
+           "q": "¿Cuántos resultados hay al lanzar dos dados?",
+           "a": "36",
+           "sol": "$6 \\cdot 6$."
+          },
+          {
+           "q": "Un menú tiene 3 entradas, 4 fondos y 2 postres. ¿Cuántos almuerzos distintos se pueden armar?",
+           "a": "24",
+           "sol": "$3 \\cdot 4 \\cdot 2$."
+          },
+          {
+           "q": "Al lanzar dos dados, ¿cuántos resultados suman 7?",
+           "a": "6",
+           "sol": "(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "17.2",
+       "title": "Probabilidad de un evento",
+       "blocks": [
+        {
+         "t": "def",
+         "title": "Regla de Laplace",
+         "text": "Si todos los resultados son igualmente probables, la probabilidad de un evento $A$ es $P(A) = \\dfrac{\\text{casos favorables}}{\\text{casos posibles}}$."
+        },
+        {
+         "t": "list",
+         "items": [
+          "La probabilidad está siempre entre 0 (imposible) y 1 (seguro).",
+          "<strong>Complemento:</strong> la probabilidad de que <strong>no</strong> ocurra $A$ es $P(A^c) = 1 - P(A)$."
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea 7?",
+         "steps": [
+          "Casos posibles: $6 \\cdot 6 = 36$.",
+          "Casos favorables: 6 (los de la sección anterior).",
+          "$P = \\frac{6}{36}$."
+         ],
+         "answer": "$\\dfrac{1}{6}$"
+        },
+        {
+         "t": "tip",
+         "text": "Cuando el problema dice <strong>«al menos uno»</strong>, casi siempre conviene calcular el complemento: $P(\\text{al menos uno}) = 1 - P(\\text{ninguno})$."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "En una bolsa hay 5 bolitas rojas, 3 azules y 2 verdes. ¿Cuál es la probabilidad de sacar una azul?",
+           "a": "$\\dfrac{3}{10}$",
+           "sol": "3 de 10."
+          },
+          {
+           "q": "¿Cuál es la probabilidad de obtener un número primo al lanzar un dado?",
+           "a": "$\\dfrac{1}{2}$",
+           "sol": "Primos: 2, 3 y 5."
+          },
+          {
+           "q": "Si la probabilidad de que llueva mañana es 0,35, ¿cuál es la probabilidad de que no llueva?",
+           "a": "$0{,}65$",
+           "sol": "Complemento."
+          },
+          {
+           "q": "Se lanzan 3 monedas. ¿Cuál es la probabilidad de obtener al menos una cara?",
+           "a": "$\\dfrac{7}{8}$",
+           "sol": "$1 - P(\\text{ninguna}) = 1 - \\frac{1}{8}$."
+          },
+          {
+           "q": "Se elige al azar un número del 1 al 30. ¿Cuál es la probabilidad de que sea múltiplo de 4?",
+           "a": "$\\dfrac{7}{30}$",
+           "sol": "4, 8, …, 28: son 7."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "17.3",
+       "title": "Regla aditiva",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Para la probabilidad de que ocurra <strong>$A$ o $B$</strong> (al menos uno de los dos):"
+        },
+        {
+         "t": "math",
+         "lines": [
+          "P(A \\cup B) = P(A) + P(B) - P(A \\cap B)"
+         ]
+        },
+        {
+         "t": "p",
+         "text": "Se resta la intersección porque los casos en que ocurren ambos se contaron dos veces. Si $A$ y $B$ son <strong>mutuamente excluyentes</strong> (no pueden ocurrir juntos), la intersección es 0 y basta con sumar."
+        },
+        {
+         "t": "example",
+         "statement": "Se saca una carta de una baraja inglesa (52 cartas). ¿Cuál es la probabilidad de que sea un corazón o una figura (J, Q, K)?",
+         "steps": [
+          "$P(\\text{corazón}) = \\frac{13}{52}$ y $P(\\text{figura}) = \\frac{12}{52}$.",
+          "Corazón y figura a la vez: J, Q y K de corazones, $\\frac{3}{52}$.",
+          "$\\frac{13 + 12 - 3}{52} = \\frac{22}{52}$."
+         ],
+         "answer": "$\\dfrac{11}{26}$"
+        },
+        {
+         "t": "mistake",
+         "wrong": "$P(\\text{par o mayor que 3}) = \\frac{3}{6} + \\frac{3}{6} = 1$",
+         "right": "$= \\frac{3}{6} + \\frac{3}{6} - \\frac{2}{6} = \\frac{4}{6}$",
+         "why": "El 4 y el 6 son pares <strong>y</strong> mayores que 3: se contaron dos veces."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Al lanzar un dado, ¿cuál es la probabilidad de obtener 1 o 6?",
+           "a": "$\\dfrac{1}{3}$",
+           "sol": "Excluyentes: $\\frac{1}{6} + \\frac{1}{6}$."
+          },
+          {
+           "q": "En un curso de 30, 18 juegan fútbol, 12 juegan básquetbol y 6 juegan ambos. Si se elige uno al azar, ¿cuál es la probabilidad de que juegue alguno de los dos?",
+           "a": "$\\dfrac{4}{5}$",
+           "sol": "$\\frac{18 + 12 - 6}{30} = \\frac{24}{30}$."
+          },
+          {
+           "q": "Si $P(A) = 0{,}5$, $P(B) = 0{,}4$ y $P(A \\cap B) = 0{,}2$, ¿cuánto es $P(A \\cup B)$?",
+           "a": "$0{,}7$",
+           "sol": "$0{,}5 + 0{,}4 - 0{,}2$."
+          },
+          {
+           "q": "Se elige un número del 1 al 20. ¿Cuál es la probabilidad de que sea múltiplo de 2 o de 5?",
+           "a": "$\\dfrac{3}{5}$",
+           "sol": "$\\frac{10 + 4 - 2}{20}$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "17.4",
+       "title": "Regla multiplicativa",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Para la probabilidad de que ocurran <strong>$A$ y $B$</strong> (los dos):"
+        },
+        {
+         "t": "list",
+         "items": [
+          "Si son <strong>independientes</strong> (uno no afecta al otro, como dos lanzamientos de dado): $P(A \\cap B) = P(A) \\cdot P(B)$.",
+          "Si <strong>no</strong> son independientes (por ejemplo, sacar sin reponer), se multiplica la probabilidad del primero por la del segundo <strong>sabiendo que ocurrió el primero</strong>."
+         ]
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 420 220\" role=\"img\" aria-label=\"Diagrama de árbol de dos extracciones sin reposición: 3 rojas y 2 azules\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><circle cx=\"30\" cy=\"110\" r=\"5\" fill=\"#1D3A9A\"/><line x1=\"30\" y1=\"110\" x2=\"170\" y2=\"55\" stroke=\"#1D3A9A\" stroke-width=\"1.4\"/><line x1=\"30\" y1=\"110\" x2=\"170\" y2=\"165\" stroke=\"#1D3A9A\" stroke-width=\"1.4\"/><text x=\"95\" y=\"70\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">3/5</text><text x=\"95\" y=\"158\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">2/5</text><text x=\"184\" y=\"60\" font-size=\"15\" fill=\"#A8322A\" text-anchor=\"start\">R</text><text x=\"184\" y=\"170\" font-size=\"15\" fill=\"#1D3A9A\" text-anchor=\"start\">A</text><line x1=\"200\" y1=\"55\" x2=\"330\" y2=\"25\" stroke=\"#1D3A9A\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"55\" x2=\"330\" y2=\"85\" stroke=\"#1D3A9A\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"165\" x2=\"330\" y2=\"135\" stroke=\"#1D3A9A\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"165\" x2=\"330\" y2=\"195\" stroke=\"#1D3A9A\" stroke-width=\"1.2\"/><text x=\"262\" y=\"30\" font-size=\"12\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">2/4</text><text x=\"262\" y=\"84\" font-size=\"12\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">2/4</text><text x=\"262\" y=\"140\" font-size=\"12\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">3/4</text><text x=\"262\" y=\"196\" font-size=\"12\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">1/4</text><text x=\"340\" y=\"30\" font-size=\"13\" fill=\"#A8322A\" text-anchor=\"start\">RR</text><text x=\"340\" y=\"90\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"start\">RA</text><text x=\"340\" y=\"140\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"start\">AR</text><text x=\"340\" y=\"200\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"start\">AA</text></svg>",
+         "caption": "Árbol de dos extracciones sin reposición de una bolsa con 3 rojas (R) y 2 azules (A)."
+        },
+        {
+         "t": "example",
+         "statement": "De una bolsa con 3 bolitas rojas y 2 azules se sacan dos, sin reponer. ¿Cuál es la probabilidad de que ambas sean rojas?",
+         "steps": [
+          "Primera roja: $\\frac{3}{5}$.",
+          "Quedan 2 rojas de 4: segunda roja, $\\frac{2}{4}$.",
+          "$\\frac{3}{5} \\cdot \\frac{2}{4} = \\frac{6}{20}$."
+         ],
+         "answer": "$\\dfrac{3}{10}$"
+        },
+        {
+         "t": "tip",
+         "text": "En un árbol, se <strong>multiplica</strong> a lo largo de cada camino y se <strong>suman</strong> los caminos que cumplen lo pedido."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Se lanzan un dado y una moneda. ¿Cuál es la probabilidad de obtener un 6 y cara?",
+           "a": "$\\dfrac{1}{12}$",
+           "sol": "$\\frac{1}{6} \\cdot \\frac{1}{2}$."
+          },
+          {
+           "q": "Con la bolsa del ejemplo (3 rojas y 2 azules, sin reponer), ¿cuál es la probabilidad de sacar una de cada color?",
+           "a": "$\\dfrac{3}{5}$",
+           "sol": "Caminos RA y AR: $\\frac{3}{5} \\cdot \\frac{2}{4} + \\frac{2}{5} \\cdot \\frac{3}{4}$."
+          },
+          {
+           "q": "La probabilidad de que un tirador acierte es 0,8. Si dispara dos veces de forma independiente, ¿cuál es la probabilidad de que falle ambas?",
+           "a": "$0{,}04$",
+           "sol": "$0{,}2 \\cdot 0{,}2$."
+          },
+          {
+           "q": "Se sacan dos cartas sin reponer de 10 cartas numeradas del 1 al 10. ¿Cuál es la probabilidad de que ambas sean pares?",
+           "a": "$\\dfrac{2}{9}$",
+           "sol": "$\\frac{5}{10} \\cdot \\frac{4}{9}$."
+          },
+          {
+           "q": "Con la misma bolsa del ejemplo, pero <strong>con</strong> reposición, ¿cuál es la probabilidad de dos rojas?",
+           "a": "$\\dfrac{9}{25}$",
+           "sol": "$\\frac{3}{5} \\cdot \\frac{3}{5}$."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 };

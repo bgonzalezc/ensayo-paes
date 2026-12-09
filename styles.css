@@ -428,7 +428,7 @@ main[data-enter] .file-folder:nth-of-type(n+3){animation-delay:170ms}
 @keyframes modal-in{from{opacity:0;transform:scale(.96) translateY(6px)}to{opacity:1;transform:none}}
 
 /* ---------------------------------------------------------------- KaTeX en tinta cobalto */
-.katex{font-size:1.06em;color:inherit}
+.katex{font-size:1.06em;color:inherit;text-transform:none;letter-spacing:0}
 
 /* ---------------------------------------------------------------- Navegación por pantallas */
 /* El encabezado grande solo aparece en el inicio. */
@@ -947,6 +947,55 @@ body[data-route="book"] main{max-width:none;padding:10px 14px 0}
 @media (prefers-reduced-motion:reduce){
   .pg-hint{animation:none}
   .book-page{transition:none}
+}
+
+/* Descarga y autor en el libro */
+.pg-cover-author{margin-top:14px!important;color:var(--ink)!important;font-family:var(--display);font-size:19px!important;font-style:italic}
+.pg-download{display:inline-flex;align-items:center;min-height:40px;margin-top:16px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);font-size:14px;text-decoration:none;transition:transform 160ms var(--ease-out),background-color 160ms ease}
+.pg-download:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.pg-download:hover{background:rgba(29,58,154,.07)}}
+.pg-end .pg-download{margin-top:10px}
+.pg-legal{max-width:420px!important;font-size:12px!important;line-height:1.5}
+
+/* Solucionario (solo en el PDF) */
+.sol-sec{break-inside:avoid}
+.sol-h{display:flex;align-items:baseline;gap:8px;margin:0 0 4px;color:var(--ink);font-family:var(--display);font-size:17px;font-weight:600}
+.sol-h span{padding:0 6px;border:1px solid var(--ink);border-radius:6px;font-size:13px}
+.sol-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;margin:0;padding:0;list-style:none;font-size:13px;line-height:1.45}
+.sol-list li{padding:3px 0;line-height:1.7}
+.sol-list b{color:var(--ink)}
+.reader.is-print .toc-row{text-decoration:none}
+
+/* ---------------------------------------------------------------- PDF (modo impresión) */
+body.is-printing{background:#fff}
+body.is-printing .scroll-progress,body.is-printing .hero,body.is-printing .site-footer,body.is-printing .install-tip,body.is-printing .skip-link,body.is-printing .simulation-timer{display:none!important}
+body.is-printing main{max-width:none;margin:0;padding:0}
+.reader.is-print{height:auto;min-height:0}
+.reader.is-print .reader-stage{padding:0;overflow:visible;clip-path:none}
+.reader.is-print .reader-track{display:block;width:auto;margin:0;transform:none!important}
+.reader.is-print .reader-bar{display:none}
+.reader.is-print .book-page{
+  width:794px;height:1122px;margin:0;padding:44px 58px 40px;border:0;border-radius:0;box-shadow:none;background:#fff;
+  break-after:page;page-break-after:always;overflow:hidden;
+}
+.reader.is-print .reader-measure .book-page{height:1122px}
+.reader.is-print .book-page::before{display:none}
+.reader.is-print .pg-body{overflow:visible;mask-image:none;-webkit-mask-image:none}
+.reader.is-print .pg-more,.reader.is-print .pg-hint,.reader.is-print .bk-ex-a,.reader.is-print .pg-download{display:none!important}
+.reader.is-print .book-page.is-full .pg-head{visibility:hidden}
+.reader.is-print .bk-ex-card{padding:8px 12px}
+/* Marca de agua: el nombre del autor en diagonal y al pie de cada página */
+.pg-watermark{
+  position:absolute;left:50%;top:50%;z-index:0;transform:translate(-50%,-50%) rotate(-32deg);
+  color:rgba(29,58,154,.075);font-family:var(--display);font-size:86px;font-weight:600;white-space:nowrap;pointer-events:none;
+  letter-spacing:.02em;
+}
+.reader.is-print .pg-body{position:relative;z-index:1}
+.pg-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:6px;border-top:1px solid var(--hair);color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .scroll-progress,.hero,.site-footer,.reader-bar{display:none!important}
 }
 
 /* ---------------------------------------------------------------- Celular */
