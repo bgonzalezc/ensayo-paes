@@ -45,6 +45,11 @@ const JitakuCloud = (function () {
   let status = "";
   let ready = null; // promesa que se resuelve cuando la sesión ya se revisó
   let loginIntro = "";
+  // Inicio de sesión con código de 6 dígitos enviado al correo
+  let otpEmail = "";
+  let otpSentAt = 0;
+  const OTP_LENGTH = Number(cfg.otpLength) || 6; // largo del código (Supabase: Email OTP Length)
+  const RESEND_SECONDS = 60;
 
   function setStatus(text) {
     status = text;
@@ -70,11 +75,13 @@ const JitakuCloud = (function () {
   }
 
   function openModal(intro = "") {
+    const wasOpen = Boolean(document.getElementById("account-modal"));
     closeModal();
     loginIntro = typeof intro === "string" ? intro : "";
     const modal = document.createElement("div");
     modal.id = "account-modal";
-    modal.className = "account-modal";
+    // si la ventana ya estaba abierta (p. ej., del correo al código), no se vuelve a animar
+    modal.className = "account-modal" + (wasOpen ? " is-instant" : "");
     modal.setAttribute("role", "dialog");
     modal.setAttribute("aria-modal", "true");
     modal.setAttribute("aria-labelledby", "account-title");
@@ -97,12 +104,22 @@ const JitakuCloud = (function () {
       <div class="account-card">
         <h2 id="account-title">Inicia sesión en Jitaku</h2>
         <p>${escapeHtml(loginIntro || "Guarda tu avance en la nube y continúa desde cualquier dispositivo.")}</p>
-        <button type="button" class="action-btn is-accent account-google" id="btn-google">Continuar con Google</button>
-        <form id="email-form" class="account-form">
-          <label for="email-input">O recibe un enlace en tu correo</label>
-          <input id="email-input" type="email" name="email" autocomplete="email" placeholder="tu@correo.cl" required>
-          <button type="submit" class="action-btn">Enviar enlace</button>
+        ${cfg.googleLogin ? '<button type="button" class="action-btn is-accent account-google" id="btn-google">Continuar con Google</button>' : ""}
+        ${otpEmail ? `
+        <form id="otp-form" class="account-form">
+          <label for="otp-input">Escribe el código de ${OTP_LENGTH} dígitos que enviamos a <strong>${escapeHtml(otpEmail)}</strong></label>
+          <input id="otp-input" class="otp-input" name="token" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="${OTP_LENGTH}" placeholder="${"0".repeat(OTP_LENGTH)}" required aria-describedby="account-status">
+          <button type="submit" class="action-btn is-accent">Entrar</button>
         </form>
+        <div class="otp-links">
+          <button type="button" class="link-btn" id="btn-otp-resend">Reenviar código</button>
+          <button type="button" class="link-btn" id="btn-otp-change">Usar otro correo</button>
+        </div>` : `
+        <form id="email-form" class="account-form">
+          <label for="email-input">Tu correo</label>
+          <input id="email-input" type="email" name="email" autocomplete="email" placeholder="tu@correo.cl" required>
+          <button type="submit" class="action-btn is-accent">Enviarme un código</button>
+        </form>`}
         <p class="account-status" id="account-status" role="status">${escapeHtml(status)}</p>
         <div class="account-actions">
           <button type="button" class="action-btn" data-close>Cerrar</button>
@@ -122,14 +139,67 @@ const JitakuCloud = (function () {
       const { error } = await client.auth.signInWithOAuth({ provider: "google", options: { redirectTo } });
       if (error) setStatus("No se pudo iniciar sesión con Google. Intenta con tu correo.");
     });
+    const sendCode = async email => {
+      setStatus("Enviando código…");
+      const { error } = await client.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: redirectTo } });
+      if (error) {
+        const wait = /seconds|rate/i.test(error.message || "");
+        setStatus(wait ? "Espera un momento antes de pedir otro código." : "No se pudo enviar el código. Revisa el correo e intenta de nuevo.");
+        return false;
+      }
+      otpEmail = email;
+      otpSentAt = Date.now();
+      return true;
+    };
     const emailForm = modal.querySelector("#email-form");
     if (emailForm) emailForm.addEventListener("submit", async e => {
       e.preventDefault();
-      const email = emailForm.email.value.trim();
-      setStatus("Enviando enlace…");
-      const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo } });
-      setStatus(error ? "No se pudo enviar el enlace. Revisa el correo e intenta de nuevo." : `Listo: revisa ${email} y abre el enlace.`);
+      const email = emailForm.email.value.trim().toLowerCase();
+      if (await sendCode(email)) {
+        status = `Te enviamos un código a ${email}. Puede tardar un minuto; revisa también spam.`;
+        openModal(loginIntro);
+      }
     });
+    const otpForm = modal.querySelector("#otp-form");
+    if (otpForm) {
+      const input = otpForm.token;
+      let verifying = false;
+      const verify = async () => {
+        const token = input.value.replace(/\D/g, "");
+        if (token.length !== OTP_LENGTH || verifying) return;
+        verifying = true;
+        setStatus("Verificando…");
+        const { error } = await client.auth.verifyOtp({ email: otpEmail, token, type: "email" });
+        verifying = false;
+        if (error) {
+          // Supabase usa el mismo error para código equivocado o vencido
+          setStatus("Código incorrecto o vencido. Revísalo o toca «Reenviar código».");
+          input.select();
+          return;
+        }
+        otpEmail = "";
+        status = "";
+        closeModal();
+      };
+      // solo números; al completar los dígitos, entra solo
+      input.addEventListener("input", () => {
+        input.value = input.value.replace(/\D/g, "").slice(0, OTP_LENGTH);
+        if (input.value.length === OTP_LENGTH) verify();
+      });
+      otpForm.addEventListener("submit", e => { e.preventDefault(); verify(); });
+      const resend = modal.querySelector("#btn-otp-resend");
+      const tick = () => {
+        const left = Math.max(0, RESEND_SECONDS - Math.floor((Date.now() - otpSentAt) / 1000));
+        resend.disabled = left > 0;
+        resend.textContent = left > 0 ? `Reenviar código (${left} s)` : "Reenviar código";
+        if (left > 0 && document.body.contains(resend)) setTimeout(tick, 1000);
+      };
+      tick();
+      resend.addEventListener("click", async () => {
+        if (await sendCode(otpEmail)) { setStatus(`Te enviamos un código nuevo a ${otpEmail}.`); tick(); }
+      });
+      modal.querySelector("#btn-otp-change").addEventListener("click", () => { otpEmail = ""; status = ""; openModal(loginIntro); });
+    }
     const codeForm = modal.querySelector("#code-form");
     if (codeForm) codeForm.addEventListener("submit", async e => {
       e.preventDefault();
@@ -145,7 +215,7 @@ const JitakuCloud = (function () {
       closeModal();
     });
 
-    const first = modal.querySelector("input, button");
+    const first = modal.querySelector("#otp-input") || modal.querySelector("input, button");
     if (first) first.focus();
   }
 
