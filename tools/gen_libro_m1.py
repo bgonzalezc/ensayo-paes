@@ -456,6 +456,467 @@ U4 = {
     )]},
  ]}
 
+# ---------------------------------------------------------------- gráficos de funciones
+def plot(fns, xr=(-5, 5), yr=(-5, 5), w=420, h=300, points=(), labels=()):
+    """Plano cartesiano con funciones (lista de (f, etiqueta, color)) y puntos destacados."""
+    pad = 26
+    X = lambda x: pad + (x - xr[0]) / (xr[1] - xr[0]) * (w - 2 * pad)
+    Y = lambda y: h - pad - (y - yr[0]) / (yr[1] - yr[0]) * (h - 2 * pad)
+    s = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="Gráfico en el plano cartesiano" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif">']
+    for gx in range(xr[0], xr[1] + 1):
+        s.append(f'<line x1="{X(gx):.1f}" y1="{pad}" x2="{X(gx):.1f}" y2="{h-pad}" stroke="{INK}" stroke-opacity=".08"/>')
+    for gy in range(yr[0], yr[1] + 1):
+        s.append(f'<line x1="{pad}" y1="{Y(gy):.1f}" x2="{w-pad}" y2="{Y(gy):.1f}" stroke="{INK}" stroke-opacity=".08"/>')
+    s.append(f'<line x1="{pad-8}" y1="{Y(0):.1f}" x2="{w-pad+8}" y2="{Y(0):.1f}" stroke="{INK}" stroke-width="1.3"/>')
+    s.append(f'<line x1="{X(0):.1f}" y1="{h-pad+8}" x2="{X(0):.1f}" y2="{pad-8}" stroke="{INK}" stroke-width="1.3"/>')
+    s.append(f'<text x="{w-pad+4}" y="{Y(0)-6:.1f}" font-size="13" fill="{INK}" font-style="italic">x</text>')
+    s.append(f'<text x="{X(0)+6:.1f}" y="{pad-4}" font-size="13" fill="{INK}" font-style="italic">y</text>')
+    for gx in range(xr[0], xr[1] + 1):
+        if gx and gx % 1 == 0 and (xr[1] - xr[0] <= 12 or gx % 2 == 0):
+            s.append(f'<text x="{X(gx):.1f}" y="{Y(0)+15:.1f}" font-size="10" fill="#46558F" text-anchor="middle">{gx}</text>')
+    for gy in range(yr[0], yr[1] + 1):
+        if gy and (yr[1] - yr[0] <= 12 or gy % 2 == 0):
+            s.append(f'<text x="{X(0)-6:.1f}" y="{Y(gy)+4:.1f}" font-size="10" fill="#46558F" text-anchor="end">{gy}</text>')
+    s.append(f'<clipPath id="clip{len(fns)}{w}{h}{xr[0]}{yr[1]}"><rect x="{pad}" y="{pad}" width="{w-2*pad}" height="{h-2*pad}"/></clipPath>')
+    cid = f'clip{len(fns)}{w}{h}{xr[0]}{yr[1]}'
+    for f, lab, col in fns:
+        pts = []
+        n = 160
+        for i in range(n + 1):
+            x = xr[0] + (xr[1] - xr[0]) * i / n
+            pts.append(f"{X(x):.1f},{Y(f(x)):.1f}")
+        s.append(f'<polyline clip-path="url(#{cid})" fill="none" stroke="{col}" stroke-width="2" points="{" ".join(pts)}"/>')
+        if lab and len(fns) <= 2:
+            lx = xr[1] - (xr[1] - xr[0]) * 0.04
+            ly = min(max(f(lx), yr[0] + 0.6), yr[1] - 0.6)
+            s.append(f'<text x="{X(lx):.1f}" y="{Y(ly)-8:.1f}" font-size="13" fill="{col}" font-style="italic" text-anchor="end">{lab}</text>')
+    if len(fns) > 2:  # leyenda con colores cuando hay varias curvas
+        lw = 104; lh = 20 * len(fns) + 10
+        s.append(f'<rect x="{pad+6}" y="{pad+4}" width="{lw}" height="{lh}" rx="8" fill="#FFFDF7" stroke="{INK}" stroke-opacity=".35"/>')
+        for k, (f, lab, col) in enumerate(fns):
+            yy = pad + 4 + 18 + 20 * k
+            s.append(f'<line x1="{pad+16}" y1="{yy-4}" x2="{pad+36}" y2="{yy-4}" stroke="{col}" stroke-width="2.4"/>')
+            s.append(f'<text x="{pad+42}" y="{yy}" font-size="13" fill="{col}" font-style="italic">{lab}</text>')
+    for (px, py, lab) in points:
+        s.append(f'<circle cx="{X(px):.1f}" cy="{Y(py):.1f}" r="4" fill="#A8322A"/>')
+        if lab:
+            s.append(f'<text x="{X(px)+7:.1f}" y="{Y(py)-7:.1f}" font-size="12" fill="#A8322A">{lab}</text>')
+    s.append("</svg>")
+    return "".join(s)
+
+SEAL = "#A8322A"
+
+U5 = {
+ "n": 5, "title": "Expresiones algebraicas",
+ "skills": ["Productos algebraicos", "Factorización", "Reducción de términos", "Lenguaje algebraico", "Evaluación de expresiones", "Modelación algebraica"],
+ "sections": [
+  {"id": "5.1", "title": "Lenguaje algebraico y términos semejantes", "blocks": [
+    P("En álgebra, una letra representa un número que no conocemos o que puede cambiar. Así se pueden escribir reglas generales: «el doble de un número aumentado en 3» es $2x + 3$."),
+    TABLE(["En palabras", "En álgebra"], [
+      ["El doble de un número", "$2x$"],
+      ["Un número disminuido en 5", "$x - 5$"],
+      ["La mitad de un número", "$\\frac{x}{2}$"],
+      ["El cuadrado de un número", "$x^2$"],
+      ["Dos números consecutivos", "$n$ y $n + 1$"],
+      ["El triple de la suma de dos números", "$3(a + b)$"],
+    ]),
+    DEF("Términos semejantes", "Son los que tienen <strong>las mismas letras con los mismos exponentes</strong>; solo pueden cambiar los coeficientes. $5x^2y$ y $-3x^2y$ son semejantes; $5x^2y$ y $5xy^2$ no lo son. Para <strong>reducir</strong>, se suman o restan los coeficientes de los semejantes."),
+    EX("Reduce $3a + 2b - 5a + 7b - b$.",
+       ["Agrupamos los términos con $a$: $3a - 5a = -2a$.", "Agrupamos los términos con $b$: $2b + 7b - b = 8b$."],
+       "$-2a + 8b$"),
+    EX("Evalúa $x^2 - 3xy$ cuando $x = -2$ e $y = 5$.",
+       ["Reemplazamos con paréntesis: $(-2)^2 - 3 \\cdot (-2) \\cdot 5$.", "$4 - (-30) = 4 + 30$."],
+       "$34$"),
+    MISTAKE("$3x + 2y = 5xy$", "$3x + 2y$ no se puede reducir",
+            "Solo se suman términos semejantes: $x$ e $y$ son letras distintas."),
+    EXERCISES(
+      ("Escribe en álgebra: «el triple de un número disminuido en 4».", "$3x - 4$", "Primero el triple, luego se resta 4.", lambda: True),
+      ("Reduce $4x^2 - 3x + 2x^2 + 5x - 1$.", "$6x^2 + 2x - 1$", "$4x^2 + 2x^2 = 6x^2$ y $-3x + 5x = 2x$.", lambda: all(4*x*x-3*x+2*x*x+5*x-1 == 6*x*x+2*x-1 for x in range(-3, 4))),
+      ("Evalúa $2a - b^2$ si $a = 3$ y $b = -4$.", "$-10$", "$6 - 16 = -10$.", lambda: 2*3 - (-4)**2 == -10),
+      ("Si $n$ es un número par, ¿cómo se escribe el par siguiente?", "$n + 2$", "Los pares van de 2 en 2.", lambda: True),
+      ("Reduce $-(2a - 3b) + 4(a - b)$.", "$2a - b$", "$-2a + 3b + 4a - 4b$.", lambda: all(-(2*a-3*b)+4*(a-b) == 2*a-b for a in range(-2,3) for b in range(-2,3))),
+    )]},
+
+  {"id": "5.2", "title": "Productos notables", "blocks": [
+    P("Algunas multiplicaciones aparecen tanto que conviene conocer su resultado de memoria. Ahorran tiempo y son la base para factorizar."),
+    MATH("(a + b)^2 = a^2 + 2ab + b^2", "(a - b)^2 = a^2 - 2ab + b^2", "(a + b)(a - b) = a^2 - b^2", "(x + a)(x + b) = x^2 + (a + b)x + ab"),
+    EX("Desarrolla $(2x - 3)^2$.",
+       ["Es un cuadrado de binomio con $a = 2x$ y $b = 3$.", "$a^2 = 4x^2$; $2ab = 2 \\cdot 2x \\cdot 3 = 12x$; $b^2 = 9$.", "Como es una resta, el término del medio es negativo."],
+       "$4x^2 - 12x + 9$"),
+    EX("Calcula $103 \\cdot 97$ sin calculadora.",
+       ["$103 \\cdot 97 = (100 + 3)(100 - 3)$, una suma por su diferencia.", "$100^2 - 3^2 = 10.000 - 9$."],
+       "$9.991$"),
+    MISTAKE("$(a + b)^2 = a^2 + b^2$", "$(a + b)^2 = a^2 + 2ab + b^2$",
+            "Falta el doble producto. Pruébalo con números: $(3 + 4)^2 = 49$, pero $9 + 16 = 25$."),
+    EXERCISES(
+      ("Desarrolla $(x + 5)^2$.", "$x^2 + 10x + 25$", "$2 \\cdot x \\cdot 5 = 10x$.", lambda: all((x+5)**2 == x*x+10*x+25 for x in range(-4,5))),
+      ("Desarrolla $(3a - 2b)(3a + 2b)$.", "$9a^2 - 4b^2$", "Suma por su diferencia.", lambda: all((3*a-2*b)*(3*a+2*b) == 9*a*a-4*b*b for a in range(-3,4) for b in range(-3,4))),
+      ("Desarrolla $(x + 4)(x - 7)$.", "$x^2 - 3x - 28$", "$4 + (-7) = -3$ y $4 \\cdot (-7) = -28$.", lambda: all((x+4)*(x-7) == x*x-3*x-28 for x in range(-4,5))),
+      ("Calcula $51^2$ usando un producto notable.", "$2.601$", "$(50 + 1)^2 = 2.500 + 100 + 1$.", lambda: 51**2 == 2601),
+      ("¿Cuánto es $(x - 1)^2 - (x + 1)^2$?", "$-4x$", "$x^2 - 2x + 1 - x^2 - 2x - 1$.", lambda: all((x-1)**2-(x+1)**2 == -4*x for x in range(-4,5))),
+    )]},
+
+  {"id": "5.3", "title": "Factorización", "blocks": [
+    P("Factorizar es lo contrario de desarrollar: escribir una expresión como <strong>multiplicación</strong>. Sirve para simplificar fracciones y para resolver ecuaciones. Revisa los casos en este orden:"),
+    TABLE(["Caso", "Cómo se reconoce", "Ejemplo"], [
+      ["Factor común", "Todos los términos comparten algo", "$6x^2 + 9x = 3x(2x + 3)$"],
+      ["Diferencia de cuadrados", "Dos cuadrados restados", "$x^2 - 49 = (x + 7)(x - 7)$"],
+      ["Trinomio cuadrado perfecto", "Dos cuadrados y su doble producto", "$x^2 + 6x + 9 = (x + 3)^2$"],
+      ["Trinomio $x^2 + bx + c$", "Dos números que sumen $b$ y multipliquen $c$", "$x^2 + 5x + 6 = (x + 2)(x + 3)$"],
+    ]),
+    EX("Factoriza $x^2 - x - 12$.",
+       ["Buscamos dos números que multiplicados den $-12$ y sumados den $-1$.", "Probamos: $-4 \\cdot 3 = -12$ y $-4 + 3 = -1$. Sirven."],
+       "$(x - 4)(x + 3)$"),
+    TIP("Siempre saca primero el factor común: $2x^2 - 18 = 2(x^2 - 9) = 2(x + 3)(x - 3)$."),
+    MISTAKE("$x^2 + 9 = (x + 3)(x - 3)$", "$x^2 - 9 = (x + 3)(x - 3)$; $x^2 + 9$ no se factoriza en los reales",
+            "La diferencia de cuadrados necesita una <strong>resta</strong>."),
+    EXERCISES(
+      ("Factoriza $15a^2b - 10ab^2$.", "$5ab(3a - 2b)$", "Factor común $5ab$.", lambda: all(15*a*a*b-10*a*b*b == 5*a*b*(3*a-2*b) for a in range(-3,4) for b in range(-3,4))),
+      ("Factoriza $4x^2 - 25$.", "$(2x + 5)(2x - 5)$", "$4x^2 = (2x)^2$ y $25 = 5^2$.", lambda: all(4*x*x-25 == (2*x+5)*(2*x-5) for x in range(-4,5))),
+      ("Factoriza $x^2 - 10x + 25$.", "$(x - 5)^2$", "$2 \\cdot x \\cdot 5 = 10x$.", lambda: all(x*x-10*x+25 == (x-5)**2 for x in range(-4,5))),
+      ("Factoriza $x^2 + 2x - 15$.", "$(x + 5)(x - 3)$", "$5 \\cdot (-3) = -15$ y $5 - 3 = 2$.", lambda: all(x*x+2*x-15 == (x+5)*(x-3) for x in range(-4,5))),
+      ("Factoriza completamente $3x^3 - 12x$.", "$3x(x + 2)(x - 2)$", "$3x(x^2 - 4)$.", lambda: all(3*x**3-12*x == 3*x*(x+2)*(x-2) for x in range(-4,5))),
+    )]},
+
+  {"id": "5.4", "title": "Fracciones algebraicas", "blocks": [
+    P("Se trabajan igual que las fracciones numéricas. La clave es <strong>factorizar primero</strong>: solo se simplifican factores (lo que está multiplicando), nunca términos sueltos."),
+    EX("Simplifica $\\dfrac{x^2 - 9}{x^2 + 3x}$.",
+       ["Factorizamos arriba: $x^2 - 9 = (x + 3)(x - 3)$.", "Factorizamos abajo: $x^2 + 3x = x(x + 3)$.", "Simplificamos el factor común $(x + 3)$, con $x \\neq -3$ y $x \\neq 0$."],
+       "$\\dfrac{x - 3}{x}$"),
+    EX("Calcula $\\dfrac{2}{x} + \\dfrac{3}{x + 1}$.",
+       ["Denominador común: $x(x + 1)$.", "$\\dfrac{2(x + 1) + 3x}{x(x + 1)} = \\dfrac{5x + 2}{x(x + 1)}$."],
+       "$\\dfrac{5x + 2}{x(x + 1)}$"),
+    MISTAKE("$\\dfrac{x + 6}{x} = 6$", "$\\dfrac{x + 6}{x} = 1 + \\dfrac{6}{x}$",
+            "La $x$ de arriba está sumando, no multiplicando: no se puede «tachar»."),
+    NOTE("Una fracción algebraica no está definida cuando su denominador vale cero. Por eso se indican los valores prohibidos, como $x \\neq 0$."),
+    EXERCISES(
+      ("Simplifica $\\dfrac{6x^2}{9x}$.", "$\\dfrac{2x}{3}$", "Se simplifica 3 y una $x$.", lambda: all(F(6*x*x, 9*x) == F(2*x, 3) for x in range(1,6))),
+      ("Simplifica $\\dfrac{x^2 - 4}{x - 2}$.", "$x + 2$", "$\\frac{(x + 2)(x - 2)}{x - 2}$, con $x \\neq 2$.", lambda: all(F(x*x-4, x-2) == x+2 for x in range(3,8))),
+      ("Simplifica $\\dfrac{x^2 + 5x + 6}{x + 3}$.", "$x + 2$", "$x^2 + 5x + 6 = (x + 2)(x + 3)$.", lambda: all(F(x*x+5*x+6, x+3) == x+2 for x in range(0,6))),
+      ("Calcula $\\dfrac{a}{2} - \\dfrac{a}{3}$.", "$\\dfrac{a}{6}$", "$\\frac{3a - 2a}{6}$.", lambda: all(F(a,2)-F(a,3) == F(a,6) for a in range(1,7))),
+      ("Calcula $\\dfrac{x}{x - 1} \\cdot \\dfrac{x^2 - 1}{x^2}$.", "$\\dfrac{x + 1}{x}$", "$x^2 - 1 = (x + 1)(x - 1)$.", lambda: all(F(x, x-1)*F(x*x-1, x*x) == F(x+1, x) for x in range(2,7))),
+    )]},
+ ]}
+
+U6 = {
+ "n": 6, "title": "Proporcionalidad", "topic": "numeros",
+ "skills": ["Proporcionalidad", "Razones y proporciones", "Proporcionalidad inversa"],
+ "sections": [
+  {"id": "6.1", "title": "Razones y proporciones", "blocks": [
+    DEF("Razón y proporción", "Una <strong>razón</strong> compara dos cantidades por cociente: $a : b$ o $\\frac{a}{b}$. Una <strong>proporción</strong> es una igualdad de dos razones: $\\frac{a}{b} = \\frac{c}{d}$."),
+    MATH("\\frac{a}{b} = \\frac{c}{d} \\iff a \\cdot d = b \\cdot c"),
+    P("Esa regla (el producto de los extremos es igual al de los medios) permite encontrar un término desconocido. Y si dos cantidades están en razón $a : b$, se pueden escribir como $ak$ y $bk$ para algún $k$."),
+    EX("Las edades de Ana y Bruno están en razón $3 : 5$ y suman 40 años. ¿Qué edad tiene cada uno?",
+       ["Escribimos las edades como $3k$ y $5k$.", "$3k + 5k = 40$, así que $8k = 40$ y $k = 5$.", "Ana: $3 \\cdot 5 = 15$; Bruno: $5 \\cdot 5 = 25$."],
+       "Ana 15 años y Bruno 25"),
+    TIP("Con razones, piensa en «partes»: $3 : 5$ son 8 partes en total. Divide el total por 8 y multiplica."),
+    EXERCISES(
+      ("Si $\\dfrac{x}{12} = \\dfrac{5}{4}$, ¿cuánto vale $x$?", "$x = 15$", "$4x = 60$.", lambda: F(15, 12) == F(5, 4)),
+      ("En un curso hay 18 mujeres y 12 hombres. ¿En qué razón están mujeres y hombres?", "$3 : 2$", "$\\frac{18}{12} = \\frac{3}{2}$.", lambda: F(18, 12) == F(3, 2)),
+      ("Se reparten $\\$56.000$ en razón $2 : 5$. ¿Cuánto recibe cada parte?", "$\\$16.000$ y $\\$40.000$", "7 partes de $\\$8.000$.", lambda: 56000 // 7 * 2 == 16000 and 56000 // 7 * 5 == 40000),
+      ("Un mapa tiene escala $1 : 50.000$. Si dos puntos están a 6 cm en el mapa, ¿qué distancia real hay?", "3 km", "$6 \\cdot 50.000 = 300.000$ cm.", lambda: 6 * 50000 == 300000),
+      ("Dos números están en razón $4 : 7$ y su diferencia es 15. ¿Cuál es el mayor?", "$35$", "$7k - 4k = 3k = 15$, $k = 5$.", lambda: 7 * 5 - 4 * 5 == 15),
+    )]},
+
+  {"id": "6.2", "title": "Proporcionalidad directa", "blocks": [
+    DEF("Proporcionalidad directa", "Dos variables son directamente proporcionales si su <strong>cociente es constante</strong>: $\\frac{y}{x} = k$, o sea, $y = kx$. Si una se duplica, la otra también."),
+    TABLE(["Kilos de pan ($x$)", "1", "2", "3", "5"], [["Precio en $\\$$ ($y$)", "$1.800$", "$3.600$", "$5.400$", "$9.000$"]]),
+    P("En la tabla, $\\frac{y}{x} = 1.800$ siempre. Ese número es la <strong>constante de proporcionalidad</strong>. Su gráfico es una <strong>recta que pasa por el origen</strong>."),
+    SVG(plot([(lambda x: 1.5 * x, "y = kx", INK)], xr=(0, 6), yr=(0, 9), w=360, h=240), "Proporcionalidad directa: recta que pasa por el origen."),
+    EX("Si 4 cuadernos cuestan $\\$6.000$, ¿cuánto cuestan 7?",
+       ["Constante: $\\frac{6.000}{4} = 1.500$ por cuaderno.", "$7 \\cdot 1.500$."],
+       "$\\$10.500$"),
+    EXERCISES(
+      ("Si 3 kg de manzanas cuestan $\\$2.700$, ¿cuánto cuestan 8 kg?", "$\\$7.200$", "$900$ por kilo.", lambda: 2700 // 3 * 8 == 7200),
+      ("Un auto recorre 150 km con 10 litros. ¿Cuántos litros necesita para 420 km?", "28 litros", "15 km por litro.", lambda: F(420, 15) == 28),
+      ("Si $y$ es directamente proporcional a $x$ y $y = 12$ cuando $x = 4$, ¿cuánto vale $y$ cuando $x = 10$?", "$30$", "$k = 3$.", lambda: F(12, 4) * 10 == 30),
+      ("¿Representa proporcionalidad directa $y = 2x + 1$?", "No", "Su recta no pasa por el origen: $\\frac{y}{x}$ no es constante.", lambda: F(3, 1) != F(5, 2)),
+    )]},
+
+  {"id": "6.3", "title": "Proporcionalidad inversa", "blocks": [
+    DEF("Proporcionalidad inversa", "Dos variables son inversamente proporcionales si su <strong>producto es constante</strong>: $x \\cdot y = k$, o sea, $y = \\frac{k}{x}$. Si una se duplica, la otra se reduce a la mitad."),
+    TABLE(["Trabajadores ($x$)", "2", "3", "4", "6"], [["Días ($y$)", "12", "8", "6", "4"]]),
+    P("En la tabla, $x \\cdot y = 24$ siempre. Su gráfico es una curva llamada <strong>hipérbola</strong>, que nunca toca los ejes."),
+    SVG(plot([(lambda x: 6 / x if x > 0.05 else 999, "y = k/x", INK)], xr=(0, 8), yr=(0, 8), w=360, h=240), "Proporcionalidad inversa: una hipérbola."),
+    EX("6 llaves llenan un estanque en 10 horas. ¿Cuánto tardan 4 llaves iguales?",
+       ["Menos llaves, más tiempo: es inversa.", "$k = 6 \\cdot 10 = 60$.", "$4 \\cdot y = 60$, así que $y = 15$."],
+       "15 horas"),
+    MISTAKE("Con menos trabajadores se termina en menos días.", "Con menos trabajadores se demoran <strong>más</strong> días.",
+            "Antes de calcular, pregúntate: si una aumenta, ¿la otra aumenta o disminuye?"),
+    EXERCISES(
+      ("5 pintores pintan una casa en 12 días. ¿Cuántos días tardan 6 pintores?", "10 días", "$5 \\cdot 12 = 60$; $60 : 6$.", lambda: 5 * 12 // 6 == 10),
+      ("A 60 km/h un viaje dura 3 horas. ¿Cuánto dura a 90 km/h?", "2 horas", "$60 \\cdot 3 = 180$ km; $180 : 90$.", lambda: 60 * 3 // 90 == 2),
+      ("Si $x$ e $y$ son inversamente proporcionales e $y = 8$ cuando $x = 3$, ¿cuánto vale $y$ cuando $x = 4$?", "$6$", "$k = 24$.", lambda: F(24, 4) == 6),
+      ("Una bolsa de comida alcanza 20 días para 3 perros. ¿Para cuántos días alcanza con 5 perros?", "12 días", "$3 \\cdot 20 = 60$; $60 : 5$.", lambda: 60 // 5 == 12),
+    )]},
+ ]}
+
+U7 = {
+ "n": 7, "title": "Ecuaciones e inecuaciones lineales",
+ "skills": ["Ecuaciones lineales", "Ecuaciones con fracciones", "Inecuaciones", "Modelación algebraica", "Modelación lineal"],
+ "sections": [
+  {"id": "7.1", "title": "Ecuaciones de primer grado", "blocks": [
+    P("Una ecuación es una igualdad con una incógnita. Resolverla es encontrar el valor que la hace verdadera. Lo que se hace a un lado se hace al otro: así la igualdad se mantiene."),
+    LIST("Si hay paréntesis, se eliminan multiplicando.",
+         "Si hay fracciones, se multiplica toda la ecuación por el MCM de los denominadores.",
+         "Se dejan las $x$ a un lado y los números al otro.",
+         "Se despeja dividiendo por el coeficiente de $x$."),
+    EX("Resuelve $3(x - 2) = x + 8$.",
+       ["Eliminamos el paréntesis: $3x - 6 = x + 8$.", "Agrupamos: $3x - x = 8 + 6$, es decir, $2x = 14$.", "Dividimos por 2."],
+       "$x = 7$"),
+    EX("Resuelve $\\dfrac{x}{2} + \\dfrac{x}{3} = 10$.",
+       ["Multiplicamos todo por 6: $3x + 2x = 60$.", "$5x = 60$."],
+       "$x = 12$"),
+    TIP("Comprueba siempre reemplazando: si $x = 7$, entonces $3(7 - 2) = 15$ y $7 + 8 = 15$. ✓"),
+    EXERCISES(
+      ("Resuelve $5x - 7 = 2x + 8$.", "$x = 5$", "$3x = 15$.", lambda: 5*5-7 == 2*5+8),
+      ("Resuelve $4(x + 1) - 2(x - 3) = 20$.", "$x = 5$", "$4x + 4 - 2x + 6 = 20$; $2x = 10$.", lambda: 4*(5+1)-2*(5-3) == 20),
+      ("Resuelve $\\dfrac{2x}{5} = 6$.", "$x = 15$", "$2x = 30$.", lambda: F(2*15, 5) == 6),
+      ("Resuelve $\\dfrac{x - 1}{4} = \\dfrac{x + 2}{6}$.", "$x = 7$", "$6(x - 1) = 4(x + 2)$; $2x = 14$.", lambda: F(7-1, 4) == F(7+2, 6)),
+      ("Resuelve $0{,}5x + 3 = 0{,}2x + 6$.", "$x = 10$", "$0{,}3x = 3$.", lambda: F(1,2)*10+3 == F(1,5)*10+6),
+    )]},
+
+  {"id": "7.2", "title": "Problemas con ecuaciones", "blocks": [
+    P("Para plantear un problema: <strong>1)</strong> elige qué es $x$, <strong>2)</strong> traduce cada frase, <strong>3)</strong> resuelve y <strong>4)</strong> responde lo que se pregunta (no siempre es $x$)."),
+    EX("La suma de tres números consecutivos es 87. ¿Cuál es el mayor?",
+       ["Los números son $n$, $n + 1$ y $n + 2$.", "$3n + 3 = 87$, así que $n = 28$.", "El mayor es $n + 2$."],
+       "$30$"),
+    EX("Un taxi cobra $\\$400$ al subir y $\\$150$ por cada 200 m. Si un viaje costó $\\$3.400$, ¿cuántos metros se recorrieron?",
+       ["Sea $t$ el número de tramos de 200 m: $400 + 150t = 3.400$.", "$150t = 3.000$, así que $t = 20$ tramos.", "$20 \\cdot 200 = 4.000$ m."],
+       "4.000 m (4 km)"),
+    EXERCISES(
+      ("El doble de un número, aumentado en 7, es 31. ¿Cuál es el número?", "$12$", "$2x + 7 = 31$.", lambda: 2*12+7 == 31),
+      ("Un padre tiene 3 veces la edad de su hijo y entre ambos suman 52 años. ¿Qué edad tiene el hijo?", "13 años", "$x + 3x = 52$.", lambda: 13 + 39 == 52),
+      ("Un rectángulo tiene perímetro 50 cm y su largo mide 5 cm más que el ancho. ¿Cuánto mide el ancho?", "10 cm", "$2x + 2(x + 5) = 50$.", lambda: 2*10+2*15 == 50),
+      ("Entre monedas de $\\$100$ y $\\$500$ hay 20 monedas que suman $\\$5.200$. ¿Cuántas son de $\\$500$?", "8", "$100(20 - x) + 500x = 5.200$; $400x = 3.200$.", lambda: 100*12+500*8 == 5200),
+      ("Gasté la tercera parte de mi dinero y luego $\\$4.000$; me quedan $\\$8.000$. ¿Cuánto tenía?", "$\\$18.000$", "$x - \\frac{x}{3} - 4.000 = 8.000$.", lambda: 18000 - 6000 - 4000 == 8000),
+    )]},
+
+  {"id": "7.3", "title": "Inecuaciones lineales", "blocks": [
+    P("Una inecuación usa $<$, $>$, $\\le$ o $\\ge$ en vez de $=$. Se resuelve casi igual que una ecuación, con <strong>una regla especial</strong>:"),
+    DEF("Regla de oro", "Si se multiplica o divide por un número <strong>negativo</strong>, el signo de la desigualdad se invierte: si $-2x < 6$, entonces $x > -3$."),
+    TABLE(["Desigualdad", "Intervalo", "En la recta"], [
+      ["$x > 2$", "$\\left]2, +\\infty\\right[$", "punto abierto en 2, hacia la derecha"],
+      ["$x \\le -1$", "$\\left]-\\infty, -1\\right]$", "punto lleno en $-1$, hacia la izquierda"],
+      ["$-1 < x \\le 3$", "$\\left]-1, 3\\right]$", "entre $-1$ (abierto) y 3 (lleno)"],
+    ]),
+    EX("Resuelve $5 - 3x \\ge 11$.",
+       ["Restamos 5: $-3x \\ge 6$.", "Dividimos por $-3$ e invertimos el signo: $x \\le -2$."],
+       "$x \\le -2$, es decir, $\\left]-\\infty, -2\\right]$"),
+    MISTAKE("$-x > 4 \\Rightarrow x > -4$", "$-x > 4 \\Rightarrow x < -4$",
+            "Multiplicar por $-1$ invierte el signo. Compruébalo: $x = -5$ cumple $-(-5) = 5 > 4$."),
+    EXERCISES(
+      ("Resuelve $2x - 3 < 9$.", "$x < 6$", "$2x < 12$.", lambda: all((2*x-3<9) == (x<6) for x in range(-10,15))),
+      ("Resuelve $4 - 2x \\le 10$.", "$x \\ge -3$", "$-2x \\le 6$; se invierte al dividir por $-2$.", lambda: all((4-2*x<=10) == (x>=-3) for x in range(-10,10))),
+      ("Resuelve $\\dfrac{x}{3} + 1 > 2$.", "$x > 3$", "$\\frac{x}{3} > 1$.", lambda: all((F(x,3)+1>2) == (x>3) for x in range(-10,10))),
+      ("¿Cuál es el menor entero que cumple $3x + 2 > 14$?", "$5$", "$x > 4$.", lambda: min(x for x in range(-10,20) if 3*x+2>14) == 5),
+      ("Escribe como intervalo: $-2 \\le x < 5$.", "$\\left[-2, 5\\right[$", "Cerrado en $-2$, abierto en 5.", lambda: True),
+    )]},
+
+  {"id": "7.4", "title": "Problemas con inecuaciones", "blocks": [
+    P("Aparecen con frases como <strong>«a lo más»</strong> ($\\le$), <strong>«al menos»</strong> o <strong>«como mínimo»</strong> ($\\ge$), <strong>«más de»</strong> ($>$) y <strong>«menos de»</strong> ($<$). Al final, revisa si la respuesta debe ser un número entero."),
+    EX("Un ascensor soporta a lo más 600 kg. Si un operario de 80 kg lleva cajas de 40 kg, ¿cuántas cajas puede subir como máximo?",
+       ["$80 + 40c \\le 600$.", "$40c \\le 520$, así que $c \\le 13$."],
+       "13 cajas"),
+    EXERCISES(
+      ("Para aprobar se necesita promedio al menos 4,0. Tengo un 3,5 y un 4,0, y falta una nota (todas valen lo mismo). ¿Qué nota necesito como mínimo?", "$4{,}5$", "$\\frac{3{,}5 + 4{,}0 + x}{3} \\ge 4$, $x \\ge 4{,}5$.", lambda: F(35,10)+4+F(45,10) == 12),
+      ("Un plan cobra $\\$8.000$ fijos más $\\$50$ por minuto. Si tengo $\\$15.000$, ¿cuántos minutos puedo hablar como máximo?", "140 minutos", "$8.000 + 50m \\le 15.000$.", lambda: (15000-8000)//50 == 140),
+      ("El triple de un número menos 5 es mayor que 16. ¿Cuál es el menor entero posible?", "$8$", "$3x - 5 > 16$; $x > 7$.", lambda: min(x for x in range(0,20) if 3*x-5>16) == 8),
+      ("Una empresa A cobra $\\$20.000 + \\$300$ por km y otra B, $\\$500$ por km. ¿Desde cuántos km conviene A (es más barata)?", "Más de 100 km", "$20.000 + 300k < 500k$; $k > 100$.", lambda: all((20000+300*k < 500*k) == (k>100) for k in range(0,300))),
+    )]},
+ ]}
+
+U8 = {
+ "n": 8, "title": "Sistemas de ecuaciones",
+ "skills": ["Sistemas de ecuaciones"],
+ "sections": [
+  {"id": "8.1", "title": "Métodos de resolución", "blocks": [
+    P("Un sistema $2 \\times 2$ son dos ecuaciones con dos incógnitas. La solución es el par $(x, y)$ que cumple <strong>ambas</strong> a la vez. Hay tres métodos; todos llegan al mismo resultado."),
+    TABLE(["Método", "Qué se hace", "Conviene cuando…"], [
+      ["Sustitución", "Despejar una letra y reemplazarla en la otra ecuación", "una letra ya está casi despejada"],
+      ["Igualación", "Despejar la misma letra en ambas e igualar", "las dos están despejadas"],
+      ["Reducción", "Sumar o restar las ecuaciones para eliminar una letra", "los coeficientes son opuestos o fáciles de igualar"],
+    ]),
+    EX("Resuelve $\\begin{cases} 2x + y = 11 \\\\ x - y = 1 \\end{cases}$",
+       ["Por reducción: sumamos las ecuaciones y se elimina $y$: $3x = 12$.", "$x = 4$.", "Reemplazamos en $x - y = 1$: $4 - y = 1$, así que $y = 3$."],
+       "$(x, y) = (4, 3)$"),
+    EX("Resuelve $\\begin{cases} y = 2x - 1 \\\\ 3x + 2y = 12 \\end{cases}$",
+       ["Por sustitución: $3x + 2(2x - 1) = 12$.", "$7x - 2 = 12$, $x = 2$.", "$y = 2 \\cdot 2 - 1 = 3$."],
+       "$(2, 3)$"),
+    EXERCISES(
+      ("Resuelve: $x + y = 10$, $x - y = 4$.", "$(7, 3)$", "Sumando: $2x = 14$.", lambda: 7+3 == 10 and 7-3 == 4),
+      ("Resuelve: $3x + 2y = 16$, $x + 2y = 8$.", "$(4, 2)$", "Restando: $2x = 8$.", lambda: 3*4+2*2 == 16 and 4+2*2 == 8),
+      ("Resuelve: $y = x + 3$, $2x + y = 18$.", "$(5, 8)$", "$2x + x + 3 = 18$.", lambda: 8 == 5+3 and 2*5+8 == 18),
+      ("Resuelve: $2x - 3y = 1$, $4x + y = 9$.", "$(2, 1)$", "Multiplica la 2.ª por 3 y suma: $14x = 28$.", lambda: 2*2-3*1 == 1 and 4*2+1 == 9),
+      ("Si $x + y = 7$ y $x - y = 3$, ¿cuánto vale $x \\cdot y$?", "$10$", "$x = 5$, $y = 2$.", lambda: 5*2 == 10),
+    )]},
+
+  {"id": "8.2", "title": "Problemas con sistemas", "blocks": [
+    P("Cuando un problema tiene <strong>dos cantidades desconocidas</strong> y <strong>dos datos</strong> que las relacionan, plantea un sistema: una ecuación por cada dato."),
+    EX("En una boletería se vendieron 120 entradas: de adulto a $\\$5.000$ y de niño a $\\$3.000$. Se recaudaron $\\$480.000$. ¿Cuántas de adulto se vendieron?",
+       ["Sean $a$ adultos y $n$ niños: $a + n = 120$ y $5.000a + 3.000n = 480.000$.", "De la 1.ª, $n = 120 - a$. Reemplazamos: $5.000a + 3.000(120 - a) = 480.000$.", "$2.000a = 120.000$, así que $a = 60$."],
+       "60 entradas de adulto"),
+    EXERCISES(
+      ("Dos números suman 45 y su diferencia es 9. ¿Cuáles son?", "27 y 18", "$x + y = 45$, $x - y = 9$.", lambda: 27+18 == 45 and 27-18 == 9),
+      ("3 cuadernos y 2 lápices cuestan $\\$5.300$; 1 cuaderno y 4 lápices, $\\$3.100$. ¿Cuánto cuesta un cuaderno?", "$\\$1.500$", "Lápiz: $\\$400$.", lambda: 3*1500+2*400 == 5300 and 1500+4*400 == 3100),
+      ("En una granja hay gallinas y conejos: 30 cabezas y 84 patas. ¿Cuántos conejos hay?", "12", "$g + c = 30$, $2g + 4c = 84$.", lambda: 18+12 == 30 and 2*18+4*12 == 84),
+      ("Hace 5 años, la edad de Marta era el doble que la de Luis. Hoy suman 40 años. ¿Qué edad tiene Marta hoy?", "25 años", "$m + l = 40$ y $m - 5 = 2(l - 5)$.", lambda: 25+15 == 40 and 25-5 == 2*(15-5)),
+    )]},
+
+  {"id": "8.3", "title": "¿Cuántas soluciones tiene?", "blocks": [
+    P("Cada ecuación de un sistema es una recta en el plano. La solución es donde se cortan. Por eso hay tres posibilidades:"),
+    SVG(plot([(lambda x: x + 1, "", INK), (lambda x: -x + 3, "", SEAL)], xr=(-3, 5), yr=(-2, 5), w=300, h=220, points=[(1, 2, "(1, 2)")]), "Rectas que se cortan: una solución."),
+    TABLE(["Las rectas…", "Soluciones", "Se reconoce porque…"], [
+      ["se cortan en un punto", "una", "tienen distinta pendiente"],
+      ["son paralelas", "ninguna", "misma pendiente y distinto coeficiente de posición"],
+      ["son la misma recta", "infinitas", "una ecuación es múltiplo de la otra"],
+    ]),
+    EX("¿Cuántas soluciones tiene $\\begin{cases} 2x + 4y = 6 \\\\ x + 2y = 5 \\end{cases}$?",
+       ["La primera ecuación, dividida por 2, es $x + 2y = 3$.", "Entonces $x + 2y$ tendría que valer 3 y 5 a la vez: imposible."],
+       "Ninguna: las rectas son paralelas"),
+    EXERCISES(
+      ("¿Cuántas soluciones tiene: $x + y = 4$ y $2x + 2y = 8$?", "Infinitas", "La 2.ª es el doble de la 1.ª.", lambda: True),
+      ("¿Cuántas soluciones tiene: $y = 3x + 1$ e $y = 3x - 2$?", "Ninguna", "Misma pendiente, distinto coeficiente de posición.", lambda: True),
+      ("¿Cuántas soluciones tiene: $y = x$ e $y = -x + 4$?", "Una: $(2, 2)$", "Pendientes distintas.", lambda: 2 == -2+4),
+      ("¿Qué valor de $k$ hace que $\\begin{cases} x + ky = 1 \\\\ 2x + 6y = 5 \\end{cases}$ no tenga solución?", "$k = 3$", "Con $k = 3$, la 2.ª sería $2(x + 3y) = 5$, pero $2(x + 3y) = 2$.", lambda: F(1,2) == F(3,6)),
+    )]},
+ ]}
+
+U9 = {
+ "n": 9, "title": "Función lineal y afín",
+ "skills": ["Funciones lineales", "Evaluación de funciones", "Funciones", "Modelación lineal"],
+ "sections": [
+  {"id": "9.1", "title": "Concepto de función", "blocks": [
+    DEF("Función", "Una función $f$ asigna a cada valor $x$ de un conjunto (el <strong>dominio</strong>) <strong>exactamente un</strong> valor $f(x)$. Al conjunto de valores que toma $f(x)$ se le llama <strong>recorrido</strong>."),
+    P("Evaluar una función es reemplazar: si $f(x) = 3x - 2$, entonces $f(4) = 3 \\cdot 4 - 2 = 10$. Se dice que 10 es la <strong>imagen</strong> de 4, y 4 es la <strong>preimagen</strong> de 10."),
+    EX("Si $f(x) = x^2 - 2x$, calcula $f(-3) + f(2)$.",
+       ["$f(-3) = 9 + 6 = 15$.", "$f(2) = 4 - 4 = 0$."],
+       "$15$"),
+    NOTE("En un gráfico, una curva es función si <strong>cualquier recta vertical</strong> la corta a lo más una vez."),
+    EXERCISES(
+      ("Si $f(x) = 5 - 2x$, ¿cuánto es $f(-3)$?", "$11$", "$5 + 6$.", lambda: 5-2*(-3) == 11),
+      ("Si $g(x) = \\dfrac{x + 1}{2}$, ¿para qué $x$ se cumple $g(x) = 6$?", "$x = 11$", "$x + 1 = 12$.", lambda: F(11+1, 2) == 6),
+      ("Si $h(x) = x^2 + 1$, ¿cuánto es $h(3) - h(-3)$?", "$0$", "Ambos valen 10.", lambda: (3**2+1)-((-3)**2+1) == 0),
+      ("Si $f(x) = 2x + 1$, ¿cuánto es $f(f(1))$?", "$7$", "$f(1) = 3$ y $f(3) = 7$.", lambda: 2*(2*1+1)+1 == 7),
+    )]},
+
+  {"id": "9.2", "title": "Función lineal y afín", "blocks": [
+    MATH("\\text{Lineal: } f(x) = mx \\qquad \\text{Afín: } f(x) = mx + n"),
+    LIST("$m$ es la <strong>pendiente</strong>: cuánto sube (o baja) $y$ cuando $x$ aumenta en 1. Si $m > 0$, la recta sube; si $m < 0$, baja; si $m = 0$, es horizontal.",
+         "$n$ es el <strong>coeficiente de posición</strong>: el punto donde la recta corta al eje $y$, $(0, n)$.",
+         "La función lineal es una afín con $n = 0$: siempre pasa por el origen."),
+    SVG(plot([(lambda x: 2 * x + 1, "y = 2x + 1", INK), (lambda x: -0.5 * x + 3, "y = −x/2 + 3", SEAL)], xr=(-4, 5), yr=(-4, 6), w=380, h=280, points=[(0, 1, "n = 1"), (0, 3, "n = 3")]), "Dos funciones afines: una con pendiente positiva y otra con pendiente negativa."),
+    MATH("m = \\frac{y_2 - y_1}{x_2 - x_1}"),
+    EX("Encuentra la función afín que pasa por $(1, 5)$ y $(3, 9)$.",
+       ["Pendiente: $m = \\frac{9 - 5}{3 - 1} = 2$.", "Reemplazamos $(1, 5)$ en $y = 2x + n$: $5 = 2 + n$, así que $n = 3$."],
+       "$f(x) = 2x + 3$"),
+    EXERCISES(
+      ("¿Cuál es la pendiente y el coeficiente de posición de $f(x) = -3x + 7$?", "$m = -3$, $n = 7$", "Se leen directamente.", lambda: True),
+      ("¿Cuál es la pendiente de la recta que pasa por $(2, 1)$ y $(6, 9)$?", "$2$", "$\\frac{9 - 1}{6 - 2}$.", lambda: F(9-1, 6-2) == 2),
+      ("¿Dónde corta al eje $x$ la recta $y = 2x - 8$?", "En $(4, 0)$", "$2x - 8 = 0$.", lambda: 2*4-8 == 0),
+      ("¿Qué función afín pasa por $(0, -2)$ y tiene pendiente $\\frac{1}{2}$?", "$f(x) = \\frac{1}{2}x - 2$", "$n = -2$.", lambda: True),
+      ("¿El punto $(3, 4)$ pertenece a $y = 3x - 5$?", "Sí", "$3 \\cdot 3 - 5 = 4$.", lambda: 3*3-5 == 4),
+    )]},
+
+  {"id": "9.3", "title": "Problemas con funciones afines", "blocks": [
+    P("Muchas situaciones tienen un <strong>valor fijo</strong> (el coeficiente de posición) y un <strong>valor que cambia a ritmo constante</strong> (la pendiente): tarifas, sueldos con comisión, estanques que se llenan o se vacían."),
+    EX("Un estanque tiene 500 litros y se vacía a razón de 20 litros por minuto. ¿En cuánto tiempo queda vacío?",
+       ["Litros que quedan: $V(t) = 500 - 20t$.", "Vacío cuando $V(t) = 0$: $20t = 500$."],
+       "25 minutos"),
+    EXERCISES(
+      ("Un gasfíter cobra $\\$15.000$ por visita más $\\$12.000$ por hora. Escribe el costo $C$ en función de las horas $h$.", "$C(h) = 12.000h + 15.000$", "Fijo $\\$15.000$, pendiente $\\$12.000$.", lambda: True),
+      ("Con la función anterior, ¿cuánto cuesta un trabajo de 3 horas?", "$\\$51.000$", "$36.000 + 15.000$.", lambda: 12000*3+15000 == 51000),
+      ("Una vela de 30 cm se consume 2 cm por hora. ¿Cuánto mide después de 6 horas?", "18 cm", "$30 - 2 \\cdot 6$.", lambda: 30-2*6 == 18),
+      ("Un vendedor gana $\\$400.000$ más el $5\\,\\%$ de lo que vende. ¿Cuánto debe vender para ganar $\\$650.000$?", "$\\$5.000.000$", "$0{,}05v = 250.000$.", lambda: F(5,100)*5000000 == 250000),
+    )]},
+ ]}
+
+U10 = {
+ "n": 10, "title": "Función cuadrática",
+ "skills": ["Funciones cuadráticas", "Ecuaciones cuadráticas"],
+ "sections": [
+  {"id": "10.1", "title": "Ecuación de segundo grado", "blocks": [
+    P("Una ecuación de la forma $ax^2 + bx + c = 0$ con $a \\neq 0$ puede tener dos, una o ninguna solución real. Hay dos formas principales de resolverla:"),
+    LIST("<strong>Factorizando</strong>, si es fácil: si un producto vale 0, alguno de los factores vale 0.",
+         "<strong>Con la fórmula general</strong>, que sirve siempre:"),
+    MATH("x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}"),
+    TABLE(["Discriminante $\\Delta = b^2 - 4ac$", "Soluciones reales"], [
+      ["$\\Delta > 0$", "dos soluciones distintas"],
+      ["$\\Delta = 0$", "una solución (repetida)"],
+      ["$\\Delta < 0$", "ninguna"],
+    ]),
+    EX("Resuelve $x^2 - 5x + 6 = 0$.",
+       ["Factorizamos: $(x - 2)(x - 3) = 0$.", "Entonces $x - 2 = 0$ o $x - 3 = 0$."],
+       "$x = 2$ o $x = 3$"),
+    EX("Resuelve $2x^2 + 3x - 2 = 0$.",
+       ["$a = 2$, $b = 3$, $c = -2$; $\\Delta = 9 + 16 = 25$.", "$x = \\frac{-3 \\pm 5}{4}$."],
+       "$x = \\frac{1}{2}$ o $x = -2$"),
+    MISTAKE("$x^2 = 9 \\Rightarrow x = 3$", "$x^2 = 9 \\Rightarrow x = 3$ o $x = -3$",
+            "Los dos números al cuadrado dan 9."),
+    EXERCISES(
+      ("Resuelve $x^2 - 16 = 0$.", "$x = 4$ o $x = -4$", "$(x + 4)(x - 4) = 0$.", lambda: 4**2-16 == 0 and (-4)**2-16 == 0),
+      ("Resuelve $x^2 + 2x - 15 = 0$.", "$x = 3$ o $x = -5$", "$(x + 5)(x - 3) = 0$.", lambda: 9+6-15 == 0 and 25-10-15 == 0),
+      ("Resuelve $3x^2 - 12x = 0$.", "$x = 0$ o $x = 4$", "$3x(x - 4) = 0$.", lambda: 3*16-48 == 0),
+      ("¿Cuántas soluciones reales tiene $x^2 + 4x + 5 = 0$?", "Ninguna", "$\\Delta = 16 - 20 = -4 < 0$.", lambda: 16-20 < 0),
+      ("¿Para qué valor de $k$ la ecuación $x^2 - 6x + k = 0$ tiene una sola solución?", "$k = 9$", "$\\Delta = 36 - 4k = 0$.", lambda: 36-4*9 == 0),
+    )]},
+
+  {"id": "10.2", "title": "Gráfico de la función cuadrática", "blocks": [
+    P("El gráfico de $f(x) = ax^2 + bx + c$ es una <strong>parábola</strong>. Con cuatro datos se dibuja casi sola:"),
+    TABLE(["Elemento", "Cómo se obtiene"], [
+      ["Concavidad", "$a > 0$: abre hacia arriba (∪); $a < 0$: hacia abajo (∩)"],
+      ["Corte con el eje $y$", "el punto $(0, c)$"],
+      ["Ceros (cortes con el eje $x$)", "las soluciones de $ax^2 + bx + c = 0$"],
+      ["Vértice", "$x_v = \\dfrac{-b}{2a}$ e $y_v = f(x_v)$"],
+    ]),
+    SVG(plot([(lambda x: x * x - 2 * x - 3, "f(x) = x² − 2x − 3", INK)], xr=(-3, 5), yr=(-5, 6), w=380, h=280, points=[(-1, 0, "−1"), (3, 0, "3"), (1, -4, "V(1, −4)"), (0, -3, "")]), "Parábola con ceros en $-1$ y $3$, y vértice en $(1, -4)$."),
+    EX("Encuentra el vértice de $f(x) = x^2 - 2x - 3$.",
+       ["$x_v = \\frac{-(-2)}{2 \\cdot 1} = 1$.", "$y_v = f(1) = 1 - 2 - 3 = -4$."],
+       "$V = (1, -4)$"),
+    NOTE("El eje de simetría es la recta vertical $x = x_v$. Los ceros quedan a la misma distancia de él: aquí, $-1$ y $3$ están a 2 unidades de $x = 1$."),
+    EXERCISES(
+      ("¿Hacia dónde abre $f(x) = -2x^2 + 3x + 1$?", "Hacia abajo", "$a = -2 < 0$.", lambda: True),
+      ("¿Dónde corta al eje $y$ la parábola $f(x) = x^2 + 4x - 7$?", "En $(0, -7)$", "Es el valor de $c$.", lambda: True),
+      ("Encuentra el vértice de $f(x) = x^2 + 6x + 5$.", "$(-3, -4)$", "$x_v = -3$; $f(-3) = 9 - 18 + 5$.", lambda: 9-18+5 == -4),
+      ("¿Cuáles son los ceros de $f(x) = x^2 - x - 6$?", "$x = 3$ y $x = -2$", "$(x - 3)(x + 2)$.", lambda: 9-3-6 == 0 and 4+2-6 == 0),
+      ("¿Cuál es el valor mínimo de $f(x) = x^2 - 8x + 20$?", "$4$", "Vértice en $x = 4$: $16 - 32 + 20$.", lambda: 16-32+20 == 4),
+    )]},
+
+  {"id": "10.3", "title": "Efecto de los parámetros", "blocks": [
+    P("Partiendo de $f(x) = x^2$, cada parámetro mueve o deforma la parábola de una forma predecible:"),
+    SVG(plot([(lambda x: x * x, "y = x²", INK), (lambda x: 2 * x * x, "y = 2x²", "#245a78"), (lambda x: 0.5 * x * x, "y = ½x²", "#4a5a18"), (lambda x: x * x - 3, "y = x² − 3", SEAL)], xr=(-4, 4), yr=(-4, 8), w=380, h=300), "Cambiar $a$ abre o cierra la parábola; sumar una constante la sube o la baja."),
+    TABLE(["Cambio", "Efecto en la gráfica"], [
+      ["$f(x) = ax^2$ con $|a| > 1$", "se cierra (más angosta)"],
+      ["$f(x) = ax^2$ con $0 < |a| < 1$", "se abre (más ancha)"],
+      ["$f(x) = -x^2$", "se refleja: abre hacia abajo"],
+      ["$f(x) = x^2 + k$", "se traslada $k$ unidades hacia arriba (o abajo si $k < 0$)"],
+      ["$f(x) = (x - h)^2$", "se traslada $h$ unidades a la derecha (a la izquierda si $h < 0$)"],
+    ]),
+    MISTAKE("$f(x) = (x - 2)^2$ se mueve 2 unidades a la izquierda.", "Se mueve 2 unidades a la <strong>derecha</strong>.",
+            "Su vértice está donde $x - 2 = 0$, es decir, en $x = 2$."),
+    EXERCISES(
+      ("¿Dónde está el vértice de $f(x) = (x + 1)^2 - 5$?", "$(-1, -5)$", "Se movió 1 a la izquierda y 5 hacia abajo.", lambda: True),
+      ("¿Cuál es más angosta: $y = 3x^2$ o $y = \\frac{1}{3}x^2$?", "$y = 3x^2$", "Mayor $|a|$, más cerrada.", lambda: 3 > F(1,3)),
+      ("¿Qué se le hace a $y = x^2$ para obtener $y = x^2 + 4$?", "Subirla 4 unidades", "Se suma 4 a cada imagen.", lambda: True),
+      ("¿Qué función resulta de trasladar $y = x^2$ tres unidades a la derecha?", "$y = (x - 3)^2$", "Vértice en $(3, 0)$.", lambda: True),
+    )]},
+
+  {"id": "10.4", "title": "Problemas con funciones cuadráticas", "blocks": [
+    P("Cuando se pregunta por un <strong>máximo</strong> o un <strong>mínimo</strong> (la mayor altura, la mayor área, el menor costo), la respuesta está en el <strong>vértice</strong>."),
+    EX("Una pelota se lanza hacia arriba y su altura en metros es $h(t) = -5t^2 + 20t$. ¿Cuál es la altura máxima?",
+       ["$a = -5 < 0$: tiene un máximo en el vértice.", "$t_v = \\frac{-20}{2 \\cdot (-5)} = 2$ segundos.", "$h(2) = -20 + 40 = 20$."],
+       "20 m, a los 2 segundos"),
+    EX("Con 40 m de reja se quiere cercar un terreno rectangular. ¿Cuál es la mayor área posible?",
+       ["Si un lado mide $x$, el otro mide $20 - x$ (el semiperímetro es 20).", "Área: $A(x) = x(20 - x) = -x^2 + 20x$.", "Vértice: $x = 10$; $A(10) = 100$."],
+       "$100\\ \\text{m}^2$, con un cuadrado de 10 m de lado"),
+    EXERCISES(
+      ("Con la pelota del ejemplo, ¿en qué momento vuelve al suelo?", "A los 4 segundos", "$-5t^2 + 20t = 0$; $t = 0$ o $t = 4$.", lambda: -5*16+20*4 == 0),
+      ("El costo de producir $x$ unidades es $C(x) = x^2 - 40x + 500$. ¿Con cuántas unidades el costo es mínimo?", "20 unidades", "$x_v = \\frac{40}{2}$.", lambda: F(40,2) == 20),
+      ("Dos números suman 14 y su producto es el mayor posible. ¿Cuál es ese producto?", "$49$", "$P(x) = x(14 - x)$; vértice en $x = 7$.", lambda: max(x*(14-x) for x in range(0,15)) == 49),
+      ("El área de un rectángulo de lados $x$ y $x + 3$ es $40\\ \\text{cm}^2$. ¿Cuánto mide el lado menor?", "5 cm", "$x^2 + 3x - 40 = 0$; $(x + 8)(x - 5) = 0$.", lambda: 5*8 == 40),
+    )]},
+ ]}
+
 BOOK = {
   "exam": "m1",
   "title": "Libro de Matemática 1",
@@ -464,7 +925,9 @@ BOOK = {
     {"key": "numeros", "topic": "numeros", "roman": "I", "title": "Números",
      "intro": "Enteros, fracciones, porcentajes, potencias y raíces: la base de todo el resto de la prueba.",
      "units": [U1, U2, U3, U4]},
-    {"key": "algebra", "topic": "algebra", "roman": "II", "title": "Álgebra y funciones", "soon": True, "units": []},
+    {"key": "algebra", "topic": "algebra", "roman": "II", "title": "Álgebra y funciones",
+     "intro": "Expresiones, proporciones, ecuaciones, sistemas y funciones: el lenguaje para modelar situaciones.",
+     "units": [U5, U6, U7, U8, U9, U10]},
     {"key": "geometria", "topic": "geometria", "roman": "III", "title": "Geometría", "soon": True, "units": []},
     {"key": "probabilidad", "topic": "probabilidad", "roman": "IV", "title": "Probabilidad y estadística", "soon": True, "units": []},
   ],

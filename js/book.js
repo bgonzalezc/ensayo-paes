@@ -194,8 +194,10 @@ function buildBookAtoms(book, narrow = false) {
         });
         reader.sectionLastAtom[sec.id] = atoms[atoms.length - 1].key;
       });
-      const topicIdx = TOPICS.findIndex(t => t.key === ch.topic);
-      const pool = (QUESTIONS_BY_TOPIC[ch.topic] || []).filter(q => u.skills.includes(q.skill));
+      // una unidad puede practicarse en otro eje del banco (p. ej., proporcionalidad está en Números)
+      const unitTopic = u.topic || ch.topic;
+      const topicIdx = TOPICS.findIndex(t => t.key === unitTopic);
+      const pool = (QUESTIONS_BY_TOPIC[unitTopic] || []).filter(q => u.skills.includes(q.skill));
       add(`u-${ch.key}-${u.n}-practice`, `
         <div class="bk-practice is-strong">
           <div><span class="bk-label">Fin de la unidad ${u.n}</span>
@@ -443,7 +445,7 @@ function renderBookView(target) {
       cast.style.opacity = String(0.55 * fold);
     };
     apply(0);
-    return { target, apply, scene, progress: 0 };
+    return { target, apply, scene, progress: 0, startView: reader.view };
   }
 
   function finishFlip(f, commit, fromP) {
@@ -457,7 +459,8 @@ function renderBookView(target) {
         f.apply(fromP + (to - fromP) * ease(k));
         if (k < 1) requestAnimationFrame(tick);
         else {
-          if (commit) show(f.target, false);
+          // si mientras tanto se saltó a otra página (índice, barra), esa gana
+          if (commit && reader.view === f.startView) show(f.target, false);
           f.scene.remove();
           track.style.visibility = "";
           resolve();
@@ -492,7 +495,7 @@ function renderBookView(target) {
       const ch = book.chapters.find(c => c.key === chKey);
       const unit = ch.units.find(u => String(u.n) === uN);
       const topicIdx = Number(pr.getAttribute("data-practice-topic"));
-      appStore.activeQuizzes[ch.topic] = createTopicSession(topicIdx, { onlySkills: unit.skills, focusLabel: unit.title });
+      appStore.activeQuizzes[TOPICS[topicIdx].key] = createTopicSession(topicIdx, { onlySkills: unit.skills, focusLabel: unit.title });
       saveStore();
       selectTab("topic", topicIdx);
     }
@@ -500,9 +503,15 @@ function renderBookView(target) {
 
   // arrastrar: la hoja sigue al dedo y, al soltar, termina de pasar o vuelve
   let drag = null;
+  let suppressClick = false;
+  stage.addEventListener("click", e => {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+  }, true);
   stage.addEventListener("pointerdown", e => {
+    suppressClick = false;
     if (drag || flip || e.button > 0) return;
-    if (e.target.closest("button, a, input, summary, details[open], .bk-table-wrap, .bk-math, .pg-body.is-scrollable")) return;
+    // se puede empezar a arrastrar sobre un botón; si el gesto es horizontal, el toque no cuenta
+    if (e.target.closest("input, .bk-table-wrap, .bk-math")) return;
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), dx: 0, locked: null, f: null, p: 0 };
   });
   stage.addEventListener("pointermove", e => {
@@ -513,6 +522,7 @@ function renderBookView(target) {
       if (drag.locked === "x") {
         stage.setPointerCapture(e.pointerId);
         stage.classList.add("is-dragging");
+        suppressClick = true;
         if (!reduceMotion.matches) drag.f = makeFlip(dx < 0 ? 1 : -1);
         drag.dir = dx < 0 ? 1 : -1;
       }
