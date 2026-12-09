@@ -124,6 +124,7 @@ function renderExamView() {
           <span>${escapeHtml(progressNote)}</span>
           ${ARROW}
         </a>
+        ${typeof teacherEntryCardHtml === "function" ? teacherEntryCardHtml(TOPICS.length + 3) : ""}
       </div>
     </section>`;
 }

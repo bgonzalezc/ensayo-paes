@@ -246,3 +246,236 @@ drop policy if exists "libros: descarga con pase" on storage.objects;
 create policy "libros: descarga con pase" on storage.objects
   for select to authenticated
   using (bucket_id = 'libros' and (select public.can_download_books()));
+
+-- ---------------------------------------------------------------------------
+-- 9. Panel del profesor
+--    Cada código es un curso (con nombre). El estudiante se une con su nombre
+--    y puede salir cuando quiera; el profesor ve el progreso de su curso
+--    (por la política de la sección 7), nunca el correo, y puede quitar a un
+--    alumno de su curso. Todo pasa por funciones que revisan quién llama.
+-- ---------------------------------------------------------------------------
+alter table public.course_codes add column if not exists label text;
+alter table public.course_codes drop constraint if exists course_codes_label_check;
+alter table public.course_codes add constraint course_codes_label_check
+  check (label is null or length(label) between 1 and 60);
+alter table public.profiles add column if not exists course_joined_at timestamptz;
+
+create or replace function private.require_teacher()
+returns void
+language plpgsql stable
+security definer set search_path = public
+as $$
+begin
+  if auth.uid() is null or not exists (select 1 from public.profiles where id = auth.uid() and role = 'teacher') then
+    raise exception 'Esta acción es solo para profesores.' using errcode = '42501';
+  end if;
+end;
+$$;
+
+-- El estudiante se une a un curso con su nombre. Devuelve el descuento y el nombre del curso.
+create or replace function public.join_course(p_code text, p_name text)
+returns table (discount_pct int, label text)
+language plpgsql
+security definer set search_path = public
+as $$
+declare
+  v_code public.course_codes%rowtype;
+  v_name text := btrim(regexp_replace(coalesce(p_name, ''), '\s+', ' ', 'g'));
+begin
+  if auth.uid() is null then
+    raise exception 'Debes iniciar sesión para unirte a un curso.';
+  end if;
+  if length(v_name) < 2 or length(v_name) > 60 then
+    raise exception 'Escribe tu nombre y apellido (entre 2 y 60 letras).';
+  end if;
+  select * into v_code from public.course_codes c where c.code = upper(btrim(p_code)) and c.active;
+  if v_code.code is null then
+    raise exception 'El código no existe o ya no está activo.';
+  end if;
+  perform set_config('jitaku.redeeming', 'on', true);
+  update public.profiles
+     set course_code = v_code.code, display_name = v_name,
+         course_joined_at = case when course_code is distinct from v_code.code then now() else course_joined_at end
+   where id = auth.uid();
+  perform set_config('jitaku.redeeming', 'off', true);
+  return query select v_code.discount_pct, v_code.label;
+end;
+$$;
+
+-- El canje antiguo (solo código) también marca la fecha de ingreso.
+create or replace function public.redeem_course_code(p_code text)
+returns int
+language plpgsql
+security definer set search_path = public
+as $$
+declare
+  v_discount int;
+begin
+  if auth.uid() is null then
+    raise exception 'Debes iniciar sesión para usar un código.';
+  end if;
+  select discount_pct into v_discount
+  from public.course_codes
+  where code = upper(trim(p_code)) and active;
+  if v_discount is null then
+    raise exception 'El código no existe o ya no está activo.';
+  end if;
+  perform set_config('jitaku.redeeming', 'on', true);
+  update public.profiles
+     set course_code = upper(trim(p_code)),
+         course_joined_at = case when course_code is distinct from upper(trim(p_code)) then now() else course_joined_at end
+   where id = auth.uid();
+  perform set_config('jitaku.redeeming', 'off', true);
+  return v_discount;
+end;
+$$;
+
+-- El curso del estudiante (nombre y profesor), sin abrir la tabla de códigos.
+create or replace function public.my_course()
+returns table (code text, label text, teacher_name text, joined_at timestamptz)
+language sql stable
+security definer set search_path = public
+as $$
+  select c.code, c.label, t.display_name, s.course_joined_at
+  from public.profiles s
+  join public.course_codes c on c.code = s.course_code
+  join public.profiles t on t.id = c.teacher_id
+  where s.id = auth.uid();
+$$;
+
+create or replace function public.leave_course()
+returns void
+language plpgsql
+security definer set search_path = public
+as $$
+begin
+  if auth.uid() is null then
+    raise exception 'Debes iniciar sesión.';
+  end if;
+  perform set_config('jitaku.redeeming', 'on', true);
+  update public.profiles set course_code = null, course_joined_at = null where id = auth.uid();
+  perform set_config('jitaku.redeeming', 'off', true);
+end;
+$$;
+
+-- Cursos del profesor con su cantidad de alumnos.
+create or replace function public.teacher_courses()
+returns table (code text, label text, active boolean, discount_pct int, created_at timestamptz, students bigint)
+language plpgsql stable
+security definer set search_path = public
+as $$
+begin
+  perform private.require_teacher();
+  return query
+    select c.code, c.label, c.active, c.discount_pct, c.created_at,
+           (select count(*) from public.profiles s where s.course_code = c.code)
+    from public.course_codes c
+    where c.teacher_id = auth.uid()
+    order by c.created_at;
+end;
+$$;
+
+-- Alumnos del profesor (de un curso o de todos): nombre y fecha de ingreso, sin correo.
+create or replace function public.teacher_students(p_code text default null)
+returns table (student_id uuid, display_name text, course_code text, joined_at timestamptz)
+language plpgsql stable
+security definer set search_path = public
+as $$
+begin
+  perform private.require_teacher();
+  return query
+    select s.id, s.display_name, s.course_code, s.course_joined_at
+    from public.profiles s
+    join public.course_codes c on c.code = s.course_code
+    where c.teacher_id = auth.uid()
+      and (p_code is null or c.code = upper(btrim(p_code)))
+    order by lower(s.display_name);
+end;
+$$;
+
+-- Crea un curso con un código difícil de adivinar (sin letras que se confunden).
+create or replace function public.teacher_create_course(p_label text)
+returns text
+language plpgsql
+security definer set search_path = public
+as $$
+declare
+  v_label text := btrim(regexp_replace(coalesce(p_label, ''), '\s+', ' ', 'g'));
+  v_alpha constant text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  v_code text;
+  i int;
+begin
+  perform private.require_teacher();
+  if length(v_label) < 1 or length(v_label) > 60 then
+    raise exception 'El nombre del curso debe tener entre 1 y 60 caracteres.';
+  end if;
+  if (select count(*) from public.course_codes where teacher_id = auth.uid()) >= 50 then
+    raise exception 'Llegaste al máximo de 50 cursos.';
+  end if;
+  loop
+    v_code := 'JTK-';
+    for i in 1..6 loop
+      v_code := v_code || substr(v_alpha, 1 + floor(random() * length(v_alpha))::int, 1);
+    end loop;
+    exit when not exists (select 1 from public.course_codes where code = v_code);
+  end loop;
+  insert into public.course_codes (code, teacher_id, label) values (v_code, auth.uid(), v_label);
+  return v_code;
+end;
+$$;
+
+create or replace function public.teacher_update_course(p_code text, p_label text, p_active boolean)
+returns void
+language plpgsql
+security definer set search_path = public
+as $$
+declare
+  v_label text := btrim(regexp_replace(coalesce(p_label, ''), '\s+', ' ', 'g'));
+begin
+  perform private.require_teacher();
+  if length(v_label) < 1 or length(v_label) > 60 then
+    raise exception 'El nombre del curso debe tener entre 1 y 60 caracteres.';
+  end if;
+  update public.course_codes set label = v_label, active = coalesce(p_active, active)
+   where code = upper(btrim(p_code)) and teacher_id = auth.uid();
+  if not found then
+    raise exception 'Ese curso no es tuyo.';
+  end if;
+end;
+$$;
+
+-- Quitar a un alumno del curso (deja de compartir su progreso con el profesor).
+create or replace function public.teacher_remove_student(p_student uuid)
+returns void
+language plpgsql
+security definer set search_path = public
+as $$
+begin
+  perform private.require_teacher();
+  if not private.is_teacher_of(p_student) then
+    raise exception 'Ese alumno no está en tus cursos.';
+  end if;
+  perform set_config('jitaku.redeeming', 'on', true);
+  update public.profiles set course_code = null, course_joined_at = null where id = p_student;
+  perform set_config('jitaku.redeeming', 'off', true);
+end;
+$$;
+
+revoke execute on function private.require_teacher() from public, anon;
+revoke execute on function public.join_course(text, text) from public, anon;
+revoke execute on function public.my_course() from public, anon;
+revoke execute on function public.leave_course() from public, anon;
+revoke execute on function public.teacher_courses() from public, anon;
+revoke execute on function public.teacher_students(text) from public, anon;
+revoke execute on function public.teacher_create_course(text) from public, anon;
+revoke execute on function public.teacher_update_course(text, text, boolean) from public, anon;
+revoke execute on function public.teacher_remove_student(uuid) from public, anon;
+grant execute on function private.require_teacher() to authenticated;
+grant execute on function public.join_course(text, text) to authenticated;
+grant execute on function public.my_course() to authenticated;
+grant execute on function public.leave_course() to authenticated;
+grant execute on function public.teacher_courses() to authenticated;
+grant execute on function public.teacher_students(text) to authenticated;
+grant execute on function public.teacher_create_course(text) to authenticated;
+grant execute on function public.teacher_update_course(text, text, boolean) to authenticated;
+grant execute on function public.teacher_remove_student(uuid) to authenticated;

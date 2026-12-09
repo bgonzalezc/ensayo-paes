@@ -76,3 +76,14 @@ Cada eje tiene un nivel que parte en 1000 (`js/levels.js`). Cada pregunta tiene 
 
 Rangos: Aprendiz (menos de 900), Estudiante (900), Avanzado (1100), Sabio (1300), Gran Sabio (1500) y Maestro (1700). Cada rango tiene un escudo del mismo color con un emblema distinto: brote, libro, libro con estrella, búho, búho con laureles y búho con laureles y corona. El nivel se guarda en `levels` del progreso y se sincroniza con la cuenta (gana la copia con más preguntas).
 
+## Panel del profesor
+
+Las cuentas de profesor (`profiles.role = 'teacher'`) ven «Panel del profesor» en la portada de cada prueba y en «Mi cuenta». Está en `js/teacher.js` y usa las direcciones `#/profe`, `#/profe/CODIGO` y `#/profe/CODIGO/ALUMNO`.
+
+- **Mis cursos:** cada código es un curso con nombre. El profesor crea cursos (`teacher_create_course`, códigos `JTK-XXXXXX`), y para cada uno ve sus alumnos, cuántos practicaron esta semana, el nivel promedio y cuántos necesitan atención.
+- **Curso:** indicadores, código y enlace de invitación (`?unirse=CODIGO`), alumnos que necesitan atención (7 días sin practicar, sin práctica, un eje bajo o una caída de 80 puntos o más en el último ensayo), una tabla que se puede ordenar y filtrar, los errores comunes del curso con un enlace a la teoría del libro, una planilla CSV para Excel, y opciones para renombrar o cerrar el curso.
+- **Ficha del alumno:** nivel por eje, ensayos, habilidades para reforzar y actividad reciente. Desde aquí se puede quitar al alumno del curso.
+- Los datos son de la prueba elegida (M1, M2, Lectora, etc.).
+
+Privacidad: el estudiante se une con su nombre (`join_course`) desde «Mi cuenta», ve un aviso de que su profesor verá su progreso, y puede salir cuando quiera (`leave_course`). El profesor nunca ve el correo. Todas las funciones revisan quién llama (`private.require_teacher`, `private.is_teacher_of`). Las pruebas están en `supabase/tests/03_profesor_test.sql`.
+
