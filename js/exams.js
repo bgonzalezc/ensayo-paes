@@ -64,17 +64,16 @@ const PAES_EXAMS = {
     shortName: "Competencia Lectora",
     code: "CL",
     blurb: "Obligatoria. Comprender, interpretar y evaluar textos.",
-    fullName: "Competencia Lectora (versión inicial)",
+    fullName: "Competencia Lectora",
     ready: true,
-    // La prueba real tiene 65 preguntas en 150 minutos; el banco inicial tiene 54,
-    // así que el ensayo dura lo proporcional (unos 125 minutos para 54 preguntas).
-    seconds: 125 * 60,
+    seconds: 150 * 60,
+    simTotal: 65, // como la prueba oficial: 65 preguntas en 2 h 30 min
     groupBy: "passage",
     extraFiles: ["data/lectora/textos.js"],
     topics: [
-      { key: "localizar", name: "Localizar", desc: "Encontrar información explícita en el texto.", color: "#245a78", simQuota: 18 },
-      { key: "interpretar", name: "Interpretar", desc: "Inferir ideas, sentidos y relaciones.", color: "#b83920", simQuota: 18 },
-      { key: "evaluar", name: "Evaluar", desc: "Juzgar propósito, recursos y confiabilidad.", color: "#4a5a18", simQuota: 18 }
+      { key: "localizar", name: "Localizar", desc: "Encontrar información explícita en el texto.", color: "#245a78", simQuota: 22 },
+      { key: "interpretar", name: "Interpretar", desc: "Inferir ideas, sentidos y relaciones.", color: "#b83920", simQuota: 22 },
+      { key: "evaluar", name: "Evaluar", desc: "Juzgar propósito, recursos y confiabilidad.", color: "#4a5a18", simQuota: 21 }
     ]
   },
   ciencias: {
@@ -83,14 +82,14 @@ const PAES_EXAMS = {
     shortName: "Ciencias",
     code: "CS",
     blurb: "Electiva. Biología, química y física.",
-    fullName: "Ciencias (versión inicial)",
+    fullName: "Ciencias",
     ready: true,
-    // Banco inicial de 30 preguntas: el ensayo dura lo proporcional (60 minutos).
-    seconds: 60 * 60,
+    seconds: 160 * 60,
+    simTotal: 80, // como la prueba oficial: 80 preguntas en 2 h 40 min
     topics: [
-      { key: "biologia", name: "Biología", desc: "Célula, genética, fotosíntesis y sistemas del cuerpo.", color: "#4a5a18", simQuota: 10 },
-      { key: "quimica", name: "Química", desc: "Materia, reacciones, disoluciones y química orgánica.", color: "#245a78", simQuota: 10 },
-      { key: "fisica", name: "Física", desc: "Movimiento, fuerzas, energía, ondas, calor y electricidad.", color: "#b83920", simQuota: 10 }
+      { key: "biologia", name: "Biología", desc: "Célula, genética, fotosíntesis y sistemas del cuerpo.", color: "#4a5a18", simQuota: 27 },
+      { key: "quimica", name: "Química", desc: "Materia, reacciones, disoluciones y química orgánica.", color: "#245a78", simQuota: 27 },
+      { key: "fisica", name: "Física", desc: "Movimiento, fuerzas, energía, ondas, calor y electricidad.", color: "#b83920", simQuota: 26 }
     ]
   },
   historia: {
@@ -99,14 +98,14 @@ const PAES_EXAMS = {
     shortName: "Historia y C. Sociales",
     code: "HC",
     blurb: "Electiva. Historia, ciudadanía y economía.",
-    fullName: "Historia y Ciencias Sociales (versión inicial)",
+    fullName: "Historia y Ciencias Sociales",
     ready: true,
-    // Ensayo de 30 preguntas (10 por eje, elegidas del banco): 45 minutos.
-    seconds: 45 * 60,
+    seconds: 120 * 60,
+    simTotal: 65, // como la prueba oficial: 65 preguntas en 2 horas
     topics: [
-      { key: "historia", name: "Historia", desc: "Procesos de Chile, América y el mundo.", color: "#9e6212", simQuota: 10 },
-      { key: "ciudadania", name: "Formación ciudadana", desc: "Democracia, Estado y derechos.", color: "#245a78", simQuota: 10 },
-      { key: "economia", name: "Sistema económico", desc: "Mercado, dinero y finanzas personales.", color: "#4a5a18", simQuota: 10 }
+      { key: "historia", name: "Historia", desc: "Procesos de Chile, América y el mundo.", color: "#9e6212", simQuota: 22 },
+      { key: "ciudadania", name: "Formación ciudadana", desc: "Democracia, Estado y derechos.", color: "#245a78", simQuota: 22 },
+      { key: "economia", name: "Sistema económico", desc: "Mercado, dinero y finanzas personales.", color: "#4a5a18", simQuota: 21 }
     ]
   }
 };
@@ -114,7 +113,7 @@ const PAES_EXAMS = {
 const EXAM_PREF_KEY = "paes-active-exam";
 // Súbelo junto con VERSION en sw.js e index.html (?v=) en cada cambio:
 // así el teléfono nunca mezcla archivos nuevos con otros guardados de antes.
-const APP_VERSION = "22";
+const APP_VERSION = "23";
 
 function resolveActiveExam() {
   let requested = "";
