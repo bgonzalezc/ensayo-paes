@@ -55,4 +55,4 @@ Tablas: `profiles`, `course_codes` (códigos de profesor con descuento), `passes
 
 Estilo de grabado en tinta cobalto (#1D3A9A) sobre papel crema (#FBF6EA), con Cormorant Garamond para títulos y Source Serif 4 para el texto (fuentes en `assets/fonts/`, licencia OFL). El efecto Liquid Glass se usa solo en lo que flota: barra superior, pestañas, cronómetro y ventanas.
 
-Las ilustraciones (`assets/emblema.svg`, `assets/jitaku-marca.svg`, `assets/paisaje.svg`) se generan con código: `python3 tools/arte/gen_app_art.py` y `python3 tools/arte/gen_emblems.py`.
+Las ilustraciones (`assets/emblema.svg`, `assets/jitaku-marca.svg`, `assets/paisaje.svg`) se generan con código, imitando un grabado a buril (líneas que engrosan en la sombra, cortes de luz, sombreado cruzado): `python3 tools/arte/grabado.py`.
