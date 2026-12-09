@@ -1042,20 +1042,20 @@ body.is-printing main{max-width:none;margin:0;padding:0}
 /* ============================================================================
    NIVELES (rango por eje, estilo Elo)
    ============================================================================ */
-.rank-seal{
-  display:inline-grid;place-items:center;flex:0 0 auto;width:44px;height:44px;border-radius:50%;
-  border:1.5px solid var(--ink);color:var(--ink);background:var(--paper);
-  font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:.02em;line-height:1;
-  box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--hair-strong);
-}
-.rank-seal.rank-0{border-style:dashed;color:var(--muted);border-color:var(--muted)}
-.rank-seal.rank-2{background:var(--tint)}
-.rank-seal.rank-3{background:var(--ink);color:var(--paper);box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 4px rgba(251,246,234,.6)}
-.rank-seal.rank-4{background:var(--seal);border-color:var(--seal);color:var(--paper);box-shadow:inset 0 0 0 3px var(--seal),inset 0 0 0 4px rgba(251,246,234,.6)}
-.rank-seal.rank-5{background:linear-gradient(140deg,#C9A227,#8A6A10);border-color:#8A6A10;color:#FFF8E1;box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px rgba(255,248,225,.7)}
-.rank-seal.is-small{width:26px;height:26px;font-size:11px;box-shadow:none;border-width:1px}
-.rank-seal.is-big{width:64px;height:64px;font-size:24px}
-
+.rank-seal{display:inline-block;flex:0 0 auto;width:44px;height:48px;color:var(--ink);--shield-bg:var(--paper)}
+.rank-seal svg{display:block;width:100%;height:100%;overflow:visible}
+.rank-seal .sh-body{fill:var(--shield-bg);stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.rank-seal .sh-inner{fill:none;stroke:currentColor;stroke-width:.7;opacity:.55}
+.rank-seal .sh-line{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rank-seal .sh-fill,.rank-seal .sh-crown,.rank-seal .sh-leaf{fill:currentColor}
+.rank-seal .sh-out{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round}
+.rank-seal.is-solid .sh-body{fill:currentColor}
+.rank-seal.is-solid .sh-inner{stroke:var(--shield-bg);opacity:.6}
+.rank-seal.is-solid .sh-line{stroke:var(--shield-bg)}
+.rank-seal.is-solid .sh-fill{fill:var(--shield-bg)}
+.rank-seal.is-small{width:24px;height:26px}
+.rank-seal.is-small .sh-inner{display:none}
+.rank-seal.is-big{width:68px;height:74px}
 .level-chip{display:flex;align-items:center;gap:12px;max-width:420px;margin:14px 0 4px;padding:10px 14px 10px 10px;border:1px solid var(--hair);border-radius:16px;background:rgba(251,246,234,.7)}
 .level-chip-body{display:grid;gap:5px;flex:1 1 auto;min-width:0}
 .level-chip-name{font-size:15px;color:var(--text)}
@@ -1084,7 +1084,7 @@ body.is-printing main{max-width:none;margin:0;padding:0}
 .level-summary li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-top:8px;border-top:1px solid rgba(251,246,234,.3);font-size:15px}
 .level-summary li strong{font-variant-numeric:tabular-nums}
 .level-summary li em{flex-basis:100%;margin-left:36px;font-style:normal;font-size:13px;opacity:.8}
-.result-card .level-summary .rank-seal{box-shadow:none}
+.result-card .rank-seal,.level-toast .rank-seal{color:var(--paper);--shield-bg:var(--ink-deep)}
 .result-card .elo-delta{background:rgba(251,246,234,.16);color:var(--paper)}
 .result-card .elo-delta.is-up{background:#E2F1E6;color:#1F6B3A}
 .result-card .elo-delta.is-down{background:var(--seal-tint);color:var(--seal)}
