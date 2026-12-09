@@ -39,72 +39,6 @@ function markRead(id) {
 
 const CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
-/* ------------------------------------------------------------- Índice */
-function renderBookView() {
-  focusedQuestionId = null;
-  const book = getBook();
-  if (!book) { selectTab("exam"); return; }
-  const all = bookSections(book);
-  const done = all.filter(x => isRead(x.sec.id)).length;
-  const next = all.find(x => !isRead(x.sec.id)) || all[0];
-  let i = 0;
-
-  const chapters = book.chapters.map(ch => {
-    if (!ch.units.length) {
-      return `
-        <section class="book-chapter is-soon reveal" style="--i:${++i}">
-          <header class="book-chapter-head">
-            <span class="book-chapter-num">Capítulo ${ch.roman}</span>
-            <h3>${escapeHtml(ch.title)}</h3>
-            <span class="soon-tag">Próximamente</span>
-          </header>
-        </section>`;
-    }
-    const units = ch.units.map(u => `
-      <div class="book-unit">
-        <h4><span>${u.n}</span>${escapeHtml(u.title)}</h4>
-        <ol class="book-toc">
-          ${u.sections.map(s => `
-            <li>
-              <a href="#/libro/${s.id}" data-route="" class="${isRead(s.id) ? "is-read" : ""}">
-                <span class="toc-id">${s.id}</span>
-                <span class="toc-title">${escapeHtml(s.title)}</span>
-                <span class="toc-state" aria-label="${isRead(s.id) ? "Leída" : "Sin leer"}">${isRead(s.id) ? CHECK_SVG : ""}</span>
-              </a>
-            </li>`).join("")}
-        </ol>
-      </div>`).join("");
-    return `
-      <section class="book-chapter reveal" style="--i:${++i}">
-        <header class="book-chapter-head">
-          <span class="book-chapter-num">Capítulo ${ch.roman}</span>
-          <h3>${escapeHtml(ch.title)}</h3>
-          <p>${escapeHtml(ch.intro || "")}</p>
-        </header>
-        <div class="book-units">${units}</div>
-      </section>`;
-  }).join("");
-
-  const pct = all.length ? Math.round((done / all.length) * 100) : 0;
-  mainContainer.innerHTML = `
-    <section class="view book-view">
-      ${viewHeadHtml({
-        kicker: `Libro // ${escapeHtml(EXAM.code || "")}`,
-        title: book.title,
-        lede: "Teoría breve, ejemplos resueltos y ejercicios con su respuesta. Lee una sección y practícala en el banco."
-      })}
-      <div class="book-progress reveal" style="--i:1">
-        <div>
-          <strong>${done} de ${all.length}</strong>
-          <span>secciones leídas</span>
-        </div>
-        <div class="meter" role="img" aria-label="${pct} por ciento del libro leído"><span style="width:${pct}%"></span></div>
-        <a class="submit-button book-continue" href="#/libro/${next.sec.id}" data-route="">${done ? "Seguir leyendo" : "Empezar a leer"} · ${next.sec.id}</a>
-      </div>
-      ${chapters}
-    </section>`;
-}
-
 /* ------------------------------------------------------------- Bloques */
 function blockHtml(b, ctx) {
   switch (b.t) {
@@ -147,6 +81,21 @@ function blockHtml(b, ctx) {
         </table></div>`;
     case "svg":
       return `<figure class="bk-figure">${b.svg}${b.caption ? `<figcaption>${b.caption}</figcaption>` : ""}</figure>`;
+    case "exercises-head":
+      return `<div class="bk-ex-head"><span class="bk-label">Ejercicios</span><span>Toca «Ver respuesta» para revisar</span></div>`;
+    case "exercise":
+      return `
+        <div class="bk-ex bk-ex-card">
+          <span class="bk-ex-num">${b.n}.</span>
+          <div>
+            <p class="bk-ex-q">${b.item.q}</p>
+            <details class="bk-ex-a">
+              <summary>Ver respuesta</summary>
+              <p><strong>${b.item.a}</strong></p>
+              ${b.item.sol ? `<p class="bk-ex-sol">${b.item.sol}</p>` : ""}
+            </details>
+          </div>
+        </div>`;
     case "exercises":
       return `
         <section class="bk-exercises" aria-label="Ejercicios">
@@ -169,75 +118,347 @@ function blockHtml(b, ctx) {
   }
 }
 
-/* ------------------------------------------------------------- Sección */
-function renderBookSection(id) {
-  focusedQuestionId = null;
-  const all = bookSections();
-  const idx = all.findIndex(x => x.sec.id === id);
-  if (idx < 0) { selectTab("book"); return; }
-  const { ch, unit, sec } = all[idx];
-  const prev = all[idx - 1];
-  const next = all[idx + 1];
-  const topicIdx = TOPICS.findIndex(t => t.key === ch.topic);
-  const pool = (QUESTIONS_BY_TOPIC[ch.topic] || []).filter(q => unit.skills.includes(q.skill));
-  const ctx = { example: 0 };
-  const isLastOfUnit = !next || next.unit !== unit;
 
-  const pager = (x, dir) => x ? `
-    <a class="bk-pager-card is-${dir}" href="#/libro/${x.sec.id}" data-route="">
-      <span class="bk-tag">${dir === "prev" ? "Anterior" : "Siguiente"}</span>
-      <strong>${x.sec.id} · ${escapeHtml(x.sec.title)}</strong>
-    </a>` : `<span class="bk-pager-card is-empty"></span>`;
+/* ============================================================================
+   LECTOR POR PÁGINAS
+   El contenido se arma como una lista de piezas (portada, índice, títulos,
+   bloques, ejercicios). Se miden en una página invisible del mismo tamaño y
+   se reparten en páginas. Luego se pasa de página deslizando, con flechas o
+   con el teclado. En pantallas anchas se ven dos páginas, como un libro.
+   ============================================================================ */
+const reader = { pages: [], view: 0, perView: 1, pageW: 0, gap: 0, atomPage: {}, sectionLastAtom: {}, cleanup: null };
 
-  mainContainer.innerHTML = `
-    <article class="view book-section">
-      ${viewHeadHtml({
-        back: "#/libro",
-        backLabel: "Índice del libro",
-        kicker: `Capítulo ${ch.roman} · ${escapeHtml(ch.title)} // Unidad ${unit.n}`,
-        title: `${sec.id} ${sec.title}`
-      })}
-      <div class="bk-body">
-        ${sec.blocks.map((b, k) => `<div class="bk-block reveal" style="--i:${Math.min(k + 1, 8)}">${blockHtml(b, ctx)}</div>`).join("")}
-      </div>
+function buildBookAtoms(book, narrow = false) {
+  const atoms = [];
+  const add = (key, html, opt = {}) => atoms.push(Object.assign({ key, html }, opt));
+  const all = bookSections(book);
 
-      <section class="bk-practice${isLastOfUnit ? " is-strong" : ""}" id="bk-end">
-        <div>
-          <span class="bk-label">Ponlo en práctica</span>
-          <p>${pool.length} preguntas tipo PAES de <strong>${escapeHtml(unit.title)}</strong> en el banco, con corrección y explicación.</p>
-        </div>
-        <button type="button" class="submit-button" id="btn-book-practice" ${pool.length && topicIdx >= 0 ? "" : "disabled"}>Practicar ${escapeHtml(unit.title.toLowerCase())}</button>
-      </section>
+  add("cover", `
+    <div class="pg-cover">
+      <span class="pg-cover-kicker">${escapeHtml(EXAM.shortName || EXAM.name)}</span>
+      <img class="pg-cover-emblem" src="assets/emblema.svg" alt="" width="150" height="150">
+      <h2>${escapeHtml(book.title)}</h2>
+      <p>Teoría breve, ejemplos resueltos y ejercicios con su respuesta.</p>
+      <span class="pg-cover-foot">${escapeHtml(book.edition || "Jitaku")}</span>
+      <span class="pg-hint" aria-hidden="true">Desliza para pasar la página →</span>
+    </div>`, { full: true, chapter: "" });
 
-      <nav class="bk-pager" aria-label="Secciones del libro">${pager(prev, "prev")}${pager(next, "next")}</nav>
-    </article>`;
-
-  // Respuestas: «ver todas» abre y cierra todas las del bloque
-  mainContainer.onclick = e => {
-    const all = e.target.closest("[data-reveal-all]");
-    if (!all) return;
-    const box = all.closest(".bk-exercises");
-    const details = box.querySelectorAll("details");
-    const open = !Array.from(details).every(d => d.open);
-    details.forEach(d => { d.open = open; });
-    all.textContent = open ? "Ocultar respuestas" : "Ver todas las respuestas";
-  };
-
-  const practiceBtn = document.getElementById("btn-book-practice");
-  practiceBtn.addEventListener("click", () => {
-    markRead(sec.id);
-    appStore.activeQuizzes[ch.topic] = createTopicSession(topicIdx, { onlySkills: unit.skills, focusLabel: unit.title });
-    saveStore();
-    selectTab("topic", topicIdx);
+  // Índice: una pieza por capítulo; los números de página se completan al final.
+  add("toc-title", `<h2 class="pg-h2">Índice</h2>`, { chapter: "", keep: true });
+  book.chapters.forEach(ch => {
+    add(`toc-${ch.key}`, `
+      <p class="toc-ch${ch.units.length ? "" : " is-soon"}">Capítulo ${ch.roman} · ${escapeHtml(ch.title)}${ch.units.length ? "" : ' <span class="soon-tag">Próximamente</span>'}</p>`,
+      { chapter: "", keep: ch.units.length > 0 });
+    ch.units.forEach(u => add(`toc-${ch.key}-${u.n}`, `
+      <ol class="toc-list">
+        <li class="toc-unit">${u.n}. ${escapeHtml(u.title)}</li>
+        ${u.sections.map(s => `
+          <li><button type="button" class="toc-row" data-go-section="${s.id}">
+            <span class="toc-id">${s.id}</span><span class="toc-title">${escapeHtml(s.title)}</span>
+            <span class="toc-dots" aria-hidden="true"></span>
+            <span class="toc-page" data-toc-page="${s.id}"></span>
+          </button></li>`).join("")}
+      </ol>`, { chapter: "" }));
   });
 
-  // Se marca como leída al llegar al final.
-  const end = document.getElementById("bk-end");
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(entries => {
-      if (entries.some(en => en.isIntersecting)) { markRead(sec.id); io.disconnect(); }
-    }, { threshold: 0.4 });
-    io.observe(end);
+  book.chapters.filter(ch => ch.units.length).forEach(ch => {
+    const chLabel = `Capítulo ${ch.roman} · ${ch.title}`;
+    add(`ch-${ch.key}`, `
+      <div class="pg-chapter">
+        <span class="pg-chapter-num">Capítulo ${ch.roman}</span>
+        <h2>${escapeHtml(ch.title)}</h2>
+        <p>${escapeHtml(ch.intro || "")}</p>
+        <ol class="pg-chapter-units">${ch.units.map(u => `<li><span>${u.n}</span>${escapeHtml(u.title)}</li>`).join("")}</ol>
+        <img class="pg-chapter-art" src="assets/paisaje.svg" alt="" width="1200" height="330">
+      </div>`, { full: true, chapter: chLabel });
+
+    ch.units.forEach(u => {
+      add(`u-${ch.key}-${u.n}`, `<div class="pg-unit"><span>Unidad ${u.n}</span><h3>${escapeHtml(u.title)}</h3></div>`, { chapter: chLabel, keep: true, breakBefore: true });
+      u.sections.forEach(sec => {
+        const ctx = { example: 0 };
+        add(`s-${sec.id}`, `<h3 class="pg-sec"><span>${sec.id}</span>${escapeHtml(sec.title)}</h3>`, { chapter: chLabel, section: sec.id, keep: true });
+        sec.blocks.forEach((b, k) => {
+          if (b.t === "table" && narrow) {
+            // En pantallas angostas, cada fila de la tabla es una ficha que puede pasar a la página siguiente.
+            b.rows.forEach((row, r) => add(`s-${sec.id}-b${k}-r${r}`, `
+              <div class="bk-rowcard">
+                <p class="bk-rowcard-title">${row[0]}</p>
+                ${row.slice(1).map((c, j) => `<p><span class="bk-rowcard-k">${b.head[j + 1] || ""}</span>${c}</p>`).join("")}
+              </div>`, { chapter: chLabel, section: sec.id }));
+          } else if (b.t === "exercises") {
+            add(`s-${sec.id}-exh`, blockHtml({ t: "exercises-head" }, ctx), { chapter: chLabel, section: sec.id, keep: true });
+            b.items.forEach((item, n) => add(`s-${sec.id}-ex${n}`, blockHtml({ t: "exercise", item, n: n + 1 }, ctx), { chapter: chLabel, section: sec.id }));
+          } else {
+            add(`s-${sec.id}-b${k}`, blockHtml(b, ctx), { chapter: chLabel, section: sec.id, keep: b.t === "p" && /:\s*$/.test(b.text) });
+          }
+        });
+        reader.sectionLastAtom[sec.id] = atoms[atoms.length - 1].key;
+      });
+      const topicIdx = TOPICS.findIndex(t => t.key === ch.topic);
+      const pool = (QUESTIONS_BY_TOPIC[ch.topic] || []).filter(q => u.skills.includes(q.skill));
+      add(`u-${ch.key}-${u.n}-practice`, `
+        <div class="bk-practice is-strong">
+          <div><span class="bk-label">Fin de la unidad ${u.n}</span>
+          <p>${pool.length} preguntas tipo PAES de <strong>${escapeHtml(u.title)}</strong>, con corrección y explicación.</p></div>
+          <button type="button" class="submit-button" data-practice-topic="${topicIdx}" data-practice-unit="${ch.key}:${u.n}" ${pool.length ? "" : "disabled"}>Practicar ${escapeHtml(u.title.toLowerCase())}</button>
+        </div>`, { chapter: chLabel });
+    });
+  });
+
+  add("end", `
+    <div class="pg-end">
+      <img src="assets/jitaku-marca.svg" alt="" width="64" height="64">
+      <h2>Fin del libro, por ahora</h2>
+      <p>Leíste ${all.filter(x => isRead(x.sec.id)).length} de ${all.length} secciones. Los próximos capítulos están en preparación.</p>
+      <a class="submit-button" href="#/prueba" data-route="">Volver a ${escapeHtml(EXAM.shortName || EXAM.name)}</a>
+    </div>`, { full: true, chapter: "" });
+  return atoms;
+}
+
+function pageHtml(chapter, num, total) {
+  return `
+    <article class="book-page" aria-roledescription="página" aria-label="Página ${num} de ${total}">
+      <header class="pg-head"><span>${escapeHtml(chapter || getBook().title)}</span><span class="pg-num">${num}</span></header>
+      <div class="pg-body"></div>
+      <span class="pg-more" aria-hidden="true">Sigue abajo ↓</span>
+    </article>`;
+}
+
+function renderBookView(target) {
+  focusedQuestionId = null;
+  const book = getBook();
+  if (!book) { setTimeout(() => selectTab("exam"), 0); return; }
+  if (reader.cleanup) reader.cleanup();
+
+  mainContainer.innerHTML = `
+    <section class="reader" aria-label="${escapeHtml(book.title)}">
+      <div class="reader-stage"><div class="reader-track"></div></div>
+      <div class="reader-bar glass">
+        <a class="reader-btn" href="#/prueba" data-route="" aria-label="Cerrar el libro">${backArrow()}</a>
+        <button type="button" class="reader-btn" id="rd-toc" aria-label="Ir al índice">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg></button>
+        <button type="button" class="reader-btn" id="rd-prev" aria-label="Página anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <label class="reader-scrub">
+          <span class="sr-only">Ir a la página</span>
+          <input type="range" id="rd-range" min="1" max="1" value="1">
+          <span class="reader-count" id="rd-count" aria-live="polite">1 / 1</span>
+        </label>
+        <button type="button" class="reader-btn" id="rd-next" aria-label="Página siguiente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="reader-measure" aria-hidden="true"></div>
+    </section>`;
+
+  const stage = mainContainer.querySelector(".reader-stage");
+  const track = mainContainer.querySelector(".reader-track");
+  const measure = mainContainer.querySelector(".reader-measure");
+
+  // Tamaño de página según la pantalla
+  const W = stage.clientWidth;
+  const H = Math.min(stage.clientHeight - 76, 980); // 76 px reservados para la barra
+  reader.gap = 28;
+  reader.perView = W >= 980 ? 2 : 1;
+  reader.pageW = reader.perView === 2 ? Math.min(560, Math.floor((W - reader.gap) / 2)) : Math.min(W, 640);
+  const pageH = H;
+  const viewW = reader.perView * reader.pageW + (reader.perView - 1) * reader.gap;
+  const readerEl = mainContainer.querySelector(".reader");
+  readerEl.style.setProperty("--page-w", reader.pageW + "px");
+  readerEl.style.setProperty("--page-h", pageH + "px");
+  readerEl.style.setProperty("--view-w", viewW + "px");
+  readerEl.style.setProperty("--gap", reader.gap + "px");
+  readerEl.classList.toggle("is-spread", reader.perView === 2);
+
+  // 1) medir cada pieza dentro de una página invisible del mismo tamaño
+  const atoms = buildBookAtoms(book, reader.pageW < 520);
+  measure.innerHTML = pageHtml("", 0, 0);
+  const mBody = measure.querySelector(".pg-body");
+  mBody.innerHTML = atoms.map(a => `<div class="pg-atom${a.full ? " is-full" : ""}" data-atom="${a.key}">${a.html}</div>`).join("");
+  renderMath(mBody);
+  void mBody.offsetHeight; // fuerza a cargar las fuentes de las fórmulas antes de medir
+  const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  const token = (reader.token = (reader.token || 0) + 1);
+  fontsReady.then(() => { if (token === reader.token && currentMode === "book") layoutBook(); });
+
+  function layoutBook() {
+  const bodyH = mBody.clientHeight - 10; // margen de seguridad
+  const els = Array.from(mBody.children);
+  const GAP = 16;
+
+  // 2) repartir en páginas (sin dejar títulos sueltos al final de una página)
+  const pages = [];
+  let cur = null;
+  const newPage = chapter => { cur = { chapter, atoms: [], used: 0 }; pages.push(cur); };
+  atoms.forEach((a, i) => {
+    const h = els[i].getBoundingClientRect().height;
+    if (a.full) { newPage(a.chapter); cur.atoms.push(i); cur.full = true; cur = null; return; }
+    let need = h + (cur && cur.atoms.length ? GAP : 0);
+    if (a.keep && atoms[i + 1] && !atoms[i + 1].full) need += GAP + Math.min(els[i + 1].getBoundingClientRect().height, bodyH * 0.35);
+    if (!cur || (a.breakBefore && cur.atoms.length) || (cur.used + need > bodyH && cur.atoms.length)) newPage(a.chapter);
+    cur.used += h + (cur.atoms.length ? GAP : 0);
+    cur.atoms.push(i);
+    if (a.chapter && !cur.chapter) cur.chapter = a.chapter;
+  });
+  // en doble página, el capítulo empieza a la derecha… o simplemente se cuadra el total
+  if (reader.perView === 2 && pages.length % 2) pages.push({ chapter: "", atoms: [], blank: true });
+
+  // 3) construir las páginas moviendo las piezas ya medidas (KaTeX ya renderizado)
+  const total = pages.length;
+  track.innerHTML = pages.map((pg, n) => pageHtml(pg.chapter, n + 1, total)).join("");
+  const pageEls = Array.from(track.children);
+  reader.atomPage = {};
+  pages.forEach((pg, n) => {
+    const body = pageEls[n].querySelector(".pg-body");
+    if (pg.full) pageEls[n].classList.add("is-full");
+    if (pg.blank) pageEls[n].classList.add("is-blank");
+    pg.atoms.forEach(i => { body.appendChild(els[i]); reader.atomPage[atoms[i].key] = n; });
+  });
+  measure.remove();
+  reader.pages = pageEls;
+  pageEls.forEach(el => {
+    const body = el.querySelector(".pg-body");
+    if (body.scrollHeight > body.clientHeight + 4) {
+      el.classList.add("has-more");
+      body.addEventListener("scroll", () => {
+        el.classList.toggle("is-scrolled-end", body.scrollTop + body.clientHeight >= body.scrollHeight - 6);
+      }, { passive: true });
+    }
+  });
+
+  // números de página del índice
+  track.querySelectorAll("[data-toc-page]").forEach(el => {
+    const n = reader.atomPage[`s-${el.getAttribute("data-toc-page")}`];
+    el.textContent = n === undefined ? "" : String(n + 1);
+  });
+  track.querySelectorAll("[data-go-section]").forEach(btn => {
+    if (isRead(btn.getAttribute("data-go-section"))) btn.classList.add("is-read");
+  });
+
+  // 4) navegación
+  const range = document.getElementById("rd-range");
+  const count = document.getElementById("rd-count");
+  const prevBtn = document.getElementById("rd-prev");
+  const nextBtn = document.getElementById("rd-next");
+  const step = reader.perView;
+  const maxView = Math.max(0, total - step);
+  range.max = String(Math.ceil(total / step));
+  const offset = v => v * (reader.pageW + reader.gap);
+  const animate = !reduceMotion.matches;
+
+  function setTransform(px, withAnim) {
+    track.style.transition = withAnim && animate ? "transform 460ms cubic-bezier(.32,.72,0,1)" : "none";
+    track.style.transform = `translate3d(${-px}px,0,0)`;
   }
-  renderMath(mainContainer);
+
+  function show(v, withAnim = true) {
+    v = Math.max(0, Math.min(maxView, v - (v % step)));
+    reader.view = v;
+    setTransform(offset(v), withAnim);
+    pageEls.forEach((el, n) => {
+      const visible = n >= v && n < v + step;
+      el.toggleAttribute("inert", !visible);
+      el.setAttribute("aria-hidden", visible ? "false" : "true");
+      el.classList.toggle("is-current", visible);
+    });
+    const first = v + 1, last = Math.min(total, v + step);
+    count.textContent = step === 2 && last > first ? `${first}–${last} / ${total}` : `${first} / ${total}`;
+    range.value = String(Math.floor(v / step) + 1);
+    prevBtn.disabled = v === 0;
+    nextBtn.disabled = v >= maxView;
+    // recordar dónde quedó y marcar como leídas las secciones terminadas a la vista
+    const visibleAtoms = pages.slice(v, v + step).flatMap(pg => pg.atoms.map(i => atoms[i]));
+    if (visibleAtoms[0]) { appStore.bookPos = visibleAtoms[0].key; saveStore(); }
+    visibleAtoms.forEach(a => {
+      if (a.section && reader.sectionLastAtom[a.section] === a.key) markRead(a.section);
+    });
+    const sec = visibleAtoms.find(a => a.section);
+    const label = document.getElementById("scroll-label");
+    if (label) label.textContent = sec ? `Libro · ${sec.section}` : "Libro";
+  }
+  reader.show = show;
+
+  prevBtn.addEventListener("click", () => show(reader.view - step));
+  nextBtn.addEventListener("click", () => show(reader.view + step));
+  range.addEventListener("input", () => show((Number(range.value) - 1) * step, false));
+  document.getElementById("rd-toc").addEventListener("click", () => show(reader.atomPage["toc-title"] || 0));
+
+  // índice y práctica dentro de las páginas
+  track.addEventListener("click", e => {
+    const go = e.target.closest("[data-go-section]");
+    if (go) { show(reader.atomPage[`s-${go.getAttribute("data-go-section")}`]); return; }
+    const pr = e.target.closest("[data-practice-topic]");
+    if (pr) {
+      const [chKey, uN] = pr.getAttribute("data-practice-unit").split(":");
+      const ch = book.chapters.find(c => c.key === chKey);
+      const unit = ch.units.find(u => String(u.n) === uN);
+      const topicIdx = Number(pr.getAttribute("data-practice-topic"));
+      appStore.activeQuizzes[ch.topic] = createTopicSession(topicIdx, { onlySkills: unit.skills, focusLabel: unit.title });
+      saveStore();
+      selectTab("topic", topicIdx);
+    }
+  });
+
+  // deslizar con el dedo o el mouse (con impulso y resistencia en los bordes)
+  let drag = null;
+  stage.addEventListener("pointerdown", e => {
+    if (drag || e.button > 0) return;
+    if (e.target.closest("button, a, input, summary, details[open], .bk-table-wrap, .bk-math")) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), dx: 0, locked: null };
+  });
+  stage.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (drag.locked === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+      drag.locked = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if (drag.locked === "x") { stage.setPointerCapture(e.pointerId); stage.classList.add("is-dragging"); }
+    }
+    if (drag.locked !== "x") return;
+    const atStart = reader.view === 0 && dx > 0;
+    const atEnd = reader.view >= maxView && dx < 0;
+    drag.dx = atStart || atEnd ? dx * 0.3 : dx;
+    setTransform(offset(reader.view) - drag.dx, false);
+  });
+  const endDrag = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    stage.classList.remove("is-dragging");
+    if (d.locked !== "x") return;
+    const v = Math.abs(d.dx) / Math.max(1, performance.now() - d.t);
+    const far = Math.abs(d.dx) > reader.pageW * 0.22;
+    if ((far || v > 0.11) && d.dx < 0) show(reader.view + step);
+    else if ((far || v > 0.11) && d.dx > 0) show(reader.view - step);
+    else show(reader.view);
+  };
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+
+  const onKey = e => {
+    if (currentMode !== "book" || e.target.closest("input, textarea")) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); show(reader.view + step); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(reader.view - step); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(maxView);
+  };
+  document.addEventListener("keydown", onKey);
+
+  // al cambiar el tamaño, se vuelve a paginar sin perder la página
+  let resizeTimer = null;
+  let lastW = window.innerWidth, lastH = window.innerHeight;
+  const onResize = () => {
+    if (Math.abs(window.innerWidth - lastW) < 2 && Math.abs(window.innerHeight - lastH) < 120) return;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { if (currentMode === "book") renderBookView(); }, 220);
+  };
+  window.addEventListener("resize", onResize);
+  reader.cleanup = () => {
+    document.removeEventListener("keydown", onKey);
+    window.removeEventListener("resize", onResize);
+    reader.cleanup = null;
+  };
+
+  // página inicial: la sección pedida, o donde quedó, o la portada
+  let startAtom = target ? `s-${target}` : appStore.bookPos;
+  let start = startAtom && reader.atomPage[startAtom] !== undefined ? reader.atomPage[startAtom] : 0;
+  show(start, false);
+  }
 }

@@ -60,6 +60,7 @@ function loadStore() {
         }
         base.preferences = Object.assign(base.preferences, parsed.preferences || {});
         base.bookRead = parsed.bookRead && typeof parsed.bookRead === "object" ? parsed.bookRead : {};
+        base.bookPos = typeof parsed.bookPos === "string" ? parsed.bookPos : "";
         return base;
       }
     }
