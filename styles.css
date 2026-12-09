@@ -896,6 +896,27 @@ body[data-route="book"] main{max-width:none;padding:10px 14px 0}
 .pg-end p{max-width:320px;margin:8px 0 18px;color:var(--muted)}
 .pg-end .submit-button{text-decoration:none}
 
+/* Hoja que se dobla al pasar página */
+.flip-scene{
+  position:absolute;z-index:3;top:0;left:calc((100% - var(--view-w)) / 2);width:var(--view-w);height:var(--page-h);
+  perspective:2400px;pointer-events:none;
+}
+.flip-under{position:absolute;top:0}
+.flip-leaf{position:absolute;top:0;width:var(--page-w);height:100%;transform-style:preserve-3d;will-change:transform;z-index:2}
+.flip-leaf.hinge-left{transform-origin:calc(var(--gap) / -2) 50%}
+.flip-leaf.hinge-right{transform-origin:calc(100% + var(--gap) / 2) 50%}
+.reader:not(.is-spread) .flip-leaf.hinge-left{transform-origin:0 50%}
+.flip-front,.flip-back{position:absolute!important;inset:0;width:100%!important;height:100%!important;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip-back{transform:rotateY(180deg)}
+.book-page.is-back{background:#F7F1E2;border-color:var(--hair-strong)}
+.book-page.is-back::after{content:"";position:absolute;inset:18px;border:1px solid var(--hair);border-radius:10px}
+/* sombra que se oscurece mientras la hoja se levanta */
+.flip-shade{position:absolute;inset:0;z-index:4;border-radius:inherit;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(15,42,133,.0) 0%,rgba(15,42,133,.18) 55%,rgba(15,42,133,.45) 100%)}
+.flip-back .flip-shade{background:linear-gradient(270deg,rgba(15,42,133,.0) 0%,rgba(15,42,133,.18) 55%,rgba(15,42,133,.45) 100%)}
+.flip-cast{position:absolute;z-index:1;inset:6% 0 6% 0;opacity:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,rgba(15,42,133,.28),transparent 65%);filter:blur(6px)}
+
 /* Barra para pasar página */
 .reader-bar{
   position:absolute;z-index:5;left:50%;bottom:10px;transform:translateX(-50%);
