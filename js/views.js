@@ -18,15 +18,15 @@ function buildTrendChartSvg(records) {
     return { x: x.toFixed(1), y: y.toFixed(1), pct: Math.round(pct * 100) };
   });
   const polyline = pts.map(p => `${p.x},${p.y}`).join(" ");
-  const dots = pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="3.2" fill="#b83920"><title>${p.pct}%</title></circle>`).join("");
+  const dots = pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="3.2" fill="#1D3A9A"><title>${p.pct}%</title></circle>`).join("");
 
   return `
     <div class="trend-chart">
       <span class="trend-chart-title">Evolución de aciertos (últimos ${recent.length} intentos)</span>
       <svg viewBox="0 0 ${w} ${h}" width="100%" height="76" role="img" aria-label="Gráfico de evolución de puntajes">
-        <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="#9e8c68" stroke-width="1"/>
-        <line x1="${padX}" y1="${padY}" x2="${w - padX}" y2="${padY}" stroke="#9e8c68" stroke-width="1" stroke-dasharray="3 3"/>
-        <polyline fill="none" stroke="#245a78" stroke-width="2.4" points="${polyline}"/>
+        <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="rgba(29,58,154,.3)" stroke-width="1"/>
+        <line x1="${padX}" y1="${padY}" x2="${w - padX}" y2="${padY}" stroke="rgba(29,58,154,.3)" stroke-width="1" stroke-dasharray="3 3"/>
+        <polyline fill="none" stroke="#1D3A9A" stroke-width="1.6" points="${polyline}"/>
         ${dots}
       </svg>
     </div>`;
@@ -81,7 +81,7 @@ function buildQuestionCardHtml(item, displayIndex, session, allowInstantCheck) {
     return `
       <label class="${optClass}">
         <input type="radio" name="q-${escapeHtml(item.id)}" data-qid="${escapeHtml(item.id)}" value="${shownIdx}"${response === shownIdx ? " checked" : ""}${isReviewed ? " disabled" : ""}>
-        <span><span class="option-letter">${OPTION_LETTERS[shownIdx]})</span>${escapeHtml(qData.opts[origIdx])}</span>
+        <span class="option-letter">${OPTION_LETTERS[shownIdx]}</span><span class="option-text">${escapeHtml(qData.opts[origIdx])}</span>
       </label>`;
   }).join("");
 
@@ -207,7 +207,7 @@ function renderTopicView(topicIndex) {
           <h2>${escapeHtml(topic.name)}</h2>
           <p>${pool.length} fichas en banco · ${totalQ} preguntas en esta sesión${session.isErrorDrill ? " · Modo repaso espaciado" : ""}</p>
         </div>
-        <span class="archive-stamp">Archivo 0${topicIndex + 1}</span>
+        <span class="archive-stamp">0${topicIndex + 1} //</span>
       </div>
 
       <section class="stats-panel" aria-label="Estadísticas de ${escapeHtml(topic.name)}">
@@ -380,7 +380,7 @@ function renderSimulationView() {
           <h2>Simulación ${escapeHtml(EXAM.name)}</h2>
           <p>${totalQ} preguntas · ${TOPICS.length} ejes · sesión autoguardada</p>
         </div>
-        <span class="archive-stamp">Modo examen</span>
+        <span class="archive-stamp">Modo examen //</span>
       </div>
 
       <div class="simulation-intro">

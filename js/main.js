@@ -9,11 +9,11 @@ function updateReadingProgress() {
 
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
   const percent = maxScroll > 0 ? Math.max(0, Math.min(100, (window.scrollY / maxScroll) * 100)) : 0;
-  fill.style.width = percent + "%";
+  fill.style.transform = `scaleX(${percent / 100})`;
   if (track) track.setAttribute("aria-valuenow", String(Math.round(percent)));
 
   const cards = mainContainer.querySelectorAll(".question-card");
-  let currentStep = 1;
+  let currentStep = 0;
   const marker = window.innerHeight * 0.42;
 
   for (let i = 0; i < cards.length; i++) {
@@ -28,7 +28,9 @@ function updateReadingProgress() {
   const session = getCurrentSession();
   const totalQ = session ? session.items.length : 20;
   const title = currentMode === "simulation" ? "Simulación" : TOPICS[activeTopicIndex].name;
-  label.textContent = cards.length ? `Pregunta ${currentStep} de ${totalQ} · ${title}` : "Archivo · inicio";
+  label.textContent = !cards.length ? "Jitaku · inicio"
+    : currentStep ? `Pregunta ${currentStep} de ${totalQ} · ${title}`
+    : `${title} · ${totalQ} preguntas`;
 }
 
 function selectTab(mode, topicIdx = 0) {
@@ -48,6 +50,7 @@ function selectTab(mode, topicIdx = 0) {
     renderTopicView(topicIdx);
   }
   window.scrollTo(0, 0);
+  if (typeof playViewEntrance === "function") playViewEntrance();
 }
 
 // Construir pestañas WAI-ARIA
@@ -93,21 +96,12 @@ topicTablist.addEventListener("keydown", e => {
   tabs[nextIdx].click();
 });
 
-// Toggle tema exterior (oscuro / papel claro)
-const themeBtn = document.getElementById("theme-toggle");
-function applyBackdropTheme(isLight) {
-  document.body.classList.toggle("theme-light", isLight);
-  themeBtn.setAttribute("aria-pressed", String(isLight));
-  themeBtn.textContent = isLight ? "Fondo oscuro" : "Fondo claro";
-  const meta = document.getElementById("theme-meta");
-  if (meta) meta.setAttribute("content", isLight ? "#dfd2b5" : "#000000");
+// Entrada suave del contenido al cambiar de pestaña (solo opacidad y transform).
+function playViewEntrance() {
+  mainContainer.removeAttribute("data-enter");
+  void mainContainer.offsetWidth; // reinicia la animación
+  mainContainer.setAttribute("data-enter", "");
 }
-applyBackdropTheme(Boolean(appStore.preferences.lightBackdrop));
-themeBtn.addEventListener("click", () => {
-  appStore.preferences.lightBackdrop = !appStore.preferences.lightBackdrop;
-  applyBackdropTheme(appStore.preferences.lightBackdrop);
-  saveStore();
-});
 
 // Selector de prueba: cada prueba tiene su propio banco e historial.
 (function setupExamPicker() {

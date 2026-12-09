@@ -182,7 +182,7 @@ function updateSimulationClockDisplay() {
   const clockEl = document.getElementById("simulation-clock");
   if (clockEl) {
     clockEl.textContent = formatTime(remaining);
-    if (remaining <= 300) clockEl.style.background = "#9e1f17";
+    clockEl.classList.toggle("is-low", remaining <= 300);
   }
   if (remaining === 0) {
     finalizeSimulation(true);
