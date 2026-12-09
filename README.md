@@ -6,7 +6,7 @@ Sitio publicado: https://bgonzalezc.github.io/ensayo-paes
 
 ## Contenido
 
-- 210 preguntas: 45 de Números, 45 de Álgebra y funciones, 45 de Geometría y 75 de Probabilidad y estadística. Las primeras 180 corresponden al banco original; se agregan 30 preguntas originales de probabilidad.
+- 270 preguntas: 65 de Números, 65 de Álgebra y funciones, 65 de Geometría y 75 de Probabilidad y estadística.
 - Práctica por eje, corrección opcional mientras respondes, repaso de errores y explicaciones al finalizar.
 - Ensayo aleatorio de 65 preguntas (17 de Números y 16 por cada eje restante), con temporizador de 140 minutos, cuadrícula de navegación y desglose de resultados por eje.
 - Historial, respuestas en curso y preferencias guardados en `localStorage`, incluido el traslado automático del historial anterior de Estadística a Probabilidad y estadística.
@@ -36,6 +36,6 @@ node tools/validar-banco.js        # todas las pruebas listas
 node tools/validar-banco.js m1     # una prueba
 ```
 
-El validador revisa IDs duplicados, alternativas, metadatos y texto atrapado dentro de fórmulas. Escribe los precios dentro de la fórmula, por ejemplo `$\\$1.200$`, cuando el enunciado también usa `$` para matemática.
+El validador revisa IDs duplicados, alternativas, metadatos, texto atrapado dentro de fórmulas y, si KaTeX está instalado (`npm install --no-save katex@0.16.9`), que cada fórmula se pueda dibujar. La GitHub Action lo ejecuta en cada cambio. Escribe los precios dentro de la fórmula, por ejemplo `$\\$1.200$`, cuando el enunciado también usa `$` para matemática.
 
 No se requiere instalación, servidor local, compilación ni conexión a internet para usar la aplicación (KaTeX se carga desde CDN).

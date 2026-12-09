@@ -9,6 +9,26 @@ const vm = require("vm");
 
 const root = path.join(__dirname, "..");
 
+// KaTeX es opcional: si está instalado (npm install --no-save katex@0.16.9),
+// se revisa que cada fórmula se pueda dibujar.
+let katex = null;
+try { katex = require("katex"); } catch (_) {}
+
+function formulaErrors(text) {
+  if (!katex || typeof text !== "string") return [];
+  const found = [];
+  const parts = text.replace(/\\\$/g, "\u0000").split("$");
+  for (let k = 1; k < parts.length - 1; k += 2) {
+    const tex = parts[k].replace(/\u0000/g, "\\$");
+    try {
+      katex.renderToString(tex, { throwOnError: true, strict: "ignore" });
+    } catch (err) {
+      found.push(`$${tex}$ → ${String(err.message).replace(/^KaTeX parse error: /, "").slice(0, 80)}`);
+    }
+  }
+  return found;
+}
+
 function loadExams() {
   const ctx = {
     window: { location: { search: "" }, localStorage: { getItem: () => null, setItem() {} } },
@@ -71,6 +91,9 @@ function validateExam(exam) {
           }
         }
       });
+      ["q", "why"].forEach(field => {
+        formulaErrors(it[field]).forEach(msg => errors.push(`${where}: fórmula inválida en "${field}": ${msg}`));
+      });
       if (typeof it.q === "string") {
         const stem = it.q.trim().toLowerCase();
         if (seenStems.has(stem)) warnings.push(`${where}: mismo enunciado que ${seenStems.get(stem)}`);
@@ -87,6 +110,7 @@ function validateExam(exam) {
 }
 
 const exams = loadExams();
+if (!katex) console.log("(KaTeX no instalado: se omite la revisión de fórmulas)");
 const only = process.argv[2];
 const targets = Object.values(exams).filter(e => (only ? e.key === only : e.ready));
 if (!targets.length) {
