@@ -52,6 +52,8 @@ create table if not exists public.passes (
   created_at   timestamptz not null default now(),
   check (ends_at > starts_at)
 );
+create index if not exists course_codes_teacher_idx on public.course_codes (teacher_id);
+create index if not exists profiles_course_code_idx on public.profiles (course_code);
 create index if not exists passes_user_idx on public.passes (user_id, ends_at desc);
 
 -- ---------------------------------------------------------------------------
@@ -107,6 +109,7 @@ $$;
 create or replace function public.protect_profile_fields()
 returns trigger
 language plpgsql
+set search_path = public
 as $$
 begin
   if coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '') = 'authenticated'
@@ -151,7 +154,10 @@ $$;
 
 -- ¿Es el usuario actual profesor del estudiante indicado? (security definer para
 -- poder mirar el perfil del estudiante sin abrir la tabla de perfiles a todos)
-create or replace function public.is_teacher_of(p_student uuid)
+create schema if not exists private;
+grant usage on schema private to authenticated;
+
+create or replace function private.is_teacher_of(p_student uuid)
 returns boolean
 language sql stable
 security definer set search_path = public
@@ -175,38 +181,43 @@ alter table public.progress     enable row level security;
 -- Perfiles: cada uno ve y edita el suyo
 drop policy if exists "perfil propio: ver" on public.profiles;
 create policy "perfil propio: ver" on public.profiles
-  for select using (id = auth.uid());
+  for select to authenticated using (id = (select auth.uid()));
 drop policy if exists "perfil propio: editar" on public.profiles;
 create policy "perfil propio: editar" on public.profiles
-  for update using (id = auth.uid()) with check (id = auth.uid());
+  for update to authenticated using (id = (select auth.uid())) with check (id = (select auth.uid()));
 
 -- Códigos: solo el profesor dueño los ve. Los estudiantes los canjean
 -- con redeem_course_code, sin poder listarlos.
 drop policy if exists "codigos: profesor dueño" on public.course_codes;
 create policy "codigos: profesor dueño" on public.course_codes
-  for select using (teacher_id = auth.uid());
+  for select to authenticated using (teacher_id = (select auth.uid()));
 
 -- Pases: cada uno ve los suyos; nadie los crea desde la app
 drop policy if exists "pases propios: ver" on public.passes;
 create policy "pases propios: ver" on public.passes
-  for select using (user_id = auth.uid());
+  for select to authenticated using (user_id = (select auth.uid()));
 
 -- Progreso: cada uno lee y escribe el suyo
 drop policy if exists "progreso propio: ver" on public.progress;
 create policy "progreso propio: ver" on public.progress
-  for select using (user_id = auth.uid());
+  for select to authenticated using (user_id = (select auth.uid()));
 drop policy if exists "progreso propio: crear" on public.progress;
 create policy "progreso propio: crear" on public.progress
-  for insert with check (user_id = auth.uid());
+  for insert to authenticated with check (user_id = (select auth.uid()));
 drop policy if exists "progreso propio: actualizar" on public.progress;
 create policy "progreso propio: actualizar" on public.progress
-  for update using (user_id = auth.uid()) with check (user_id = auth.uid());
+  for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
 
 -- Profesores: ven el progreso de los estudiantes que usan su código
 drop policy if exists "progreso: profesor del curso" on public.progress;
 create policy "progreso: profesor del curso" on public.progress
-  for select using (public.is_teacher_of(user_id));
+  for select to authenticated using (private.is_teacher_of(user_id));
 
+-- Las funciones solo las puede llamar quien inició sesión (no visitantes anónimos)
+revoke execute on function public.has_active_pass() from public, anon;
+revoke execute on function public.redeem_course_code(text) from public, anon;
+revoke execute on function private.is_teacher_of(uuid) from public, anon;
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
 grant execute on function public.has_active_pass() to authenticated;
 grant execute on function public.redeem_course_code(text) to authenticated;
-grant execute on function public.is_teacher_of(uuid) to authenticated;
+grant execute on function private.is_teacher_of(uuid) to authenticated;
