@@ -6,8 +6,8 @@ Sitio publicado: https://bgonzalezc.github.io/ensayo-paes
 
 ## Contenido
 
-- PAES M1: 270 preguntas (65 de Números, 65 de Álgebra y funciones, 65 de Geometría y 75 de Probabilidad y estadística).
-- PAES M2: 96 preguntas (24 por eje): logaritmos, matemática financiera, números reales, sistemas, funciones potencia, exponencial y logarítmica, trigonometría, circunferencia, dispersión, combinatoria, probabilidad condicional y modelo binomial. Se generan con `python3 tools/gen_m2.py`, que verifica cada respuesta.
+- PAES M1: 310 preguntas (75 de Números, 75 de Álgebra y funciones, 75 de Geometría y 85 de Probabilidad y estadística). Las 40 más nuevas se agregan con `python3 tools/gen_m1_extra.py`, que verifica cada respuesta.
+- PAES M2: 160 preguntas (40 por eje): logaritmos, matemática financiera, números reales, sistemas, funciones potencia, exponencial y logarítmica, trigonometría, circunferencia, dispersión, combinatoria, probabilidad condicional y modelo binomial. Se generan con `python3 tools/gen_m2.py`, que verifica cada respuesta.
 - Competencia Lectora: 12 textos originales (expositivo, informativo, noticia, instructivo, columna de opinión, carta al director, reseña crítica, entrevista, narrativo, microcuento, poema y fragmento dramático) con 72 preguntas (24 por habilidad). Ensayo oficial: 65 preguntas en 2 h 30 min. Se generan con `python3 tools/gen_lectora.py`.
 - Ciencias: 120 preguntas (40 de Biología, 40 de Química y 40 de Física), con cálculos verificados. Ensayo oficial: 80 preguntas en 2 h 40 min. Se generan con `python3 tools/gen_ciencias.py`.
 - Historia y Ciencias Sociales: 120 preguntas (40 de Historia, 40 de Formación ciudadana y 40 de Sistema económico). Ensayo oficial: 65 preguntas en 2 horas. Se generan con `python3 tools/gen_historia.py`.
