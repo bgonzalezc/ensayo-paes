@@ -6,7 +6,13 @@ Sitio publicado: https://bgonzalezc.github.io/ensayo-paes
 
 ## Contenido
 
-- 270 preguntas: 65 de Números, 65 de Álgebra y funciones, 65 de Geometría y 75 de Probabilidad y estadística.
+- PAES M1: 270 preguntas (65 de Números, 65 de Álgebra y funciones, 65 de Geometría y 75 de Probabilidad y estadística).
+- PAES M2: 96 preguntas (24 por eje): logaritmos, matemática financiera, números reales, sistemas, funciones potencia, exponencial y logarítmica, trigonometría, circunferencia, dispersión, combinatoria, probabilidad condicional y modelo binomial. Se generan con `python3 tools/gen_m2.py`, que verifica cada respuesta.
+- Competencia Lectora (versión inicial): 9 textos originales (expositivo, informativo, instructivo, columna de opinión, carta al director, entrevista, narrativo, microcuento y poema) con 54 preguntas en Localizar, Interpretar y Evaluar. Los textos se muestran con párrafos numerados y las preguntas de un mismo texto van juntas. Se generan con `python3 tools/gen_lectora.py`.
+- Ciencias (versión inicial): 60 preguntas (20 de Biología, 20 de Química y 20 de Física), con cálculos verificados. Se generan con `python3 tools/gen_ciencias.py`.
+- Historia y Ciencias Sociales (versión inicial): 60 preguntas (20 de Historia, 20 de Formación ciudadana y 20 de Sistema económico). Se generan con `python3 tools/gen_historia.py`.
+- Pestaña «Mi progreso»: puntaje estimado, aciertos, avance del banco por eje, evolución de los ensayos y habilidades para reforzar con acceso directo al repaso.
+- App instalable en el celular y funcionamiento sin conexión (`manifest.webmanifest`, `sw.js`).
 - Práctica por eje, corrección opcional mientras respondes, repaso de errores y explicaciones al finalizar.
 - Ensayo aleatorio de 65 preguntas (17 de Números y 16 por cada eje restante), con temporizador de 140 minutos, cuadrícula de navegación y desglose de resultados por eje.
 - Historial, respuestas en curso y preferencias guardados en `localStorage`, incluido el traslado automático del historial anterior de Estadística a Probabilidad y estadística.
@@ -14,12 +20,13 @@ Sitio publicado: https://bgonzalezc.github.io/ensayo-paes
 ## Estructura
 
 - `index.html`: punto de entrada; carga `js/exams.js`.
-- `js/exams.js`: registro de pruebas (M1 activa; M2, Lectora, Ciencias e Historia preparadas como "próximamente"). Elige la prueba activa (`?prueba=m1` o la última usada) y carga sus datos y los módulos.
+- `js/exams.js`: registro de las cinco pruebas PAES (M1, M2, Lectora, Ciencias e Historia). Elige la prueba activa (`?prueba=m1` o la última usada) y carga sus datos y los módulos.
 - `js/core.js`: constantes de la prueba activa, validación del banco y utilidades.
 - `js/store.js`: historial y preferencias en `localStorage`, separados por prueba.
 - `js/sessions.js`: práctica, ensayo, repaso de errores y cronómetro.
 - `js/scratchpad.js`: hoja para rayar.
 - `js/views.js`: dibujo de las vistas de práctica y simulación.
+- `js/progress.js`: pestaña «Mi progreso».
 - `js/interactions.js`: corrección y eventos.
 - `js/main.js`: pestañas, tema y selector de prueba.
 - `data/<prueba>/<eje>.js`: bancos de preguntas, un archivo por eje.
@@ -53,6 +60,6 @@ Tablas: `profiles`, `course_codes` (códigos de profesor con descuento), `passes
 
 ## Diseño
 
-Estilo de grabado en tinta cobalto (#1D3A9A) sobre papel crema (#FBF6EA), con Cormorant Garamond para títulos y Source Serif 4 para el texto (fuentes en `assets/fonts/`, licencia OFL). El efecto Liquid Glass se usa solo en lo que flota: barra superior, pestañas, cronómetro y ventanas.
+Estilo de grabado en tinta cobalto (#1D3A9A) sobre papel crema (#FBF6EA), con EB Garamond para títulos y Source Serif 4 para el texto (fuentes en `assets/fonts/`, licencia OFL). El efecto Liquid Glass se usa solo en lo que flota: barra superior, pestañas, cronómetro y ventanas.
 
 Las ilustraciones (`assets/emblema.svg`, `assets/jitaku-marca.svg`, `assets/paisaje.svg`) se generan con código, imitando un grabado a buril (líneas que engrosan en la sombra, cortes de luz, sombreado cruzado): `python3 tools/arte/grabado.py`.

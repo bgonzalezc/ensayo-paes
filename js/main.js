@@ -39,13 +39,21 @@ function selectTab(mode, topicIdx = 0) {
 
   Array.from(topicTablist.children).forEach(tab => {
     const isMatch = tab.getAttribute("data-mode") === mode &&
-      (mode === "simulation" || Number(tab.getAttribute("data-topic")) === topicIdx);
+      (mode !== "topic" || Number(tab.getAttribute("data-topic")) === topicIdx);
     tab.setAttribute("aria-selected", String(isMatch));
     tab.setAttribute("tabindex", isMatch ? "0" : "-1");
+    if (isMatch) {
+      // en el celular, deja visible la pestaña elegida
+      const left = tab.offsetLeft - (topicTablist.clientWidth - tab.offsetWidth) / 2;
+      topicTablist.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    }
   });
 
+  mainContainer.onclick = null;
   if (mode === "simulation") {
     renderSimulationView();
+  } else if (mode === "progress") {
+    renderProgressView();
   } else {
     renderTopicView(topicIdx);
   }
@@ -78,6 +86,17 @@ simTab.setAttribute("tabindex", "-1");
 simTab.textContent = "Simulación";
 simTab.addEventListener("click", () => selectTab("simulation"));
 topicTablist.appendChild(simTab);
+
+const progressTab = document.createElement("button");
+progressTab.type = "button";
+progressTab.className = "topic-tab";
+progressTab.setAttribute("role", "tab");
+progressTab.setAttribute("data-mode", "progress");
+progressTab.setAttribute("aria-selected", "false");
+progressTab.setAttribute("tabindex", "-1");
+progressTab.textContent = "Mi progreso";
+progressTab.addEventListener("click", () => selectTab("progress"));
+topicTablist.appendChild(progressTab);
 
 // Navegación por flechas en pestañas
 topicTablist.addEventListener("keydown", e => {
@@ -114,7 +133,7 @@ function playViewEntrance() {
   Object.values(PAES_EXAMS).forEach(exam => {
     const opt = document.createElement("option");
     opt.value = exam.key;
-    opt.textContent = exam.ready ? `${exam.name} · ${exam.fullName}` : `${exam.name} (próximamente)`;
+    opt.textContent = exam.ready ? (exam.shortName || exam.name) : `${exam.name} (próximamente)`;
     opt.disabled = !exam.ready;
     opt.selected = exam.key === EXAM.key;
     select.appendChild(opt);
@@ -124,6 +143,49 @@ function playViewEntrance() {
     url.searchParams.set("prueba", select.value);
     window.location.href = url.toString();
   });
+})();
+
+// App instalable: caché sin conexión y botón «Instalar».
+(function setupInstallableApp() {
+  if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (standalone) return;
+
+  const bar = document.querySelector(".scroll-progress");
+  let deferred = null;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "install-btn";
+  btn.textContent = "Instalar";
+  btn.hidden = true;
+  if (bar) bar.appendChild(btn);
+
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferred = e;
+    btn.hidden = false;
+  });
+  btn.addEventListener("click", async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    try { await deferred.userChoice; } catch (_) {}
+    deferred = null;
+    btn.hidden = true;
+  });
+  window.addEventListener("appinstalled", () => { btn.hidden = true; });
+
+  // iPhone y iPad no muestran el aviso de instalación: se explica cómo hacerlo.
+  const isIOS = /iPhone|iPad|iPod/.test(window.navigator.userAgent);
+  const footer = document.getElementById("site-footer");
+  if (isIOS && footer && !document.getElementById("ios-install-tip")) {
+    const tip = document.createElement("p");
+    tip.id = "ios-install-tip";
+    tip.className = "install-tip";
+    tip.textContent = "Para instalar Jitaku en tu iPhone: toca Compartir y luego «Agregar a inicio».";
+    footer.after(tip);
+  }
 })();
 
 window.addEventListener("scroll", () => window.requestAnimationFrame(updateReadingProgress), { passive: true });

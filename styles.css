@@ -1,14 +1,14 @@
 /* ============================================================================
    Jitaku · Estilo grabado: tinta cobalto sobre papel crema
-   - Tipografía: Cormorant Garamond (títulos) y Source Serif 4 (texto)
+   - Tipografía: EB Garamond (títulos) y Source Serif 4 (texto)
    - Liquid Glass solo en lo que flota: barra superior, pestañas,
      cronómetro y ventanas. Las preguntas quedan sobre papel.
    - Animaciones: solo transform y opacity, curvas ease-out fuertes,
      y movimiento reducido para quien lo pida.
    ============================================================================ */
 
-@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2")}
-@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/eb-garamond-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/eb-garamond-latin-600-normal.woff2") format("woff2")}
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/source-serif-4-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url("assets/fonts/source-serif-4-latin-400-italic.woff2") format("woff2")}
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/source-serif-4-latin-600-normal.woff2") format("woff2")}
@@ -26,7 +26,7 @@
   --tint:#E6ECFA;
   --seal:#A8322A;
   --seal-tint:#F7E3DE;
-  --display:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --display:"EB Garamond",Garamond,"Times New Roman",serif;
   --serif:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
   --ease-out:cubic-bezier(.23,1,.32,1);
   --ease-in-out:cubic-bezier(.77,0,.175,1);
@@ -96,6 +96,14 @@ a{color:var(--ink)}
   transition:transform 160ms var(--ease-out),background-color 160ms ease;
 }
 .account-btn:active{transform:scale(.97)}
+.install-btn{
+  flex:0 0 auto;min-height:40px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;
+  background:transparent;color:var(--ink);font-size:14px;cursor:pointer;
+  transition:transform 160ms var(--ease-out),background-color 160ms ease;
+}
+.install-btn:active{transform:scale(.97)}
+.install-btn[hidden]{display:none}
+.install-tip{max-width:1100px;margin:-24px auto 0;padding:0 20px 32px;color:var(--muted);font-size:13px;text-align:center}
 
 /* ---------------------------------------------------------------- Encabezado */
 .hero{position:relative;max-width:1100px;margin:0 auto;padding:22px 20px 0;overflow:hidden}
@@ -103,7 +111,7 @@ a{color:var(--ink)}
 .hero-main{position:relative;z-index:1;display:flex;align-items:center;gap:22px;padding:22px 0 0}
 .hero-emblem{flex:0 0 auto;width:132px;height:132px;display:block}
 .hero-copy{min-width:0}
-.hero-copy h1{margin:0;color:var(--ink);font-family:var(--display);font-weight:600;font-size:clamp(52px,9vw,84px);line-height:.92;letter-spacing:-.01em}
+.hero-copy h1{margin:0;color:var(--ink);font-family:var(--display);font-weight:600;font-size:clamp(48px,8.4vw,78px);line-height:.95;letter-spacing:-.015em}
 .exam-kicker{margin:6px 0 0;color:var(--ink);font-size:13px;letter-spacing:.22em;text-transform:uppercase}
 .hero-lede{max-width:520px;margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
 .exam-picker{display:inline-flex;align-items:center;gap:10px;margin-top:14px;color:var(--ink);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
@@ -283,6 +291,20 @@ main{max-width:1100px;margin:0 auto;padding:26px 20px 72px}
 }
 .answer-note.is-wrong{border-color:var(--seal);background:var(--seal-tint);color:#4A120E}
 
+/* ---------------------------------------------------------------- Textos de Lectora */
+.passage{margin:18px 0 6px;border:1px solid var(--hair-strong);border-radius:16px;background:#FFFDF7}
+.passage summary{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 16px;cursor:pointer;color:var(--ink);font-size:12px;letter-spacing:.14em;text-transform:uppercase;list-style:none}
+.passage summary::-webkit-details-marker{display:none}
+.passage summary span:last-child{transition:transform 200ms var(--ease-out)}
+.passage:not([open]) summary span:last-child{transform:rotate(-90deg)}
+.passage[open] summary{border-bottom:1px solid var(--hair)}
+.passage-body{padding:6px 20px 18px}
+.passage-body h4{margin:14px 0 10px;color:var(--ink);font-family:var(--display);font-size:28px;font-weight:600;line-height:1.1}
+.passage-body p{position:relative;margin:0 0 12px;padding-left:30px;font-size:17px;line-height:1.7;hyphens:auto}
+.passage-body p.verse{font-style:italic;line-height:1.75}
+.passage-body .passage-sign{padding-left:30px;color:var(--muted);font-style:italic;text-align:right}
+.par-num{position:absolute;left:0;top:.2em;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+
 /* ---------------------------------------------------------------- Paginado */
 .pager-bar{
   position:sticky;z-index:30;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);
@@ -361,6 +383,50 @@ main[data-enter] .session-toolbar{animation-delay:70ms}
 main[data-enter] .file-folder:nth-of-type(1){animation-delay:100ms}
 main[data-enter] .file-folder:nth-of-type(2){animation-delay:140ms}
 main[data-enter] .file-folder:nth-of-type(n+3){animation-delay:170ms}
+
+/* ---------------------------------------------------------------- Mi progreso */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--ink)}
+.kpi{display:flex;flex-direction:column;gap:6px;padding:20px 18px 22px;border-left:1px solid var(--ink);min-width:0}
+.kpi:first-child{border-left:0;padding-left:0;background:none}
+.kpi-label{color:var(--ink);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.kpi-value{color:var(--ink);font-family:var(--display);font-size:46px;font-weight:600;line-height:1;font-variant-numeric:lining-nums}
+.kpi-note{color:var(--muted);font-size:13px;line-height:1.4}
+.axis-row{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(0,2fr) auto;align-items:center;gap:12px 22px;padding:18px 0;border-bottom:1px solid var(--hair)}
+.axis-row:last-child{border-bottom:0}
+.axis-name{display:flex;align-items:baseline;gap:10px;color:var(--ink);font-family:var(--display);font-size:24px;font-weight:600;line-height:1.1}
+.axis-num{flex:0 0 auto;font-family:var(--serif);font-size:12px;font-weight:400;letter-spacing:.1em;color:var(--muted)}
+.axis-meters{display:grid;gap:6px;min-width:0}
+.meter-line{display:flex;justify-content:space-between;gap:10px;color:var(--text);font-size:15px}
+.meter-line-sub{margin-top:4px;color:var(--muted);font-size:13px}
+.meter{height:6px;border-radius:3px;background:var(--hair);overflow:hidden}
+.meter.is-thin{height:3px}
+.meter span{display:block;height:100%;border-radius:inherit;background:var(--ink);transform-origin:left center;animation:meter-grow 700ms var(--ease-out) 120ms both}
+@keyframes meter-grow{from{transform:scaleX(0)}to{transform:none}}
+.weak-list{display:grid;margin:0;padding:0;list-style:none}
+.weak-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.weak-list li div{display:flex;flex-direction:column;min-width:0}
+.weak-list strong{color:var(--ink);font-weight:600}
+.weak-list span{color:var(--muted);font-size:13px}
+.exam-summary{display:grid;margin:0;padding:0;list-style:none}
+.exam-summary li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.exam-summary li:last-child{border-bottom:0}
+.exam-summary li div{display:flex;flex-direction:column;min-width:0}
+.exam-summary strong{color:var(--ink);font-family:var(--display);font-size:22px;font-weight:600;line-height:1.15}
+.exam-summary li div span{color:var(--muted);font-size:13px}
+.exam-summary-score{color:var(--ink);font-family:var(--display);font-size:30px;font-weight:600;font-variant-numeric:lining-nums}
+.exam-summary-tag{min-width:92px;color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.exam-summary .action-btn{min-width:92px}
+.progress-panel{border-bottom:0;margin-top:26px;border-top:1px solid var(--ink)}
+@media (max-width:680px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{padding:16px 0 18px 14px}
+  .kpi:nth-child(odd){border-left:0;padding-left:0}
+  .kpi:nth-child(n+3){border-top:1px solid var(--ink)}
+  .kpi-value{font-size:38px}
+  .axis-row{grid-template-columns:1fr auto}
+  .axis-meters{grid-column:1 / -1;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){.meter span{animation:fade-in 200ms ease both}}
 
 /* ---------------------------------------------------------------- Cuenta (ventana de vidrio) */
 .account-modal{
