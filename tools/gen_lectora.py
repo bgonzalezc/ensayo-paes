@@ -94,6 +94,40 @@ TEXTOS = {
       "Leyó la primera pregunta y no entendió nada. Leyó la segunda y entendió algo. En la tercera, sin saber cómo, la mano empezó a escribir sola, como si hubiera estado estudiando por su cuenta durante todos esos meses.",
       "Al salir, su hermana le preguntó cómo le había ido. Tomás miró sus dedos manchados de grafito y respondió: «Mejor de lo que creía mi cabeza»."
     ]
+  },
+  "noticia": {
+    "titulo": "Liceo de Coquimbo instala su propia estación meteorológica",
+    "tipo": "Noticia",
+    "parrafos": [
+      "Un grupo de estudiantes de tercero medio de un liceo de Coquimbo instaló en el techo de su establecimiento una estación meteorológica construida por ellos mismos. El equipo mide temperatura, humedad, presión y velocidad del viento cada diez minutos.",
+      "La iniciativa nació en la clase de Física, cuando el curso quiso comprobar si las nieblas matinales eran más frecuentes que hace diez años. «No encontramos datos de nuestro barrio, así que decidimos producirlos», explicó Josefa, una de las estudiantes.",
+      "Para financiar los sensores, el curso organizó una feria de ciencias y recibió el apoyo de una universidad de la región, que además revisó la calibración de los instrumentos.",
+      "Los datos se publican en una página web abierta y ya los consultan agricultores del sector. El próximo desafío, según el profesor a cargo, es comparar sus mediciones con las de la estación oficial más cercana para evaluar su precisión."
+    ]
+  },
+  "resena": {
+    "titulo": "Una novela que se lee de un tirón, aunque tropieza al final",
+    "tipo": "Reseña crítica",
+    "firma": "Por Camila Ortúzar, crítica literaria",
+    "parrafos": [
+      "«El faro de los nombres» cuenta la historia de Inés, una adolescente que pasa un verano en una caleta del sur con su abuelo, el último guardián de un faro que está por cerrarse. Lo que empieza como un castigo se convierte en una investigación sobre los nombres que alguien grabó, año tras año, en la escalera de la torre.",
+      "El gran acierto de la autora es la voz de Inés: irónica, insegura y muy creíble. Los diálogos con el abuelo, llenos de silencios, dicen más sobre la familia que cualquier explicación. Además, la descripción del mar y del viento logra que el paisaje sea un personaje más.",
+      "Sin embargo, el desenlace resulta apresurado. Después de doscientas páginas construyendo el misterio con paciencia, todo se resuelve en un capítulo, con una carta que lo explica todo. El lector merecía descubrir más por sí mismo.",
+      "Con todo, es una novela que se lee de un tirón y que recomiendo, sobre todo a lectores jóvenes que buscan historias sobre la memoria y los vínculos familiares."
+    ]
+  },
+  "obra": {
+    "titulo": "La mudanza",
+    "tipo": "Fragmento dramático",
+    "parrafos": [
+      "(Living casi vacío. Cajas apiladas. MARTA, de dieciséis años, está sentada sobre una caja con los audífonos puestos. Entra su padre, RAÚL, con una lámpara antigua en las manos.)",
+      "RAÚL: ¿Y esta lámpara? ¿La llevamos o la dejamos?",
+      "MARTA: (Sin sacarse los audífonos.) Haz lo que quieras. Igual nadie me preguntó si quería irme.",
+      "RAÚL: (Deja la lámpara en el suelo, con cuidado.) Era de tu abuela. Leía con ella todas las noches… Pensé que quizás tú la querrías para tu pieza nueva.",
+      "MARTA: (Se saca un audífono. Mira la lámpara un largo rato.) … ¿La de la pantalla con pájaros?",
+      "RAÚL: La misma. (Pausa.) Yo tampoco quería irme, ¿sabes? Pero el trabajo está allá.",
+      "MARTA: (Se levanta, toma la lámpara y la abraza.) Esta va conmigo. En mi caja."
+    ]
   }
 }
 
@@ -320,6 +354,80 @@ PREGUNTAS = [
    ["Cierra el relato con una frase que resume la experiencia del personaje.", "Introduce un nuevo conflicto.", "Explica las reglas de la prueba.", "Presenta a un personaje nuevo."], 0,
    "Evaluar recursos narrativos", "intermedia",
    "La frase final condensa el contraste del cuento, entre lo que temía y lo que pudo hacer, y le da cierre."),
+("localizar", "noticia", "¿Qué mide la estación meteorológica de los estudiantes?",
+   ["Solo la temperatura y la lluvia.", "La calidad del aire y el ruido.", "La temperatura, la humedad, la presión y la velocidad del viento.", "La altura de las olas."], 2,
+   "Localizar información explícita", "básica",
+   "El párrafo 1 dice que el equipo mide «temperatura, humedad, presión y velocidad del viento cada diez minutos»."),
+  ("localizar", "noticia", "¿Cómo financió el curso los sensores?",
+   ["Con una feria de ciencias y el apoyo de una universidad.", "Con dinero del municipio.", "Con una rifa entre los apoderados.", "Con un premio nacional de ciencias."], 0,
+   "Localizar información explícita", "básica",
+   "El párrafo 3 menciona la feria de ciencias y el apoyo de una universidad de la región."),
+  ("interpretar", "noticia", "¿Qué se infiere de la frase de Josefa «No encontramos datos de nuestro barrio, así que decidimos producirlos»?",
+   ["Que los estudiantes no sabían buscar información.", "Que la falta de información local motivó el proyecto.", "Que las estaciones oficiales están cerradas.", "Que el barrio no tiene nieblas."], 1,
+   "Inferir información", "intermedia",
+   "La estación surge porque no existían datos de su barrio para responder su pregunta sobre las nieblas."),
+  ("interpretar", "noticia", "¿Por qué el profesor quiere comparar sus mediciones con las de la estación oficial?",
+   ["Para reemplazar la estación oficial.", "Para vender sus datos.", "Para ganar un concurso.", "Para saber qué tan precisos son sus instrumentos."], 3,
+   "Interpretar ideas", "intermedia",
+   "El párrafo 4 dice que la comparación servirá «para evaluar su precisión»."),
+  ("evaluar", "noticia", "¿Cuál es el propósito principal de este texto?",
+   ["Convencer al lector de estudiar meteorología.", "Informar sobre un proyecto escolar y sus resultados.", "Explicar cómo se construye una estación meteorológica paso a paso.", "Criticar la falta de estaciones oficiales."], 1,
+   "Evaluar el propósito del texto", "intermedia",
+   "Es una noticia: relata un hecho de interés (qué hicieron, cómo, quiénes y qué viene) sin buscar convencer."),
+  ("evaluar", "noticia", "¿Qué función cumple la cita de Josefa en el párrafo 2?",
+   ["Aporta el testimonio directo de una protagonista del hecho.", "Presenta la opinión del periodista.", "Contradice la información del primer párrafo.", "Explica el funcionamiento de los sensores."], 0,
+   "Evaluar recursos del texto", "intermedia",
+   "Las citas entre comillas dan voz a los protagonistas y aportan credibilidad a la noticia."),
+
+  ("localizar", "resena", "Según la reseña, ¿qué investiga Inés durante el verano?",
+   ["La desaparición de su abuelo.", "Los nombres grabados en la escalera del faro.", "El cierre de la caleta.", "Un naufragio antiguo."], 1,
+   "Localizar información explícita", "básica",
+   "El párrafo 1 dice que investiga «los nombres que alguien grabó, año tras año, en la escalera de la torre»."),
+  ("localizar", "resena", "¿Qué aspecto de la novela critica la autora de la reseña?",
+   ["La voz de la protagonista.", "Las descripciones del paisaje.", "Los diálogos con el abuelo.", "El desenlace, que resulta apresurado."], 3,
+   "Localizar información explícita", "básica",
+   "El párrafo 3 comienza con «Sin embargo, el desenlace resulta apresurado»."),
+  ("interpretar", "resena", "¿Qué quiere decir la autora con que el paisaje es «un personaje más»?",
+   ["Que en la novela el mar habla.", "Que el paisaje tiene tanta presencia e importancia como los personajes.", "Que la novela no tiene personajes humanos.", "Que el abuelo es el faro."], 1,
+   "Interpretar lenguaje figurado", "intermedia",
+   "Es una forma figurada de destacar lo vívida e importante que es la descripción del mar y del viento."),
+  ("interpretar", "resena", "¿Cuál es la valoración global de la reseña sobre la novela?",
+   ["Positiva, aunque con un reparo.", "Totalmente negativa.", "Neutral: no da opinión.", "Positiva solo para lectores adultos."], 0,
+   "Inferir la postura del autor", "intermedia",
+   "Destaca aciertos (la voz, los diálogos, el paisaje), critica el final y aun así la recomienda."),
+  ("evaluar", "resena", "¿Qué función cumple el conector «Sin embargo» al inicio del párrafo 3?",
+   ["Agrega un ejemplo más de los aciertos.", "Resume la trama de la novela.", "Introduce una idea que contrasta con los elogios anteriores.", "Concluye la reseña."], 2,
+   "Evaluar recursos del texto", "intermedia",
+   "Es un conector adversativo: marca el paso de los aciertos (párrafo 2) a la debilidad del desenlace."),
+  ("evaluar", "resena", "¿Por qué el texto es una reseña crítica y no un resumen?",
+   ["Porque es muy breve.", "Porque está firmado.", "Porque cuenta el final de la novela.", "Porque además de presentar la obra, la evalúa con argumentos."], 3,
+   "Evaluar el tipo de texto", "intermedia",
+   "Una reseña crítica presenta la obra y entrega un juicio fundamentado sobre sus fortalezas y debilidades."),
+
+  ("localizar", "obra", "¿Qué objeto trae Raúl al comienzo de la escena?",
+   ["Una caja de libros.", "Una lámpara antigua.", "Unos audífonos.", "Una foto de la abuela."], 1,
+   "Localizar información explícita", "básica",
+   "La acotación inicial dice que entra Raúl «con una lámpara antigua en las manos»."),
+  ("localizar", "obra", "¿Por qué la familia se muda, según Raúl?",
+   ["Porque el trabajo de Raúl está en otro lugar.", "Porque Marta quería cambiarse de colegio.", "Porque la casa se vendió.", "Porque la abuela se lo pidió."], 0,
+   "Localizar información explícita", "básica",
+   "Raúl dice: «Yo tampoco quería irme, ¿sabes? Pero el trabajo está allá»."),
+  ("interpretar", "obra", "¿Qué revela la frase de Marta «Igual nadie me preguntó si quería irme»?",
+   ["Que está feliz con la mudanza.", "Que no sabe adónde se mudan.", "Que está molesta porque no la consideraron en la decisión.", "Que quiere quedarse con su abuela."], 2,
+   "Inferir emociones de los personajes", "intermedia",
+   "La frase y la actitud de no sacarse los audífonos muestran enojo por no haber participado en la decisión."),
+  ("interpretar", "obra", "¿Qué cambio muestra Marta al final de la escena?",
+   ["Se enoja aún más con su padre.", "Decide quedarse en la casa.", "Olvida su enojo y se pone a escuchar música.", "Se conecta emocionalmente con su padre y con el recuerdo de su abuela."], 3,
+   "Interpretar el sentido", "intermedia",
+   "Se saca los audífonos, recuerda la lámpara y la abraza: pasa de la indiferencia a un gesto afectivo."),
+  ("evaluar", "obra", "¿Qué función cumplen los textos entre paréntesis, como «(Deja la lámpara en el suelo, con cuidado.)»?",
+   ["Indican acciones, gestos y el espacio de la escena.", "Son pensamientos del narrador.", "Son diálogos de otros personajes.", "Explican el significado de las palabras."], 0,
+   "Evaluar recursos del género dramático", "intermedia",
+   "Son acotaciones: indican cómo actúan los personajes y cómo es el espacio. En el texto dramático no hay narrador."),
+  ("evaluar", "obra", "¿Qué papel cumple la lámpara en la escena?",
+   ["Es solo un objeto de decoración.", "Es un símbolo del vínculo familiar que permite acercar a padre e hija.", "Es el motivo de la mudanza.", "Representa el trabajo del padre."], 1,
+   "Evaluar el sentido de un elemento", "alta",
+   "La lámpara de la abuela carga un recuerdo familiar y es lo que permite que Marta y Raúl se reconcilien."),
 ]
 
 if __name__ == "__main__":
