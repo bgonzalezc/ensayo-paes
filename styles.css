@@ -291,6 +291,18 @@ main{max-width:1100px;margin:0 auto;padding:26px 20px 72px}
 }
 .answer-note.is-wrong{border-color:var(--seal);background:var(--seal-tint);color:#4A120E}
 
+/* ---------------------------------------------------------------- Textos de Lectora */
+.passage{margin:18px 0 6px;border:1px solid var(--hair-strong);border-radius:16px;background:#FFFDF7}
+.passage summary{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 16px;cursor:pointer;color:var(--ink);font-size:12px;letter-spacing:.14em;text-transform:uppercase;list-style:none}
+.passage summary::-webkit-details-marker{display:none}
+.passage summary span:last-child{transition:transform 200ms var(--ease-out)}
+.passage:not([open]) summary span:last-child{transform:rotate(-90deg)}
+.passage[open] summary{border-bottom:1px solid var(--hair)}
+.passage-body{padding:6px 20px 18px}
+.passage-body h4{margin:14px 0 10px;color:var(--ink);font-family:var(--display);font-size:28px;font-weight:600;line-height:1.1}
+.passage-body p{position:relative;margin:0 0 12px;padding-left:30px;font-size:17px;line-height:1.7;hyphens:auto}
+.par-num{position:absolute;left:0;top:.2em;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+
 /* ---------------------------------------------------------------- Paginado */
 .pager-bar{
   position:sticky;z-index:30;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);

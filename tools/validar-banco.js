@@ -49,14 +49,22 @@ function validateExam(exam) {
   const levels = new Set(["básica", "intermedia", "alta"]);
   const counts = {};
 
+  // Un contexto por prueba: primero los archivos extra (p. ej., textos de Lectora).
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  (exam.extraFiles || []).forEach(rel => {
+    const extra = path.join(root, rel);
+    if (!fs.existsSync(extra)) errors.push(`Falta el archivo ${rel}`);
+    else vm.runInContext(fs.readFileSync(extra, "utf8"), ctx);
+  });
+  const passages = ctx.window.PAES_PASSAGES || {};
+
   exam.topics.forEach(topic => {
     const file = path.join(root, "data", exam.key, `${topic.key}.js`);
     if (!fs.existsSync(file)) {
       errors.push(`Falta el archivo ${path.relative(root, file)}`);
       return;
     }
-    const ctx = { window: {} };
-    vm.createContext(ctx);
     vm.runInContext(fs.readFileSync(file, "utf8"), ctx);
     const items = (ctx.window.PAES_DATA || {})[topic.key];
     if (!Array.isArray(items)) {
@@ -78,6 +86,8 @@ function validateExam(exam) {
       if (!it.skill) errors.push(`${where}: falta skill`);
       if (!levels.has(it.level)) errors.push(`${where}: level inválido "${it.level}"`);
       if (!it.why) errors.push(`${where}: falta explicación (why)`);
+      if (it.passage !== undefined && !passages[it.passage]) errors.push(`${where}: el texto "${it.passage}" no existe`);
+      if (exam.groupBy === "passage" && !it.passage) errors.push(`${where}: falta el texto (passage)`);
       // Detecta texto normal atrapado entre dos $ (p. ej., dos precios "$1.200 ... $2.900"),
       // que KaTeX mostraría como fórmula. Escribe los precios así: $\\$1.200$.
       ["q", "why"].forEach(field => {

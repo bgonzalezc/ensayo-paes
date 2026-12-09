@@ -52,13 +52,17 @@ const PAES_EXAMS = {
   lectora: {
     key: "lectora",
     name: "PAES Lectora",
-    fullName: "Competencia Lectora",
-    ready: false,
-    seconds: 150 * 60,
+    fullName: "Competencia Lectora (versión inicial)",
+    ready: true,
+    // La prueba real tiene 65 preguntas en 150 minutos; el banco inicial tiene 18,
+    // así que el ensayo dura lo proporcional (unos 42 minutos).
+    seconds: 42 * 60,
+    groupBy: "passage",
+    extraFiles: ["data/lectora/textos.js"],
     topics: [
-      { key: "localizar", name: "Localizar", color: "#245a78", simQuota: 20 },
-      { key: "interpretar", name: "Interpretar", color: "#b83920", simQuota: 25 },
-      { key: "evaluar", name: "Evaluar", color: "#4a5a18", simQuota: 20 }
+      { key: "localizar", name: "Localizar", color: "#245a78", simQuota: 6 },
+      { key: "interpretar", name: "Interpretar", color: "#b83920", simQuota: 6 },
+      { key: "evaluar", name: "Evaluar", color: "#4a5a18", simQuota: 6 }
     ]
   },
   ciencias: {
@@ -105,7 +109,9 @@ try { window.localStorage.setItem(EXAM_PREF_KEY, ACTIVE_EXAM.key); } catch (_) {
 // Carga en orden los datos de la prueba activa y luego los módulos de la app.
 // Se espera a DOMContentLoaded para que KaTeX (defer) ya esté disponible.
 function loadExamScripts() {
-  const files = ACTIVE_EXAM.topics.map(t => `data/${ACTIVE_EXAM.key}/${t.key}.js`).concat([
+  const files = (ACTIVE_EXAM.extraFiles || []).concat(
+    ACTIVE_EXAM.topics.map(t => `data/${ACTIVE_EXAM.key}/${t.key}.js`)
+  ).concat([
     "js/config.js",
     "js/core.js",
     "js/store.js",

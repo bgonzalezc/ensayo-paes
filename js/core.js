@@ -47,6 +47,10 @@ function validateQuestionBank() {
       throw new Error(`Metadatos pedagógicos incompletos en ${item.id}`);
     }
 
+    if (item.passage && !(window.PAES_PASSAGES && window.PAES_PASSAGES[item.passage])) {
+      throw new Error(`Texto inexistente en ${item.id}: ${item.passage}`);
+    }
+
     QUESTION_BY_ID[item.id] = item;
     QUESTIONS_BY_TOPIC[item.topic].push(item);
   });

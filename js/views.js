@@ -67,6 +67,39 @@ function buildQuestionNavigatorHtml(session) {
     </details>`;
 }
 
+/* Textos de lectura (Competencia Lectora) */
+function usesPassages() {
+  return EXAM.groupBy === "passage";
+}
+
+function groupSessionItems(items, keyFn) {
+  const groups = [];
+  const map = Object.create(null);
+  items.forEach((item, idx) => {
+    const key = keyFn(item);
+    if (!map[key]) {
+      const passage = usesPassages() ? (window.PAES_PASSAGES || {})[key] : null;
+      map[key] = [];
+      groups.push({ name: passage ? passage.title : key, passage: passage ? key : null, entries: map[key] });
+    }
+    map[key].push({ item, idx });
+  });
+  return groups;
+}
+
+function buildPassageHtml(passageId) {
+  const p = (window.PAES_PASSAGES || {})[passageId];
+  if (!p) return "";
+  return `
+    <details class="passage" open>
+      <summary><span>${escapeHtml(p.kind)} · párrafos numerados</span><span aria-hidden="true">▾</span></summary>
+      <article class="passage-body">
+        <h4>${escapeHtml(p.title)}</h4>
+        ${p.paragraphs.map((t, i) => `<p><span class="par-num">${i + 1}</span>${escapeHtml(t)}</p>`).join("")}
+      </article>
+    </details>`;
+}
+
 function buildQuestionCardHtml(item, displayIndex, session, allowInstantCheck) {
   const qData = QUESTION_BY_ID[item.id];
   const response = session.responses[item.id];
@@ -160,16 +193,10 @@ function renderTopicView(topicIndex) {
     }).join("") + "</ul>";
   }
 
-  // Agrupar las fichas de la sesión por habilidad
-  const groups = [];
-  const groupMap = Object.create(null);
-  session.items.forEach((item, idx) => {
-    const sk = QUESTION_BY_ID[item.id].skill;
-    if (!groupMap[sk]) {
-      groupMap[sk] = [];
-      groups.push({ name: sk, entries: groupMap[sk] });
-    }
-    groupMap[sk].push({ item, idx });
+  // Agrupar las fichas por habilidad (o por texto, en Lectora)
+  const groups = groupSessionItems(session.items, item => {
+    const q = QUESTION_BY_ID[item.id];
+    return usesPassages() ? q.passage : q.skill;
   });
 
   const totalQ = session.items.length;
@@ -196,6 +223,7 @@ function renderTopicView(topicIndex) {
     foldersHtml += `
       <section class="file-folder" id="folder-${topicIndex}-${gIdx}" style="--folder-color:${folderColor}">
         <h3 class="file-heading"><span>${escapeHtml(group.name)}</span><span>${group.entries.length} FICHAS</span></h3>
+        ${group.passage ? buildPassageHtml(group.passage) : ""}
         ${group.entries.map(e => buildQuestionCardHtml(e.item, e.idx, session, true)).join("")}
       </section>`;
   });
@@ -356,8 +384,18 @@ function renderSimulationView() {
       </div>
       <section class="file-folder" style="--folder-color:${topicObj.color}">
         <h3 class="file-heading"><span>${escapeHtml(topicObj.name)}</span><span>FICHA ${cursor + 1}/${totalQ}</span></h3>
+        ${usesPassages() ? buildPassageHtml(QUESTION_BY_ID[item.id].passage) : ""}
         ${buildQuestionCardHtml(item, cursor, sim, false)}
       </section>`;
+  } else if (usesPassages()) {
+    groupSessionItems(sim.items, it => QUESTION_BY_ID[it.id].passage).forEach((group, gIdx) => {
+      bodyHtml += `
+        <section class="file-folder" id="sim-folder-${gIdx}">
+          <h3 class="file-heading"><span>${escapeHtml(group.name)}</span><span>${group.entries.length} PREGUNTAS</span></h3>
+          ${buildPassageHtml(group.passage)}
+          ${group.entries.map(e => buildQuestionCardHtml(e.item, e.idx, sim, false)).join("")}
+        </section>`;
+    });
   } else {
     TOPICS.forEach((topic, tIdx) => {
       const entries = [];

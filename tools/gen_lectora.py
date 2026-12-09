@@ -1,0 +1,138 @@
+"""Banco inicial de Competencia Lectora: textos originales escritos para Jitaku.
+Uso: python3 tools/gen_lectora.py   (escribe data/lectora/*.js)"""
+import json, os
+
+TEXTOS = {
+  "dormir": {
+    "titulo": "Dormir para aprender",
+    "tipo": "Texto expositivo",
+    "parrafos": [
+      "Durante años se pensó que el sueño era tiempo perdido: horas en que el cuerpo descansa y la mente se apaga. Hoy la investigación sobre la memoria muestra lo contrario. Mientras dormimos, el cerebro ordena y fortalece lo que aprendimos durante el día.",
+      "El proceso se conoce como consolidación de la memoria. Durante el sueño profundo, el hipocampo, una estructura clave para formar recuerdos nuevos, vuelve a activar la información del día y la transfiere a la corteza cerebral, donde queda guardada de forma más estable. Por eso, estudiar y luego dormir bien suele dar mejores resultados que estudiar toda la noche.",
+      "Los adolescentes necesitan, en promedio, entre ocho y diez horas de sueño. Sin embargo, muchos duermen bastante menos, en parte porque su reloj biológico se retrasa durante esta etapa: tienden a sentir sueño más tarde y, en consecuencia, a despertar más tarde de lo que exigen los horarios escolares.",
+      "Las pantallas agravan el problema. La luz que emiten puede retrasar la liberación de melatonina, la hormona que prepara al cuerpo para dormir, de modo que quien revisa el celular en la cama suele demorar más en conciliar el sueño.",
+      "Los especialistas recomiendan mantener horarios regulares, dejar las pantallas una hora antes de acostarse y no sacrificar el descanso la noche previa a una prueba. Dormir, en definitiva, también es estudiar."
+    ]
+  },
+  "celulares": {
+    "titulo": "Celulares en la sala: ¿prohibir o enseñar?",
+    "tipo": "Columna de opinión",
+    "parrafos": [
+      "Cada marzo vuelve el mismo debate: ¿deben los colegios prohibir los celulares? Quienes defienden la prohibición tienen buenas razones. Las notificaciones interrumpen la concentración, y retomar una tarea después de una interrupción toma tiempo. Además, el teléfono puede convertirse en un canal de acoso entre compañeros.",
+      "Sin embargo, una prohibición total trata el problema como si el aparato fuera solo una amenaza. El mismo teléfono que distrae permite buscar información, grabar un experimento o practicar un idioma. Expulsarlo de la sala no enseña a usarlo; solo posterga ese aprendizaje hasta un momento en que no habrá un profesor cerca.",
+      "Propongo un camino intermedio: los celulares deben permanecer guardados durante la clase, salvo cuando el docente decida usarlos con un fin pedagógico. Esta regla protege la concentración sin renunciar a las oportunidades del aparato. Pero debe ir acompañada de algo más difícil: enseñar a administrar la atención, a reconocer cuándo una aplicación está diseñada para no dejarnos ir y a decidir cuándo desconectarse.",
+      "Prohibir es sencillo; educar, no. Pero la escuela no existe para lo sencillo, sino para preparar a los estudiantes para el mundo en que vivirán. Y ese mundo, nos guste o no, cabe en una pantalla."
+    ]
+  },
+  "micro": {
+    "titulo": "La última micro",
+    "tipo": "Texto narrativo",
+    "parrafos": [
+      "Antonia llegó al paradero cuando el reloj de la farmacia marcaba las once y diez. Había estudiado en la biblioteca hasta que el guardia apagó las luces, y ahora solo le quedaba esperar la última micro con el cuaderno apretado contra el pecho, como si los logaritmos pudieran escaparse.",
+      "En la banca había un hombre mayor con un termo. Le ofreció un vaso de té sin decir palabra, y ella, que nunca aceptaba nada de desconocidos, aceptó. «Mi nieta también da la prueba este año», dijo él al fin. «Dice que las matemáticas no son lo suyo». Antonia sonrió: ella había dicho exactamente lo mismo en marzo.",
+      "Hablaron del frío, de la micro que no llegaba y de que nadie nace sabiendo. Cuando los focos aparecieron al fondo de la avenida, el hombre se puso de pie con esfuerzo. «No era mi micro», explicó. «Yo vivo aquí al lado. Solo bajo a esperar con quien esté esperando».",
+      "Antonia subió y se sentó junto a la ventana. Lo vio quedarse en la banca, desenroscando otra vez el termo para alguien que acababa de llegar. Abrió el cuaderno. Por primera vez en semanas, los ejercicios le parecieron menos una muralla que un camino."
+    ]
+  }
+}
+
+# (eje, texto, enunciado, alternativas, correcta, habilidad, nivel, explicación)
+PREGUNTAS = [
+  ("localizar", "dormir", "Según el texto, ¿qué ocurre en el cerebro durante el sueño profundo?",
+   ["La corteza borra los recuerdos que no se usaron durante el día.", "El hipocampo reactiva la información del día y la transfiere a la corteza.", "Se libera melatonina para fijar los recuerdos nuevos.", "El reloj biológico se adelanta para despertar más temprano."], 1,
+   "Localizar información explícita", "básica",
+   "El párrafo 2 lo dice explícitamente: el hipocampo «vuelve a activar la información del día y la transfiere a la corteza cerebral»."),
+  ("localizar", "dormir", "De acuerdo con el texto, ¿cuántas horas de sueño necesitan en promedio los adolescentes?",
+   ["Entre seis y ocho horas.", "Al menos diez horas.", "Entre ocho y diez horas.", "Entre siete y nueve horas."], 2,
+   "Localizar información explícita", "básica",
+   "El párrafo 3 indica que los adolescentes necesitan «entre ocho y diez horas de sueño»."),
+  ("interpretar", "dormir", "¿Cuál es la idea principal del texto?",
+   ["Los adolescentes duermen poco solo porque usan pantallas.", "El hipocampo es la estructura más importante del cerebro.", "Estudiar de noche es la mejor forma de preparar una prueba.", "El sueño cumple un papel activo en el aprendizaje, por lo que conviene cuidarlo."], 3,
+   "Sintetizar la idea principal", "intermedia",
+   "Todo el texto desarrolla que dormir fortalece lo aprendido y termina con recomendaciones para dormir bien. Las otras opciones son detalles parciales o contradicen el texto."),
+  ("interpretar", "dormir", "En el contexto del párrafo 2, la palabra «consolidación» puede reemplazarse, sin cambiar el sentido, por",
+   ["afianzamiento.", "reunión.", "disminución.", "aparición."], 0,
+   "Vocabulario en contexto", "intermedia",
+   "El párrafo explica que la información queda «guardada de forma más estable»: consolidar es afianzar, fortalecer."),
+  ("evaluar", "dormir", "¿Cuál es el propósito principal del texto?",
+   ["Narrar la experiencia de un estudiante que no podía dormir.", "Informar sobre la relación entre el sueño y el aprendizaje, y entregar recomendaciones.", "Criticar a los colegios por sus horarios de entrada.", "Convencer a los padres de prohibir los celulares en la casa."], 1,
+   "Evaluar el propósito", "intermedia",
+   "Es un texto expositivo: explica cómo el sueño influye en la memoria y cierra con recomendaciones. No narra, ni critica a los colegios, ni pide prohibir celulares."),
+  ("evaluar", "dormir", "¿Qué relación hay entre los párrafos 3 y 4?",
+   ["El párrafo 4 contradice lo afirmado en el párrafo 3.", "El párrafo 3 da un ejemplo de lo que define el párrafo 4.", "El párrafo 3 presenta un problema y el párrafo 4 agrega un factor que lo empeora.", "El párrafo 4 resume las ideas del párrafo 3."], 2,
+   "Relacionar partes del texto", "alta",
+   "El párrafo 3 plantea que los adolescentes duermen poco; el 4 comienza con «Las pantallas agravan el problema», es decir, suma una causa que lo empeora."),
+
+  ("localizar", "celulares", "Según el autor, ¿qué razón dan quienes defienden prohibir los celulares?",
+   ["Las notificaciones interrumpen la concentración.", "Los teléfonos son demasiado caros para algunos estudiantes.", "Los profesores no saben usar la tecnología.", "Los celulares impiden grabar experimentos."], 0,
+   "Localizar información explícita", "básica",
+   "En el párrafo 1 se lee: «Las notificaciones interrumpen la concentración». También se menciona el acoso, pero no las otras razones."),
+  ("localizar", "celulares", "¿Qué propone el autor?",
+   ["Prohibir los celulares en todo el colegio.", "Permitir el uso libre de celulares en clases.", "Usar los celulares solo durante los recreos.", "Mantenerlos guardados en clases, salvo cuando el docente los use con un fin pedagógico."], 3,
+   "Localizar información explícita", "básica",
+   "El párrafo 3 lo plantea como «un camino intermedio»: guardados durante la clase, salvo uso pedagógico decidido por el docente."),
+  ("interpretar", "celulares", "¿Qué quiere decir el autor con la frase «ese mundo, nos guste o no, cabe en una pantalla»?",
+   ["Que las pantallas de los celulares son cada vez más grandes.", "Que gran parte de la vida actual transcurre a través de dispositivos digitales.", "Que el mundo se ha vuelto más pequeño gracias a los viajes.", "Que los estudiantes prefieren las pantallas a los libros."], 1,
+   "Interpretar lenguaje figurado", "intermedia",
+   "Es una expresión figurada: la vida para la que la escuela prepara pasa en buena parte por lo digital. No habla literalmente del tamaño de las pantallas."),
+  ("interpretar", "celulares", "En el párrafo 2, la palabra «posterga» significa",
+   ["impide.", "acelera.", "aplaza.", "garantiza."], 2,
+   "Vocabulario en contexto", "básica",
+   "Postergar es dejar algo para más tarde: el aprendizaje ocurrirá después, sin un profesor cerca."),
+  ("evaluar", "celulares", "¿Qué tipo de texto es y cuál es su propósito?",
+   ["Una noticia que informa sobre una nueva ley escolar.", "Un texto instructivo para configurar el celular.", "Una reseña que evalúa una aplicación educativa.", "Una columna de opinión que busca convencer de una postura intermedia."], 3,
+   "Evaluar el propósito", "intermedia",
+   "El autor escribe en primera persona («Propongo»), presenta argumentos y defiende una postura: es una columna de opinión con intención persuasiva."),
+  ("evaluar", "celulares", "¿Qué estrategia usa el autor en el párrafo 1, antes de exponer su postura?",
+   ["Reconoce los argumentos de quienes piensan distinto.", "Cita estadísticas oficiales del Ministerio de Educación.", "Cuenta una anécdota personal de su época escolar.", "Ridiculiza a quienes defienden la prohibición."], 0,
+   "Evaluar la argumentación", "alta",
+   "Dice que quienes defienden la prohibición «tienen buenas razones» y las expone. Reconocer la postura contraria hace más creíble el argumento propio."),
+
+  ("localizar", "micro", "¿Por qué Antonia estaba en el paradero a esa hora?",
+   ["Venía de trabajar en la farmacia.", "Había estudiado en la biblioteca hasta que cerró.", "Había ido a visitar a su abuelo.", "Había perdido la micro anterior por quedarse conversando."], 1,
+   "Localizar información explícita", "básica",
+   "El párrafo 1 dice que «había estudiado en la biblioteca hasta que el guardia apagó las luces»."),
+  ("localizar", "micro", "¿Qué revela el hombre cuando llega la micro?",
+   ["Que era el abuelo de Antonia.", "Que trabajaba como conductor de micros.", "Que no esperaba esa micro: baja a acompañar a quien esté esperando.", "Que había sido profesor de matemáticas."], 2,
+   "Localizar información explícita", "intermedia",
+   "En el párrafo 3 explica: «No era mi micro (...) Solo bajo a esperar con quien esté esperando»."),
+  ("interpretar", "micro", "¿Qué sugiere la frase «como si los logaritmos pudieran escaparse»?",
+   ["Que el cuaderno de Antonia estaba roto.", "Que hacía mucho viento en el paradero.", "Que a Antonia no le interesaban las matemáticas.", "El temor de Antonia a olvidar lo que acababa de estudiar."], 3,
+   "Interpretar lenguaje figurado", "intermedia",
+   "Apretar el cuaderno «como si» los contenidos pudieran huir es una comparación que muestra su ansiedad por retener lo estudiado."),
+  ("interpretar", "micro", "¿Qué cambio experimenta Antonia al final del relato?",
+   ["Ve los ejercicios con más esperanza, como un desafío posible.", "Decide dejar de estudiar matemáticas.", "Se molesta con el hombre por haberla hecho conversar.", "Descubre que tomó la micro equivocada."], 0,
+   "Inferir cambios en los personajes", "intermedia",
+   "Los ejercicios le parecen «menos una muralla que un camino»: pasan de ser un obstáculo a algo que se puede recorrer."),
+  ("evaluar", "micro", "¿Qué función cumple en el relato el comentario sobre la nieta del hombre?",
+   ["Explica a los lectores cómo funciona la PAES.", "Crea un vínculo entre los personajes al mostrar una experiencia compartida.", "Introduce un conflicto entre Antonia y el hombre.", "Presenta al narrador de la historia."], 1,
+   "Evaluar recursos narrativos", "alta",
+   "Antonia se reconoce en la nieta («ella había dicho exactamente lo mismo»): ese detalle acerca a dos desconocidos."),
+  ("evaluar", "micro", "¿Qué recurso usa el último párrafo para expresar el cambio de Antonia?",
+   ["Una enumeración de fórmulas matemáticas.", "Una pregunta retórica dirigida al lector.", "Una comparación: los ejercicios pasan de muralla a camino.", "Un diálogo con el conductor de la micro."], 2,
+   "Evaluar recursos narrativos", "alta",
+   "«Menos una muralla que un camino» compara los ejercicios con dos imágenes opuestas: un obstáculo y una vía para avanzar."),
+]
+
+if __name__ == "__main__":
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "lectora")
+    os.makedirs(root, exist_ok=True)
+    d = lambda v: json.dumps(v, ensure_ascii=False)
+    with open(os.path.join(root, "textos.js"), "w") as fh:
+        fh.write("window.PAES_PASSAGES = window.PAES_PASSAGES || {};\n")
+        for key, t in TEXTOS.items():
+            fh.write(f"window.PAES_PASSAGES[{d(key)}] = {d({'title': t['titulo'], 'kind': t['tipo'], 'paragraphs': t['parrafos']})};\n")
+    counters = {}
+    for eje in ("localizar", "interpretar", "evaluar"):
+        items = [q for q in PREGUNTAS if q[0] == eje]
+        lines = []
+        for (e, texto, q, opts, c, skill, level, why) in items:
+            assert texto in TEXTOS and len(opts) == 4 and len(set(opts)) == 4 and 0 <= c <= 3
+            counters[eje] = counters.get(eje, 0) + 1
+            qid = f"lec-{eje[:3]}-{counters[eje]:02d}"
+            lines.append(f"  {{ id:{d(qid)}, topic:{d(eje)}, passage:{d(texto)}, q:{d(q)}, opts:[{','.join(d(o) for o in opts)}], "
+                         f"correct:{c}, skill:{d(skill)}, level:{d(level)}, why:{d(why)} }}")
+        with open(os.path.join(root, f"{eje}.js"), "w") as fh:
+            fh.write("window.PAES_DATA = window.PAES_DATA || {};\n")
+            fh.write(f"window.PAES_DATA.{eje} = [\n" + ",\n".join(lines) + "\n];\n")
+        print(eje, len(lines), "preguntas")
