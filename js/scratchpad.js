@@ -62,7 +62,7 @@ function initScratchpad(detailsEl, session) {
         ctx.lineWidth = 18;
       } else {
         ctx.globalCompositeOperation = "source-over";
-        ctx.strokeStyle = stroke.tool === "line" ? "#245a78" : "#241b13";
+        ctx.strokeStyle = stroke.tool === "line" ? "#1D3A9A" : "#14246B";
         ctx.lineWidth = 2.2;
       }
       ctx.beginPath();

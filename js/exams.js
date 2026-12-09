@@ -11,6 +11,8 @@ const PAES_EXAMS = {
   m1: {
     key: "m1",
     name: "PAES M1",
+    shortName: "M1 · Matemática 1",
+    simTotal: 65, // preguntas del ensayo oficial; el validador lo comprueba
     fullName: "Competencia Matemática 1",
     ready: true,
     seconds: 140 * 60,
@@ -37,9 +39,13 @@ const PAES_EXAMS = {
   m2: {
     key: "m2",
     name: "PAES M2",
+    shortName: "M2 · Matemática 2",
+    simTotal: 55,
     fullName: "Competencia Matemática 2",
-    ready: false,
+    ready: true,
     seconds: 140 * 60,
+    // Sin tabla oficial publicada: el puntaje se estima de forma lineal (100–1.000).
+    temarioUrl: "https://portaldemre.demre.cl/publicaciones/pdf/2026-25-03-20-temario-paes-regular-m2.pdf",
     topics: [
       { key: "numeros", name: "Números", color: "#b83920", simQuota: 14 },
       { key: "algebra", name: "Álgebra y funciones", color: "#245a78", simQuota: 14 },
@@ -50,37 +56,46 @@ const PAES_EXAMS = {
   lectora: {
     key: "lectora",
     name: "PAES Lectora",
-    fullName: "Competencia Lectora",
-    ready: false,
-    seconds: 150 * 60,
+    shortName: "Competencia Lectora",
+    fullName: "Competencia Lectora (versión inicial)",
+    ready: true,
+    // La prueba real tiene 65 preguntas en 150 minutos; el banco inicial tiene 54,
+    // así que el ensayo dura lo proporcional (unos 125 minutos para 54 preguntas).
+    seconds: 125 * 60,
+    groupBy: "passage",
+    extraFiles: ["data/lectora/textos.js"],
     topics: [
-      { key: "localizar", name: "Localizar", color: "#245a78", simQuota: 20 },
-      { key: "interpretar", name: "Interpretar", color: "#b83920", simQuota: 25 },
-      { key: "evaluar", name: "Evaluar", color: "#4a5a18", simQuota: 20 }
+      { key: "localizar", name: "Localizar", color: "#245a78", simQuota: 18 },
+      { key: "interpretar", name: "Interpretar", color: "#b83920", simQuota: 18 },
+      { key: "evaluar", name: "Evaluar", color: "#4a5a18", simQuota: 18 }
     ]
   },
   ciencias: {
     key: "ciencias",
     name: "PAES Ciencias",
-    fullName: "Ciencias",
-    ready: false,
-    seconds: 160 * 60,
+    shortName: "Ciencias",
+    fullName: "Ciencias (versión inicial)",
+    ready: true,
+    // Banco inicial de 30 preguntas: el ensayo dura lo proporcional (60 minutos).
+    seconds: 60 * 60,
     topics: [
-      { key: "biologia", name: "Biología", color: "#4a5a18", simQuota: 27 },
-      { key: "quimica", name: "Química", color: "#245a78", simQuota: 27 },
-      { key: "fisica", name: "Física", color: "#b83920", simQuota: 26 }
+      { key: "biologia", name: "Biología", color: "#4a5a18", simQuota: 10 },
+      { key: "quimica", name: "Química", color: "#245a78", simQuota: 10 },
+      { key: "fisica", name: "Física", color: "#b83920", simQuota: 10 }
     ]
   },
   historia: {
     key: "historia",
     name: "PAES Historia",
-    fullName: "Historia y Ciencias Sociales",
-    ready: false,
-    seconds: 120 * 60,
+    shortName: "Historia y C. Sociales",
+    fullName: "Historia y Ciencias Sociales (versión inicial)",
+    ready: true,
+    // Ensayo de 30 preguntas (10 por eje, elegidas del banco): 45 minutos.
+    seconds: 45 * 60,
     topics: [
-      { key: "historia", name: "Historia", color: "#9e6212", simQuota: 25 },
-      { key: "geografia", name: "Formación ciudadana", color: "#245a78", simQuota: 20 },
-      { key: "economia", name: "Sistema económico", color: "#4a5a18", simQuota: 20 }
+      { key: "historia", name: "Historia", color: "#9e6212", simQuota: 10 },
+      { key: "ciudadania", name: "Formación ciudadana", color: "#245a78", simQuota: 10 },
+      { key: "economia", name: "Sistema económico", color: "#4a5a18", simQuota: 10 }
     ]
   }
 };
@@ -103,14 +118,19 @@ try { window.localStorage.setItem(EXAM_PREF_KEY, ACTIVE_EXAM.key); } catch (_) {
 // Carga en orden los datos de la prueba activa y luego los módulos de la app.
 // Se espera a DOMContentLoaded para que KaTeX (defer) ya esté disponible.
 function loadExamScripts() {
-  const files = ACTIVE_EXAM.topics.map(t => `data/${ACTIVE_EXAM.key}/${t.key}.js`).concat([
+  const files = (ACTIVE_EXAM.extraFiles || []).concat(
+    ACTIVE_EXAM.topics.map(t => `data/${ACTIVE_EXAM.key}/${t.key}.js`)
+  ).concat([
+    "js/config.js",
     "js/core.js",
     "js/store.js",
     "js/sessions.js",
     "js/scratchpad.js",
     "js/views.js",
+    "js/progress.js",
     "js/interactions.js",
-    "js/main.js"
+    "js/main.js",
+    "js/cloud.js"
   ]);
   files.forEach(src => {
     const el = document.createElement("script");

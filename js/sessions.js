@@ -12,6 +12,13 @@ function buildSessionItem(question, seed) {
   };
 }
 
+// En pruebas con textos (Lectora), las preguntas de un mismo texto van seguidas.
+function groupByPassage(questions) {
+  if (EXAM.groupBy !== "passage") return questions;
+  const order = Object.keys(window.PAES_PASSAGES || {});
+  return questions.slice().sort((a, b) => order.indexOf(a.passage) - order.indexOf(b.passage));
+}
+
 function createTopicSession(topicIndex, options = {}) {
   const topic = TOPICS[topicIndex];
   const attempt = appStore.history[topic.key].length + 1;
@@ -52,7 +59,7 @@ function createTopicSession(topicIndex, options = {}) {
   }
 
   const sessionSeed = BASE_SEED + attempt * 9973 + (isErrorDrill ? 555 : 0);
-  const items = selectedQuestions.map(q => buildSessionItem(q, sessionSeed));
+  const items = groupByPassage(selectedQuestions).map(q => buildSessionItem(q, sessionSeed));
 
   return {
     mode: "topic",
@@ -84,7 +91,7 @@ function createSimulationSession() {
 
   rawItems = shuffled(rawItems, rng);
   const sessionSeed = BASE_SEED + attempt * 13337;
-  const items = rawItems.map(q => buildSessionItem(q, sessionSeed));
+  const items = groupByPassage(rawItems).map(q => buildSessionItem(q, sessionSeed));
   const now = Date.now();
 
   return {
@@ -153,6 +160,7 @@ let focusedQuestionId = null;
 let mainTicker = null;
 
 function getCurrentSession() {
+  if (currentMode === "progress") return null;
   return currentMode === "simulation"
     ? getOrCreateSimulationSession()
     : getOrCreateTopicSession(activeTopicIndex);
@@ -182,7 +190,7 @@ function updateSimulationClockDisplay() {
   const clockEl = document.getElementById("simulation-clock");
   if (clockEl) {
     clockEl.textContent = formatTime(remaining);
-    if (remaining <= 300) clockEl.style.background = "#9e1f17";
+    clockEl.classList.toggle("is-low", remaining <= 300);
   }
   if (remaining === 0) {
     finalizeSimulation(true);

@@ -99,6 +99,7 @@ function saveStore(targetStore = appStore) {
     }
     window.localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(targetStore));
     storageWarning = "";
+    if (targetStore === appStore && window.JitakuCloud) window.JitakuCloud.scheduleSync();
   } catch (err) {
     storageWarning = "El navegador bloqueó el guardado local (modo privado o almacenamiento lleno).";
   }

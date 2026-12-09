@@ -18,15 +18,15 @@ function buildTrendChartSvg(records) {
     return { x: x.toFixed(1), y: y.toFixed(1), pct: Math.round(pct * 100) };
   });
   const polyline = pts.map(p => `${p.x},${p.y}`).join(" ");
-  const dots = pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="3.2" fill="#b83920"><title>${p.pct}%</title></circle>`).join("");
+  const dots = pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="3.2" fill="#1D3A9A"><title>${p.pct}%</title></circle>`).join("");
 
   return `
     <div class="trend-chart">
       <span class="trend-chart-title">Evolución de aciertos (últimos ${recent.length} intentos)</span>
       <svg viewBox="0 0 ${w} ${h}" width="100%" height="76" role="img" aria-label="Gráfico de evolución de puntajes">
-        <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="#9e8c68" stroke-width="1"/>
-        <line x1="${padX}" y1="${padY}" x2="${w - padX}" y2="${padY}" stroke="#9e8c68" stroke-width="1" stroke-dasharray="3 3"/>
-        <polyline fill="none" stroke="#245a78" stroke-width="2.4" points="${polyline}"/>
+        <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="rgba(29,58,154,.3)" stroke-width="1"/>
+        <line x1="${padX}" y1="${padY}" x2="${w - padX}" y2="${padY}" stroke="rgba(29,58,154,.3)" stroke-width="1" stroke-dasharray="3 3"/>
+        <polyline fill="none" stroke="#1D3A9A" stroke-width="1.6" points="${polyline}"/>
         ${dots}
       </svg>
     </div>`;
@@ -67,6 +67,40 @@ function buildQuestionNavigatorHtml(session) {
     </details>`;
 }
 
+/* Textos de lectura (Competencia Lectora) */
+function usesPassages() {
+  return EXAM.groupBy === "passage";
+}
+
+function groupSessionItems(items, keyFn) {
+  const groups = [];
+  const map = Object.create(null);
+  items.forEach((item, idx) => {
+    const key = keyFn(item);
+    if (!map[key]) {
+      const passage = usesPassages() ? (window.PAES_PASSAGES || {})[key] : null;
+      map[key] = [];
+      groups.push({ name: passage ? passage.title : key, passage: passage ? key : null, entries: map[key] });
+    }
+    map[key].push({ item, idx });
+  });
+  return groups;
+}
+
+function buildPassageHtml(passageId) {
+  const p = (window.PAES_PASSAGES || {})[passageId];
+  if (!p) return "";
+  return `
+    <details class="passage" open>
+      <summary><span>${escapeHtml(p.kind)} · ${p.verse ? "estrofas numeradas" : "párrafos numerados"}</span><span aria-hidden="true">▾</span></summary>
+      <article class="passage-body">
+        <h4>${escapeHtml(p.title)}</h4>
+        ${p.paragraphs.map((t, i) => `<p${p.verse ? ' class="verse"' : ""}><span class="par-num">${i + 1}</span>${p.verse ? escapeHtml(t).split(" / ").join("<br>") : escapeHtml(t)}</p>`).join("")}
+        ${p.signature ? `<p class="passage-sign">${escapeHtml(p.signature)}</p>` : ""}
+      </article>
+    </details>`;
+}
+
 function buildQuestionCardHtml(item, displayIndex, session, allowInstantCheck) {
   const qData = QUESTION_BY_ID[item.id];
   const response = session.responses[item.id];
@@ -81,7 +115,7 @@ function buildQuestionCardHtml(item, displayIndex, session, allowInstantCheck) {
     return `
       <label class="${optClass}">
         <input type="radio" name="q-${escapeHtml(item.id)}" data-qid="${escapeHtml(item.id)}" value="${shownIdx}"${response === shownIdx ? " checked" : ""}${isReviewed ? " disabled" : ""}>
-        <span><span class="option-letter">${OPTION_LETTERS[shownIdx]})</span>${escapeHtml(qData.opts[origIdx])}</span>
+        <span class="option-letter">${OPTION_LETTERS[shownIdx]}</span><span class="option-text">${escapeHtml(qData.opts[origIdx])}</span>
       </label>`;
   }).join("");
 
@@ -160,16 +194,10 @@ function renderTopicView(topicIndex) {
     }).join("") + "</ul>";
   }
 
-  // Agrupar las fichas de la sesión por habilidad
-  const groups = [];
-  const groupMap = Object.create(null);
-  session.items.forEach((item, idx) => {
-    const sk = QUESTION_BY_ID[item.id].skill;
-    if (!groupMap[sk]) {
-      groupMap[sk] = [];
-      groups.push({ name: sk, entries: groupMap[sk] });
-    }
-    groupMap[sk].push({ item, idx });
+  // Agrupar las fichas por habilidad (o por texto, en Lectora)
+  const groups = groupSessionItems(session.items, item => {
+    const q = QUESTION_BY_ID[item.id];
+    return usesPassages() ? q.passage : q.skill;
   });
 
   const totalQ = session.items.length;
@@ -196,6 +224,7 @@ function renderTopicView(topicIndex) {
     foldersHtml += `
       <section class="file-folder" id="folder-${topicIndex}-${gIdx}" style="--folder-color:${folderColor}">
         <h3 class="file-heading"><span>${escapeHtml(group.name)}</span><span>${group.entries.length} FICHAS</span></h3>
+        ${group.passage ? buildPassageHtml(group.passage) : ""}
         ${group.entries.map(e => buildQuestionCardHtml(e.item, e.idx, session, true)).join("")}
       </section>`;
   });
@@ -207,7 +236,7 @@ function renderTopicView(topicIndex) {
           <h2>${escapeHtml(topic.name)}</h2>
           <p>${pool.length} fichas en banco · ${totalQ} preguntas en esta sesión${session.isErrorDrill ? " · Modo repaso espaciado" : ""}</p>
         </div>
-        <span class="archive-stamp">Archivo 0${topicIndex + 1}</span>
+        <span class="archive-stamp">0${topicIndex + 1} //</span>
       </div>
 
       <section class="stats-panel" aria-label="Estadísticas de ${escapeHtml(topic.name)}">
@@ -217,7 +246,7 @@ function renderTopicView(topicIndex) {
           <div class="stats-actions">
             <button type="button" class="action-btn" id="btn-export-json">Exportar JSON</button>
             <button type="button" class="action-btn" id="btn-import-json">Importar JSON</button>
-            <input type="file" id="input-import-file" accept="application/json" class="sr-only">
+            <input type="file" id="input-import-file" accept="application/json" class="sr-only" tabindex="-1" aria-label="Archivo de progreso en formato JSON">
           </div>
         </div>
         <div>
@@ -308,7 +337,7 @@ function renderSimulationView() {
           <div class="stats-actions">
             <button type="button" class="action-btn" id="btn-export-json">Exportar JSON</button>
             <button type="button" class="action-btn" id="btn-import-json">Importar JSON</button>
-            <input type="file" id="input-import-file" accept="application/json" class="sr-only">
+            <input type="file" id="input-import-file" accept="application/json" class="sr-only" tabindex="-1" aria-label="Archivo de progreso en formato JSON">
           </div>
         </div>
       </section>`;
@@ -356,8 +385,18 @@ function renderSimulationView() {
       </div>
       <section class="file-folder" style="--folder-color:${topicObj.color}">
         <h3 class="file-heading"><span>${escapeHtml(topicObj.name)}</span><span>FICHA ${cursor + 1}/${totalQ}</span></h3>
+        ${usesPassages() ? buildPassageHtml(QUESTION_BY_ID[item.id].passage) : ""}
         ${buildQuestionCardHtml(item, cursor, sim, false)}
       </section>`;
+  } else if (usesPassages()) {
+    groupSessionItems(sim.items, it => QUESTION_BY_ID[it.id].passage).forEach((group, gIdx) => {
+      bodyHtml += `
+        <section class="file-folder" id="sim-folder-${gIdx}">
+          <h3 class="file-heading"><span>${escapeHtml(group.name)}</span><span>${group.entries.length} PREGUNTAS</span></h3>
+          ${buildPassageHtml(group.passage)}
+          ${group.entries.map(e => buildQuestionCardHtml(e.item, e.idx, sim, false)).join("")}
+        </section>`;
+    });
   } else {
     TOPICS.forEach((topic, tIdx) => {
       const entries = [];
@@ -380,7 +419,7 @@ function renderSimulationView() {
           <h2>Simulación ${escapeHtml(EXAM.name)}</h2>
           <p>${totalQ} preguntas · ${TOPICS.length} ejes · sesión autoguardada</p>
         </div>
-        <span class="archive-stamp">Modo examen</span>
+        <span class="archive-stamp">Modo examen //</span>
       </div>
 
       <div class="simulation-intro">

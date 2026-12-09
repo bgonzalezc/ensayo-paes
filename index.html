@@ -3,9 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#000000" id="theme-meta">
-  <meta name="description" content="Practica para la PAES por eje y realiza ensayos completos con cronómetro, historial y revisión de soluciones.">
-  <title>Ensayo PAES M1 · Práctica y simulación</title>
+  <meta name="theme-color" content="#FBF6EA" id="theme-meta">
+  <meta name="description" content="Jitaku: practica para la PAES por eje y realiza ensayos completos con cronómetro, historial y revisión de soluciones.">
+  <title>Jitaku · Preparación PAES</title>
+  <link rel="icon" type="image/svg+xml" href="assets/jitaku-marca.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Jitaku">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preload" href="assets/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/eb-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -14,33 +24,46 @@
   <script defer src="js/exams.js"></script>
 </head>
 <body>
-  <div class="scroll-progress" aria-label="Progreso de lectura">
-    <span id="scroll-label">Archivo · inicio</span>
+  <a class="skip-link" href="#main-container">Saltar al contenido</a>
+
+  <!-- Barra superior flotante (Liquid Glass) -->
+  <div class="scroll-progress glass" aria-label="Progreso de lectura">
+    <a class="topbar-brand" href="./" aria-label="Jitaku, inicio">
+      <img src="assets/jitaku-marca.svg" alt="" width="30" height="30">
+      <span>Jitaku</span>
+    </a>
+    <span id="scroll-label" class="topbar-label">Jitaku · inicio</span>
     <div class="scroll-track" role="progressbar" aria-label="Avance al recorrer el cuestionario" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <span class="scroll-fill" id="scroll-fill"></span>
     </div>
-    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" title="Alternar fondo claro u oscuro">Fondo claro</button>
   </div>
 
   <header class="hero">
-    <div class="hero-top">
-      <div class="brand-symbol" role="img" aria-label="Logo VS">
-        <span aria-hidden="true">VS</span>
-        <span class="brand-lights" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      </div>
+    <div class="hero-rule">
+      <span>01 //</span>
+      <span>Preparación PAES</span>
+    </div>
+    <div class="hero-main">
+      <img class="hero-emblem" src="assets/emblema.svg" alt="Emblema de Jitaku: una casa en la cima de un camino, bajo una estrella" width="132" height="132">
       <div class="hero-copy">
-        <h1 id="exam-title">Ensayo PAES M1</h1>
-        <p>Practica por eje con retroalimentación opcional o rinde un ensayo completo cronometrado. Tu avance se guarda en este navegador.</p>
+        <h1>Jitaku</h1>
+        <p class="exam-kicker" id="exam-title">Ensayo PAES M1</p>
+        <p class="hero-lede">Practica por eje con corrección al instante o rinde un ensayo completo cronometrado. Tu avance se guarda en este navegador.</p>
         <label class="exam-picker">
           <span>Prueba</span>
           <select id="exam-select" aria-label="Elegir prueba PAES"></select>
         </label>
       </div>
     </div>
-    <nav id="topic-tablist" class="topic-tabs" role="tablist" aria-label="Práctica por eje y ensayo"></nav>
+    <div class="hero-art" aria-hidden="true">
+      <img src="assets/paisaje.svg" alt="" width="1200" height="330">
+    </div>
   </header>
 
+  <!-- Pestañas flotantes (Liquid Glass) -->
+  <nav id="topic-tablist" class="topic-tabs glass" role="tablist" aria-label="Práctica por eje y ensayo"></nav>
+
   <main id="main-container"></main>
-  <footer class="site-footer">Práctica local sin cuentas ni dependencias externas. El historial y las respuestas en curso se guardan en este navegador.</footer>
+  <footer class="site-footer" id="site-footer">Jitaku · Preparación PAES. El historial y las respuestas en curso se guardan en este navegador.</footer>
 </body>
 </html>
