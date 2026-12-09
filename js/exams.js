@@ -111,6 +111,9 @@ const PAES_EXAMS = {
 };
 
 const EXAM_PREF_KEY = "paes-active-exam";
+// Súbelo junto con VERSION en sw.js e index.html (?v=) en cada cambio:
+// así el teléfono nunca mezcla archivos nuevos con otros guardados de antes.
+const APP_VERSION = "14";
 
 function resolveActiveExam() {
   let requested = "";
@@ -145,7 +148,7 @@ function loadExamScripts() {
   ]);
   files.forEach(src => {
     const el = document.createElement("script");
-    el.src = src;
+    el.src = `${src}?v=${APP_VERSION}`;
     el.async = false; // conserva el orden de ejecución
     document.head.appendChild(el);
   });
