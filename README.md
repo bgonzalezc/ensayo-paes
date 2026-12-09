@@ -104,3 +104,13 @@ Privacidad: el estudiante se une con su nombre (`join_course`) desde «Mi cuenta
 - El pago todavía no está conectado: «Elegir» explica que el pago en línea llega pronto. Al crear la cuenta de comercio (Mercado Pago o Flow) se conecta `startCheckout()` con un servidor que crea el pase en `public.passes` después del pago.
 - Las preguntas y el libro son archivos públicos del sitio, así que los límites ordenan el uso pero no esconden el contenido.
 
+## Páginas legales
+
+`js/legal.js`, en `#/terminos`, `#/privacidad` y `#/cookies`, con enlaces al pie de todas las páginas, en el inicio de sesión, en «Unirme a un curso» y en Planes.
+
+- El responsable, el correo de contacto y la fecha de actualización están en la constante `LEGAL`. Antes de vender hay que completar `rut` y `address`, porque la ley exige identificar al vendedor.
+- La privacidad se basa en la Ley 19.628, vigente hasta el 15 de octubre de 2027. Desde ese día rige la Ley 21.719, aplazada por la Ley 21.855.
+- Retracto de 10 días corridos (Ley 19.496), sin renovación automática y sin relación con el DEMRE.
+- Sin cookies de publicidad ni de analítica: solo almacenamiento local necesario, así que no hay aviso de cookies.
+- Es un borrador: conviene que lo revise un abogado.
+

@@ -130,6 +130,7 @@ const JitakuCloud = (function () {
           <button type="submit" class="action-btn is-accent">Enviarme un código</button>
         </form>`}
         <p class="account-status" id="account-status" role="status">${escapeHtml(status)}</p>
+        <p class="account-note account-legal">Al continuar aceptas los <a href="#/terminos" data-route="" data-close>Términos y condiciones</a> y la <a href="#/privacidad" data-route="" data-close>Política de privacidad</a>.</p>
         <div class="account-actions">
           <button type="button" class="action-btn" data-close>Cerrar</button>
         </div>
@@ -290,7 +291,7 @@ const JitakuCloud = (function () {
         <input id="join-name" name="name" autocomplete="name" maxlength="60" required placeholder="Ej: Camila Rojas" value="${escapeHtml(name)}">
         <label for="code-input">Código que te dio tu profesor</label>
         <input id="code-input" name="code" autocomplete="off" autocapitalize="characters" placeholder="Ej: JTK-7QK2MP" maxlength="32" required value="${escapeHtml(pendingJoin)}">
-        <p class="account-note">Al unirte, tu profesor podrá ver tu nombre y tu progreso (no tu correo). Puedes salir cuando quieras. El curso también te da descuento en los pases.</p>
+        <p class="account-note">Al unirte, tu profesor podrá ver tu nombre y tu progreso (no tu correo). Puedes salir cuando quieras. El curso también te da descuento en los pases. <a href="#/privacidad" data-route="" data-close>Más sobre tu privacidad</a>.</p>
         <button type="submit" class="action-btn">Unirme al curso</button>
       </form>`;
   }

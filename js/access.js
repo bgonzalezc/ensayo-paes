@@ -186,6 +186,7 @@ function renderPlansView() {
       })}
       ${banner}
       <div class="plan-grid">${cards}</div>
+      <p class="plans-legal">Precios finales en pesos chilenos. Puedes arrepentirte dentro de 10 días y te devolvemos el dinero. Al comprar aceptas los <a href="#/terminos" data-route="">Términos y condiciones</a>.</p>
 
       <section class="file-folder">
         <h3 class="file-heading"><span>Gratis o con pase</span><span>Qué incluye</span></h3>

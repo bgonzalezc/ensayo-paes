@@ -1300,3 +1300,30 @@ a.plan-strip:hover{border-color:var(--ink);background:var(--tint)}
   .plan-grid{grid-template-columns:1fr;gap:18px}
   .plans-table td{width:auto;white-space:nowrap}
 }
+
+/* ============================================================================
+   PÁGINAS LEGALES
+   ============================================================================ */
+.legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;max-width:1100px;margin:-28px auto 0;padding:0 20px 36px;font-size:13px}
+.legal-links a{color:var(--muted);text-underline-offset:3px}
+.legal-links a:hover{color:var(--ink)}
+body[data-route="book"] .legal-links{display:none}
+.legal-view{max-width:760px}
+.legal-tabs{margin-top:14px}
+.legal-body{color:var(--text);font-size:16.5px;line-height:1.65}
+.legal-body section{padding:22px 0;border-bottom:1px solid var(--hair)}
+.legal-body h3{margin:0 0 10px;color:var(--ink);font-family:var(--display);font-size:24px;font-weight:600;line-height:1.2}
+.legal-body p{margin:0 0 12px}
+.legal-body ul{margin:0 0 12px;padding-left:22px}
+.legal-body li{margin:4px 0}
+.legal-body a,.legal-contact a,.account-legal a,.plans-legal a{color:var(--ink)}
+.legal-body code{padding:1px 5px;border-radius:5px;background:var(--paper-2);font-size:.86em;word-break:break-all}
+.legal-summary{margin-top:8px;padding:20px 22px!important;border:1px solid var(--ink)!important;border-radius:18px;background:var(--tint)}
+.legal-summary ul{margin:0}
+.legal-table-wrap{overflow-x:auto;margin:6px 0 12px}
+.legal-table{width:100%;min-width:520px;border-collapse:collapse;font-size:14.5px;line-height:1.45}
+.legal-table th,.legal-table td{padding:10px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+.legal-table thead th{color:var(--muted);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.legal-contact{margin:22px 0 8px;color:var(--muted)}
+.account-card .account-legal{margin:-6px 0 14px;font-size:12.5px}
+.plans-legal{margin:-12px 0 26px;color:var(--muted);font-size:14px}
