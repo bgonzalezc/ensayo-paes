@@ -154,6 +154,15 @@ function buildQuestionCardHtml(item, displayIndex, session, allowInstantCheck) {
 
 function renderTopicView(topicIndex) {
   const topic = TOPICS[topicIndex];
+  // Plan gratis: si no hay práctica guardada y ya usó la de hoy, se muestra el aviso.
+  if (!peekTopicSession(topicIndex) && typeof Access !== "undefined" && !Access.canStartPractice(topic.key)) {
+    mainContainer.innerHTML = `
+      <section class="archive-board view topic-view" style="--axis:${topic.color}">
+        ${viewHeadHtml({ kicker: `${pad2(topicIndex + 1)} // Eje`, title: topic.name })}
+        ${Access.paywallHtml("practice", topic.name)}
+      </section>`;
+    return;
+  }
   const session = getOrCreateTopicSession(topicIndex);
   const attempts = appStore.history[topic.key];
   const pool = QUESTIONS_BY_TOPIC[topic.key];
@@ -203,6 +212,7 @@ function renderTopicView(topicIndex) {
   const latestRecord = attempts[attempts.length - 1];
 
   let resultBanner = "";
+  const blocked = typeof Access !== "undefined" && !Access.canStartPractice(topic.key);
   if (session.completed && latestRecord) {
     const avgSec = Math.round((latestRecord.elapsed || 0) / Math.max(1, totalQ));
     resultBanner = `
@@ -213,8 +223,8 @@ function renderTopicView(topicIndex) {
           ${typeof levelSummaryHtml === "function" ? levelSummaryHtml(session) : ""}
         </div>
         <strong class="score-stamp">${latestRecord.score}/${totalQ}</strong>
-        <button class="new-attempt" type="button" id="btn-new-attempt">Nuevo intento</button>
-      </section>`;
+        ${blocked ? "" : '<button class="new-attempt" type="button" id="btn-new-attempt">Nuevo intento</button>'}
+      </section>${blocked ? Access.paywallHtml("practice", topic.name) : ""}`;
   }
 
   let foldersHtml = "";
@@ -348,12 +358,15 @@ function renderSimulationStart() {
           <li>Si cierras la app, el cronómetro sigue corriendo y tus respuestas quedan guardadas.</li>
           <li>Al terminar verás tu puntaje estimado y qué reforzar por eje.</li>
         </ul>
-        <button type="button" class="submit-button start-btn" id="btn-start-sim">Comenzar ensayo</button>
+        ${typeof Access !== "undefined" && !Access.canStartSim()
+          ? Access.paywallHtml("sim")
+          : '<button type="button" class="submit-button start-btn" id="btn-start-sim">Comenzar ensayo</button>'}
         ${EXAM.temarioUrl ? `<a class="start-link" href="${escapeHtml(EXAM.temarioUrl)}" target="_blank" rel="noopener noreferrer">Ver temario oficial DEMRE</a>` : ""}
       </div>
       ${buildSimHistoryHtml()}
     </section>`;
-  document.getElementById("btn-start-sim").addEventListener("click", () => {
+  const startBtn = document.getElementById("btn-start-sim");
+  if (startBtn) startBtn.addEventListener("click", () => {
     appStore.activeSimulation = createSimulationSession();
     saveStore();
     renderSimulationView();

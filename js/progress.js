@@ -181,6 +181,10 @@ function renderProgressView() {
     const go = e.target.closest("[data-go-topic]");
     if (go) {
       const idx = Number(go.getAttribute("data-go-topic"));
+      if (go.hasAttribute("data-drill") && typeof Access !== "undefined" && !Access.canStartPractice(TOPICS[idx].key)) {
+        Access.openPaywall("practice", TOPICS[idx].name);
+        return;
+      }
       if (go.hasAttribute("data-drill")) {
         appStore.activeQuizzes[TOPICS[idx].key] = createTopicSession(idx, { onlyErrors: true });
         saveStore();

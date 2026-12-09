@@ -1245,3 +1245,58 @@ body.is-printing main{max-width:none;margin:0;padding:0}
 .tp-danger p{margin:0 0 10px;color:var(--muted);font-size:14px}
 @media (prefers-reduced-motion:reduce){.tp-loading span{animation:none}}
 .tp-danger .form-message:empty{display:none}
+
+/* ============================================================================
+   PLANES, PLAN GRATIS Y AVISOS DE PASE
+   ============================================================================ */
+.paywall{position:relative;margin:18px 0;padding:24px;border:1px solid var(--ink);border-radius:20px;background:linear-gradient(160deg,#FFFDF7,var(--tint));color:var(--text)}
+.paywall-kicker{display:inline-block;margin-bottom:6px;color:var(--ink);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.paywall h3{margin:0 0 8px;color:var(--ink);font-family:var(--display);font-size:clamp(24px,4.6vw,30px);font-weight:600;line-height:1.1}
+.paywall p{margin:0 0 12px;color:var(--muted);font-size:15.5px;line-height:1.5}
+.paywall-perks{display:grid;gap:6px;margin:0 0 18px;padding:0;list-style:none;font-size:15px}
+.paywall-perks li{position:relative;padding-left:24px}
+.paywall-perks li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg)}
+.paywall-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.paywall-actions .submit-button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:auto;padding:0 22px}
+.paywall-card{padding:8px}
+.paywall-card .paywall{margin:0 0 10px;border:0;background:none;padding:16px 16px 4px}
+.start-card .paywall{margin:16px 0 4px}
+.pg-lock{display:flex;align-items:center;height:100%}
+.pg-lock .paywall{margin:0;width:100%}
+.toc-row.is-locked .toc-page::after{content:" · con pase";color:var(--muted);font-size:.85em}
+
+.plan-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:14px 0 0;padding:12px 16px;border:1px dashed var(--hair-strong);border-radius:14px;color:var(--muted);font-size:14px;text-decoration:none;transition:border-color 160ms ease,background-color 160ms ease}
+.plan-strip strong{color:var(--ink)}
+a.plan-strip:hover{border-color:var(--ink);background:var(--tint)}
+.plan-strip-cta{color:var(--ink);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}
+.plan-strip.is-pass{border-style:solid;color:#1F6B3A;background:#EEF7F0;border-color:rgba(31,107,58,.35)}
+.account-plan a{color:var(--ink)}
+.account-plan.is-pass{color:#1F6B3A!important}
+
+.plans-banner{max-width:720px;margin:6px 0 18px;padding:12px 16px;border-radius:14px;background:var(--tint);color:var(--text);font-size:15px}
+.plans-banner.is-ok{background:#EEF7F0;color:#1F6B3A}
+.plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:10px 0 28px;align-items:stretch}
+.plan-card{position:relative;display:flex;flex-direction:column;gap:6px;padding:26px 22px 22px;border:1px solid var(--hair-strong);border-radius:22px;background:var(--paper)}
+.plan-card.is-featured{border:2px solid var(--ink);background:linear-gradient(170deg,#FFFDF7,var(--tint));box-shadow:0 22px 44px -30px rgba(15,42,133,.6)}
+.plan-card h3{margin:0;color:var(--ink);font-family:var(--display);font-size:28px;font-weight:600}
+.plan-tag{position:absolute;top:-12px;left:20px;padding:3px 10px;border-radius:99px;background:var(--ink);color:var(--paper);font-size:12px;letter-spacing:.06em}
+.plan-tag.is-soft{background:var(--paper);color:var(--ink);border:1px solid var(--ink)}
+.plan-price{margin:6px 0 0;color:var(--ink);font-variant-numeric:tabular-nums}
+.plan-price strong{font-family:var(--display);font-size:44px;font-weight:600;line-height:1}
+.plan-price s{color:var(--muted);font-size:18px}
+.plan-note{margin:0 0 14px;color:var(--muted);font-size:14px}
+.plan-btn{margin-top:auto;width:100%}
+.plans-table{width:100%;border-collapse:collapse;font-size:15px}
+.plans-table th,.plans-table td{padding:12px 10px;border-bottom:1px solid var(--hair);text-align:left}
+.plans-table thead th{color:var(--muted);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.plans-table td{width:22%;color:var(--ink);font-variant-numeric:tabular-nums}
+.plans-table tbody th{font-weight:400;color:var(--text)}
+.plans-yes{color:#1F6B3A;font-weight:700}
+.plans-no{color:var(--muted)}
+.plans-faq details{padding:14px 0;border-bottom:1px solid var(--hair)}
+.plans-faq summary{cursor:pointer;color:var(--ink);font-size:16px}
+.plans-faq details p{margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
+@media (max-width:760px){
+  .plan-grid{grid-template-columns:1fr;gap:18px}
+  .plans-table td{width:auto;white-space:nowrap}
+}

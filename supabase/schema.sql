@@ -330,18 +330,7 @@ begin
 end;
 $$;
 
--- El curso del estudiante (nombre y profesor), sin abrir la tabla de códigos.
-create or replace function public.my_course()
-returns table (code text, label text, teacher_name text, joined_at timestamptz)
-language sql stable
-security definer set search_path = public
-as $$
-  select c.code, c.label, t.display_name, s.course_joined_at
-  from public.profiles s
-  join public.course_codes c on c.code = s.course_code
-  join public.profiles t on t.id = c.teacher_id
-  where s.id = auth.uid();
-$$;
+-- my_course() (el curso del estudiante) está en la sección 10.
 
 create or replace function public.leave_course()
 returns void
@@ -463,7 +452,6 @@ $$;
 
 revoke execute on function private.require_teacher() from public, anon;
 revoke execute on function public.join_course(text, text) from public, anon;
-revoke execute on function public.my_course() from public, anon;
 revoke execute on function public.leave_course() from public, anon;
 revoke execute on function public.teacher_courses() from public, anon;
 revoke execute on function public.teacher_students(text) from public, anon;
@@ -472,10 +460,68 @@ revoke execute on function public.teacher_update_course(text, text, boolean) fro
 revoke execute on function public.teacher_remove_student(uuid) from public, anon;
 grant execute on function private.require_teacher() to authenticated;
 grant execute on function public.join_course(text, text) to authenticated;
-grant execute on function public.my_course() to authenticated;
 grant execute on function public.leave_course() to authenticated;
 grant execute on function public.teacher_courses() to authenticated;
 grant execute on function public.teacher_students(text) to authenticated;
 grant execute on function public.teacher_create_course(text) to authenticated;
 grant execute on function public.teacher_update_course(text, text, boolean) to authenticated;
 grant execute on function public.teacher_remove_student(uuid) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 10. Planes y precios
+--     Precios oficiales de los pases (los lee la página de planes y, más
+--     adelante, el servidor de pagos para validar cada cobro). El código de
+--     curso da 20 % de descuento. my_pass() dice hasta cuándo dura tu pase.
+-- ---------------------------------------------------------------------------
+create table if not exists public.plans (
+  code      text primary key check (code in ('2w', '1m', '6m')),
+  name      text not null,
+  days      int  not null check (days > 0),
+  price_clp int  not null check (price_clp > 0),
+  active    boolean not null default true,
+  sort      int  not null default 0
+);
+insert into public.plans (code, name, days, price_clp, sort) values
+  ('2w', '2 semanas', 14, 3990, 1),
+  ('1m', '1 mes', 30, 6990, 2),
+  ('6m', '6 meses', 180, 29990, 3)
+on conflict (code) do update set name = excluded.name, days = excluded.days, price_clp = excluded.price_clp, sort = excluded.sort;
+
+alter table public.plans enable row level security;
+drop policy if exists "planes: lectura pública" on public.plans;
+create policy "planes: lectura pública" on public.plans
+  for select to anon, authenticated using (active);
+
+alter table public.course_codes alter column discount_pct set default 20;
+update public.course_codes set discount_pct = 20 where discount_pct = 30;
+
+-- Pase vigente del usuario (o nada). Usa las reglas de «pases propios: ver».
+create or replace function public.my_pass()
+returns table (plan text, ends_at timestamptz)
+language sql stable
+set search_path = public
+as $$
+  select p.plan, p.ends_at from public.passes p
+  where p.user_id = auth.uid() and now() between p.starts_at and p.ends_at
+  order by p.ends_at desc
+  limit 1;
+$$;
+
+-- El curso del estudiante ahora también dice su descuento.
+drop function if exists public.my_course();
+create function public.my_course()
+returns table (code text, label text, teacher_name text, joined_at timestamptz, discount_pct int)
+language sql stable
+security definer set search_path = public
+as $$
+  select c.code, c.label, t.display_name, s.course_joined_at, c.discount_pct
+  from public.profiles s
+  join public.course_codes c on c.code = s.course_code
+  join public.profiles t on t.id = c.teacher_id
+  where s.id = auth.uid();
+$$;
+
+revoke execute on function public.my_pass() from public, anon;
+revoke execute on function public.my_course() from public, anon;
+grant execute on function public.my_pass() to authenticated;
+grant execute on function public.my_course() to authenticated;

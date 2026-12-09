@@ -87,3 +87,20 @@ Las cuentas de profesor (`profiles.role = 'teacher'`) ven «Panel del profesor»
 
 Privacidad: el estudiante se une con su nombre (`join_course`) desde «Mi cuenta», ve un aviso de que su profesor verá su progreso, y puede salir cuando quiera (`leave_course`). El profesor nunca ve el correo. Todas las funciones revisan quién llama (`private.require_teacher`, `private.is_teacher_of`). Las pruebas están en `supabase/tests/03_profesor_test.sql`.
 
+## Planes y plan gratis
+
+`js/access.js` y la página `#/planes`.
+
+| | Gratis | Con pase |
+|---|---|---|
+| Prácticas por eje | 1 al día | Ilimitadas |
+| Ensayos completos | 1 al mes | Ilimitados |
+| Libro | Capítulos I y II | Completo, y el PDF |
+
+- Pases: 2 semanas $3.990, 1 mes $6.990 y 6 meses $29.990. Son un pago único y sirven para todas las pruebas. Los precios oficiales están en `public.plans`, y la página usa los mismos como referencia.
+- El código de curso da 20 % de descuento (`course_codes.discount_pct`), y la página de planes ya lo aplica.
+- `my_pass()` devuelve el pase vigente. Los profesores y quienes tienen un pase vigente tienen acceso completo.
+- Los límites se cuentan con el historial, que se sincroniza con la cuenta. Sin cuentas activadas (`config.js` vacío o `paywall: false`), no hay límites.
+- El pago todavía no está conectado: «Elegir» explica que el pago en línea llega pronto. Al crear la cuenta de comercio (Mercado Pago o Flow) se conecta `startCheckout()` con un servidor que crea el pase en `public.passes` después del pago.
+- Las preguntas y el libro son archivos públicos del sitio, así que los límites ordenan el uso pero no esconden el contenido.
+

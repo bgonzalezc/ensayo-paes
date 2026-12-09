@@ -30,7 +30,7 @@ select pg_temp.falla($$select * from join_course((select code from t_code), 'C')
 select pg_temp.falla($$select * from teacher_courses()$$, 'Una estudiante no puede listar cursos');
 select pg_temp.falla($$select * from teacher_students()$$, 'Una estudiante no puede listar alumnos');
 select pg_temp.falla($$select teacher_create_course('Falso')$$, 'Una estudiante no puede crear cursos');
-select 'Carla se une con su nombre y recibe 30 %: ' || (discount_pct = 30 and label = '4°A 2027') from join_course(lower((select code from t_code)), ' Carla   Rojas ');
+select 'Carla se une con su nombre y recibe 20 %: ' || (discount_pct = 20 and label = '4°A 2027') from join_course(lower((select code from t_code)), ' Carla   Rojas ');
 select 'Su nombre queda guardado: ' || (display_name = 'Carla Rojas' and course_joined_at is not null) from profiles where id = auth.uid();
 select 'my_course muestra curso y profesor: ' || (label = '4°A 2027' and teacher_name is not null) from my_course();
 insert into progress (user_id, exam_key, data) values (auth.uid(), 'm1', '{"history":{"numeros":[]},"levels":{"numeros":{"r":1080,"n":20}}}');

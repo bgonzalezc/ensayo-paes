@@ -101,6 +101,7 @@ const JitakuCloud = (function () {
       <div class="account-card">
         <h2 id="account-title">Mi cuenta</h2>
         <p>Sesión iniciada como <strong>${escapeHtml(user.email || "")}</strong>.</p>
+        ${planLineHtml()}
         <p class="account-status" id="account-status" role="status">${escapeHtml(status)}</p>
         ${courseSectionHtml()}
         <div class="account-actions">
@@ -252,6 +253,15 @@ const JitakuCloud = (function () {
     if (first) first.focus();
   }
 
+  // Plan de la cuenta (gratis o pase) dentro de «Mi cuenta».
+  function planLineHtml() {
+    if (typeof Access === "undefined") return "";
+    const st = Access.status();
+    if (st.kind === "pass") return `<p class="account-plan is-pass">Pase activo hasta el <strong>${escapeHtml(untilText(st.until))}</strong>.</p>`;
+    if (st.kind !== "free") return "";
+    return `<p class="account-plan">Plan gratis. <a href="#/planes" data-route="" data-close>Ver planes</a></p>`;
+  }
+
   // Curso del estudiante (o acceso al panel, si es profesor) dentro de «Mi cuenta».
   function courseSectionHtml() {
     leaveArmed = false;
@@ -286,7 +296,12 @@ const JitakuCloud = (function () {
   }
 
   async function loadProfile() {
-    if (!client || !user) { profile = null; course = null; window.dispatchEvent(new CustomEvent("jitaku:profile")); return; }
+    if (!client || !user) {
+      profile = null; course = null;
+      if (client && typeof Access !== "undefined") Access.set({}); // sin sesión: plan gratis
+      window.dispatchEvent(new CustomEvent("jitaku:profile"));
+      return;
+    }
     const { data } = await client.from("profiles").select("role,display_name,course_code").eq("id", user.id).maybeSingle();
     profile = data || null;
     course = null;
@@ -294,6 +309,17 @@ const JitakuCloud = (function () {
       const res = await client.rpc("my_course");
       const row = res && Array.isArray(res.data) ? res.data[0] : null;
       course = row || { code: profile.course_code, label: "", teacher_name: "" };
+    }
+    if (typeof Access !== "undefined") {
+      const pass = await client.rpc("my_pass");
+      const p = pass && !pass.error && Array.isArray(pass.data) ? pass.data[0] : null;
+      Access.set({
+        userId: user.id,
+        teacher: Boolean(profile && profile.role === "teacher"),
+        passUntil: p ? p.ends_at : null,
+        plan: p ? p.plan : null,
+        discount: course && course.discount_pct ? course.discount_pct : 0
+      });
     }
     window.dispatchEvent(new CustomEvent("jitaku:profile"));
   }
