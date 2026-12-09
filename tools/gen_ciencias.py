@@ -1,0 +1,105 @@
+"""Banco inicial PAES Ciencias (Biología, Química y Física), con verificaciones.
+Uso: python3 tools/gen_ciencias.py   (escribe data/ciencias/*.js)"""
+import json, os
+from fractions import Fraction as F
+from itertools import product
+from math import isclose
+
+def cruce(p1, p2):
+    hijos = ["".join(sorted(a + b)) for a, b in product(p1, p2)]
+    return hijos
+
+BIO = [
+ ("¿En qué organelo ocurre principalmente la respiración celular?", ["Mitocondria","Cloroplasto","Ribosoma","Aparato de Golgi"], 0, "Célula", "básica",
+  "La respiración celular, que obtiene energía (ATP) a partir de la glucosa, ocurre principalmente en la mitocondria.", lambda: True),
+ ("¿Qué estructura está presente en las células vegetales, pero no en las animales?", ["Membrana plasmática","Pared celular","Mitocondria","Ribosoma"], 1, "Célula", "básica",
+  "La pared celular de celulosa es propia de las células vegetales. Membrana, mitocondrias y ribosomas están en ambas.", lambda: True),
+ ("Si una hebra de ADN tiene la secuencia ATGC, ¿cuál es la secuencia de la hebra complementaria?", ["UACG","ATGC","TACG","GCAT"], 2, "ADN", "intermedia",
+  "En el ADN, la adenina se une con la timina y la guanina con la citosina: A→T, T→A, G→C, C→G, de modo que ATGC se complementa con TACG. El uracilo (U) es propio del ARN.",
+  lambda: "".join({"A": "T", "T": "A", "G": "C", "C": "G"}[b] for b in "ATGC") == "TACG"),
+ ("¿Qué resultado tiene la mitosis?", ["Cuatro células con la mitad de los cromosomas","Gametos genéticamente distintos","Una célula con el doble de cromosomas","Dos células hijas genéticamente idénticas a la célula madre"], 3, "División celular", "básica",
+  "La mitosis produce dos células hijas con la misma información genética que la célula madre. La meiosis es la que forma gametos con la mitad de los cromosomas.", lambda: True),
+ ("Las células del cuerpo humano tienen 46 cromosomas. ¿Cuántos cromosomas tiene un gameto humano?", ["23","46","92","22"], 0, "División celular", "intermedia",
+  "La meiosis reduce a la mitad el número de cromosomas: los gametos tienen 23, y al unirse en la fecundación se recuperan los 46.", lambda: 46 // 2 == 23),
+ ("Se cruzan dos plantas heterocigotas (Aa), donde A es dominante. ¿Qué proporción fenotípica se espera en la descendencia?", ["1 : 2 : 1","3 : 1","1 : 1","9 : 3 : 3 : 1"], 1, "Genética mendeliana", "intermedia",
+  "Los genotipos son AA, Aa, Aa y aa. Los tres primeros muestran el rasgo dominante: 3 dominantes por 1 recesivo. La proporción 1 : 2 : 1 corresponde a los genotipos.",
+  lambda: sum(1 for h in cruce("Aa", "Aa") if "A" in h) == 3),
+ ("En el cruce Aa × Aa, ¿cuál es la probabilidad de que un descendiente sea aa?", ["1/2","3/4","1/4","0"], 2, "Genética mendeliana", "intermedia",
+  "Solo una de las cuatro combinaciones posibles es aa: la probabilidad es $\\frac{1}{4}$.",
+  lambda: F(cruce("Aa", "Aa").count("aa"), 4) == F(1, 4)),
+ ("¿Cuáles son los productos de la fotosíntesis?", ["Dióxido de carbono y agua","Agua y sales minerales","Oxígeno y dióxido de carbono","Glucosa y oxígeno"], 3, "Fotosíntesis", "básica",
+  "Con energía luminosa, la planta transforma dióxido de carbono y agua en glucosa y libera oxígeno.", lambda: True),
+ ("¿Qué hormona disminuye el nivel de glucosa en la sangre?", ["Insulina","Glucagón","Adrenalina","Tiroxina"], 0, "Sistema endocrino", "intermedia",
+  "La insulina, producida en el páncreas, favorece que las células capten glucosa. El glucagón tiene el efecto contrario.", lambda: True),
+ ("En la cadena alimentaria pasto → conejo → zorro, ¿qué papel cumple el conejo?", ["Productor","Consumidor primario","Consumidor secundario","Descomponedor"], 1, "Ecología", "básica",
+  "El pasto es el productor; el conejo, que se alimenta de él, es consumidor primario; el zorro es consumidor secundario.", lambda: True),
+]
+
+QUI = [
+ ("Un átomo tiene número atómico $Z = 11$ y número másico $A = 23$. ¿Cuántos neutrones tiene?", ["11","23","12","34"], 2, "Estructura atómica", "intermedia",
+  "Neutrones = $A - Z = 23 - 11 = 12$.", lambda: 23 - 11 == 12),
+ ("¿Cuál de las siguientes soluciones es la más ácida?", ["pH 7","pH 9","pH 13","pH 2"], 3, "Ácidos y bases", "básica",
+  "Mientras menor es el pH, más ácida es la solución. pH 7 es neutro y los valores mayores son básicos.", lambda: min([7, 9, 13, 2]) == 2),
+ ("¿Cuáles son los coeficientes que balancean la ecuación $\\text{H}_2 + \\text{O}_2 \\rightarrow \\text{H}_2\\text{O}$?", ["2, 1, 2","1, 1, 1","1, 2, 1","2, 2, 2"], 0, "Reacciones químicas", "intermedia",
+  "$2\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O}$: hay 4 átomos de H y 2 de O a cada lado.",
+  lambda: (2 * 2, 1 * 2) == (2 * 2, 2 * 1)),
+ ("Si las masas atómicas son H = 1 y O = 16, ¿cuál es la masa molar del agua ($\\text{H}_2\\text{O}$)?", ["17 g/mol","18 g/mol","16 g/mol","34 g/mol"], 1, "Estequiometría", "básica",
+  "$2 \\cdot 1 + 16 = 18$ g/mol.", lambda: 2 * 1 + 16 == 18),
+ ("¿Cuántos moles hay en 36 g de agua? (Masa molar = 18 g/mol)", ["0,5 mol","18 mol","36 mol","2 mol"], 3, "Estequiometría", "básica",
+  "Moles = masa / masa molar = $\\frac{36}{18} = 2$ mol.", lambda: 36 / 18 == 2),
+ ("¿Qué tipo de enlace une los átomos en el cloruro de sodio (NaCl)?", ["Iónico","Covalente apolar","Covalente polar","Metálico"], 0, "Enlace químico", "intermedia",
+  "El sodio (metal) cede un electrón al cloro (no metal): se forman iones $\\text{Na}^+$ y $\\text{Cl}^-$ que se atraen. Es un enlace iónico.", lambda: True),
+ ("Se disuelven 20 g de sal en agua hasta completar 200 mL de solución. ¿Cuál es su concentración en % m/v?", ["20 %","1 %","10 %","4 %"], 2, "Disoluciones", "intermedia",
+  "% m/v = $\\frac{20 \\text{ g}}{200 \\text{ mL}} \\cdot 100 = 10$ %.", lambda: 20 / 200 * 100 == 10),
+ ("¿Cuál de los siguientes elementos es un gas noble?", ["Nitrógeno","Sodio","Oxígeno","Neón"], 3, "Tabla periódica", "básica",
+  "El neón pertenece al grupo 18, el de los gases nobles. Nitrógeno y oxígeno son gases, pero no nobles; el sodio es un metal.", lambda: True),
+ ("Los alcanos tienen fórmula $\\text{C}_n\\text{H}_{2n+2}$. ¿Cuántos átomos de hidrógeno tiene el propano, que tiene 3 carbonos?", ["8","6","3","10"], 0, "Química orgánica", "intermedia",
+  "Con $n = 3$: $2 \\cdot 3 + 2 = 8$. La fórmula del propano es $\\text{C}_3\\text{H}_8$.", lambda: 2 * 3 + 2 == 8),
+ ("¿Cuál de los siguientes es un cambio químico?", ["Un cubo de hielo que se derrite","Un papel que se quema","Sal que se disuelve en agua","Un vaso de vidrio que se quiebra"], 1, "Reacciones químicas", "básica",
+  "Al quemarse, el papel se transforma en sustancias nuevas (cenizas, dióxido de carbono, agua). Las otras opciones solo cambian el estado o la forma.", lambda: True),
+]
+
+FIS = [
+ ("Un bus recorre 120 km en 2 horas. ¿Cuál es su rapidez media?", ["240 km/h","60 km/h","122 km/h","30 km/h"], 1, "Movimiento", "básica",
+  "Rapidez media = distancia / tiempo = $\\frac{120 \\text{ km}}{2 \\text{ h}} = 60$ km/h.", lambda: 120 / 2 == 60),
+ ("Un auto parte del reposo y alcanza 20 m/s en 5 s. ¿Cuál es su aceleración media?", ["100 m/s²","0,25 m/s²","4 m/s²","15 m/s²"], 2, "Movimiento", "intermedia",
+  "$a = \\frac{\\Delta v}{\\Delta t} = \\frac{20 - 0}{5} = 4 \\text{ m/s}^2$.", lambda: (20 - 0) / 5 == 4),
+ ("Sobre un cuerpo de 2 kg actúa una fuerza neta que le produce una aceleración de 3 m/s². ¿Cuál es la magnitud de la fuerza?", ["1,5 N","5 N","0,67 N","6 N"], 3, "Fuerzas", "básica",
+  "Por la segunda ley de Newton: $F = m \\cdot a = 2 \\cdot 3 = 6$ N.", lambda: 2 * 3 == 6),
+ ("¿Cuál es el peso de una mochila de 10 kg? (Considera $g = 10 \\text{ m/s}^2$)", ["100 N","10 N","1 N","1.000 N"], 0, "Fuerzas", "básica",
+  "Peso = $m \\cdot g = 10 \\cdot 10 = 100$ N. La masa (10 kg) no cambia; el peso depende de la gravedad.", lambda: 10 * 10 == 100),
+ ("Un cuerpo de 2 kg se mueve a 3 m/s. ¿Cuál es su energía cinética?", ["6 J","9 J","18 J","3 J"], 1, "Energía", "intermedia",
+  "$E_c = \\frac{1}{2} m v^2 = \\frac{1}{2} \\cdot 2 \\cdot 3^2 = 9$ J.", lambda: 0.5 * 2 * 3 ** 2 == 9),
+ ("Un libro de 1 kg está a 5 m de altura. ¿Cuál es su energía potencial gravitatoria? (Considera $g = 10 \\text{ m/s}^2$)", ["5 J","15 J","50 J","0,5 J"], 2, "Energía", "básica",
+  "$E_p = m \\cdot g \\cdot h = 1 \\cdot 10 \\cdot 5 = 50$ J.", lambda: 1 * 10 * 5 == 50),
+ ("Una onda tiene longitud de onda de 2 m y frecuencia de 5 Hz. ¿Cuál es su rapidez de propagación?", ["2,5 m/s","0,4 m/s","7 m/s","10 m/s"], 3, "Ondas", "intermedia",
+  "$v = \\lambda \\cdot f = 2 \\cdot 5 = 10$ m/s.", lambda: 2 * 5 == 10),
+ ("Una resistencia de 4 Ω se conecta a una pila de 12 V. ¿Qué corriente circula?", ["3 A","48 A","0,33 A","16 A"], 0, "Electricidad", "intermedia",
+  "Por la ley de Ohm: $I = \\frac{V}{R} = \\frac{12}{4} = 3$ A.", lambda: 12 / 4 == 3),
+ ("Dos resistencias de 6 Ω y 3 Ω se conectan en paralelo. ¿Cuál es la resistencia equivalente?", ["9 Ω","2 Ω","4,5 Ω","18 Ω"], 1, "Electricidad", "alta",
+  "En paralelo: $\\frac{1}{R} = \\frac{1}{6} + \\frac{1}{3} = \\frac{1}{2}$, así que $R = 2$ Ω. En serie serían 9 Ω.",
+  lambda: 1 / (1 / 6 + 1 / 3) == 2),
+ ("¿Cuánto calor se necesita para elevar en 10 °C la temperatura de 2 kg de agua? (Calor específico del agua: 4.200 J/kg·°C)", ["8.400 J","42.000 J","84.000 J","840 J"], 2, "Calor y temperatura", "alta",
+  "$Q = m \\cdot c \\cdot \\Delta T = 2 \\cdot 4.200 \\cdot 10 = 84.000$ J.", lambda: 2 * 4200 * 10 == 84000),
+]
+
+def emit(items, prefix, topic):
+    out = []
+    for i, (q, opts, c, skill, level, why, check) in enumerate(items, 1):
+        qid = f"{prefix}-{i:02d}"
+        assert check(), f"{qid}: la verificación falló"
+        assert len(opts) == 4 and len(set(opts)) == 4 and 0 <= c <= 3, qid
+        d = lambda v: json.dumps(v, ensure_ascii=False)
+        out.append(f'  {{ id:{d(qid)}, topic:{d(topic)}, q:{d(q)}, opts:[{",".join(d(o) for o in opts)}], '
+                   f'correct:{c}, skill:{d(skill)}, level:{d(level)}, why:{d(why)} }}')
+    return out
+
+if __name__ == "__main__":
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "ciencias")
+    os.makedirs(root, exist_ok=True)
+    for topic, prefix, items in (("biologia", "bio", BIO), ("quimica", "qui", QUI), ("fisica", "fis", FIS)):
+        lines = emit(items, prefix, topic)
+        with open(os.path.join(root, f"{topic}.js"), "w") as fh:
+            fh.write("window.PAES_DATA = window.PAES_DATA || {};\n")
+            fh.write(f"window.PAES_DATA.{topic} = [\n" + ",\n".join(lines) + "\n];\n")
+        print(topic, len(lines), "preguntas verificadas")

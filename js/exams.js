@@ -68,13 +68,14 @@ const PAES_EXAMS = {
   ciencias: {
     key: "ciencias",
     name: "PAES Ciencias",
-    fullName: "Ciencias",
-    ready: false,
-    seconds: 160 * 60,
+    fullName: "Ciencias (versión inicial)",
+    ready: true,
+    // Banco inicial de 30 preguntas: el ensayo dura lo proporcional (60 minutos).
+    seconds: 60 * 60,
     topics: [
-      { key: "biologia", name: "Biología", color: "#4a5a18", simQuota: 27 },
-      { key: "quimica", name: "Química", color: "#245a78", simQuota: 27 },
-      { key: "fisica", name: "Física", color: "#b83920", simQuota: 26 }
+      { key: "biologia", name: "Biología", color: "#4a5a18", simQuota: 10 },
+      { key: "quimica", name: "Química", color: "#245a78", simQuota: 10 },
+      { key: "fisica", name: "Física", color: "#b83920", simQuota: 10 }
     ]
   },
   historia: {

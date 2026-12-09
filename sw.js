@@ -4,7 +4,7 @@
    (stale-while-revalidate). Al cambiar VERSION se limpia la caché anterior. */
 "use strict";
 
-const VERSION = "jitaku-v5";
+const VERSION = "jitaku-v6";
 const CORE = [
   "./",
   "index.html",
@@ -33,6 +33,9 @@ const CORE = [
   "data/lectora/localizar.js",
   "data/lectora/interpretar.js",
   "data/lectora/evaluar.js",
+  "data/ciencias/biologia.js",
+  "data/ciencias/quimica.js",
+  "data/ciencias/fisica.js",
   "assets/emblema.svg",
   "assets/jitaku-marca.svg",
   "assets/paisaje.svg",
