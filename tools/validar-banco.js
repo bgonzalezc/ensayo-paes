@@ -116,6 +116,11 @@ function validateExam(exam) {
     }
   });
 
+  if (exam.simTotal) {
+    const sum = exam.topics.reduce((n, t) => n + t.simQuota, 0);
+    if (sum !== exam.simTotal) errors.push(`las cuotas del ensayo suman ${sum}, pero deben sumar ${exam.simTotal}`);
+  }
+
   return { errors, warnings, counts };
 }
 

@@ -12,6 +12,7 @@ const PAES_EXAMS = {
     key: "m1",
     name: "PAES M1",
     shortName: "M1 · Matemática 1",
+    simTotal: 65, // preguntas del ensayo oficial; el validador lo comprueba
     fullName: "Competencia Matemática 1",
     ready: true,
     seconds: 140 * 60,
@@ -39,6 +40,7 @@ const PAES_EXAMS = {
     key: "m2",
     name: "PAES M2",
     shortName: "M2 · Matemática 2",
+    simTotal: 55,
     fullName: "Competencia Matemática 2",
     ready: true,
     seconds: 140 * 60,
@@ -57,15 +59,15 @@ const PAES_EXAMS = {
     shortName: "Competencia Lectora",
     fullName: "Competencia Lectora (versión inicial)",
     ready: true,
-    // La prueba real tiene 65 preguntas en 150 minutos; el banco inicial tiene 42,
-    // así que el ensayo dura lo proporcional (unos 95 minutos para 42 preguntas).
-    seconds: 95 * 60,
+    // La prueba real tiene 65 preguntas en 150 minutos; el banco inicial tiene 54,
+    // así que el ensayo dura lo proporcional (unos 125 minutos para 54 preguntas).
+    seconds: 125 * 60,
     groupBy: "passage",
     extraFiles: ["data/lectora/textos.js"],
     topics: [
-      { key: "localizar", name: "Localizar", color: "#245a78", simQuota: 14 },
-      { key: "interpretar", name: "Interpretar", color: "#b83920", simQuota: 14 },
-      { key: "evaluar", name: "Evaluar", color: "#4a5a18", simQuota: 14 }
+      { key: "localizar", name: "Localizar", color: "#245a78", simQuota: 18 },
+      { key: "interpretar", name: "Interpretar", color: "#b83920", simQuota: 18 },
+      { key: "evaluar", name: "Evaluar", color: "#4a5a18", simQuota: 18 }
     ]
   },
   ciencias: {

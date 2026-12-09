@@ -75,6 +75,25 @@ TEXTOS = {
       "Dónde guardarla: en un lugar fácil de alcanzar, cerca de la salida, que todos en la familia conozcan.",
       "Recuerda: la mochila no reemplaza un plan familiar. Acuerden un punto de encuentro y una persona de contacto que viva en otra ciudad."
     ]
+  },
+  "entrevista": {
+    "titulo": "«Leer es aprender a mirar»",
+    "tipo": "Entrevista",
+    "parrafos": [
+      "Desde hace quince años, Marta atiende la biblioteca de un liceo. Conversamos con ella sobre lo que leen, y lo que no leen, los adolescentes.",
+      "—¿Es cierto que los jóvenes ya no leen? —Leen muchísimo, pero no siempre libros: mensajes, foros, subtítulos. El desafío es que esa lectura rápida no reemplaza la lectura lenta, la que exige detenerse en un párrafo difícil.",
+      "—¿Qué libros piden más? —Los que recomiendan sus compañeros. Una recomendación entre pares vale más que diez listas oficiales. Por eso tenemos un mural donde los estudiantes dejan reseñas breves de lo que han leído.",
+      "—¿Qué consejo le daría a alguien que prepara la PAES de Lectora? —Que lea de todo un poco y que, al terminar cada texto, se pregunte para qué fue escrito. Quien entiende el propósito de un texto ya hizo la mitad del trabajo."
+    ]
+  },
+  "examen": {
+    "titulo": "Mejor de lo que creía",
+    "tipo": "Microcuento",
+    "parrafos": [
+      "El día de la prueba, Tomás llegó con tres lápices, una goma nueva y la certeza de que lo había olvidado todo.",
+      "Leyó la primera pregunta y no entendió nada. Leyó la segunda y entendió algo. En la tercera, sin saber cómo, la mano empezó a escribir sola, como si hubiera estado estudiando por su cuenta durante todos esos meses.",
+      "Al salir, su hermana le preguntó cómo le había ido. Tomás miró sus dedos manchados de grafito y respondió: «Mejor de lo que creía mi cabeza»."
+    ]
   }
 }
 
@@ -252,6 +271,55 @@ PREGUNTAS = [
    ["Contradice las recomendaciones anteriores.", "Repite la lista de objetos.", "Cuenta una experiencia personal.", "Advierte que la mochila es solo una parte de la preparación y propone un plan familiar."], 3,
    "Evaluar el propósito", "intermedia",
    "Con «la mochila no reemplaza un plan familiar», amplía el consejo: además hay que acordar un punto de encuentro y un contacto."),
+  ("localizar", "entrevista", "¿Qué hace la biblioteca para fomentar la lectura entre estudiantes?",
+   ["Entrega premios a quienes leen más.", "Tiene un mural donde los estudiantes dejan reseñas breves.", "Obliga a leer una lista oficial de libros.", "Organiza concursos de lectura rápida."], 1,
+   "Localizar información explícita", "básica",
+   "En el párrafo 3, Marta cuenta que tienen «un mural donde los estudiantes dejan reseñas breves»."),
+  ("localizar", "entrevista", "Según Marta, ¿qué libros piden más los estudiantes?",
+   ["Los de la lista oficial del colegio.", "Los más cortos.", "Los que recomiendan sus compañeros.", "Los que tienen versión en película."], 2,
+   "Localizar información explícita", "básica",
+   "Responde: «Los que recomiendan sus compañeros»."),
+  ("interpretar", "entrevista", "¿Qué diferencia establece Marta entre la lectura rápida y la lectura lenta?",
+   ["La lectura rápida es mejor porque permite leer más.", "Ambas son iguales si se lee con atención.", "La lectura lenta solo sirve para libros antiguos.", "Leer mensajes y subtítulos no reemplaza la lectura detenida de textos difíciles."], 3,
+   "Interpretar ideas", "intermedia",
+   "Marta reconoce que los jóvenes leen mucho, pero advierte que esa lectura rápida «no reemplaza la lectura lenta, la que exige detenerse en un párrafo difícil»."),
+  ("interpretar", "entrevista", "¿Qué quiere decir Marta con «ya hizo la mitad del trabajo»?",
+   ["Que comprender el propósito de un texto facilita mucho comprenderlo.", "Que basta con leer la mitad de cada texto.", "Que la PAES tiene dos partes.", "Que leer cansa tanto como trabajar."], 0,
+   "Interpretar lenguaje figurado", "intermedia",
+   "Es una forma de decir que identificar para qué se escribió un texto adelanta gran parte de su comprensión."),
+  ("evaluar", "entrevista", "¿Qué tipo de texto es?",
+   ["Un cuento con diálogos.", "Una entrevista: alterna preguntas y respuestas de la persona entrevistada.", "Una carta al director.", "Un texto instructivo."], 1,
+   "Evaluar el tipo de texto", "básica",
+   "El párrafo 1 presenta a la entrevistada y luego se alternan preguntas (marcadas con raya) y sus respuestas."),
+  ("evaluar", "entrevista", "¿Qué función cumple el párrafo 1?",
+   ["Resume las respuestas de la entrevistada.", "Expone la opinión del periodista sobre la lectura.", "Presenta a la entrevistada y el tema de la conversación.", "Cuenta la historia de la biblioteca."], 2,
+   "Relacionar partes del texto", "intermedia",
+   "Introduce quién es Marta y anuncia el tema: lo que leen y no leen los adolescentes."),
+
+  ("localizar", "examen", "¿Qué llevó Tomás el día de la prueba?",
+   ["Un cuaderno de apuntes y una calculadora.", "Solo un lápiz prestado.", "Un libro y una goma.", "Tres lápices y una goma nueva."], 3,
+   "Localizar información explícita", "básica",
+   "El párrafo 1 dice que llegó «con tres lápices, una goma nueva»."),
+  ("localizar", "examen", "¿Qué le ocurrió a Tomás con la primera pregunta?",
+   ["No la entendió.", "La respondió de inmediato.", "La dejó para el final.", "Le pidió ayuda a su hermana."], 0,
+   "Localizar información explícita", "básica",
+   "«Leyó la primera pregunta y no entendió nada»."),
+  ("interpretar", "examen", "¿Qué sugiere la frase «la mano empezó a escribir sola»?",
+   ["Que Tomás copió las respuestas.", "Que Tomás recordó lo estudiado casi sin darse cuenta.", "Que alguien escribió por él.", "Que Tomás escribió cualquier cosa."], 1,
+   "Interpretar lenguaje figurado", "intermedia",
+   "La imagen muestra que lo aprendido estaba ahí aunque él creyera haberlo olvidado: la respuesta surge casi sola."),
+  ("interpretar", "examen", "¿Qué expresa Tomás con «Mejor de lo que creía mi cabeza»?",
+   ["Que la prueba fue muy fácil.", "Que su hermana lo había ayudado.", "Que le fue mejor de lo que temía y su miedo a haberlo olvidado todo era infundado.", "Que no recuerda cómo le fue."], 2,
+   "Inferir el sentido", "intermedia",
+   "Contrasta su certeza inicial de haberlo olvidado todo con el resultado: su cabeza dudaba más de lo necesario."),
+  ("evaluar", "examen", "¿Qué recurso usa el párrafo 2 para mostrar el cambio de Tomás durante la prueba?",
+   ["Un diálogo con el profesor.", "Una descripción del lugar.", "Un salto al futuro.", "Una gradación: no entiende nada, entiende algo y luego escribe con fluidez."], 3,
+   "Evaluar recursos narrativos", "alta",
+   "Las tres preguntas muestran un avance progresivo, de la confusión total a la escritura fluida: es una gradación."),
+  ("evaluar", "examen", "¿Qué función cumple la respuesta final de Tomás?",
+   ["Cierra el relato con una frase que resume la experiencia del personaje.", "Introduce un nuevo conflicto.", "Explica las reglas de la prueba.", "Presenta a un personaje nuevo."], 0,
+   "Evaluar recursos narrativos", "intermedia",
+   "La frase final condensa el contraste del cuento, entre lo que temía y lo que pudo hacer, y le da cierre."),
 ]
 
 if __name__ == "__main__":
