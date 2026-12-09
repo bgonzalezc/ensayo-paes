@@ -92,10 +92,10 @@ function buildPassageHtml(passageId) {
   if (!p) return "";
   return `
     <details class="passage" open>
-      <summary><span>${escapeHtml(p.kind)} · párrafos numerados</span><span aria-hidden="true">▾</span></summary>
+      <summary><span>${escapeHtml(p.kind)} · ${p.verse ? "estrofas numeradas" : "párrafos numerados"}</span><span aria-hidden="true">▾</span></summary>
       <article class="passage-body">
         <h4>${escapeHtml(p.title)}</h4>
-        ${p.paragraphs.map((t, i) => `<p><span class="par-num">${i + 1}</span>${escapeHtml(t)}</p>`).join("")}
+        ${p.paragraphs.map((t, i) => `<p${p.verse ? ' class="verse"' : ""}><span class="par-num">${i + 1}</span>${p.verse ? escapeHtml(t).split(" / ").join("<br>") : escapeHtml(t)}</p>`).join("")}
         ${p.signature ? `<p class="passage-sign">${escapeHtml(p.signature)}</p>` : ""}
       </article>
     </details>`;

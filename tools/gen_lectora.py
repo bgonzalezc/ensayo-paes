@@ -55,6 +55,26 @@ TEXTOS = {
       "Cerrar antes una biblioteca es apagar la luz de muchas casas que no tienen dónde estudiar."
     ],
     "firma": "Una vecina y usuaria de la biblioteca de su barrio"
+  },
+  "oficio": {
+    "titulo": "Oficio de la mañana",
+    "tipo": "Poema",
+    "parrafos": [
+      "Antes que el sol, mi madre enciende / la cocina como quien abre un libro: / primero el agua, después el pan, / y al final, sin apuro, la radio.",
+      "Yo la miraba desde el umbral del sueño / sin entender todavía que el amor / tiene a veces la forma de una tetera / y el ruido pequeño de una cuchara.",
+      "Ahora que me levanto antes que todos / para estudiar lo que ella no pudo, / enciendo la cocina, pongo el agua, / y la casa entera vuelve a ser su voz."
+    ]
+  },
+  "mochila": {
+    "titulo": "Tu mochila de emergencia",
+    "tipo": "Texto instructivo",
+    "parrafos": [
+      "Chile es un país expuesto a sismos, incendios e inundaciones. Tener una mochila de emergencia lista permite reaccionar rápido si hay que salir de la casa.",
+      "Qué incluir: agua embotellada, alimentos que no necesiten refrigeración, una linterna con pilas de repuesto, una radio a pilas, un botiquín básico, copias de documentos importantes, un cargador portátil y ropa de abrigo.",
+      "Cómo mantenerla: revísala cada seis meses. Cambia el agua y los alimentos antes de que venzan y comprueba que las pilas funcionen.",
+      "Dónde guardarla: en un lugar fácil de alcanzar, cerca de la salida, que todos en la familia conozcan.",
+      "Recuerda: la mochila no reemplaza un plan familiar. Acuerden un punto de encuentro y una persona de contacto que viva en otra ciudad."
+    ]
   }
 }
 
@@ -183,6 +203,55 @@ PREGUNTAS = [
    ["Carta al director que busca convencer de una postura.", "Noticia que informa el cierre de una biblioteca.", "Cuento sobre una estudiante que prepara la PAES.", "Instructivo para usar los servicios de la biblioteca."], 0,
    "Evaluar el propósito", "básica",
    "Comienza con «Señor Director», defiende una postura con argumentos y una propuesta, y termina con la firma de la autora."),
+  ("localizar", "oficio", "Según la primera estrofa, ¿qué hace la madre antes del amanecer?",
+   ["Lee un libro en la cocina.", "Enciende la cocina y prepara el desayuno.", "Despierta a sus hijos para ir al colegio.", "Escucha la radio en su pieza."], 1,
+   "Localizar información explícita", "básica",
+   "La estrofa 1 dice que «antes que el sol» la madre «enciende la cocina»: agua, pan y, al final, la radio."),
+  ("localizar", "oficio", "En la tercera estrofa, ¿para qué se levanta temprano el hablante?",
+   ["Para despertar a su madre.", "Para escuchar la radio.", "Para estudiar lo que su madre no pudo estudiar.", "Para preparar el desayuno de la familia."], 2,
+   "Localizar información explícita", "básica",
+   "El verso lo dice: «me levanto antes que todos / para estudiar lo que ella no pudo»."),
+  ("interpretar", "oficio", "¿Qué expresan los versos «el amor / tiene a veces la forma de una tetera»?",
+   ["Que la madre colecciona teteras.", "Que el amor es frágil como la loza.", "Que en la casa faltan cosas.", "Que el cariño se muestra en gestos cotidianos de cuidado."], 3,
+   "Interpretar lenguaje figurado", "intermedia",
+   "Preparar el desayuno cada mañana es una forma silenciosa de querer: el amor toma la forma de objetos y gestos de todos los días."),
+  ("interpretar", "oficio", "¿Qué sentimiento predomina en el poema?",
+   ["Gratitud y ternura hacia la madre.", "Enojo por tener que madrugar.", "Miedo ante la prueba que viene.", "Indiferencia frente a la rutina familiar."], 0,
+   "Interpretar el sentido global", "intermedia",
+   "El hablante recuerda con cariño los gestos de su madre y, al repetirlos, la hace presente: predominan la gratitud y la ternura."),
+  ("evaluar", "oficio", "¿Qué recurso aparece en «enciende / la cocina como quien abre un libro»?",
+   ["Una enumeración.", "Una pregunta retórica.", "Una comparación.", "Una exageración."], 2,
+   "Evaluar recursos literarios", "intermedia",
+   "«Como quien abre un libro» compara dos acciones mediante el nexo «como»: es una comparación o símil."),
+  ("evaluar", "oficio", "¿Qué relación hay entre la primera y la tercera estrofa?",
+   ["La tercera contradice lo dicho en la primera.", "En la tercera el hablante repite los gestos de su madre, y el poema se cierra sobre su comienzo.", "La primera describe el futuro y la tercera, el pasado.", "Ambas describen a la madre estudiando."], 1,
+   "Relacionar partes del texto", "alta",
+   "La madre encendía la cocina y ponía el agua; ahora el hablante hace lo mismo para estudiar. La repetición da al poema una estructura circular."),
+
+  ("localizar", "mochila", "¿Cada cuánto tiempo se recomienda revisar la mochila de emergencia?",
+   ["Cada seis meses.", "Cada semana.", "Una vez al año.", "Solo después de un sismo."], 0,
+   "Localizar información explícita", "básica",
+   "El párrafo 3 indica: «revísala cada seis meses»."),
+  ("localizar", "mochila", "Según el texto, ¿dónde conviene guardar la mochila?",
+   ["En el auto, por si hay que evacuar.", "En la casa de un vecino.", "En el lugar más alto de la casa.", "En un lugar fácil de alcanzar, cerca de la salida."], 3,
+   "Localizar información explícita", "básica",
+   "El párrafo 4 recomienda guardarla «en un lugar fácil de alcanzar, cerca de la salida»."),
+  ("interpretar", "mochila", "¿Por qué el texto recomienda cambiar el agua y los alimentos?",
+   ["Porque ocupan mucho espacio.", "Porque pueden vencer y dejar de servir.", "Porque pesan demasiado.", "Porque atraen insectos."], 1,
+   "Inferir información implícita", "básica",
+   "Pide cambiarlos «antes de que venzan»: un alimento vencido no serviría en una emergencia."),
+  ("interpretar", "mochila", "¿Qué se puede inferir del primer párrafo?",
+   ["Que en Chile no ocurren emergencias.", "Que la mochila solo sirve para incendios.", "Que estar preparado ayuda a actuar rápido ante distintos tipos de emergencia.", "Que todas las familias ya tienen una mochila."], 2,
+   "Inferir información implícita", "intermedia",
+   "Al mencionar sismos, incendios e inundaciones y decir que la mochila permite «reaccionar rápido», se infiere que prepararse ayuda frente a diversas emergencias."),
+  ("evaluar", "mochila", "¿Qué función cumplen las expresiones «Qué incluir», «Cómo mantenerla» y «Dónde guardarla»?",
+   ["Organizan la información en partes, como subtítulos.", "Plantean preguntas que el texto no responde.", "Introducen la opinión personal del autor.", "Narran los hechos en orden cronológico."], 0,
+   "Evaluar la estructura del texto", "intermedia",
+   "Cada expresión anuncia el tema de su párrafo y ordena las instrucciones, como lo harían subtítulos."),
+  ("evaluar", "mochila", "¿Qué aporta el último párrafo al texto?",
+   ["Contradice las recomendaciones anteriores.", "Repite la lista de objetos.", "Cuenta una experiencia personal.", "Advierte que la mochila es solo una parte de la preparación y propone un plan familiar."], 3,
+   "Evaluar el propósito", "intermedia",
+   "Con «la mochila no reemplaza un plan familiar», amplía el consejo: además hay que acordar un punto de encuentro y un contacto."),
 ]
 
 if __name__ == "__main__":
@@ -193,6 +262,8 @@ if __name__ == "__main__":
         fh.write("window.PAES_PASSAGES = window.PAES_PASSAGES || {};\n")
         for key, t in TEXTOS.items():
             entry = {'title': t['titulo'], 'kind': t['tipo'], 'paragraphs': t['parrafos']}
+            if t['tipo'].startswith('Poema'):
+                entry['verse'] = True
             if t.get('firma'):
                 entry['signature'] = t['firma']
             fh.write(f"window.PAES_PASSAGES[{d(key)}] = {d(entry)};\n")
