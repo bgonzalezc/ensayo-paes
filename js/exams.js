@@ -1,0 +1,127 @@
+"use strict";
+
+/* ============================================================================
+   REGISTRO DE PRUEBAS PAES
+   Para sumar una prueba nueva:
+     1. Crea sus bancos en data/<clave>/<eje>.js (formato: window.PAES_DATA.<eje> = [...]).
+     2. Completa su entrada aquí y cambia ready a true.
+   La app carga solo los datos de la prueba elegida.
+   ============================================================================ */
+const PAES_EXAMS = {
+  m1: {
+    key: "m1",
+    name: "PAES M1",
+    fullName: "Competencia Matemática 1",
+    ready: true,
+    seconds: 140 * 60,
+    // Puntaje DEMRE según correctas sobre 60 preguntas puntuables (índice = correctas).
+    scale: [
+      100,174,210,242,271,297,321,343,364,383,
+      401,418,434,449,463,477,490,502,514,526,
+      537,548,559,569,580,590,600,610,620,630,
+      640,650,660,670,680,691,702,713,724,736,
+      748,760,773,786,800,814,829,844,860,876,
+      893,910,928,946,964,980,990,995,998,1000,1000
+    ],
+    temarioUrl: "https://demre.cl/publicaciones/pdf/2027-26-03-19-temario-paes-regular-m1.pdf",
+    // Se conserva la clave original para no perder el historial ya guardado.
+    storageKey: "visaq-studios-m1-stats-v2",
+    legacyStorageKey: "visaq-studios-m1-stats-v1",
+    topics: [
+      { key: "numeros", name: "Números", color: "#b83920", simQuota: 17 },
+      { key: "algebra", name: "Álgebra y funciones", color: "#245a78", simQuota: 16 },
+      { key: "geometria", name: "Geometría", color: "#4a5a18", simQuota: 16 },
+      { key: "probabilidad", name: "Probabilidad y estadística", color: "#9e6212", simQuota: 16 }
+    ]
+  },
+  m2: {
+    key: "m2",
+    name: "PAES M2",
+    fullName: "Competencia Matemática 2",
+    ready: false,
+    seconds: 140 * 60,
+    topics: [
+      { key: "numeros", name: "Números", color: "#b83920", simQuota: 14 },
+      { key: "algebra", name: "Álgebra y funciones", color: "#245a78", simQuota: 14 },
+      { key: "geometria", name: "Geometría", color: "#4a5a18", simQuota: 13 },
+      { key: "probabilidad", name: "Probabilidad y estadística", color: "#9e6212", simQuota: 14 }
+    ]
+  },
+  lectora: {
+    key: "lectora",
+    name: "PAES Lectora",
+    fullName: "Competencia Lectora",
+    ready: false,
+    seconds: 150 * 60,
+    topics: [
+      { key: "localizar", name: "Localizar", color: "#245a78", simQuota: 20 },
+      { key: "interpretar", name: "Interpretar", color: "#b83920", simQuota: 25 },
+      { key: "evaluar", name: "Evaluar", color: "#4a5a18", simQuota: 20 }
+    ]
+  },
+  ciencias: {
+    key: "ciencias",
+    name: "PAES Ciencias",
+    fullName: "Ciencias",
+    ready: false,
+    seconds: 160 * 60,
+    topics: [
+      { key: "biologia", name: "Biología", color: "#4a5a18", simQuota: 27 },
+      { key: "quimica", name: "Química", color: "#245a78", simQuota: 27 },
+      { key: "fisica", name: "Física", color: "#b83920", simQuota: 26 }
+    ]
+  },
+  historia: {
+    key: "historia",
+    name: "PAES Historia",
+    fullName: "Historia y Ciencias Sociales",
+    ready: false,
+    seconds: 120 * 60,
+    topics: [
+      { key: "historia", name: "Historia", color: "#9e6212", simQuota: 25 },
+      { key: "geografia", name: "Formación ciudadana", color: "#245a78", simQuota: 20 },
+      { key: "economia", name: "Sistema económico", color: "#4a5a18", simQuota: 20 }
+    ]
+  }
+};
+
+const EXAM_PREF_KEY = "paes-active-exam";
+
+function resolveActiveExam() {
+  let requested = "";
+  try { requested = new URLSearchParams(window.location.search).get("prueba") || ""; } catch (_) {}
+  if (!requested) {
+    try { requested = window.localStorage.getItem(EXAM_PREF_KEY) || ""; } catch (_) {}
+  }
+  const exam = PAES_EXAMS[requested];
+  return exam && exam.ready ? exam : PAES_EXAMS.m1;
+}
+
+const ACTIVE_EXAM = resolveActiveExam();
+try { window.localStorage.setItem(EXAM_PREF_KEY, ACTIVE_EXAM.key); } catch (_) {}
+
+// Carga en orden los datos de la prueba activa y luego los módulos de la app.
+// Se espera a DOMContentLoaded para que KaTeX (defer) ya esté disponible.
+function loadExamScripts() {
+  const files = ACTIVE_EXAM.topics.map(t => `data/${ACTIVE_EXAM.key}/${t.key}.js`).concat([
+    "js/core.js",
+    "js/store.js",
+    "js/sessions.js",
+    "js/scratchpad.js",
+    "js/views.js",
+    "js/interactions.js",
+    "js/main.js"
+  ]);
+  files.forEach(src => {
+    const el = document.createElement("script");
+    el.src = src;
+    el.async = false; // conserva el orden de ejecución
+    document.head.appendChild(el);
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", loadExamScripts);
+} else {
+  loadExamScripts();
+}
