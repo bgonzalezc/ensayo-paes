@@ -13,9 +13,29 @@ Sitio publicado: https://bgonzalezc.github.io/ensayo-paes
 
 ## Estructura
 
-- `index.html`: punto de entrada y carga ordenada de scripts.
+- `index.html`: punto de entrada; carga `js/exams.js`.
+- `js/exams.js`: registro de pruebas (M1 activa; M2, Lectora, Ciencias e Historia preparadas como "próximamente"). Elige la prueba activa (`?prueba=m1` o la última usada) y carga sus datos y los módulos.
+- `js/core.js`: constantes de la prueba activa, validación del banco y utilidades.
+- `js/store.js`: historial y preferencias en `localStorage`, separados por prueba.
+- `js/sessions.js`: práctica, ensayo, repaso de errores y cronómetro.
+- `js/scratchpad.js`: hoja para rayar.
+- `js/views.js`: dibujo de las vistas de práctica y simulación.
+- `js/interactions.js`: corrección y eventos.
+- `js/main.js`: pestañas, tema y selector de prueba.
+- `data/<prueba>/<eje>.js`: bancos de preguntas, un archivo por eje.
 - `styles.css`: estilos y diseño adaptable.
-- `app.js`: práctica, ensayo, temporizador, persistencia y corrección.
-- `data/numeros.js`, `data/algebra.js`, `data/geometria.js`, `data/probabilidad.js`: bancos independientes de preguntas.
 
-No se requiere instalación, servidor local, compilación ni conexión a internet para usar la aplicación.
+## Agregar preguntas o pruebas
+
+1. Agrega preguntas en `data/<prueba>/<eje>.js` con el mismo formato (`id`, `topic`, `q`, `opts` con 4 alternativas, `correct`, `skill`, `level`, `why`).
+2. Para una prueba nueva, crea sus archivos de datos y cambia `ready: true` en `js/exams.js`.
+3. Valida antes de publicar:
+
+```
+node tools/validar-banco.js        # todas las pruebas listas
+node tools/validar-banco.js m1     # una prueba
+```
+
+El validador revisa IDs duplicados, alternativas, metadatos y texto atrapado dentro de fórmulas. Escribe los precios dentro de la fórmula, por ejemplo `$\\$1.200$`, cuando el enunciado también usa `$` para matemática.
+
+No se requiere instalación, servidor local, compilación ni conexión a internet para usar la aplicación (KaTeX se carga desde CDN).

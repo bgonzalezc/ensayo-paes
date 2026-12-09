@@ -4,17 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000" id="theme-meta">
-  <meta name="description" content="Practica matemática PAES M1 y realiza un ensayo de 65 preguntas con cronómetro, historial y revisión de soluciones.">
+  <meta name="description" content="Practica para la PAES por eje y realiza ensayos completos con cronómetro, historial y revisión de soluciones.">
   <title>Ensayo PAES M1 · Práctica y simulación</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
-  <script defer src="data/numeros.js"></script>
-  <script defer src="data/algebra.js"></script>
-  <script defer src="data/geometria.js"></script>
-  <script defer src="data/probabilidad.js"></script>
-  <script defer src="app.js"></script>
+  <!-- exams.js elige la prueba activa y carga sus datos y los módulos de js/ -->
+  <script defer src="js/exams.js"></script>
 </head>
 <body>
   <div class="scroll-progress" aria-label="Progreso de lectura">
@@ -32,8 +29,12 @@
         <span class="brand-lights" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       </div>
       <div class="hero-copy">
-        <h1>Ensayo PAES M1</h1>
+        <h1 id="exam-title">Ensayo PAES M1</h1>
         <p>Practica por eje con retroalimentación opcional o rinde un ensayo completo cronometrado. Tu avance se guarda en este navegador.</p>
+        <label class="exam-picker">
+          <span>Prueba</span>
+          <select id="exam-select" aria-label="Elegir prueba PAES"></select>
+        </label>
       </div>
     </div>
     <nav id="topic-tablist" class="topic-tabs" role="tablist" aria-label="Práctica por eje y ensayo"></nav>
