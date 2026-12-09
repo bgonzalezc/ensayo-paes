@@ -30,6 +30,7 @@ function mergeStores(local, remote) {
   merged.activeQuizzes = Object.assign({}, remote.activeQuizzes || {}, local.activeQuizzes || {});
   merged.activeSimulation = local.activeSimulation || remote.activeSimulation || null;
   merged.preferences = Object.assign({}, remote.preferences || {}, local.preferences || {});
+  merged.bookRead = Object.assign({}, remote.bookRead || {}, local.bookRead || {});
   return merged;
 }
 

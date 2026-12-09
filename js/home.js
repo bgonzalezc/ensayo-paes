@@ -105,6 +105,8 @@ function renderExamView() {
 
       <div class="axis-grid">${axisCards}</div>
 
+      ${typeof getBook === "function" && getBook() ? bookCardHtml(TOPICS.length + 1) : ""}
+
       <div class="mode-grid">
         <a class="mode-card is-primary reveal" style="--i:${TOPICS.length + 1}" href="#/ensayo" data-route="">
           <span class="mode-card-kicker">Modo examen</span>
@@ -120,6 +122,23 @@ function renderExamView() {
         </a>
       </div>
     </section>`;
+}
+
+function bookCardHtml(i) {
+  const all = bookSections();
+  const done = all.filter(x => isRead(x.sec.id)).length;
+  const book = getBook();
+  const ready = book.chapters.filter(c => c.units.length).map(c => c.title).join(", ");
+  return `
+    <a class="book-card reveal" style="--i:${i}" href="#/libro" data-route="">
+      <span class="book-card-spine" aria-hidden="true"></span>
+      <span class="book-card-body">
+        <span class="mode-card-kicker">Libro · teoría y ejercicios</span>
+        <strong>${escapeHtml(book.title)}</strong>
+        <span>${all.length} secciones${ready ? ` · ${escapeHtml(ready)}` : ""} · ${done} leídas</span>
+      </span>
+      ${ARROW}
+    </a>`;
 }
 
 function backArrow() {
