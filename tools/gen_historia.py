@@ -31,7 +31,7 @@ CIU = [
  ("¿Cuáles son los tres poderes del Estado en Chile?", ["Ejecutivo, Legislativo y Judicial","Ejecutivo, Militar y Judicial","Legislativo, Electoral y Municipal","Judicial, Policial y Ejecutivo"], 0, "Organización del Estado", "básica",
   "Siguiendo la separación de poderes, el Estado se organiza en Poder Ejecutivo, Poder Legislativo (Congreso) y Poder Judicial.", lambda: True),
  ("¿Cuántas cámaras forman el Congreso Nacional de Chile?", ["Una","Dos","Tres","Cuatro"], 1, "Organización del Estado", "básica",
-  "El Congreso es bicameral: lo forman el Senado y la Cámara de Diputados.", lambda: True),
+  "El Congreso es bicameral: lo forman el Senado y la Cámara de Diputadas y Diputados (tradicionalmente llamada Cámara de Diputados).", lambda: True),
  ("¿Desde qué edad se puede votar en Chile?", ["16 años","21 años","18 años","25 años"], 2, "Ciudadanía", "básica",
   "Son ciudadanos y pueden votar los chilenos que han cumplido 18 años y no han sido condenados a pena aflictiva.", lambda: True),
  ("¿Qué derecho protege el recurso de amparo (hábeas corpus)?", ["El derecho de propiedad","La libertad de enseñanza","El derecho a la salud","La libertad personal y la seguridad individual"], 3, "Derechos y garantías", "intermedia",
