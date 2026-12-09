@@ -8,6 +8,7 @@ Sitio publicado: https://bgonzalezc.github.io/ensayo-paes
 
 - PAES M1: 270 preguntas (65 de Números, 65 de Álgebra y funciones, 65 de Geometría y 75 de Probabilidad y estadística).
 - PAES M2: 96 preguntas (24 por eje): logaritmos, matemática financiera, números reales, sistemas, funciones potencia, exponencial y logarítmica, trigonometría, circunferencia, dispersión, combinatoria, probabilidad condicional y modelo binomial. Se generan con `python3 tools/gen_m2.py`, que verifica cada respuesta.
+- Pestaña «Mi progreso»: puntaje estimado, aciertos, avance del banco por eje, evolución de los ensayos y habilidades para reforzar con acceso directo al repaso.
 - App instalable en el celular y funcionamiento sin conexión (`manifest.webmanifest`, `sw.js`).
 - Práctica por eje, corrección opcional mientras respondes, repaso de errores y explicaciones al finalizar.
 - Ensayo aleatorio de 65 preguntas (17 de Números y 16 por cada eje restante), con temporizador de 140 minutos, cuadrícula de navegación y desglose de resultados por eje.
@@ -22,6 +23,7 @@ Sitio publicado: https://bgonzalezc.github.io/ensayo-paes
 - `js/sessions.js`: práctica, ensayo, repaso de errores y cronómetro.
 - `js/scratchpad.js`: hoja para rayar.
 - `js/views.js`: dibujo de las vistas de práctica y simulación.
+- `js/progress.js`: pestaña «Mi progreso».
 - `js/interactions.js`: corrección y eventos.
 - `js/main.js`: pestañas, tema y selector de prueba.
 - `data/<prueba>/<eje>.js`: bancos de preguntas, un archivo por eje.

@@ -39,13 +39,21 @@ function selectTab(mode, topicIdx = 0) {
 
   Array.from(topicTablist.children).forEach(tab => {
     const isMatch = tab.getAttribute("data-mode") === mode &&
-      (mode === "simulation" || Number(tab.getAttribute("data-topic")) === topicIdx);
+      (mode !== "topic" || Number(tab.getAttribute("data-topic")) === topicIdx);
     tab.setAttribute("aria-selected", String(isMatch));
     tab.setAttribute("tabindex", isMatch ? "0" : "-1");
+    if (isMatch) {
+      // en el celular, deja visible la pestaña elegida
+      const left = tab.offsetLeft - (topicTablist.clientWidth - tab.offsetWidth) / 2;
+      topicTablist.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    }
   });
 
+  mainContainer.onclick = null;
   if (mode === "simulation") {
     renderSimulationView();
+  } else if (mode === "progress") {
+    renderProgressView();
   } else {
     renderTopicView(topicIdx);
   }
@@ -78,6 +86,17 @@ simTab.setAttribute("tabindex", "-1");
 simTab.textContent = "Simulación";
 simTab.addEventListener("click", () => selectTab("simulation"));
 topicTablist.appendChild(simTab);
+
+const progressTab = document.createElement("button");
+progressTab.type = "button";
+progressTab.className = "topic-tab";
+progressTab.setAttribute("role", "tab");
+progressTab.setAttribute("data-mode", "progress");
+progressTab.setAttribute("aria-selected", "false");
+progressTab.setAttribute("tabindex", "-1");
+progressTab.textContent = "Mi progreso";
+progressTab.addEventListener("click", () => selectTab("progress"));
+topicTablist.appendChild(progressTab);
 
 // Navegación por flechas en pestañas
 topicTablist.addEventListener("keydown", e => {

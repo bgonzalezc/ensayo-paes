@@ -153,6 +153,7 @@ let focusedQuestionId = null;
 let mainTicker = null;
 
 function getCurrentSession() {
+  if (currentMode === "progress") return null;
   return currentMode === "simulation"
     ? getOrCreateSimulationSession()
     : getOrCreateTopicSession(activeTopicIndex);

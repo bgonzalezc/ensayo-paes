@@ -370,6 +370,41 @@ main[data-enter] .file-folder:nth-of-type(1){animation-delay:100ms}
 main[data-enter] .file-folder:nth-of-type(2){animation-delay:140ms}
 main[data-enter] .file-folder:nth-of-type(n+3){animation-delay:170ms}
 
+/* ---------------------------------------------------------------- Mi progreso */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--ink)}
+.kpi{display:flex;flex-direction:column;gap:6px;padding:20px 18px 22px;border-left:1px solid var(--ink);min-width:0}
+.kpi:first-child{border-left:0;padding-left:0;background:none}
+.kpi-label{color:var(--ink);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.kpi-value{color:var(--ink);font-family:var(--display);font-size:46px;font-weight:600;line-height:1;font-variant-numeric:lining-nums}
+.kpi-note{color:var(--muted);font-size:13px;line-height:1.4}
+.axis-row{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(0,2fr) auto;align-items:center;gap:12px 22px;padding:18px 0;border-bottom:1px solid var(--hair)}
+.axis-row:last-child{border-bottom:0}
+.axis-name{display:flex;align-items:baseline;gap:10px;color:var(--ink);font-family:var(--display);font-size:24px;font-weight:600;line-height:1.1}
+.axis-num{flex:0 0 auto;font-family:var(--serif);font-size:12px;font-weight:400;letter-spacing:.1em;color:var(--muted)}
+.axis-meters{display:grid;gap:6px;min-width:0}
+.meter-line{display:flex;justify-content:space-between;gap:10px;color:var(--text);font-size:15px}
+.meter-line-sub{margin-top:4px;color:var(--muted);font-size:13px}
+.meter{height:6px;border-radius:3px;background:var(--hair);overflow:hidden}
+.meter.is-thin{height:3px}
+.meter span{display:block;height:100%;border-radius:inherit;background:var(--ink);transform-origin:left center;animation:meter-grow 700ms var(--ease-out) 120ms both}
+@keyframes meter-grow{from{transform:scaleX(0)}to{transform:none}}
+.weak-list{display:grid;margin:0;padding:0;list-style:none}
+.weak-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.weak-list li div{display:flex;flex-direction:column;min-width:0}
+.weak-list strong{color:var(--ink);font-weight:600}
+.weak-list span{color:var(--muted);font-size:13px}
+.progress-panel{border-bottom:0;margin-top:26px;border-top:1px solid var(--ink)}
+@media (max-width:680px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{padding:16px 0 18px 14px}
+  .kpi:nth-child(odd){border-left:0;padding-left:0}
+  .kpi:nth-child(n+3){border-top:1px solid var(--ink)}
+  .kpi-value{font-size:38px}
+  .axis-row{grid-template-columns:1fr auto}
+  .axis-meters{grid-column:1 / -1;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){.meter span{animation:fade-in 200ms ease both}}
+
 /* ---------------------------------------------------------------- Cuenta (ventana de vidrio) */
 .account-modal{
   position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;

@@ -112,6 +112,7 @@ function loadExamScripts() {
     "js/sessions.js",
     "js/scratchpad.js",
     "js/views.js",
+    "js/progress.js",
     "js/interactions.js",
     "js/main.js",
     "js/cloud.js"
