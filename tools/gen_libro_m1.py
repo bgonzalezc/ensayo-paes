@@ -917,9 +917,628 @@ U10 = {
     )]},
  ]}
 
+# ---------------------------------------------------------------- figuras de geometría y estadística
+def svgwrap(w, h, body, label):
+    return (f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{label}" xmlns="http://www.w3.org/2000/svg" '
+            f'font-family="Georgia, serif">{body}</svg>')
+
+def T(x, y, t, size=14, col=INK, anchor="middle", italic=True):
+    st = ' font-style="italic"' if italic else ""
+    return f'<text x="{x}" y="{y}" font-size="{size}" fill="{col}" text-anchor="{anchor}"{st}>{t}</text>'
+
+FILL = "#E6ECFA"
+RIGHT_TRI = svgwrap(320, 200,
+    f'<polygon points="50,170 270,170 50,40" fill="{FILL}" stroke="{INK}" stroke-width="1.8"/>'
+    f'<polyline points="50,152 68,152 68,170" fill="none" stroke="{INK}" stroke-width="1.3"/>'
+    + T(160, 190, "a (cateto)") + T(30, 110, "b", anchor="end") + T(180, 96, "c (hipotenusa)", col=SEAL if False else INK),
+    "Triángulo rectángulo con catetos a y b e hipotenusa c")
+
+AREAS_SVG = svgwrap(360, 300,
+    # rectángulo
+    f'<rect x="30" y="40" width="120" height="70" fill="{FILL}" stroke="{INK}" stroke-width="1.6"/>' + T(90, 132, "A = b · h", 14)
+    # paralelogramo
+    + f'<polygon points="200,110 300,110 330,40 230,40" fill="{FILL}" stroke="{INK}" stroke-width="1.6"/>'
+    + f'<line x1="230" y1="40" x2="230" y2="110" stroke="{INK}" stroke-dasharray="4 3"/>' + T(238, 82, "h", 13, anchor="start") + T(265, 132, "A = b · h", 14)
+    # trapecio
+    + f'<polygon points="25,260 155,260 125,190 55,190" fill="{FILL}" stroke="{INK}" stroke-width="1.6"/>'
+    + f'<line x1="55" y1="190" x2="55" y2="260" stroke="{INK}" stroke-dasharray="4 3"/>' + T(90, 184, "a", 13) + T(90, 276, "b", 13) + T(90, 294, "A = (a + b) · h / 2", 13)
+    # triángulo
+    + f'<polygon points="205,260 325,260 245,190" fill="{FILL}" stroke="{INK}" stroke-width="1.6"/>'
+    + f'<line x1="245" y1="190" x2="245" y2="260" stroke="{INK}" stroke-dasharray="4 3"/>' + T(253, 236, "h", 13, anchor="start") + T(265, 294, "A = b · h / 2", 13)
+    + T(90, 26, "Rectángulo", 13, italic=False) + T(265, 26, "Paralelogramo", 13, italic=False) + T(90, 162, "Trapecio", 13, italic=False) + T(265, 162, "Triángulo", 13, italic=False),
+    "Rectángulo, paralelogramo, trapecio y triángulo con sus fórmulas de área")
+
+CIRCLE_SVG = svgwrap(300, 190,
+    f'<circle cx="150" cy="95" r="75" fill="{FILL}" stroke="{INK}" stroke-width="1.8"/>'
+    f'<circle cx="150" cy="95" r="3" fill="{INK}"/>'
+    f'<line x1="150" y1="95" x2="225" y2="95" stroke="{SEAL}" stroke-width="1.8"/>' + T(188, 88, "r", 15, SEAL)
+    + f'<line x1="75" y1="140" x2="225" y2="140" stroke="{INK}" stroke-dasharray="5 4" opacity=".0"/>',
+    "Círculo de radio r")
+
+BOX_SVG = svgwrap(520, 190,
+    # paralelepípedo
+    f'<polygon points="40,70 170,70 170,160 40,160" fill="{FILL}" stroke="{INK}" stroke-width="1.6"/>'
+    f'<polygon points="40,70 80,40 210,40 170,70" fill="#F3F6FD" stroke="{INK}" stroke-width="1.6"/>'
+    f'<polygon points="170,70 210,40 210,130 170,160" fill="#D6DFF5" stroke="{INK}" stroke-width="1.6"/>'
+    + T(105, 178, "a") + T(198, 158, "b") + T(222, 92, "c")
+    # cilindro
+    + f'<ellipse cx="390" cy="50" rx="62" ry="16" fill="#F3F6FD" stroke="{INK}" stroke-width="1.6"/>'
+    + f'<path d="M328 50 V150 A62 16 0 0 0 452 150 V50" fill="{FILL}" stroke="{INK}" stroke-width="1.6"/>'
+    + f'<path d="M328 150 A62 16 0 0 1 452 150" fill="none" stroke="{INK}" stroke-dasharray="4 3"/>'
+    + f'<line x1="390" y1="50" x2="452" y2="50" stroke="{SEAL}" stroke-width="1.6"/>' + T(420, 44, "r", 14, SEAL)
+    + f'<line x1="470" y1="50" x2="470" y2="150" stroke="{INK}" stroke-width="1.2"/>' + T(484, 105, "h"),
+    "Paralelepípedo de aristas a, b y c, y cilindro de radio r y altura h")
+
+THALES_SVG = svgwrap(340, 210,
+    f'<line x1="40" y1="190" x2="300" y2="190" stroke="{INK}" stroke-width="1.6"/>'
+    f'<line x1="40" y1="190" x2="200" y2="20" stroke="{INK}" stroke-width="1.6"/>'
+    f'<line x1="300" y1="190" x2="200" y2="20" stroke="{INK}" stroke-width="1.6"/>'
+    f'<line x1="104" y1="122" x2="260" y2="122" stroke="{SEAL}" stroke-width="1.8"/>'
+    + T(200, 14, "A", 14, italic=False) + T(30, 200, "B", 14, italic=False) + T(312, 200, "C", 14, italic=False)
+    + T(92, 122, "D", 14, italic=False) + T(274, 122, "E", 14, italic=False)
+    + T(170, 116, "DE ∥ BC", 13, SEAL),
+    "Triángulo ABC cortado por DE paralela a BC")
+
+def bars(data, w=420, h=220, ylab="Frecuencia"):
+    pad = 34; n = len(data); top = max(v for _, v in data)
+    bw = (w - 2 * pad) / n * 0.62
+    body = [f'<line x1="{pad}" y1="{h-pad}" x2="{w-pad/2}" y2="{h-pad}" stroke="{INK}" stroke-width="1.3"/>',
+            f'<line x1="{pad}" y1="{h-pad}" x2="{pad}" y2="14" stroke="{INK}" stroke-width="1.3"/>']
+    for k in range(0, top + 1, max(1, top // 5)):
+        y = h - pad - k / top * (h - pad - 26)
+        body.append(f'<line x1="{pad}" y1="{y:.1f}" x2="{w-pad/2}" y2="{y:.1f}" stroke="{INK}" stroke-opacity=".08"/>')
+        body.append(T(pad - 6, y + 4, k, 10, "#46558F", "end", False))
+    for i, (lab, v) in enumerate(data):
+        cx = pad + (w - 1.5 * pad) / n * (i + 0.5)
+        y = h - pad - v / top * (h - pad - 26)
+        body.append(f'<rect x="{cx-bw/2:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{h-pad-y:.1f}" fill="{FILL}" stroke="{INK}" stroke-width="1.4"/>')
+        body.append(T(cx, h - pad + 16, lab, 12, INK, "middle", False))
+        body.append(T(cx, y - 6, v, 12, INK, "middle", False))
+    return svgwrap(w, h, "".join(body), "Gráfico de barras")
+
+def pie(data, r=80):
+    tot = sum(v for _, v in data); a0 = -math.pi / 2; body = []
+    fills = ["#1D3A9A", "#6C83C9", "#B9C6EB", "#E6ECFA", "#A8322A"]
+    for i, (lab, v) in enumerate(data):
+        a1 = a0 + 2 * math.pi * v / tot
+        x0, y0 = 110 + r * math.cos(a0), 100 + r * math.sin(a0)
+        x1, y1 = 110 + r * math.cos(a1), 100 + r * math.sin(a1)
+        large = 1 if a1 - a0 > math.pi else 0
+        body.append(f'<path d="M110 100 L{x0:.1f} {y0:.1f} A{r} {r} 0 {large} 1 {x1:.1f} {y1:.1f} Z" fill="{fills[i%5]}" stroke="#FFFDF7" stroke-width="2"/>')
+        body.append(f'<rect x="220" y="{40+i*26}" width="14" height="14" fill="{fills[i%5]}" stroke="{INK}" stroke-width=".8"/>')
+        body.append(T(242, 52 + i * 26, f"{lab}: {round(100*v/tot)} %", 13, INK, "start", False))
+        a0 = a1
+    return svgwrap(380, 200, "".join(body), "Gráfico circular")
+
+def boxplot(mn, q1, q2, q3, mx, lo, hi, w=440, h=120):
+    pad = 24; X = lambda v: pad + (v - lo) / (hi - lo) * (w - 2 * pad); y = 52
+    body = [f'<line x1="{X(mn):.1f}" y1="{y}" x2="{X(q1):.1f}" y2="{y}" stroke="{INK}" stroke-width="1.5"/>',
+            f'<line x1="{X(q3):.1f}" y1="{y}" x2="{X(mx):.1f}" y2="{y}" stroke="{INK}" stroke-width="1.5"/>',
+            f'<rect x="{X(q1):.1f}" y="{y-20}" width="{X(q3)-X(q1):.1f}" height="40" fill="{FILL}" stroke="{INK}" stroke-width="1.6"/>',
+            f'<line x1="{X(q2):.1f}" y1="{y-20}" x2="{X(q2):.1f}" y2="{y+20}" stroke="{SEAL}" stroke-width="2.2"/>']
+    for v in (mn, mx):
+        body.append(f'<line x1="{X(v):.1f}" y1="{y-10}" x2="{X(v):.1f}" y2="{y+10}" stroke="{INK}" stroke-width="1.5"/>')
+    body.append(f'<line x1="{pad}" y1="{h-30}" x2="{w-pad}" y2="{h-30}" stroke="{INK}" stroke-opacity=".5"/>')
+    for v, lab in ((mn, "mín"), (q1, "Q₁"), (q2, "Q₂"), (q3, "Q₃"), (mx, "máx")):
+        body.append(f'<line x1="{X(v):.1f}" y1="{h-34}" x2="{X(v):.1f}" y2="{h-26}" stroke="{INK}"/>')
+        body.append(T(X(v), h - 12, v, 11, INK, "middle", False))
+        body.append(T(X(v), 18, lab, 11, SEAL if lab == "Q₂" else "#46558F", "middle", False))
+    return svgwrap(w, h, "".join(body), f"Diagrama de cajón: mínimo {mn}, Q1 {q1}, mediana {q2}, Q3 {q3}, máximo {mx}")
+
+TREE_SVG = svgwrap(420, 220,
+    f'<circle cx="30" cy="110" r="5" fill="{INK}"/>'
+    f'<line x1="30" y1="110" x2="170" y2="55" stroke="{INK}" stroke-width="1.4"/>'
+    f'<line x1="30" y1="110" x2="170" y2="165" stroke="{INK}" stroke-width="1.4"/>'
+    + T(95, 70, "3/5", 13) + T(95, 158, "2/5", 13)
+    + T(184, 60, "R", 15, SEAL, "start", False) + T(184, 170, "A", 15, INK, "start", False)
+    + f'<line x1="200" y1="55" x2="330" y2="25" stroke="{INK}" stroke-width="1.2"/>'
+    + f'<line x1="200" y1="55" x2="330" y2="85" stroke="{INK}" stroke-width="1.2"/>'
+    + f'<line x1="200" y1="165" x2="330" y2="135" stroke="{INK}" stroke-width="1.2"/>'
+    + f'<line x1="200" y1="165" x2="330" y2="195" stroke="{INK}" stroke-width="1.2"/>'
+    + T(262, 30, "2/4", 12) + T(262, 84, "2/4", 12) + T(262, 140, "3/4", 12) + T(262, 196, "1/4", 12)
+    + T(340, 30, "RR", 13, SEAL, "start", False) + T(340, 90, "RA", 13, INK, "start", False)
+    + T(340, 140, "AR", 13, INK, "start", False) + T(340, 200, "AA", 13, INK, "start", False),
+    "Diagrama de árbol de dos extracciones sin reposición: 3 rojas y 2 azules")
+
+def plane(points=(), polys=(), arrows=(), xr=(-5, 5), yr=(-5, 5), w=360, h=300):
+    """Plano cartesiano con polígonos y flechas (vectores)."""
+    pad = 24
+    X = lambda x: pad + (x - xr[0]) / (xr[1] - xr[0]) * (w - 2 * pad)
+    Y = lambda y: h - pad - (y - yr[0]) / (yr[1] - yr[0]) * (h - 2 * pad)
+    b = []
+    for gx in range(xr[0], xr[1] + 1):
+        b.append(f'<line x1="{X(gx):.1f}" y1="{pad}" x2="{X(gx):.1f}" y2="{h-pad}" stroke="{INK}" stroke-opacity=".09"/>')
+        if gx: b.append(T(X(gx), Y(0) + 14, gx, 10, "#46558F", "middle", False))
+    for gy in range(yr[0], yr[1] + 1):
+        b.append(f'<line x1="{pad}" y1="{Y(gy):.1f}" x2="{w-pad}" y2="{Y(gy):.1f}" stroke="{INK}" stroke-opacity=".09"/>')
+        if gy: b.append(T(X(0) - 5, Y(gy) + 4, gy, 10, "#46558F", "end", False))
+    b.append(f'<line x1="{pad-6}" y1="{Y(0):.1f}" x2="{w-pad+6}" y2="{Y(0):.1f}" stroke="{INK}" stroke-width="1.3"/>')
+    b.append(f'<line x1="{X(0):.1f}" y1="{h-pad+6}" x2="{X(0):.1f}" y2="{pad-6}" stroke="{INK}" stroke-width="1.3"/>')
+    b.append('<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#A8322A"/></marker></defs>')
+    for pts, col, fill, lab in polys:
+        b.append(f'<polygon points="{" ".join(f"{X(x):.1f},{Y(y):.1f}" for x, y in pts)}" fill="{fill}" fill-opacity=".55" stroke="{col}" stroke-width="1.8"/>')
+        if lab:
+            cx = sum(x for x, _ in pts) / len(pts); cy = sum(y for _, y in pts) / len(pts)
+            b.append(T(X(cx), Y(cy) + 5, lab, 14, col, "middle", False))
+    for (x1, y1, x2, y2, lab) in arrows:
+        b.append(f'<line x1="{X(x1):.1f}" y1="{Y(y1):.1f}" x2="{X(x2):.1f}" y2="{Y(y2):.1f}" stroke="{SEAL}" stroke-width="2" marker-end="url(#ah)"/>')
+        if lab: b.append(T((X(x1) + X(x2)) / 2 + 8, (Y(y1) + Y(y2)) / 2 - 6, lab, 13, SEAL, "start"))
+    for (x, y, lab) in points:
+        b.append(f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="4" fill="{SEAL}"/>')
+        b.append(T(X(x) + 7, Y(y) - 7, lab, 12, SEAL, "start", False))
+    return svgwrap(w, h, "".join(b), "Plano cartesiano")
+
+def median(xs):
+    xs = sorted(xs); n = len(xs)
+    return F(xs[n // 2]) if n % 2 else F(xs[n // 2 - 1] + xs[n // 2], 2)
+def quartiles(xs):
+    xs = sorted(xs); n = len(xs); lo = xs[: n // 2]; hi = xs[(n + 1) // 2:]
+    return median(lo), median(xs), median(hi)
+
+U11 = {
+ "n": 11, "title": "Figuras geométricas",
+ "skills": ["Teorema de Pitágoras", "Área de figuras", "Perímetro", "Círculo y circunferencia", "Área y perímetro", "Ángulos", "Ángulos en polígonos"],
+ "sections": [
+  {"id": "11.1", "title": "Ángulos y polígonos", "blocks": [
+    P("Antes de medir figuras conviene recordar cómo se comportan sus ángulos. Con tres reglas se resuelve casi todo:"),
+    LIST("Los ángulos interiores de un <strong>triángulo</strong> suman $180^\\circ$.",
+         "Los ángulos interiores de un <strong>polígono de $n$ lados</strong> suman $(n - 2) \\cdot 180^\\circ$. Si es regular, cada uno mide eso dividido por $n$.",
+         "Un ángulo exterior de un triángulo es igual a la suma de los dos interiores no adyacentes.",
+         "Ángulos <strong>opuestos por el vértice</strong> son iguales; ángulos que forman una línea recta (<strong>suplementarios</strong>) suman $180^\\circ$."),
+    EX("¿Cuánto mide cada ángulo interior de un hexágono regular?",
+       ["Suma de ángulos: $(6 - 2) \\cdot 180^\\circ = 720^\\circ$.", "Son 6 ángulos iguales: $720^\\circ : 6$."],
+       "$120^\\circ$"),
+    NOTE("Los ángulos exteriores de cualquier polígono convexo suman siempre $360^\\circ$."),
+    EXERCISES(
+      ("Dos ángulos de un triángulo miden $48^\\circ$ y $67^\\circ$. ¿Cuánto mide el tercero?", "$65^\\circ$", "$180 - 48 - 67$.", lambda: 180-48-67 == 65),
+      ("¿Cuánto suman los ángulos interiores de un octágono?", "$1.080^\\circ$", "$(8 - 2) \\cdot 180$.", lambda: 6*180 == 1080),
+      ("Cada ángulo interior de un polígono regular mide $150^\\circ$. ¿Cuántos lados tiene?", "12 lados", "Cada exterior mide $30^\\circ$ y $360 : 30 = 12$.", lambda: (12-2)*180/12 == 150),
+      ("En un triángulo isósceles, el ángulo distinto mide $40^\\circ$. ¿Cuánto miden los otros dos?", "$70^\\circ$ cada uno", "$(180 - 40) : 2$.", lambda: (180-40)/2 == 70),
+      ("Un ángulo y su suplementario están en razón $1 : 4$. ¿Cuánto mide el menor?", "$36^\\circ$", "$x + 4x = 180$.", lambda: 36+144 == 180),
+    )]},
+
+  {"id": "11.2", "title": "Teorema de Pitágoras", "blocks": [
+    DEF("Teorema de Pitágoras", "En todo triángulo <strong>rectángulo</strong>, el cuadrado de la hipotenusa (el lado opuesto al ángulo recto, el más largo) es igual a la suma de los cuadrados de los catetos: $a^2 + b^2 = c^2$."),
+    SVG(RIGHT_TRI, "La hipotenusa $c$ está frente al ángulo recto."),
+    TABLE(["Tríos pitagóricos frecuentes", "Comprobación"], [
+      ["$3,\\ 4,\\ 5$", "$9 + 16 = 25$"],
+      ["$5,\\ 12,\\ 13$", "$25 + 144 = 169$"],
+      ["$8,\\ 15,\\ 17$", "$64 + 225 = 289$"],
+      ["Múltiplos: $6,\\ 8,\\ 10$ o $9,\\ 12,\\ 15$", "se multiplican los tres por lo mismo"],
+    ]),
+    EX("Una escalera de 5 m se apoya en un muro con su base a 1,4 m de la pared. ¿A qué altura llega?",
+       ["La escalera es la hipotenusa: $1{,}4^2 + h^2 = 5^2$.", "$h^2 = 25 - 1{,}96 = 23{,}04$.", "$h = \\sqrt{23{,}04} = 4{,}8$."],
+       "4,8 m"),
+    MISTAKE("Si los catetos miden 6 y 8, la hipotenusa mide 14.", "Mide $\\sqrt{36 + 64} = 10$.",
+            "Se suman los <strong>cuadrados</strong>, no los lados."),
+    EXERCISES(
+      ("Los catetos de un triángulo rectángulo miden 9 cm y 12 cm. ¿Cuánto mide la hipotenusa?", "15 cm", "Trío 3-4-5 multiplicado por 3.", lambda: 9**2+12**2 == 15**2),
+      ("La hipotenusa mide 26 y un cateto 10. ¿Cuánto mide el otro cateto?", "$24$", "$\\sqrt{676 - 100} = \\sqrt{576}$.", lambda: 26**2-10**2 == 24**2),
+      ("¿Cuánto mide la diagonal de un rectángulo de 20 cm por 15 cm?", "25 cm", "$\\sqrt{400 + 225}$.", lambda: 20**2+15**2 == 25**2),
+      ("¿Cuánto mide la diagonal de un cuadrado de lado 7?", "$7\\sqrt{2}$", "$\\sqrt{49 + 49} = \\sqrt{98}$.", lambda: isclose(math.sqrt(98), 7*math.sqrt(2))),
+      ("¿Es rectángulo un triángulo de lados 7, 24 y 25?", "Sí", "$49 + 576 = 625$.", lambda: 7**2+24**2 == 25**2),
+      ("Un poste de 12 m se sujeta con un cable que llega al suelo a 5 m de su base. ¿Cuánto mide el cable?", "13 m", "Trío 5-12-13.", lambda: 5**2+12**2 == 13**2),
+    )]},
+
+  {"id": "11.3", "title": "Perímetros y áreas de polígonos", "blocks": [
+    P("El <strong>perímetro</strong> es el largo del borde: se suman los lados. El <strong>área</strong> es la superficie encerrada y se mide en unidades cuadradas ($\\text{cm}^2$, $\\text{m}^2$)."),
+    SVG(AREAS_SVG, "En todas, $h$ es la altura: perpendicular a la base."),
+    TABLE(["Figura", "Área"], [
+      ["Cuadrado de lado $a$", "$a^2$"],
+      ["Rectángulo", "$b \\cdot h$"],
+      ["Paralelogramo", "$b \\cdot h$"],
+      ["Triángulo", "$\\dfrac{b \\cdot h}{2}$"],
+      ["Trapecio de bases $a$ y $b$", "$\\dfrac{(a + b) \\cdot h}{2}$"],
+      ["Rombo de diagonales $D$ y $d$", "$\\dfrac{D \\cdot d}{2}$"],
+    ]),
+    EX("Un trapecio tiene bases de 10 cm y 6 cm, y altura 4 cm. ¿Cuál es su área?",
+       ["$A = \\frac{(10 + 6) \\cdot 4}{2}$.", "$A = \\frac{64}{2}$."],
+       "$32\\ \\text{cm}^2$"),
+    MISTAKE("La altura del paralelogramo es su lado inclinado.", "La altura es la distancia <strong>perpendicular</strong> entre las bases.",
+            "El lado inclinado es más largo que la altura, así que el área daría de más."),
+    EXERCISES(
+      ("Un rectángulo mide 12 cm por 7 cm. ¿Cuál es su perímetro y su área?", "38 cm y $84\\ \\text{cm}^2$", "$2(12 + 7)$ y $12 \\cdot 7$.", lambda: 2*(12+7) == 38 and 12*7 == 84),
+      ("Un triángulo tiene base 15 y altura 8. ¿Cuál es su área?", "$60$", "$\\frac{15 \\cdot 8}{2}$.", lambda: 15*8/2 == 60),
+      ("Un rombo tiene diagonales de 10 cm y 24 cm. ¿Cuál es su área y su perímetro?", "$120\\ \\text{cm}^2$ y 52 cm", "Cada lado: $\\sqrt{5^2 + 12^2} = 13$.", lambda: 10*24/2 == 120 and 4*13 == 52 and 5**2+12**2 == 13**2),
+      ("Un cuadrado tiene perímetro 36 cm. ¿Cuál es su área?", "$81\\ \\text{cm}^2$", "Lado 9.", lambda: (36/4)**2 == 81),
+      ("Si se duplican la base y la altura de un triángulo, ¿qué pasa con su área?", "Se multiplica por 4", "$\\frac{2b \\cdot 2h}{2} = 4 \\cdot \\frac{bh}{2}$.", lambda: True),
+    )]},
+
+  {"id": "11.4", "title": "Círculo y circunferencia", "blocks": [
+    P("La <strong>circunferencia</strong> es el borde; el <strong>círculo</strong>, la superficie que encierra. Ambos dependen solo del radio $r$ (el diámetro es $d = 2r$)."),
+    SVG(CIRCLE_SVG, "El radio va del centro a cualquier punto del borde."),
+    MATH("\\text{Perímetro: } P = 2\\pi r \\qquad \\text{Área: } A = \\pi r^2"),
+    EX("Una rueda tiene 30 cm de diámetro. ¿Cuánto avanza en una vuelta? (Usa $\\pi \\approx 3{,}14$)",
+       ["Una vuelta recorre su perímetro: $P = \\pi \\cdot d$.", "$P = 3{,}14 \\cdot 30$."],
+       "$94{,}2$ cm"),
+    NOTE("Si el radio se multiplica por $k$, el perímetro se multiplica por $k$, pero el área por $k^2$. Una pizza del doble de diámetro tiene cuatro veces más superficie."),
+    MISTAKE("$A = \\pi \\cdot d^2$", "$A = \\pi r^2$, con $r = \\frac{d}{2}$",
+            "Si te dan el diámetro, divídelo por 2 antes de elevar al cuadrado."),
+    EXERCISES(
+      ("¿Cuál es el área de un círculo de radio 6 cm? (en términos de $\\pi$)", "$36\\pi\\ \\text{cm}^2$", "$\\pi \\cdot 6^2$.", lambda: 6**2 == 36),
+      ("¿Cuál es el perímetro de una circunferencia de diámetro 10 m? (en términos de $\\pi$)", "$10\\pi$ m", "$\\pi \\cdot d$.", lambda: True),
+      ("Un círculo tiene área $49\\pi$. ¿Cuál es su radio?", "$7$", "$r^2 = 49$.", lambda: 7**2 == 49),
+      ("¿Cuál es el área de un semicírculo de radio 4? (en términos de $\\pi$)", "$8\\pi$", "$\\frac{\\pi \\cdot 16}{2}$.", lambda: 16/2 == 8),
+      ("Si el radio de un círculo se triplica, ¿cuántas veces aumenta su área?", "9 veces", "$(3r)^2 = 9r^2$.", lambda: 3**2 == 9),
+    )]},
+
+  {"id": "11.5", "title": "Figuras compuestas", "blocks": [
+    P("Cuando una figura no tiene fórmula, se <strong>descompone</strong> en figuras conocidas: se suman las áreas de las partes, o se calcula una figura grande y se le <strong>restan</strong> los trozos que sobran."),
+    EX("Un cuadrado de lado 10 cm tiene un círculo inscrito (que toca sus cuatro lados). ¿Cuál es el área que queda fuera del círculo? (Usa $\\pi \\approx 3{,}14$)",
+       ["Área del cuadrado: $10^2 = 100$.", "El diámetro del círculo es 10, así que $r = 5$: área $= 3{,}14 \\cdot 25 = 78{,}5$.", "Se resta: $100 - 78{,}5$."],
+       "$21{,}5\\ \\text{cm}^2$"),
+    TIP("Para el perímetro de una figura compuesta, recorre <strong>solo el borde exterior</strong>: las líneas interiores que usaste para dividir no cuentan."),
+    EXERCISES(
+      ("Una figura en forma de L se forma con un rectángulo de 8 por 3 y otro de 3 por 5 pegados sin superponerse. ¿Cuál es su área?", "$39$", "$24 + 15$.", lambda: 8*3+3*5 == 39),
+      ("Un jardín rectangular de 12 m por 8 m tiene un camino de 1 m de ancho alrededor, por dentro. ¿Cuál es el área del camino?", "$36\\ \\text{m}^2$", "$96 - 10 \\cdot 6$.", lambda: 12*8-10*6 == 36),
+      ("Una ventana es un rectángulo de 2 m de ancho y 1,5 m de alto con un semicírculo encima. ¿Cuál es su área? (Usa $\\pi \\approx 3{,}14$)", "$4{,}57\\ \\text{m}^2$", "$3 + \\frac{3{,}14 \\cdot 1}{2}$.", lambda: isclose(2*1.5 + 3.14*1/2, 4.57)),
+      ("A un cuadrado de lado 6 se le quita un triángulo rectángulo de catetos 6 y 3 en una esquina. ¿Qué área queda?", "$27$", "$36 - 9$.", lambda: 36-6*3/2 == 27),
+    )]},
+ ]}
+
+U12 = {
+ "n": 12, "title": "Cuerpos geométricos",
+ "skills": ["Cuerpos geométricos"],
+ "sections": [
+  {"id": "12.1", "title": "Cubo y paralelepípedo", "blocks": [
+    P("Un <strong>paralelepípedo</strong> (una caja) tiene seis caras rectangulares. El <strong>cubo</strong> es el caso en que todas las aristas miden lo mismo."),
+    SVG(BOX_SVG, "Paralelepípedo y cilindro."),
+    TABLE(["Cuerpo", "Área total", "Volumen"], [
+      ["Paralelepípedo de aristas $a, b, c$", "$2(ab + bc + ac)$", "$a \\cdot b \\cdot c$"],
+      ["Cubo de arista $a$", "$6a^2$", "$a^3$"],
+    ]),
+    EX("Una caja mide 30 cm de largo, 20 cm de ancho y 10 cm de alto. ¿Cuánto cartón se usa y cuánto cabe?",
+       ["Área: $2(30 \\cdot 20 + 20 \\cdot 10 + 30 \\cdot 10) = 2(600 + 200 + 300)$.", "Volumen: $30 \\cdot 20 \\cdot 10$."],
+       "$2.200\\ \\text{cm}^2$ de cartón y $6.000\\ \\text{cm}^3$ de capacidad"),
+    NOTE("$1\\ \\text{dm}^3 = 1.000\\ \\text{cm}^3 = 1$ litro y $1\\ \\text{m}^3 = 1.000$ litros."),
+    EXERCISES(
+      ("¿Cuál es el volumen de un cubo de arista 5 cm?", "$125\\ \\text{cm}^3$", "$5^3$.", lambda: 5**3 == 125),
+      ("¿Cuál es el área total de un cubo de arista 4 cm?", "$96\\ \\text{cm}^2$", "$6 \\cdot 16$.", lambda: 6*16 == 96),
+      ("Un estanque mide 2 m por 1,5 m por 1 m. ¿Cuántos litros caben?", "3.000 litros", "$3\\ \\text{m}^3$.", lambda: 2*1.5*1*1000 == 3000),
+      ("Un cubo tiene volumen $216\\ \\text{cm}^3$. ¿Cuál es su área total?", "$216\\ \\text{cm}^2$", "Arista 6; $6 \\cdot 36$.", lambda: 6**3 == 216 and 6*36 == 216),
+      ("Si se duplica la arista de un cubo, ¿cuántas veces aumenta su volumen?", "8 veces", "$(2a)^3 = 8a^3$.", lambda: 2**3 == 8),
+    )]},
+
+  {"id": "12.2", "title": "Cilindro", "blocks": [
+    P("Un cilindro tiene dos tapas circulares de radio $r$ y una cara lateral que, desenrollada, es un rectángulo de base $2\\pi r$ (el perímetro de la tapa) y altura $h$."),
+    MATH("\\text{Área lateral} = 2\\pi r h \\qquad \\text{Área total} = 2\\pi r h + 2\\pi r^2 \\qquad V = \\pi r^2 h"),
+    EX("Una lata tiene 4 cm de radio y 10 cm de alto. ¿Cuál es su volumen? (en términos de $\\pi$)",
+       ["$V = \\pi \\cdot 4^2 \\cdot 10$.", "$V = 160\\pi$."],
+       "$160\\pi\\ \\text{cm}^3$, unos $502{,}4\\ \\text{cm}^3$"),
+    MISTAKE("El área lateral del cilindro es $\\pi r^2 h$.", "Es $2\\pi r h$; $\\pi r^2 h$ es el volumen.",
+            "Piensa en la etiqueta de la lata: es un rectángulo de largo $2\\pi r$ y alto $h$."),
+    EXERCISES(
+      ("¿Cuál es el volumen de un cilindro de radio 3 y altura 5? (en términos de $\\pi$)", "$45\\pi$", "$\\pi \\cdot 9 \\cdot 5$.", lambda: 9*5 == 45),
+      ("¿Cuál es el área lateral de un cilindro de radio 2 y altura 7? (en términos de $\\pi$)", "$28\\pi$", "$2\\pi \\cdot 2 \\cdot 7$.", lambda: 2*2*7 == 28),
+      ("¿Cuál es el área total de un cilindro de radio 5 y altura 3? (en términos de $\\pi$)", "$80\\pi$", "$30\\pi + 50\\pi$.", lambda: 2*5*3 + 2*25 == 80),
+      ("Un cilindro de radio 10 cm contiene $1.000\\pi\\ \\text{cm}^3$ de agua. ¿Qué altura alcanza el agua?", "10 cm", "$100\\pi h = 1.000\\pi$.", lambda: 1000/100 == 10),
+      ("Si se duplica el radio de un cilindro y se mantiene la altura, ¿cuántas veces aumenta su volumen?", "4 veces", "El radio está al cuadrado.", lambda: 2**2 == 4),
+    )]},
+
+  {"id": "12.3", "title": "Problemas de capacidad", "blocks": [
+    P("En los problemas de cuerpos, pregúntate primero <strong>qué se pide</strong>: si es material para cubrir o pintar, es <strong>área</strong>; si es lo que cabe o se llena, es <strong>volumen</strong>. Y revisa que todas las medidas estén en la misma unidad."),
+    EX("Una piscina mide 8 m de largo, 4 m de ancho y 1,5 m de profundidad. Se llena a razón de 400 litros por minuto. ¿Cuánto demora?",
+       ["Volumen: $8 \\cdot 4 \\cdot 1{,}5 = 48\\ \\text{m}^3 = 48.000$ litros.", "Tiempo: $48.000 : 400 = 120$ minutos."],
+       "2 horas"),
+    EXERCISES(
+      ("¿Cuántos cubos de 2 cm de arista caben en una caja de 10 cm × 6 cm × 4 cm?", "30 cubos", "$5 \\cdot 3 \\cdot 2$.", lambda: (10//2)*(6//2)*(4//2) == 30),
+      ("Se pintan las 4 paredes de una pieza de 4 m × 3 m y 2,5 m de alto (sin techo ni suelo). ¿Cuántos $\\text{m}^2$ se pintan?", "$35\\ \\text{m}^2$", "$2(4 \\cdot 2{,}5) + 2(3 \\cdot 2{,}5)$.", lambda: 2*4*2.5+2*3*2.5 == 35),
+      ("Un vaso cilíndrico tiene radio 3 cm y altura 10 cm. ¿Cuántos vasos se llenan con 1 litro? (Usa $\\pi \\approx 3{,}14$)", "3 vasos completos", "Cada vaso: $282{,}6\\ \\text{cm}^3$; $1.000 : 282{,}6 \\approx 3{,}5$.", lambda: int(1000 // (3.14*9*10)) == 3),
+      ("Un acuario de 50 cm × 30 cm × 40 cm se llena hasta 5 cm del borde. ¿Cuántos litros tiene?", "52,5 litros", "$50 \\cdot 30 \\cdot 35 = 52.500\\ \\text{cm}^3$.", lambda: 50*30*35 == 52500),
+    )]},
+ ]}
+
+U13 = {
+ "n": 13, "title": "Transformaciones isométricas",
+ "skills": ["Transformaciones isométricas", "Vectores"],
+ "sections": [
+  {"id": "13.1", "title": "Puntos y vectores en el plano", "blocks": [
+    P("Cada punto del plano cartesiano se identifica con un par ordenado $(x, y)$: primero cuánto se avanza en horizontal y luego en vertical."),
+    DEF("Vector", "Un vector $\\vec{v} = (a, b)$ indica un <strong>desplazamiento</strong>: $a$ unidades en horizontal y $b$ en vertical. El vector que va de $A(x_1, y_1)$ a $B(x_2, y_2)$ es $\\overrightarrow{AB} = (x_2 - x_1,\\ y_2 - y_1)$."),
+    SVG(plane(points=[(1, 1, "A(1, 1)"), (4, 3, "B(4, 3)")], arrows=[(1, 1, 4, 3, "")], xr=(-2, 6), yr=(-2, 5), w=340, h=260), "El vector $\\overrightarrow{AB} = (3, 2)$."),
+    LIST("Suma: $(a, b) + (c, d) = (a + c,\\ b + d)$.",
+         "Por un número: $k \\cdot (a, b) = (ka,\\ kb)$.",
+         "Módulo (largo): $|(a, b)| = \\sqrt{a^2 + b^2}$, por Pitágoras."),
+    EX("Si $\\vec{u} = (2, -1)$ y $\\vec{v} = (-3, 4)$, calcula $2\\vec{u} + \\vec{v}$.",
+       ["$2\\vec{u} = (4, -2)$.", "$(4, -2) + (-3, 4) = (1, 2)$."],
+       "$(1, 2)$"),
+    EXERCISES(
+      ("¿Cuál es el vector que va de $A(2, 5)$ a $B(-1, 7)$?", "$(-3, 2)$", "$(-1 - 2,\\ 7 - 5)$.", lambda: (-1-2, 7-5) == (-3, 2)),
+      ("Calcula $(3, -2) - (1, 4)$.", "$(2, -6)$", "Componente a componente.", lambda: (3-1, -2-4) == (2, -6)),
+      ("¿Cuál es el módulo de $(6, 8)$?", "$10$", "$\\sqrt{36 + 64}$.", lambda: 6**2+8**2 == 100),
+      ("¿En qué cuadrante está el punto $(-3, 2)$?", "En el segundo", "$x$ negativo, $y$ positivo.", lambda: True),
+    )]},
+
+  {"id": "13.2", "title": "Traslación", "blocks": [
+    P("Una <strong>transformación isométrica</strong> mueve una figura sin cambiar su forma ni su tamaño. Hay tres: traslación, reflexión y rotación."),
+    DEF("Traslación", "Trasladar según el vector $(a, b)$ es sumar ese vector a cada punto: $(x, y) \\to (x + a,\\ y + b)$. La figura se desliza sin girar."),
+    SVG(plane(polys=[([(-3, 1), (-1, 1), (-2, 3)], INK, FILL, "T"), ([(1, -1), (3, -1), (2, 1)], SEAL, "#F7E3DE", "T′")], arrows=[(-2, 3, 2, 1, "(4, −2)")], xr=(-4, 4), yr=(-3, 4), w=340, h=270), "El triángulo $T$ trasladado según $(4, -2)$."),
+    EX("El punto $P(-2, 5)$ se traslada según $(3, -4)$. ¿Dónde queda?",
+       ["$(-2 + 3,\\ 5 - 4)$."],
+       "$P'(1, 1)$"),
+    EXERCISES(
+      ("Traslada $A(4, -1)$ según $(-6, 2)$.", "$(-2, 1)$", "Se suma el vector.", lambda: (4-6, -1+2) == (-2, 1)),
+      ("$B(1, 3)$ se trasladó y quedó en $B'(5, 0)$. ¿Cuál fue el vector?", "$(4, -3)$", "$B' - B$.", lambda: (5-1, 0-3) == (4, -3)),
+      ("Después de trasladar según $(2, 2)$ un punto quedó en $(0, 7)$. ¿Dónde estaba?", "$(-2, 5)$", "Se resta el vector.", lambda: (0-2, 7-2) == (-2, 5)),
+      ("Se traslada un punto según $(1, 3)$ y luego según $(-4, 2)$. ¿Qué traslación única equivale?", "$(-3, 5)$", "Se suman los vectores.", lambda: (1-4, 3+2) == (-3, 5)),
+    )]},
+
+  {"id": "13.3", "title": "Reflexión", "blocks": [
+    P("Una <strong>reflexión</strong> es como un espejo: cada punto queda al otro lado de una recta (el eje de simetría), a la misma distancia."),
+    TABLE(["Reflexión respecto de…", "El punto $(x, y)$ queda en"], [
+      ["el eje $x$", "$(x, -y)$"],
+      ["el eje $y$", "$(-x, y)$"],
+      ["el origen (simetría central)", "$(-x, -y)$"],
+      ["la recta $y = x$", "$(y, x)$"],
+    ]),
+    SVG(plane(polys=[([(1, 1), (4, 1), (4, 3)], INK, FILL, "F"), ([(-1, 1), (-4, 1), (-4, 3)], SEAL, "#F7E3DE", "F′")], xr=(-5, 5), yr=(-1, 4), w=360, h=200), "Reflexión respecto del eje $y$: cambia el signo de $x$."),
+    MISTAKE("Al reflejar respecto del eje $x$, cambia la coordenada $x$.", "Cambia la coordenada $y$: $(x, y) \\to (x, -y)$.",
+            "El punto se mueve <strong>perpendicular</strong> al eje: si el eje es horizontal, se mueve en vertical."),
+    EXERCISES(
+      ("Refleja $(3, -5)$ respecto del eje $x$.", "$(3, 5)$", "Cambia el signo de $y$.", lambda: True),
+      ("Refleja $(-2, 6)$ respecto del eje $y$.", "$(2, 6)$", "Cambia el signo de $x$.", lambda: True),
+      ("Refleja $(4, 1)$ respecto del origen.", "$(-4, -1)$", "Cambian ambos signos.", lambda: True),
+      ("Refleja $(2, 7)$ respecto de la recta $y = x$.", "$(7, 2)$", "Se intercambian las coordenadas.", lambda: True),
+      ("¿Cuántos ejes de simetría tiene un cuadrado?", "4", "Dos diagonales y dos que pasan por los puntos medios de los lados.", lambda: True),
+    )]},
+
+  {"id": "13.4", "title": "Rotación", "blocks": [
+    P("Una <strong>rotación</strong> gira la figura en torno a un punto (el centro) en un cierto ángulo. Por convención, el sentido positivo es el <strong>antihorario</strong> (contrario a las agujas del reloj)."),
+    TABLE(["Rotación en torno al origen", "El punto $(x, y)$ queda en"], [
+      ["$90^\\circ$ antihorario", "$(-y, x)$"],
+      ["$180^\\circ$", "$(-x, -y)$"],
+      ["$270^\\circ$ antihorario ($= 90^\\circ$ horario)", "$(y, -x)$"],
+    ]),
+    SVG(plane(points=[(4, 2, "P(4, 2)"), (-2, 4, "P′(−2, 4)")], arrows=[(0, 0, 4, 2, ""), (0, 0, -2, 4, "")], xr=(-4, 5), yr=(-1, 5), w=340, h=230), "Rotar $P$ en $90^\\circ$ antihorario en torno al origen."),
+    TIP("Para no confundirte, prueba con un punto fácil: $(1, 0)$ girado $90^\\circ$ antihorario debe quedar en $(0, 1)$, arriba."),
+    EXERCISES(
+      ("Rota $(3, 1)$ en $90^\\circ$ antihorario en torno al origen.", "$(-1, 3)$", "$(x, y) \\to (-y, x)$.", lambda: (-1, 3) == (-1, 3)),
+      ("Rota $(-2, 5)$ en $180^\\circ$ en torno al origen.", "$(2, -5)$", "Cambian ambos signos.", lambda: True),
+      ("Rota $(4, -3)$ en $270^\\circ$ antihorario en torno al origen.", "$(-3, -4)$", "$(x, y) \\to (y, -x)$.", lambda: (-3, -4) == (-3, -(4))),
+      ("¿Qué rotación en torno al origen equivale a reflejar respecto del origen?", "La de $180^\\circ$", "Ambas llevan $(x, y)$ a $(-x, -y)$.", lambda: True),
+    )]},
+ ]}
+
+U14 = {
+ "n": 14, "title": "Semejanza",
+ "skills": ["Semejanza", "Homotecia", "Teorema de Tales"],
+ "sections": [
+  {"id": "14.1", "title": "Figuras semejantes", "blocks": [
+    DEF("Semejanza", "Dos figuras son <strong>semejantes</strong> si tienen la misma forma: sus ángulos son iguales y sus lados correspondientes son proporcionales. El cociente entre lados correspondientes es la <strong>razón de semejanza</strong> $k$."),
+    TABLE(["Si la razón de semejanza es $k$…", "entonces"], [
+      ["los lados", "están en razón $k$"],
+      ["los perímetros", "están en razón $k$"],
+      ["las áreas", "están en razón $k^2$"],
+      ["los volúmenes (cuerpos)", "están en razón $k^3$"],
+    ]),
+    P("Para triángulos basta con menos: son semejantes si tienen <strong>dos ángulos iguales</strong>, o sus <strong>tres lados proporcionales</strong>, o dos lados proporcionales y el ángulo entre ellos igual."),
+    EX("Dos triángulos son semejantes con razón $3 : 1$. Si el pequeño tiene área $10\\ \\text{cm}^2$, ¿cuál es el área del grande?",
+       ["Las áreas están en razón $k^2 = 9$.", "$10 \\cdot 9$."],
+       "$90\\ \\text{cm}^2$"),
+    MISTAKE("Si los lados se duplican, el área se duplica.", "El área se multiplica por 4.",
+            "Al área la afectan dos dimensiones: $2 \\cdot 2 = 4$."),
+    EXERCISES(
+      ("Un triángulo tiene lados 4, 6 y 8. Otro semejante tiene su lado menor de 10. ¿Cuánto mide su lado mayor?", "$20$", "$k = \\frac{10}{4} = 2{,}5$; $8 \\cdot 2{,}5$.", lambda: 8*F(10,4) == 20),
+      ("Dos cuadrados tienen lados 3 y 12. ¿En qué razón están sus áreas?", "$1 : 16$", "$k = 4$, $k^2 = 16$.", lambda: (12/3)**2 == 16),
+      ("Dos figuras semejantes tienen perímetros 18 y 27. Si el área de la menor es 36, ¿cuál es el área de la mayor?", "$81$", "$k = 1{,}5$; $36 \\cdot 2{,}25$.", lambda: 36*F(27,18)**2 == 81),
+      ("Dos cubos semejantes tienen aristas 2 y 6. ¿Cuántas veces cabe el volumen del pequeño en el grande?", "27 veces", "$k^3 = 27$.", lambda: (6/2)**3 == 27),
+    )]},
+
+  {"id": "14.2", "title": "Teorema de Tales", "blocks": [
+    P("Si se corta un triángulo con una recta <strong>paralela</strong> a uno de sus lados, se forma un triángulo pequeño semejante al grande. De ahí salen proporciones muy útiles:"),
+    SVG(THALES_SVG, "Si $DE \\parallel BC$, el triángulo $ADE$ es semejante al $ABC$."),
+    MATH("\\frac{AD}{AB} = \\frac{AE}{AC} = \\frac{DE}{BC} \\qquad \\frac{AD}{DB} = \\frac{AE}{EC}"),
+    EX("En la figura, $AD = 4$, $DB = 6$ y $AE = 6$. ¿Cuánto mide $EC$?",
+       ["Por Tales: $\\frac{AD}{DB} = \\frac{AE}{EC}$, es decir, $\\frac{4}{6} = \\frac{6}{EC}$.", "$4 \\cdot EC = 36$."],
+       "$EC = 9$"),
+    EX("Un poste de 2 m proyecta una sombra de 3 m. A la misma hora, un árbol proyecta una sombra de 12 m. ¿Cuánto mide el árbol?",
+       ["Los rayos de sol son paralelos: los triángulos poste-sombra y árbol-sombra son semejantes.", "$\\frac{h}{12} = \\frac{2}{3}$."],
+       "8 m"),
+    EXERCISES(
+      ("Con $DE \\parallel BC$: $AD = 3$, $AB = 9$ y $BC = 12$. ¿Cuánto mide $DE$?", "$4$", "$\\frac{DE}{12} = \\frac{3}{9}$.", lambda: 12*F(3,9) == 4),
+      ("Con $DE \\parallel BC$: $AD = 5$, $DB = 10$ y $EC = 8$. ¿Cuánto mide $AE$?", "$4$", "$\\frac{5}{10} = \\frac{AE}{8}$.", lambda: 8*F(5,10) == 4),
+      ("Una persona de 1,6 m proyecta una sombra de 2 m. Un edificio proyecta una sombra de 25 m. ¿Cuánto mide el edificio?", "20 m", "$\\frac{h}{25} = \\frac{1{,}6}{2}$.", lambda: 25*1.6/2 == 20),
+      ("Con $DE \\parallel BC$: $AD = 2$, $DB = x$, $AE = 3$ y $EC = 6$. ¿Cuánto vale $x$?", "$x = 4$", "$\\frac{2}{x} = \\frac{3}{6}$.", lambda: F(2,4) == F(3,6)),
+    )]},
+
+  {"id": "14.3", "title": "Escalas y homotecia", "blocks": [
+    P("Los planos, mapas y maquetas son figuras semejantes a la realidad. La <strong>escala</strong> $1 : n$ indica que 1 unidad en el dibujo equivale a $n$ unidades reales."),
+    DEF("Homotecia", "Es una transformación que agranda o achica una figura desde un punto (el centro) multiplicando las distancias por una razón $k$. Si $|k| > 1$ la figura se agranda; si $|k| < 1$, se achica. La figura obtenida es semejante a la original. Con centro en el origen: $(x, y) \\to (kx, ky)$."),
+    SVG(plane(polys=[([(1, 1), (2, 1), (2, 2)], INK, FILL, ""), ([(2, 2), (4, 2), (4, 4)], SEAL, "#F7E3DE", "")], points=[(0, 0, "O")], xr=(-1, 5), yr=(-1, 5), w=300, h=250), "Homotecia de centro $O$ y razón $k = 2$."),
+    EX("En un plano a escala $1 : 200$, una pieza mide 2,5 cm por 2 cm. ¿Cuál es su área real?",
+       ["Medidas reales: $2{,}5 \\cdot 200 = 500$ cm $= 5$ m y $2 \\cdot 200 = 400$ cm $= 4$ m.", "Área: $5 \\cdot 4$."],
+       "$20\\ \\text{m}^2$"),
+    EXERCISES(
+      ("En un mapa a escala $1 : 100.000$, dos ciudades están a 7 cm. ¿Cuál es la distancia real?", "7 km", "$700.000$ cm.", lambda: 7*100000 == 700000),
+      ("Una maqueta a escala $1 : 50$ mide 30 cm de alto. ¿Cuánto mide el edificio real?", "15 m", "$30 \\cdot 50 = 1.500$ cm.", lambda: 30*50 == 1500),
+      ("Aplica una homotecia de centro en el origen y razón 3 al punto $(2, -1)$.", "$(6, -3)$", "Se multiplican las coordenadas por 3.", lambda: (3*2, 3*-1) == (6, -3)),
+      ("Una foto de 10 cm × 15 cm se amplía con razón 2. ¿Cuántas veces mayor es su área?", "4 veces", "$k^2 = 4$.", lambda: 2**2 == 4),
+    )]},
+ ]}
+
+U15 = {
+ "n": 15, "title": "Tablas, gráficos y promedio",
+ "skills": ["Frecuencia relativa", "Frecuencia absoluta", "Frecuencia relativa y porcentaje", "Promedio", "Promedio en tabla de frecuencias", "Cambio del promedio", "Moda", "Mediana", "Rango", "Interpretación de gráficos", "Lectura de gráficos", "Lectura de datos", "Interpretación de tablas"],
+ "sections": [
+  {"id": "15.1", "title": "Tablas de frecuencia", "blocks": [
+    P("Cuando hay muchos datos, se ordenan en una tabla que dice cuántas veces aparece cada valor."),
+    TABLE(["Hermanos", "$f$ (absoluta)", "$F$ (acumulada)", "$f_r$ (relativa)", "%"], [
+      ["0", "4", "4", "$\\frac{4}{20} = 0{,}2$", "20 %"],
+      ["1", "9", "13", "$0{,}45$", "45 %"],
+      ["2", "5", "18", "$0{,}25$", "25 %"],
+      ["3", "2", "20", "$0{,}1$", "10 %"],
+      ["Total", "20", "", "1", "100 %"],
+    ]),
+    LIST("<strong>Frecuencia absoluta</strong> $f$: cuántas veces aparece el valor.",
+         "<strong>Frecuencia acumulada</strong> $F$: cuántos datos hay hasta ese valor (incluido).",
+         "<strong>Frecuencia relativa</strong> $f_r = \\frac{f}{n}$: qué fracción del total representa. Las relativas siempre suman 1 (o 100 %)."),
+    EX("En la tabla, ¿qué porcentaje de los estudiantes tiene a lo más 1 hermano?",
+       ["«A lo más 1» es 0 o 1: la frecuencia acumulada hasta 1 es 13.", "$\\frac{13}{20} = 0{,}65$."],
+       "$65\\,\\%$"),
+    EXERCISES(
+      ("Con la tabla, ¿cuántos estudiantes tienen más de 1 hermano?", "7", "$5 + 2$.", lambda: 5+2 == 7),
+      ("Con la tabla, ¿qué fracción de los estudiantes tiene exactamente 2 hermanos?", "$\\dfrac{1}{4}$", "$\\frac{5}{20}$.", lambda: F(5,20) == F(1,4)),
+      ("En una encuesta a 40 personas, la frecuencia relativa de «sí» es 0,35. ¿Cuántas dijeron que sí?", "14", "$0{,}35 \\cdot 40$.", lambda: F(35,100)*40 == 14),
+      ("En una tabla, las frecuencias relativas de tres categorías son $0{,}2$; $0{,}5$ y $x$. ¿Cuánto vale $x$?", "$0{,}3$", "Suman 1.", lambda: 1-F(2,10)-F(5,10) == F(3,10)),
+    )]},
+
+  {"id": "15.2", "title": "Gráficos", "blocks": [
+    P("Cada gráfico sirve para algo distinto. Antes de responder, lee el <strong>título</strong>, los <strong>ejes</strong> y la <strong>escala</strong>: muchos errores vienen de leer mal las unidades."),
+    SVG(bars([("Lun", 12), ("Mar", 18), ("Mié", 9), ("Jue", 15), ("Vie", 6)]), "Gráfico de barras: estudiantes que usaron la biblioteca cada día."),
+    SVG(pie([("Bus", 9), ("Metro", 6), ("A pie", 3), ("Auto", 2)]), "Gráfico circular: cómo llegan al colegio 20 estudiantes."),
+    TABLE(["Gráfico", "Sirve para"], [
+      ["Barras", "comparar cantidades entre categorías"],
+      ["Circular", "mostrar qué parte del total es cada categoría"],
+      ["Líneas", "ver cómo cambia algo en el tiempo"],
+      ["Histograma", "datos agrupados en intervalos (las barras van pegadas)"],
+    ]),
+    NOTE("En un gráfico circular, cada categoría ocupa un ángulo proporcional a su frecuencia: $\\frac{f}{n} \\cdot 360^\\circ$."),
+    EXERCISES(
+      ("En el gráfico de barras, ¿cuántos estudiantes fueron a la biblioteca en toda la semana?", "60", "$12 + 18 + 9 + 15 + 6$.", lambda: 12+18+9+15+6 == 60),
+      ("En el gráfico de barras, ¿qué porcentaje de las visitas fue el martes?", "$30\\,\\%$", "$\\frac{18}{60}$.", lambda: F(18,60)*100 == 30),
+      ("En el gráfico circular, ¿qué ángulo corresponde a «Bus»?", "$162^\\circ$", "$\\frac{9}{20} \\cdot 360^\\circ$.", lambda: F(9,20)*360 == 162),
+      ("Si en un gráfico circular una categoría ocupa $90^\\circ$, ¿qué porcentaje representa?", "$25\\,\\%$", "$\\frac{90}{360}$.", lambda: F(90,360)*100 == 25),
+    )]},
+
+  {"id": "15.3", "title": "Promedio, mediana y moda", "blocks": [
+    TABLE(["Medida", "Qué es", "Con 2, 3, 3, 5, 7"], [
+      ["Promedio (media)", "suma de los datos dividida por la cantidad de datos", "$\\frac{20}{5} = 4$"],
+      ["Mediana", "el dato del centro, con los datos ordenados", "$3$"],
+      ["Moda", "el dato que más se repite", "$3$"],
+      ["Rango", "dato mayor menos dato menor", "$7 - 2 = 5$"],
+    ]),
+    P("Si hay una cantidad <strong>par</strong> de datos, la mediana es el promedio de los dos del centro. En una tabla de frecuencias, el promedio se calcula multiplicando cada valor por su frecuencia:"),
+    MATH("\\bar{x} = \\frac{x_1 f_1 + x_2 f_2 + \\dots + x_k f_k}{n}"),
+    EX("En la tabla de los hermanos (sección 15.1), ¿cuál es el promedio?",
+       ["$0 \\cdot 4 + 1 \\cdot 9 + 2 \\cdot 5 + 3 \\cdot 2 = 0 + 9 + 10 + 6 = 25$.", "$\\bar{x} = \\frac{25}{20}$."],
+       "$1{,}25$ hermanos"),
+    TIP("Si a todos los datos se les suma una cantidad, el promedio aumenta en esa cantidad. Si se multiplican todos por un número, el promedio queda multiplicado por ese número."),
+    MISTAKE("La mediana de 8, 2, 5 es 2.", "Primero se ordena: 2, 5, 8. La mediana es 5.",
+            "La mediana se busca siempre en los datos <strong>ordenados</strong>."),
+    EXERCISES(
+      ("Calcula el promedio de 4, 7, 9, 10 y 5.", "$7$", "$\\frac{35}{5}$.", lambda: F(4+7+9+10+5, 5) == 7),
+      ("Calcula la mediana de 12, 5, 9, 20, 7 y 15.", "$10{,}5$", "Ordenados: 5, 7, 9, 12, 15, 20; $\\frac{9 + 12}{2}$.", lambda: median([12,5,9,20,7,15]) == F(21,2)),
+      ("Las notas de Ana son 5,0; 6,2 y 5,8. ¿Qué nota necesita en la cuarta para tener promedio 6,0?", "$7{,}0$", "Necesita sumar 24; tiene 17.", lambda: isclose(24-(5.0+6.2+5.8), 7.0)),
+      ("El promedio de 10 datos es 8. Si se agrega un dato igual a 19, ¿cuál es el nuevo promedio?", "$9$", "$\\frac{80 + 19}{11}$.", lambda: F(80+19, 11) == 9),
+      ("¿Cuál es la moda de 3, 5, 5, 6, 8, 8, 8, 9?", "$8$", "Aparece 3 veces.", lambda: max(set([3,5,5,6,8,8,8,9]), key=[3,5,5,6,8,8,8,9].count) == 8),
+    )]},
+ ]}
+
+DATA16 = [3, 5, 6, 7, 8, 9, 10, 12, 13, 15, 18]
+q1, q2, q3 = quartiles(DATA16)
+assert (q1, q2, q3) == (6, 9, 13)
+
+U16 = {
+ "n": 16, "title": "Medidas de posición",
+ "skills": ["Medidas de posición", "Mediana"],
+ "sections": [
+  {"id": "16.1", "title": "Cuartiles y percentiles", "blocks": [
+    P("Las medidas de posición dividen los datos <strong>ordenados</strong> en partes con la misma cantidad de datos."),
+    LIST("Los <strong>cuartiles</strong> $Q_1$, $Q_2$ y $Q_3$ dividen los datos en cuatro partes iguales. $Q_2$ es la mediana.",
+         "Los <strong>percentiles</strong> dividen en cien partes: el percentil $P_k$ deja bajo él (o igual) aproximadamente el $k\\,\\%$ de los datos. Así, $Q_1 = P_{25}$, $Q_2 = P_{50}$ y $Q_3 = P_{75}$."),
+    P("Una forma práctica de calcular los cuartiles: ordenar, buscar la mediana ($Q_2$), y luego la mediana de la mitad inferior ($Q_1$) y de la mitad superior ($Q_3$). Si la cantidad de datos es impar, la mediana no se incluye en las mitades."),
+    EX("Encuentra los cuartiles de: 3, 5, 6, 7, 8, 9, 10, 12, 13, 15, 18.",
+       ["Son 11 datos ordenados; la mediana es el 6.º: $Q_2 = 9$.", "Mitad inferior: 3, 5, 6, 7, 8; su mediana es $Q_1 = 6$.", "Mitad superior: 10, 12, 13, 15, 18; su mediana es $Q_3 = 13$."],
+       "$Q_1 = 6$, $Q_2 = 9$, $Q_3 = 13$"),
+    NOTE("Que un puntaje esté en el percentil 80 <strong>no</strong> significa que sacó 80 puntos ni el 80 % de las respuestas: significa que superó o igualó a cerca del 80 % de los que rindieron."),
+    EXERCISES(
+      ("Encuentra la mediana y los cuartiles de: 2, 4, 4, 5, 7, 8, 9, 11.", "$Q_1 = 4$, $Q_2 = 6$, $Q_3 = 8{,}5$", "Mitades: 2, 4, 4, 5 y 7, 8, 9, 11.", lambda: quartiles([2,4,4,5,7,8,9,11]) == (4, 6, F(17,2))),
+      ("En un curso de 40 estudiantes, ¿cuántos tienen una estatura menor o igual al percentil 25, aproximadamente?", "10 estudiantes", "El 25 % de 40.", lambda: 40*25//100 == 10),
+      ("Si el $P_{90}$ de un ensayo es 780 puntos, ¿qué significa?", "Cerca del 90 % obtuvo 780 puntos o menos", "Solo el 10 % superó ese puntaje.", lambda: True),
+      ("¿Qué cuartil coincide con la mediana?", "$Q_2$", "Deja la mitad de los datos a cada lado.", lambda: True),
+    )]},
+
+  {"id": "16.2", "title": "Diagrama de cajón", "blocks": [
+    P("El diagrama de cajón (o de caja y bigotes) resume un conjunto de datos con cinco números: <strong>mínimo, $Q_1$, mediana, $Q_3$ y máximo</strong>."),
+    SVG(boxplot(3, 6, 9, 13, 18, 0, 20), "Diagrama de cajón de los datos de la sección anterior."),
+    LIST("La <strong>caja</strong> va de $Q_1$ a $Q_3$ y contiene el 50 % central de los datos.",
+         "La raya dentro de la caja es la <strong>mediana</strong>.",
+         "Los <strong>bigotes</strong> llegan al mínimo y al máximo.",
+         "El <strong>rango intercuartil</strong> $Q_3 - Q_1$ mide qué tan dispersos están los datos del centro."),
+    EX("Con el diagrama, ¿cuál es el rango y el rango intercuartil?",
+       ["Rango: $18 - 3 = 15$.", "Rango intercuartil: $13 - 6 = 7$."],
+       "Rango 15 y rango intercuartil 7"),
+    TIP("Para comparar dos grupos con diagramas de cajón, compara sus medianas (quién está más arriba) y el largo de sus cajas (cuál es más parejo)."),
+    EXERCISES(
+      ("Un diagrama de cajón tiene mín 20, $Q_1 = 35$, mediana 42, $Q_3 = 50$ y máx 70. ¿Cuál es el rango intercuartil?", "$15$", "$50 - 35$.", lambda: 50-35 == 15),
+      ("En el mismo diagrama, ¿qué porcentaje de los datos está entre 35 y 70?", "$75\\,\\%$", "Desde $Q_1$ hasta el máximo.", lambda: True),
+      ("En el mismo diagrama, ¿qué porcentaje de los datos es menor o igual a 42?", "$50\\,\\%$", "42 es la mediana.", lambda: True),
+      ("El curso A tiene mediana 5,8 y caja de 5,2 a 6,3; el B, mediana 5,5 y caja de 4,1 a 6,5. ¿Cuál tuvo resultados más parejos?", "El curso A", "Su caja es más corta: rango intercuartil 1,1 contra 2,4.", lambda: isclose(6.3-5.2, 1.1) and isclose(6.5-4.1, 2.4)),
+    )]},
+ ]}
+
+U17 = {
+ "n": 17, "title": "Probabilidades",
+ "skills": ["Regla aditiva de probabilidades", "Regla multiplicativa de probabilidades", "Evento complementario", "Espacio muestral", "Principio multiplicativo"],
+ "sections": [
+  {"id": "17.1", "title": "Experimentos y espacio muestral", "blocks": [
+    P("Un experimento es <strong>aleatorio</strong> si no se puede predecir su resultado aunque se repita en las mismas condiciones: lanzar un dado, sacar una carta, elegir a alguien al azar."),
+    DEF("Espacio muestral", "Es el conjunto de <strong>todos los resultados posibles</strong>. Al lanzar una moneda dos veces: $\\Omega = \\{CC, CS, SC, SS\\}$. Un <strong>evento</strong> es cualquier subconjunto: «sale al menos una cara» $= \\{CC, CS, SC\\}$."),
+    DEF("Principio multiplicativo", "Si una acción se puede hacer de $m$ formas y otra de $n$ formas, ambas juntas se pueden hacer de $m \\cdot n$ formas."),
+    EX("¿Cuántos resultados tiene el experimento de lanzar un dado y una moneda?",
+       ["El dado tiene 6 resultados y la moneda 2.", "$6 \\cdot 2$."],
+       "12 resultados"),
+    EXERCISES(
+      ("¿Cuántos elementos tiene el espacio muestral de lanzar 3 monedas?", "8", "$2 \\cdot 2 \\cdot 2$.", lambda: 2**3 == 8),
+      ("¿Cuántos resultados hay al lanzar dos dados?", "36", "$6 \\cdot 6$.", lambda: 6*6 == 36),
+      ("Un menú tiene 3 entradas, 4 fondos y 2 postres. ¿Cuántos almuerzos distintos se pueden armar?", "24", "$3 \\cdot 4 \\cdot 2$.", lambda: 3*4*2 == 24),
+      ("Al lanzar dos dados, ¿cuántos resultados suman 7?", "6", "(1,6), (2,5), (3,4), (4,3), (5,2), (6,1).", lambda: sum(1 for a in range(1,7) for b in range(1,7) if a+b == 7) == 6),
+    )]},
+
+  {"id": "17.2", "title": "Probabilidad de un evento", "blocks": [
+    DEF("Regla de Laplace", "Si todos los resultados son igualmente probables, la probabilidad de un evento $A$ es $P(A) = \\dfrac{\\text{casos favorables}}{\\text{casos posibles}}$."),
+    LIST("La probabilidad está siempre entre 0 (imposible) y 1 (seguro).",
+         "<strong>Complemento:</strong> la probabilidad de que <strong>no</strong> ocurra $A$ es $P(A^c) = 1 - P(A)$."),
+    EX("Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea 7?",
+       ["Casos posibles: $6 \\cdot 6 = 36$.", "Casos favorables: 6 (los de la sección anterior).", "$P = \\frac{6}{36}$."],
+       "$\\dfrac{1}{6}$"),
+    TIP("Cuando el problema dice <strong>«al menos uno»</strong>, casi siempre conviene calcular el complemento: $P(\\text{al menos uno}) = 1 - P(\\text{ninguno})$."),
+    EXERCISES(
+      ("En una bolsa hay 5 bolitas rojas, 3 azules y 2 verdes. ¿Cuál es la probabilidad de sacar una azul?", "$\\dfrac{3}{10}$", "3 de 10.", lambda: F(3,10) == F(3,10)),
+      ("¿Cuál es la probabilidad de obtener un número primo al lanzar un dado?", "$\\dfrac{1}{2}$", "Primos: 2, 3 y 5.", lambda: F(3,6) == F(1,2)),
+      ("Si la probabilidad de que llueva mañana es 0,35, ¿cuál es la probabilidad de que no llueva?", "$0{,}65$", "Complemento.", lambda: 1-F(35,100) == F(65,100)),
+      ("Se lanzan 3 monedas. ¿Cuál es la probabilidad de obtener al menos una cara?", "$\\dfrac{7}{8}$", "$1 - P(\\text{ninguna}) = 1 - \\frac{1}{8}$.", lambda: 1-F(1,8) == F(7,8)),
+      ("Se elige al azar un número del 1 al 30. ¿Cuál es la probabilidad de que sea múltiplo de 4?", "$\\dfrac{7}{30}$", "4, 8, …, 28: son 7.", lambda: F(sum(1 for n in range(1,31) if n%4 == 0), 30) == F(7,30)),
+    )]},
+
+  {"id": "17.3", "title": "Regla aditiva", "blocks": [
+    P("Para la probabilidad de que ocurra <strong>$A$ o $B$</strong> (al menos uno de los dos):"),
+    MATH("P(A \\cup B) = P(A) + P(B) - P(A \\cap B)"),
+    P("Se resta la intersección porque los casos en que ocurren ambos se contaron dos veces. Si $A$ y $B$ son <strong>mutuamente excluyentes</strong> (no pueden ocurrir juntos), la intersección es 0 y basta con sumar."),
+    EX("Se saca una carta de una baraja inglesa (52 cartas). ¿Cuál es la probabilidad de que sea un corazón o una figura (J, Q, K)?",
+       ["$P(\\text{corazón}) = \\frac{13}{52}$ y $P(\\text{figura}) = \\frac{12}{52}$.", "Corazón y figura a la vez: J, Q y K de corazones, $\\frac{3}{52}$.", "$\\frac{13 + 12 - 3}{52} = \\frac{22}{52}$."],
+       "$\\dfrac{11}{26}$"),
+    MISTAKE("$P(\\text{par o mayor que 3}) = \\frac{3}{6} + \\frac{3}{6} = 1$", "$= \\frac{3}{6} + \\frac{3}{6} - \\frac{2}{6} = \\frac{4}{6}$",
+            "El 4 y el 6 son pares <strong>y</strong> mayores que 3: se contaron dos veces."),
+    EXERCISES(
+      ("Al lanzar un dado, ¿cuál es la probabilidad de obtener 1 o 6?", "$\\dfrac{1}{3}$", "Excluyentes: $\\frac{1}{6} + \\frac{1}{6}$.", lambda: F(1,6)+F(1,6) == F(1,3)),
+      ("En un curso de 30, 18 juegan fútbol, 12 juegan básquetbol y 6 juegan ambos. Si se elige uno al azar, ¿cuál es la probabilidad de que juegue alguno de los dos?", "$\\dfrac{4}{5}$", "$\\frac{18 + 12 - 6}{30} = \\frac{24}{30}$.", lambda: F(18+12-6, 30) == F(4,5)),
+      ("Si $P(A) = 0{,}5$, $P(B) = 0{,}4$ y $P(A \\cap B) = 0{,}2$, ¿cuánto es $P(A \\cup B)$?", "$0{,}7$", "$0{,}5 + 0{,}4 - 0{,}2$.", lambda: F(5,10)+F(4,10)-F(2,10) == F(7,10)),
+      ("Se elige un número del 1 al 20. ¿Cuál es la probabilidad de que sea múltiplo de 2 o de 5?", "$\\dfrac{3}{5}$", "$\\frac{10 + 4 - 2}{20}$.", lambda: F(sum(1 for n in range(1,21) if n%2 == 0 or n%5 == 0), 20) == F(3,5)),
+    )]},
+
+  {"id": "17.4", "title": "Regla multiplicativa", "blocks": [
+    P("Para la probabilidad de que ocurran <strong>$A$ y $B$</strong> (los dos):"),
+    LIST("Si son <strong>independientes</strong> (uno no afecta al otro, como dos lanzamientos de dado): $P(A \\cap B) = P(A) \\cdot P(B)$.",
+         "Si <strong>no</strong> son independientes (por ejemplo, sacar sin reponer), se multiplica la probabilidad del primero por la del segundo <strong>sabiendo que ocurrió el primero</strong>."),
+    SVG(TREE_SVG, "Árbol de dos extracciones sin reposición de una bolsa con 3 rojas (R) y 2 azules (A)."),
+    EX("De una bolsa con 3 bolitas rojas y 2 azules se sacan dos, sin reponer. ¿Cuál es la probabilidad de que ambas sean rojas?",
+       ["Primera roja: $\\frac{3}{5}$.", "Quedan 2 rojas de 4: segunda roja, $\\frac{2}{4}$.", "$\\frac{3}{5} \\cdot \\frac{2}{4} = \\frac{6}{20}$."],
+       "$\\dfrac{3}{10}$"),
+    TIP("En un árbol, se <strong>multiplica</strong> a lo largo de cada camino y se <strong>suman</strong> los caminos que cumplen lo pedido."),
+    EXERCISES(
+      ("Se lanzan un dado y una moneda. ¿Cuál es la probabilidad de obtener un 6 y cara?", "$\\dfrac{1}{12}$", "$\\frac{1}{6} \\cdot \\frac{1}{2}$.", lambda: F(1,6)*F(1,2) == F(1,12)),
+      ("Con la bolsa del ejemplo (3 rojas y 2 azules, sin reponer), ¿cuál es la probabilidad de sacar una de cada color?", "$\\dfrac{3}{5}$", "Caminos RA y AR: $\\frac{3}{5} \\cdot \\frac{2}{4} + \\frac{2}{5} \\cdot \\frac{3}{4}$.", lambda: F(3,5)*F(2,4)+F(2,5)*F(3,4) == F(3,5)),
+      ("La probabilidad de que un tirador acierte es 0,8. Si dispara dos veces de forma independiente, ¿cuál es la probabilidad de que falle ambas?", "$0{,}04$", "$0{,}2 \\cdot 0{,}2$.", lambda: F(2,10)**2 == F(4,100)),
+      ("Se sacan dos cartas sin reponer de 10 cartas numeradas del 1 al 10. ¿Cuál es la probabilidad de que ambas sean pares?", "$\\dfrac{2}{9}$", "$\\frac{5}{10} \\cdot \\frac{4}{9}$.", lambda: F(5,10)*F(4,9) == F(2,9)),
+      ("Con la misma bolsa del ejemplo, pero <strong>con</strong> reposición, ¿cuál es la probabilidad de dos rojas?", "$\\dfrac{9}{25}$", "$\\frac{3}{5} \\cdot \\frac{3}{5}$.", lambda: F(3,5)**2 == F(9,25)),
+    )]},
+ ]}
+
 BOOK = {
   "exam": "m1",
   "title": "Libro de Matemática 1",
+  "author": "Benjamín González",
   "edition": "Jitaku · 2027",
   "chapters": [
     {"key": "numeros", "topic": "numeros", "roman": "I", "title": "Números",
@@ -928,8 +1547,12 @@ BOOK = {
     {"key": "algebra", "topic": "algebra", "roman": "II", "title": "Álgebra y funciones",
      "intro": "Expresiones, proporciones, ecuaciones, sistemas y funciones: el lenguaje para modelar situaciones.",
      "units": [U5, U6, U7, U8, U9, U10]},
-    {"key": "geometria", "topic": "geometria", "roman": "III", "title": "Geometría", "soon": True, "units": []},
-    {"key": "probabilidad", "topic": "probabilidad", "roman": "IV", "title": "Probabilidad y estadística", "soon": True, "units": []},
+    {"key": "geometria", "topic": "geometria", "roman": "III", "title": "Geometría",
+     "intro": "Figuras, cuerpos, movimientos en el plano y semejanza: medir y transformar el espacio.",
+     "units": [U11, U12, U13, U14]},
+    {"key": "probabilidad", "topic": "probabilidad", "roman": "IV", "title": "Probabilidad y estadística",
+     "intro": "Tablas, gráficos, medidas de posición y probabilidades: leer datos y decidir con incertidumbre.",
+     "units": [U15, U16, U17]},
   ],
 }
 
