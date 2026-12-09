@@ -2,7 +2,6 @@
    9. RENDERIZADO UNIFICADO DE TARJETAS, MAPA, ESTADÍSTICAS Y GRÁFICO SVG
    ============================================================================ */
 const mainContainer = document.getElementById("main-container");
-const topicTablist = document.getElementById("topic-tablist");
 
 function buildTrendChartSvg(records) {
   if (!records || records.length < 2) return "";
@@ -52,7 +51,7 @@ function buildQuestionNavigatorHtml(session) {
   }).join("");
 
   return `
-    <details class="question-map-box" open>
+    <details class="question-map-box">
       <summary class="question-map-summary">
         <span>Mapa de preguntas (${countAnswered(session)}/${total} respondidas · ${flaggedCount} marcadas)</span>
         <span class="map-legend">
@@ -136,20 +135,18 @@ function buildQuestionCardHtml(item, displayIndex, session, allowInstantCheck) {
 
   return `
     <article class="question-card${isReviewed ? " is-reviewed" : ""}" id="card-${escapeHtml(item.id)}" data-qid="${escapeHtml(item.id)}" data-step="${displayIndex + 1}">
-      <div class="question-top">
-        <h3>
-          <span class="question-number">${("0" + (displayIndex + 1)).slice(-2)}</span>
-          <span>${qData.q}</span>
-        </h3>
-        <div class="card-actions">
-          ${checkBtnHtml}
-          <button type="button" class="flag-btn" data-flag-qid="${escapeHtml(item.id)}" aria-pressed="${isFlagged}">${isFlagged ? "⚑ Marcada" : "⚑ Marcar duda"}</button>
-        </div>
-      </div>
-      <p class="question-meta">Habilidad: ${escapeHtml(qData.skill)} · Dificultad ${escapeHtml(qData.level)}</p>
+      <h3>
+        <span class="question-number">${("0" + (displayIndex + 1)).slice(-2)}</span>
+        <span>${qData.q}</span>
+      </h3>
       ${diagramHtml}
       ${optionsHtml}
       ${noteHtml}
+      <div class="card-actions">
+        ${checkBtnHtml}
+        <button type="button" class="flag-btn" data-flag-qid="${escapeHtml(item.id)}" aria-pressed="${isFlagged}">${isFlagged ? "⚑ Marcada" : "⚑ Marcar duda"}</button>
+        <span class="question-meta" title="Habilidad: ${escapeHtml(qData.skill)}">Dificultad ${escapeHtml(qData.level)}</span>
+      </div>
       ${buildScratchpadHtml(item.id, session)}
     </article>`;
 }
@@ -229,66 +226,32 @@ function renderTopicView(topicIndex) {
       </section>`;
   });
 
-  mainContainer.innerHTML = `
-    <section class="archive-board" style="--folder-color:${topic.color}">
-      <div class="archive-heading">
-        <div>
-          <h2>${escapeHtml(topic.name)}</h2>
-          <p>${pool.length} fichas en banco · ${totalQ} preguntas en esta sesión${session.isErrorDrill ? " · Modo repaso espaciado" : ""}</p>
-        </div>
-        <span class="archive-stamp">0${topicIndex + 1} //</span>
-      </div>
+  const instantOn = appStore.preferences.instantFeedback;
+  const ledeBits = [`${totalQ} preguntas de un banco de ${pool.length}`];
+  if (session.isErrorDrill) ledeBits.push("repaso de tus errores");
 
-      <section class="stats-panel" aria-label="Estadísticas de ${escapeHtml(topic.name)}">
-        <div>
-          <h3>Historial de intentos</h3>
-          ${historyHtml}
-          <div class="stats-actions">
-            <button type="button" class="action-btn" id="btn-export-json">Exportar JSON</button>
-            <button type="button" class="action-btn" id="btn-import-json">Importar JSON</button>
-            <input type="file" id="input-import-file" accept="application/json" class="sr-only" tabindex="-1" aria-label="Archivo de progreso en formato JSON">
-          </div>
-        </div>
-        <div>
-          <h3>Para reforzar</h3>
-          ${reinforceHtml}
-          <div class="stats-actions">
-            <button type="button" class="action-btn is-accent" id="btn-practice-errors" ${failedQuestionsCount === 0 ? "disabled" : ""}>
-              Practicar mis errores (${failedQuestionsCount})
-            </button>
-          </div>
-        </div>
-      </section>
+  mainContainer.innerHTML = `
+    <section class="archive-board view topic-view" style="--folder-color:${topic.color};--axis:${topic.color}">
+      ${viewHeadHtml({
+        kicker: `${pad2(topicIndex + 1)} // Eje`,
+        title: topic.name,
+        lede: escapeHtml(ledeBits.join(" · ")),
+        extra: failedQuestionsCount && !session.isErrorDrill
+          ? `<button type="button" class="chip-btn" id="btn-practice-errors">Repasar mis errores <span>${failedQuestionsCount}</span></button>`
+          : ""
+      })}
 
       ${storageWarning ? `<p class="storage-warning" role="status">${escapeHtml(storageWarning)}</p>` : ""}
-
-      <div class="session-toolbar">
-        <div class="quiz-meta">
-          <span>Intento ${session.attempt}</span>
-          <span>Alternativas aleatorizadas</span>
-        </div>
-        <div class="session-controls">
-          <button type="button" class="action-btn ${appStore.preferences.instantFeedback ? "is-active" : ""}" id="btn-toggle-instant" aria-pressed="${appStore.preferences.instantFeedback}">
-            ${appStore.preferences.instantFeedback ? "✓ Corrección al elegir" : "Corrección al elegir: No"}
-          </button>
-        </div>
-      </div>
 
       <div class="answer-progress">
         <div class="answer-progress-label">
           <span id="answer-count">${answered} de ${totalQ} respondidas</span>
-          <span>Progreso del intento</span>
+          <span>Intento ${session.attempt}</span>
         </div>
         <div class="answer-track" role="progressbar" aria-label="Preguntas respondidas" aria-valuemin="0" aria-valuemax="${totalQ}" aria-valuenow="${answered}">
           <div class="answer-fill" id="answer-fill" style="width:${(answered / totalQ) * 100}%"></div>
         </div>
       </div>
-
-      ${buildQuestionNavigatorHtml(session)}
-
-      <nav class="folder-index" aria-label="Secciones de este archivador">
-        ${groups.map((g, i) => `<a class="folder-link" href="#folder-${topicIndex}-${i}">${escapeHtml(g.name)}</a>`).join("")}
-      </nav>
 
       <form id="quiz-form" novalidate>
         ${resultBanner}
@@ -299,49 +262,112 @@ function renderTopicView(topicIndex) {
             <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
           </div>` : ""}
       </form>
+
+      <details class="tools-drawer">
+        <summary><span>Historial y opciones</span><span class="tools-drawer-hint">${attempts.length} intento${attempts.length === 1 ? "" : "s"} guardado${attempts.length === 1 ? "" : "s"}</span></summary>
+        <div class="tools-drawer-body">
+          <section class="stats-panel" aria-label="Estadísticas de ${escapeHtml(topic.name)}">
+            <div>
+              <h3>Historial de intentos</h3>
+              ${historyHtml}
+            </div>
+            <div>
+              <h3>Para reforzar</h3>
+              ${reinforceHtml}
+              <div class="stats-actions">
+                <button type="button" class="action-btn is-accent" id="btn-practice-errors-2" ${failedQuestionsCount === 0 ? "disabled" : ""}>
+                  Practicar mis errores (${failedQuestionsCount})
+                </button>
+              </div>
+            </div>
+          </section>
+          <div class="stats-actions">
+            <button type="button" class="action-btn ${instantOn ? "is-active" : ""}" id="btn-toggle-instant" aria-pressed="${instantOn}">
+              ${instantOn ? "✓ Corrección al elegir" : "Corrección al elegir: no"}
+            </button>
+            <button type="button" class="action-btn" id="btn-export-json">Exportar progreso</button>
+            <button type="button" class="action-btn" id="btn-import-json">Importar progreso</button>
+            <input type="file" id="input-import-file" accept="application/json" class="sr-only" tabindex="-1" aria-label="Archivo de progreso en formato JSON">
+          </div>
+        </div>
+      </details>
     </section>`;
 
   bindCommonInteractions(session, "topic");
   renderMath(mainContainer);
 }
 
+function buildSimHistoryHtml() {
+  const hist = appStore.history.simulation;
+  if (!hist.length) return "";
+  const prev = hist.slice(-4).reverse();
+  return `
+    <details class="tools-drawer">
+      <summary><span>Ensayos anteriores</span><span class="tools-drawer-hint">${hist.length} guardado${hist.length === 1 ? "" : "s"}</span></summary>
+      <div class="tools-drawer-body">
+        <ul class="attempt-list">
+          ${prev.map((rec, i) => {
+            const idxNum = hist.length - i;
+            const paesEst = estimatePaesScore(rec.score, rec.total);
+            const breakdown = TOPICS.map((t, k) => {
+              const r = rec.byTopic?.[k];
+              return `${t.name}: ${r ? `${r.score}/${r.total}` : "—"}`;
+            }).join(" · ");
+            return `<li><span>Ensayo ${idxNum} · ${new Date(rec.date).toLocaleDateString("es-CL")}</span><strong>${rec.score}/${rec.total} (~${paesEst} pts) · ${formatTime(rec.elapsed)}</strong><span class="attempt-breakdown">${breakdown}</span></li>`;
+          }).join("")}
+        </ul>
+        ${buildTrendChartSvg(hist)}
+        <div class="stats-actions">
+          <button type="button" class="action-btn" id="btn-export-json">Exportar progreso</button>
+          <button type="button" class="action-btn" id="btn-import-json">Importar progreso</button>
+          <input type="file" id="input-import-file" accept="application/json" class="sr-only" tabindex="-1" aria-label="Archivo de progreso en formato JSON">
+        </div>
+      </div>
+    </details>`;
+}
+
+// Pantalla previa: el cronómetro no corre hasta tocar «Comenzar».
+function renderSimulationStart() {
+  const total = TOPICS.reduce((n, t) => n + (t.simQuota || 0), 0);
+  const minutes = Math.round(SIMULATION_SECONDS / 60);
+  mainContainer.innerHTML = `
+    <section class="archive-board view sim-start">
+      ${viewHeadHtml({ kicker: "Modo examen", title: `Ensayo ${EXAM.shortName || EXAM.name}` })}
+      <div class="start-card reveal" style="--i:1">
+        <div class="start-facts">
+          <div><strong>${total}</strong><span>preguntas</span></div>
+          <div><strong>${minutes}</strong><span>minutos</span></div>
+          <div><strong>${TOPICS.length}</strong><span>ejes</span></div>
+        </div>
+        <ul class="start-rules">
+          <li>Las respuestas se corrigen al final, como en la PAES.</li>
+          <li>Si cierras la app, el cronómetro sigue corriendo y tus respuestas quedan guardadas.</li>
+          <li>Al terminar verás tu puntaje estimado y qué reforzar por eje.</li>
+        </ul>
+        <button type="button" class="submit-button start-btn" id="btn-start-sim">Comenzar ensayo</button>
+        ${EXAM.temarioUrl ? `<a class="start-link" href="${escapeHtml(EXAM.temarioUrl)}" target="_blank" rel="noopener noreferrer">Ver temario oficial DEMRE</a>` : ""}
+      </div>
+      ${buildSimHistoryHtml()}
+    </section>`;
+  document.getElementById("btn-start-sim").addEventListener("click", () => {
+    appStore.activeSimulation = createSimulationSession();
+    saveStore();
+    renderSimulationView();
+    window.scrollTo(0, 0);
+    playViewEntrance();
+  });
+  bindCommonInteractions({ items: [], responses: {}, checked: {}, flagged: {} }, "simulation");
+}
+
 function renderSimulationView() {
-  const sim = getOrCreateSimulationSession();
+  if (!peekSimulationSession()) {
+    renderSimulationStart();
+    return;
+  }
+  const sim = peekSimulationSession();
   const totalQ = sim.items.length;
   const answered = countAnswered(sim);
   const singleMode = appStore.preferences.singleViewSim && !sim.completed;
-
-  let historyBlock = "";
-  if (!sim.completed && appStore.history.simulation.length) {
-    const prev = appStore.history.simulation.slice(-4).reverse();
-    historyBlock = `
-      <section class="stats-panel">
-        <div>
-          <h3>Historial de simulaciones</h3>
-          <ul class="attempt-list">
-            ${prev.map((rec, i) => {
-              const idxNum = appStore.history.simulation.length - i;
-              const paesEst = estimatePaesScore(rec.score, rec.total);
-              const breakdown = TOPICS.map((t, k) => {
-                const r = rec.byTopic?.[k];
-                return `${t.name}: ${r ? `${r.score}/${r.total}` : "—"}`;
-              }).join(" · ");
-              return `<li><span>Intento ${idxNum} · ${new Date(rec.date).toLocaleDateString("es-CL")}</span><strong>${rec.score}/${rec.total} (~${paesEst} pts) · ${formatTime(rec.elapsed)}</strong><span class="attempt-breakdown">${breakdown}</span></li>`;
-            }).join("")}
-          </ul>
-          ${buildTrendChartSvg(appStore.history.simulation)}
-        </div>
-        <div>
-          <h3>Diagnóstico</h3>
-          <p class="empty-stat">Al finalizar verás tu puntaje PAES estimado, aciertos por eje y tiempo promedio por pregunta.</p>
-          <div class="stats-actions">
-            <button type="button" class="action-btn" id="btn-export-json">Exportar JSON</button>
-            <button type="button" class="action-btn" id="btn-import-json">Importar JSON</button>
-            <input type="file" id="input-import-file" accept="application/json" class="sr-only" tabindex="-1" aria-label="Archivo de progreso en formato JSON">
-          </div>
-        </div>
-      </section>`;
-  }
 
   let resultBanner = "";
   if (sim.completed) {
@@ -366,7 +392,7 @@ function renderSimulationView() {
             ${axisBreakdown}
           </div>
         </div>
-        <button class="new-attempt" type="button" id="btn-new-simulation">Nueva simulación</button>
+        <button class="new-attempt" type="button" id="btn-new-simulation">Nuevo ensayo</button>
       </section>`;
   }
 
@@ -413,58 +439,39 @@ function renderSimulationView() {
   }
 
   mainContainer.innerHTML = `
-    <section class="archive-board" style="--folder-color:#544070">
-      <div class="archive-heading">
-        <div>
-          <h2>Simulación ${escapeHtml(EXAM.name)}</h2>
-          <p>${totalQ} preguntas · ${TOPICS.length} ejes · sesión autoguardada</p>
-        </div>
-        <span class="archive-stamp">Modo examen //</span>
-      </div>
-
-      <div class="simulation-intro">
-        <p><strong>Ensayo de práctica:</strong> ${totalQ} preguntas de selección única con 4 alternativas y ${Math.round(SIMULATION_SECONDS / 60)} minutos. El puntaje estimado se presenta en una escala referencial.</p>
-        ${EXAM.temarioUrl ? `<p><a href="${escapeHtml(EXAM.temarioUrl)}" target="_blank" rel="noopener noreferrer">Consultar temario oficial DEMRE</a></p>` : ""}
-        ${!sim.completed ? `<span class="simulation-timer" id="simulation-clock" role="timer" aria-live="off">${formatTime(Math.max(0, Math.ceil((sim.deadline - Date.now()) / 1000)))}</span>` : ""}
-      </div>
+    <section class="archive-board view sim-view">
+      ${viewHeadHtml({
+        kicker: sim.completed ? "Resultado" : "Modo examen",
+        title: `Ensayo ${EXAM.shortName || EXAM.name}`,
+        lede: `${totalQ} preguntas · ${Math.round(SIMULATION_SECONDS / 60)} min · se guarda solo`
+      })}
+      ${!sim.completed ? `<span class="simulation-timer glass" id="simulation-clock" role="timer" aria-live="off" aria-label="Tiempo restante">${formatTime(Math.max(0, Math.ceil((sim.deadline - Date.now()) / 1000)))}</span>` : ""}
 
       ${storageWarning ? `<p class="storage-warning" role="status">${escapeHtml(storageWarning)}</p>` : ""}
 
-      <div class="session-toolbar">
-        <div class="quiz-meta">
-          <span>Simulación ${sim.attempt}</span>
-          <span>Cronómetro sincronizado</span>
-        </div>
-        ${!sim.completed ? `
-          <div class="session-controls">
-            <button type="button" class="action-btn ${singleMode ? "is-active" : ""}" id="btn-toggle-single">
-              ${singleMode ? "Vista: Una a una" : "Vista: Lista completa"}
-            </button>
-          </div>` : ""}
-      </div>
-
+      ${!sim.completed ? `
       <div class="answer-progress">
         <div class="answer-progress-label">
           <span id="answer-count">${answered} de ${totalQ} respondidas</span>
-          <span>Progreso del ensayo</span>
+          <button type="button" class="link-btn" id="btn-toggle-single">${singleMode ? "Ver como lista" : "Ver una a una"}</button>
         </div>
         <div class="answer-track" role="progressbar" aria-label="Preguntas respondidas" aria-valuemin="0" aria-valuemax="${totalQ}" aria-valuenow="${answered}">
           <div class="answer-fill" id="answer-fill" style="width:${(answered / totalQ) * 100}%"></div>
         </div>
-      </div>
+      </div>` : ""}
 
       ${buildQuestionNavigatorHtml(sim)}
-      ${historyBlock}
 
       <form id="quiz-form" novalidate>
         ${resultBanner}
         ${bodyHtml}
         ${!sim.completed ? `
           <div class="submit-wrap">
-            <button class="submit-button" type="submit">Finalizar simulación</button>
+            <button class="submit-button" type="submit">Finalizar ensayo</button>
             <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
           </div>` : ""}
       </form>
+      ${sim.completed ? buildSimHistoryHtml() : ""}
     </section>`;
 
   bindCommonInteractions(sim, "simulation");

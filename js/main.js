@@ -26,122 +26,111 @@ function updateReadingProgress() {
   }
 
   const session = getCurrentSession();
-  const totalQ = session ? session.items.length : 20;
-  const title = currentMode === "simulation" ? "Simulación" : TOPICS[activeTopicIndex].name;
-  label.textContent = !cards.length ? "Jitaku · inicio"
-    : currentStep ? `Pregunta ${currentStep} de ${totalQ} · ${title}`
-    : `${title} · ${totalQ} preguntas`;
+  const totalQ = session ? session.items.length : 0;
+  let title = "";
+  if (currentMode === "simulation") title = "Ensayo";
+  else if (currentMode === "topic") title = TOPICS[activeTopicIndex].name;
+  if (currentMode === "home") label.textContent = "Preparación PAES";
+  else if (currentMode === "exam") label.textContent = EXAM.shortName || EXAM.name;
+  else if (currentMode === "progress") label.textContent = "Mi progreso";
+  else if (!cards.length) label.textContent = title;
+  else label.textContent = currentStep ? `${title} · ${currentStep} de ${totalQ}` : `${title} · ${totalQ} preguntas`;
 }
 
-function selectTab(mode, topicIdx = 0) {
-  currentMode = mode;
-  if (mode === "topic") activeTopicIndex = topicIdx;
+/* ============================================================================
+   NAVEGACIÓN: inicio → prueba → eje / ensayo / progreso
+   Cada pantalla tiene su dirección (#/prueba, #/eje/2, …), así que el botón
+   «atrás» del teléfono y del navegador funciona como se espera.
+   ============================================================================ */
+function routeHash(mode, idx) {
+  if (mode === "exam") return "#/prueba";
+  if (mode === "topic") return `#/eje/${idx}`;
+  if (mode === "simulation") return "#/ensayo";
+  if (mode === "progress") return "#/progreso";
+  return "#/";
+}
 
-  Array.from(topicTablist.children).forEach(tab => {
-    const isMatch = tab.getAttribute("data-mode") === mode &&
-      (mode !== "topic" || Number(tab.getAttribute("data-topic")) === topicIdx);
-    tab.setAttribute("aria-selected", String(isMatch));
-    tab.setAttribute("tabindex", isMatch ? "0" : "-1");
-    if (isMatch) {
-      // en el celular, deja visible la pestaña elegida
-      const left = tab.offsetLeft - (topicTablist.clientWidth - tab.offsetWidth) / 2;
-      topicTablist.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
-    }
-  });
-
-  mainContainer.onclick = null;
-  if (mode === "simulation") {
-    renderSimulationView();
-  } else if (mode === "progress") {
-    renderProgressView();
-  } else {
-    renderTopicView(topicIdx);
+function parseRoute(hash) {
+  if (!hash || hash === "#" || hash === "#/") return { mode: "home", idx: 0 };
+  if (!hash.startsWith("#/")) return null; // anclas normales (p. ej., «Saltar al contenido»)
+  const parts = hash.slice(2).split("/");
+  if (parts[0] === "prueba") return { mode: "exam", idx: 0 };
+  if (parts[0] === "ensayo") return { mode: "simulation", idx: 0 };
+  if (parts[0] === "progreso") return { mode: "progress", idx: 0 };
+  if (parts[0] === "eje") {
+    const idx = Number(parts[1]);
+    if (Number.isInteger(idx) && idx >= 0 && idx < TOPICS.length) return { mode: "topic", idx };
   }
-  window.scrollTo(0, 0);
-  if (typeof playViewEntrance === "function") playViewEntrance();
+  return { mode: "home", idx: 0 };
 }
 
-// Construir pestañas WAI-ARIA
-TOPICS.forEach((topic, idx) => {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "topic-tab";
-  btn.setAttribute("role", "tab");
-  btn.setAttribute("data-mode", "topic");
-  btn.setAttribute("data-topic", String(idx));
-  btn.setAttribute("aria-selected", "false");
-  btn.setAttribute("tabindex", "-1");
-  btn.textContent = topic.name;
-  btn.addEventListener("click", () => selectTab("topic", idx));
-  topicTablist.appendChild(btn);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let hasRendered = false;
+
+function renderRoute(mode, idx = 0) {
+  const run = () => {
+    currentMode = mode;
+    if (mode === "topic") activeTopicIndex = idx;
+    document.body.setAttribute("data-route", mode);
+    mainContainer.onclick = null;
+    if (mode === "home") renderHomeView();
+    else if (mode === "exam") renderExamView();
+    else if (mode === "simulation") renderSimulationView();
+    else if (mode === "progress") renderProgressView();
+    else renderTopicView(idx);
+    window.scrollTo(0, 0);
+    updateReadingProgress();
+  };
+  // Transición entre pantallas con la View Transitions API, si existe.
+  if (hasRendered && document.startViewTransition && !reduceMotion.matches) {
+    document.startViewTransition(run);
+  } else {
+    run();
+  }
+  playViewEntrance();
+  hasRendered = true;
+}
+
+// Mantiene el nombre usado por el resto de los módulos.
+function selectTab(mode, topicIdx = 0) {
+  const hash = routeHash(mode, topicIdx);
+  if (window.location.hash !== hash) {
+    history.pushState(null, "", hash);
+  }
+  renderRoute(mode, topicIdx);
+}
+
+window.addEventListener("popstate", () => {
+  const r = parseRoute(window.location.hash);
+  if (r) renderRoute(r.mode, r.idx);
 });
 
-const simTab = document.createElement("button");
-simTab.type = "button";
-simTab.className = "topic-tab";
-simTab.setAttribute("role", "tab");
-simTab.setAttribute("data-mode", "simulation");
-simTab.setAttribute("aria-selected", "false");
-simTab.setAttribute("tabindex", "-1");
-simTab.textContent = "Simulación";
-simTab.addEventListener("click", () => selectTab("simulation"));
-topicTablist.appendChild(simTab);
-
-const progressTab = document.createElement("button");
-progressTab.type = "button";
-progressTab.className = "topic-tab";
-progressTab.setAttribute("role", "tab");
-progressTab.setAttribute("data-mode", "progress");
-progressTab.setAttribute("aria-selected", "false");
-progressTab.setAttribute("tabindex", "-1");
-progressTab.textContent = "Mi progreso";
-progressTab.addEventListener("click", () => selectTab("progress"));
-topicTablist.appendChild(progressTab);
-
-// Navegación por flechas en pestañas
-topicTablist.addEventListener("keydown", e => {
-  const tabs = Array.from(topicTablist.querySelectorAll('[role="tab"]'));
-  const idx = tabs.indexOf(document.activeElement);
-  if (idx === -1) return;
-  let nextIdx = idx;
-  if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
-  else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
-  else if (e.key === "Home") nextIdx = 0;
-  else if (e.key === "End") nextIdx = tabs.length - 1;
-  else return;
-
+// Los enlaces internos (data-route) navegan sin recargar la página.
+document.addEventListener("click", e => {
+  const link = e.target.closest("a[data-route]");
+  if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+  const r = parseRoute(link.getAttribute("href"));
+  if (!r) return;
   e.preventDefault();
-  tabs[nextIdx].focus();
-  tabs[nextIdx].click();
+  selectTab(r.mode, r.idx);
 });
 
-// Entrada suave del contenido al cambiar de pestaña (solo opacidad y transform).
+// Entrada suave del contenido al cambiar de pantalla (solo opacidad y transform).
 function playViewEntrance() {
   mainContainer.removeAttribute("data-enter");
   void mainContainer.offsetWidth; // reinicia la animación
   mainContainer.setAttribute("data-enter", "");
 }
 
-// Selector de prueba: cada prueba tiene su propio banco e historial.
-(function setupExamPicker() {
-  const titleEl = document.getElementById("exam-title");
-  if (titleEl) titleEl.textContent = `Ensayo ${EXAM.name}`;
-  document.title = `Jitaku · Ensayo ${EXAM.name}`;
+document.title = `Jitaku · ${EXAM.shortName || EXAM.name}`;
 
-  const select = document.getElementById("exam-select");
-  if (!select) return;
-  Object.values(PAES_EXAMS).forEach(exam => {
-    const opt = document.createElement("option");
-    opt.value = exam.key;
-    opt.textContent = exam.ready ? (exam.shortName || exam.name) : `${exam.name} (próximamente)`;
-    opt.disabled = !exam.ready;
-    opt.selected = exam.key === EXAM.key;
-    select.appendChild(opt);
-  });
-  select.addEventListener("change", () => {
-    const url = new URL(window.location.href);
-    url.searchParams.set("prueba", select.value);
-    window.location.href = url.toString();
+// Botón del inicio: baja suavemente hasta las pruebas.
+(function setupHeroCta() {
+  const cta = document.getElementById("hero-cta");
+  if (!cta) return;
+  cta.addEventListener("click", () => {
+    const target = document.getElementById("main-container");
+    target.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
   });
 })();
 
@@ -190,4 +179,7 @@ function playViewEntrance() {
 
 window.addEventListener("scroll", () => window.requestAnimationFrame(updateReadingProgress), { passive: true });
 startTimers();
-selectTab("topic", 0);
+{
+  const first = parseRoute(window.location.hash) || { mode: "home", idx: 0 };
+  renderRoute(first.mode, first.idx);
+}

@@ -125,14 +125,12 @@ function renderProgressView() {
   }
 
   mainContainer.innerHTML = `
-    <section class="archive-board progress-board">
-      <div class="archive-heading">
-        <span class="archive-stamp">Resumen //</span>
-        <div>
-          <h2>Mi progreso</h2>
-          <p>${escapeHtml(EXAM.name)} · lo que has practicado${window.JitakuCloud && window.JitakuCloud.enabled ? "" : " en este navegador"}</p>
-        </div>
-      </div>
+    <section class="archive-board view progress-board">
+      ${viewHeadHtml({
+        kicker: "Resumen",
+        title: "Mi progreso",
+        lede: `${escapeHtml(EXAM.shortName || EXAM.name)} · lo que has practicado${window.JitakuCloud && window.JitakuCloud.enabled ? "" : " en este dispositivo"}`
+      })}
 
       <div class="kpi-grid">
         ${kpi("Puntaje estimado", p.lastEstimate === null ? "—" : `~${p.lastEstimate}`, p.bestEstimate === null ? "Rinde un ensayo para calcularlo" : `Último ensayo · mejor ~${p.bestEstimate}`)}
@@ -154,7 +152,7 @@ function renderProgressView() {
               <div><strong>${escapeHtml(r.exam.shortName || r.exam.name)}</strong>
                 <span>${r.practices} práctica${r.practices === 1 ? "" : "s"} · ${r.sims} ensayo${r.sims === 1 ? "" : "s"}</span></div>
               <span class="exam-summary-score">${r.estimate === null ? "—" : `~${r.estimate}`}</span>
-              ${r.active ? '<span class="exam-summary-tag">Viendo ahora</span>' : `<a class="action-btn" href="?prueba=${r.exam.key}">Abrir</a>`}
+              ${r.active ? '<span class="exam-summary-tag">Viendo ahora</span>' : `<a class="action-btn" href="?prueba=${r.exam.key}#/progreso">Abrir</a>`}
             </li>`).join("")}
         </ul>
       </section>

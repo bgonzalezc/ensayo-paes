@@ -11,7 +11,8 @@ Sitio publicado: https://bgonzalezc.github.io/ensayo-paes
 - Competencia Lectora (versión inicial): 9 textos originales (expositivo, informativo, instructivo, columna de opinión, carta al director, entrevista, narrativo, microcuento y poema) con 54 preguntas en Localizar, Interpretar y Evaluar. Los textos se muestran con párrafos numerados y las preguntas de un mismo texto van juntas. Se generan con `python3 tools/gen_lectora.py`.
 - Ciencias (versión inicial): 60 preguntas (20 de Biología, 20 de Química y 20 de Física), con cálculos verificados. Se generan con `python3 tools/gen_ciencias.py`.
 - Historia y Ciencias Sociales (versión inicial): 60 preguntas (20 de Historia, 20 de Formación ciudadana y 20 de Sistema económico). Se generan con `python3 tools/gen_historia.py`.
-- Pestaña «Mi progreso»: puntaje estimado, aciertos, avance del banco por eje, evolución de los ensayos y habilidades para reforzar con acceso directo al repaso.
+- Navegación por pantallas: inicio con las pruebas, portada de cada prueba con sus ejes, práctica por eje y ensayo con pantalla previa (el cronómetro parte al tocar «Comenzar»). Cada pantalla tiene su dirección (`#/prueba`, `#/eje/0`, `#/ensayo`, `#/progreso`), así que el botón atrás funciona.
+- «Mi progreso»: puntaje estimado, aciertos, avance del banco por eje, evolución de los ensayos y habilidades para reforzar con acceso directo al repaso.
 - App instalable en el celular y funcionamiento sin conexión (`manifest.webmanifest`, `sw.js`).
 - Práctica por eje, corrección opcional mientras respondes, repaso de errores y explicaciones al finalizar.
 - Ensayo aleatorio de 65 preguntas (17 de Números y 16 por cada eje restante), con temporizador de 140 minutos, cuadrícula de navegación y desglose de resultados por eje.
@@ -26,9 +27,10 @@ Sitio publicado: https://bgonzalezc.github.io/ensayo-paes
 - `js/sessions.js`: práctica, ensayo, repaso de errores y cronómetro.
 - `js/scratchpad.js`: hoja para rayar.
 - `js/views.js`: dibujo de las vistas de práctica y simulación.
-- `js/progress.js`: pestaña «Mi progreso».
+- `js/progress.js`: «Mi progreso».
+- `js/home.js`: inicio y portada de cada prueba.
 - `js/interactions.js`: corrección y eventos.
-- `js/main.js`: pestañas, tema y selector de prueba.
+- `js/main.js`: navegación entre pantallas, transiciones y app instalable.
 - `data/<prueba>/<eje>.js`: bancos de preguntas, un archivo por eje.
 - `styles.css`: estilos y diseño adaptable.
 
@@ -60,6 +62,6 @@ Tablas: `profiles`, `course_codes` (códigos de profesor con descuento), `passes
 
 ## Diseño
 
-Estilo de grabado en tinta cobalto (#1D3A9A) sobre papel crema (#FBF6EA), con EB Garamond para títulos y Source Serif 4 para el texto (fuentes en `assets/fonts/`, licencia OFL). El efecto Liquid Glass se usa solo en lo que flota: barra superior, pestañas, cronómetro y ventanas.
+Estilo de grabado en tinta cobalto (#1D3A9A) sobre papel crema (#FBF6EA), con EB Garamond para títulos y Source Serif 4 para el texto (fuentes en `assets/fonts/`, licencia OFL). El efecto Liquid Glass se usa solo en lo que flota: barra superior, cronómetro y ventanas.
 
 Las ilustraciones (`assets/emblema.svg`, `assets/jitaku-marca.svg`, `assets/paisaje.svg`) se generan con código, imitando un grabado a buril (líneas que engrosan en la sombra, cortes de luz, sombreado cruzado): `python3 tools/arte/grabado.py`.
