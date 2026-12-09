@@ -33,6 +33,28 @@ TEXTOS = {
       "Hablaron del frío, de la micro que no llegaba y de que nadie nace sabiendo. Cuando los focos aparecieron al fondo de la avenida, el hombre se puso de pie con esfuerzo. «No era mi micro», explicó. «Yo vivo aquí al lado. Solo bajo a esperar con quien esté esperando».",
       "Antonia subió y se sentó junto a la ventana. Lo vio quedarse en la banca, desenroscando otra vez el termo para alguien que acababa de llegar. Abrió el cuaderno. Por primera vez en semanas, los ejercicios le parecieron menos una muralla que un camino."
     ]
+  },
+  "techos": {
+    "titulo": "Techos que enfrían la ciudad",
+    "tipo": "Texto informativo",
+    "parrafos": [
+      "En muchas ciudades, el calor del verano se acumula sobre el asfalto y el cemento, que absorben la radiación del sol durante el día y la liberan de noche. El resultado se conoce como isla de calor urbana: las zonas más construidas pueden ser varios grados más cálidas que los campos que las rodean.",
+      "Una de las respuestas que han probado distintas ciudades del mundo son los techos verdes: cubiertas con una capa de tierra liviana y plantas resistentes, instaladas sobre una membrana impermeable. Las plantas dan sombra y, al evaporar agua, enfrían el aire que las rodea.",
+      "Los beneficios no terminan ahí. Un techo verde retiene parte del agua de lluvia, lo que alivia el alcantarillado durante las tormentas, y además aísla el edificio, de modo que se necesita menos energía para calefaccionarlo en invierno y para enfriarlo en verano.",
+      "Sin embargo, no cualquier techo sirve. La estructura debe soportar el peso de la tierra empapada, y las especies deben elegirse según el clima: en zonas secas conviene usar plantas suculentas o nativas que requieran poco riego. Por eso, los especialistas insisten en evaluar cada edificio antes de instalar uno.",
+      "Los techos verdes no resolverán por sí solos el calentamiento de las ciudades, pero muestran que la arquitectura puede trabajar a favor del clima y no en su contra."
+    ]
+  },
+  "biblioteca": {
+    "titulo": "La biblioteca no está vacía",
+    "tipo": "Carta al director",
+    "parrafos": [
+      "Señor Director: leí con preocupación que algunas bibliotecas municipales estarían evaluando reducir sus horarios por la baja cantidad de préstamos de libros. Entiendo la lógica de los números, pero creo que se está midiendo lo que no corresponde.",
+      "Una biblioteca no es solo un depósito de libros. Es uno de los pocos lugares públicos y gratuitos donde un estudiante puede quedarse varias horas sin pagar, con calefacción, internet y silencio. En mi barrio, las mesas se llenan cada tarde de jóvenes que preparan la PAES, aunque muchos nunca se lleven un libro a la casa.",
+      "Si el préstamo de libros es el único indicador, la biblioteca parecerá vacía aunque esté repleta. Propongo que también se cuenten las visitas, las horas de uso de las salas y la participación en talleres. Solo así sabremos cuánto vale realmente este espacio.",
+      "Cerrar antes una biblioteca es apagar la luz de muchas casas que no tienen dónde estudiar.",
+      "Una vecina y usuaria de la biblioteca de su barrio."
+    ]
   }
 }
 
@@ -112,6 +134,55 @@ PREGUNTAS = [
    ["Una enumeración de fórmulas matemáticas.", "Una pregunta retórica dirigida al lector.", "Una comparación: los ejercicios pasan de muralla a camino.", "Un diálogo con el conductor de la micro."], 2,
    "Evaluar recursos narrativos", "alta",
    "«Menos una muralla que un camino» compara los ejercicios con dos imágenes opuestas: un obstáculo y una vía para avanzar."),
+  ("localizar", "techos", "Según el texto, ¿qué es la isla de calor urbana?",
+   ["Un tipo de techo cubierto de plantas.", "El fenómeno por el que las zonas construidas son más cálidas que su entorno rural.", "Una isla artificial construida para enfriar el mar.", "Una tormenta típica del verano en las ciudades."], 1,
+   "Localizar información explícita", "básica",
+   "El párrafo 1 la define: «las zonas más construidas pueden ser varios grados más cálidas que los campos que las rodean»."),
+  ("localizar", "techos", "¿Cuál de los siguientes beneficios de los techos verdes menciona el texto?",
+   ["Eliminan el ruido de la ciudad.", "Producen alimentos para todo el edificio.", "Retienen parte del agua de lluvia.", "Abaratan la construcción de edificios nuevos."], 2,
+   "Localizar información explícita", "básica",
+   "El párrafo 3 dice que un techo verde «retiene parte del agua de lluvia». Las otras opciones no aparecen en el texto."),
+  ("interpretar", "techos", "¿Qué se puede inferir del párrafo 4?",
+   ["Los techos verdes solo funcionan en climas lluviosos.", "Cualquier planta sirve si se riega lo suficiente.", "Los especialistas se oponen a instalar techos verdes.", "Un techo verde mal planificado podría dañar la estructura o fracasar."], 3,
+   "Inferir información implícita", "intermedia",
+   "Si la estructura debe soportar el peso y las plantas deben elegirse según el clima, se infiere que sin esa evaluación el techo podría causar daños o no funcionar."),
+  ("interpretar", "techos", "En el párrafo 3, la palabra «alivia» puede reemplazarse, sin cambiar el sentido, por",
+   ["descongestiona.", "inunda.", "reemplaza.", "ilumina."], 0,
+   "Vocabulario en contexto", "básica",
+   "Al retener agua, el techo reduce la carga del alcantarillado durante las tormentas: lo descongestiona."),
+  ("evaluar", "techos", "¿Qué función cumple el párrafo 4 dentro del texto?",
+   ["Presenta limitaciones y condiciones para instalar techos verdes.", "Refuta la idea de que los techos verdes enfrían el aire.", "Narra la historia de un edificio con techo verde.", "Resume los beneficios mencionados antes."], 0,
+   "Relacionar partes del texto", "intermedia",
+   "Comienza con «Sin embargo, no cualquier techo sirve» y explica condiciones (peso, especies, evaluación): matiza lo dicho antes sin negarlo."),
+  ("evaluar", "techos", "¿Qué postura expresa el párrafo final?",
+   ["Los techos verdes son inútiles frente al calentamiento.", "Los techos verdes son una ayuda valiosa, aunque no una solución completa.", "Los techos verdes resolverán por sí solos el problema del calor.", "Los techos verdes deberían ser obligatorios en todos los edificios."], 1,
+   "Evaluar la postura del texto", "intermedia",
+   "Dice que «no resolverán por sí solos» el problema, «pero muestran» que la arquitectura puede ayudar: valora la medida sin exagerarla."),
+
+  ("localizar", "biblioteca", "Según la carta, ¿por qué algunas bibliotecas evalúan reducir sus horarios?",
+   ["Por la baja cantidad de préstamos de libros.", "Por falta de presupuesto para la calefacción.", "Por problemas con la conexión a internet.", "Por reclamos de los vecinos por el ruido."], 0,
+   "Localizar información explícita", "básica",
+   "El párrafo 1 indica que se evalúa reducir horarios «por la baja cantidad de préstamos de libros»."),
+  ("localizar", "biblioteca", "¿Qué propone la autora de la carta?",
+   ["Cobrar multas para aumentar los préstamos.", "Cerrar las bibliotecas los fines de semana.", "Prestar computadores en vez de libros.", "Contar también las visitas, las horas de uso de las salas y la participación en talleres."], 3,
+   "Localizar información explícita", "básica",
+   "El párrafo 3 lo plantea: «Propongo que también se cuenten las visitas, las horas de uso de las salas y la participación en talleres»."),
+  ("interpretar", "biblioteca", "¿Qué quiere decir la autora con «se está midiendo lo que no corresponde»?",
+   ["Que hay errores de cálculo en las estadísticas.", "Que el indicador usado no refleja el uso real de la biblioteca.", "Que los servicios públicos no deberían medirse.", "Que los libros prestados se contaron mal."], 1,
+   "Interpretar la tesis", "intermedia",
+   "La carta explica que muchos usan la biblioteca sin pedir libros: contar solo préstamos no muestra cuánto se usa el espacio."),
+  ("interpretar", "biblioteca", "¿Qué sentido tiene la frase «es apagar la luz de muchas casas que no tienen dónde estudiar»?",
+   ["Que habrá cortes de electricidad en el barrio.", "Que las cuentas de luz de las familias subirán.", "Que se quitará a muchas familias un lugar para estudiar que no tienen en su hogar.", "Que se cerrarán casas del barrio por la noche."], 2,
+   "Interpretar lenguaje figurado", "intermedia",
+   "Es una metáfora: la biblioteca funciona como la «luz» de estudio de quienes no tienen ese espacio en su casa."),
+  ("evaluar", "biblioteca", "¿Qué función cumple la observación sobre el barrio de la autora (párrafo 2)?",
+   ["Contradice la tesis de la carta.", "Introduce un tema que no se relaciona con la carta.", "Muestra que los jóvenes ya no leen.", "Respalda con un ejemplo concreto que la biblioteca se usa aunque no se presten libros."], 3,
+   "Evaluar la argumentación", "intermedia",
+   "Las mesas llenas de estudiantes que no se llevan libros son evidencia de su argumento: el uso real supera a los préstamos."),
+  ("evaluar", "biblioteca", "¿A qué género pertenece el texto y cuál es su intención?",
+   ["Carta al director que busca convencer de una postura.", "Noticia que informa el cierre de una biblioteca.", "Cuento sobre una estudiante que prepara la PAES.", "Instructivo para usar los servicios de la biblioteca."], 0,
+   "Evaluar el propósito", "básica",
+   "Comienza con «Señor Director», defiende una postura con argumentos y una propuesta, y termina con la firma de la autora."),
 ]
 
 if __name__ == "__main__":

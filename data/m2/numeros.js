@@ -1,7 +1,7 @@
 window.PAES_DATA = window.PAES_DATA || {};
 window.PAES_DATA.numeros = [
   { id:"m2num-01", topic:"numeros", q:"¿Cuál es el valor de $\\log_2 32$?", opts:["5","16","6","1/5"], correct:0, skill:"Logaritmos", level:"básica", why:"$\\log_2 32$ es el exponente al que hay que elevar 2 para obtener 32: $2^5 = 32$, así que vale 5." },
-  { id:"m2num-02", topic:"numeros", q:"El valor de $\\log 1.000 + \\log 0,01$ es", opts:["5","1","−1","0,1"], correct:1, skill:"Logaritmos", level:"intermedia", why:"En base 10: $\\log 1.000 = 3$ y $\\log 0,01 = -2$. La suma es $3 + (-2) = 1$." },
+  { id:"m2num-02", topic:"numeros", q:"El valor de $\\log 1000 + \\log 0,01$ es", opts:["5","1","−1","0,1"], correct:1, skill:"Logaritmos", level:"intermedia", why:"En base 10: $\\log 1000 = 3$ y $\\log 0,01 = -2$. La suma es $3 + (-2) = 1$." },
   { id:"m2num-03", topic:"numeros", q:"¿Cuál es el valor de $\\log_3 81 - \\log_3 9$?", opts:["4","3","2","9"], correct:2, skill:"Logaritmos", level:"intermedia", why:"$\\log_3 81 = 4$ y $\\log_3 9 = 2$, así que la diferencia es 2. También: $\\log_3 \\frac{81}{9} = \\log_3 9 = 2$." },
   { id:"m2num-04", topic:"numeros", q:"Si $\\log_a x = 2$ y $\\log_a y = 3$, ¿cuál es el valor de $\\log_a (x^2 y)$?", opts:["12","10","5","7"], correct:3, skill:"Propiedades de logaritmos", level:"intermedia", why:"$\\log_a (x^2 y) = 2\\log_a x + \\log_a y = 2 \\cdot 2 + 3 = 7$." },
   { id:"m2num-05", topic:"numeros", q:"¿Cuál es la solución de $\\log_2 (x - 1) = 3$?", opts:["x = 9","x = 7","x = 8","x = 4"], correct:0, skill:"Ecuaciones logarítmicas", level:"intermedia", why:"Por definición, $x - 1 = 2^3 = 8$, de donde $x = 9$." },

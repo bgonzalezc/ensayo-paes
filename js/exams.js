@@ -54,15 +54,15 @@ const PAES_EXAMS = {
     name: "PAES Lectora",
     fullName: "Competencia Lectora (versión inicial)",
     ready: true,
-    // La prueba real tiene 65 preguntas en 150 minutos; el banco inicial tiene 18,
-    // así que el ensayo dura lo proporcional (unos 42 minutos).
-    seconds: 42 * 60,
+    // La prueba real tiene 65 preguntas en 150 minutos; el banco inicial tiene 30,
+    // así que el ensayo dura lo proporcional (unos 70 minutos para 30 preguntas).
+    seconds: 70 * 60,
     groupBy: "passage",
     extraFiles: ["data/lectora/textos.js"],
     topics: [
-      { key: "localizar", name: "Localizar", color: "#245a78", simQuota: 6 },
-      { key: "interpretar", name: "Interpretar", color: "#b83920", simQuota: 6 },
-      { key: "evaluar", name: "Evaluar", color: "#4a5a18", simQuota: 6 }
+      { key: "localizar", name: "Localizar", color: "#245a78", simQuota: 10 },
+      { key: "interpretar", name: "Interpretar", color: "#b83920", simQuota: 10 },
+      { key: "evaluar", name: "Evaluar", color: "#4a5a18", simQuota: 10 }
     ]
   },
   ciencias: {
