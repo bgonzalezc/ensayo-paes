@@ -194,8 +194,10 @@ function buildBookAtoms(book, narrow = false) {
         });
         reader.sectionLastAtom[sec.id] = atoms[atoms.length - 1].key;
       });
-      const topicIdx = TOPICS.findIndex(t => t.key === ch.topic);
-      const pool = (QUESTIONS_BY_TOPIC[ch.topic] || []).filter(q => u.skills.includes(q.skill));
+      // una unidad puede practicarse en otro eje del banco (p. ej., proporcionalidad está en Números)
+      const unitTopic = u.topic || ch.topic;
+      const topicIdx = TOPICS.findIndex(t => t.key === unitTopic);
+      const pool = (QUESTIONS_BY_TOPIC[unitTopic] || []).filter(q => u.skills.includes(q.skill));
       add(`u-${ch.key}-${u.n}-practice`, `
         <div class="bk-practice is-strong">
           <div><span class="bk-label">Fin de la unidad ${u.n}</span>
@@ -377,8 +379,109 @@ function renderBookView(target) {
   }
   reader.show = show;
 
-  prevBtn.addEventListener("click", () => show(reader.view - step));
-  nextBtn.addEventListener("click", () => show(reader.view + step));
+  /* ---------- Hoja que se dobla al pasar página ----------
+     Se arma una escena encima: debajo, las páginas de destino; arriba, la
+     hoja que gira sobre el lomo (cara delantera y trasera). Solo se animan
+     transform y opacity. Con movimiento reducido, el cambio es inmediato. */
+  let flip = null;
+  const DUR = 640;
+  const EASE = "cubic-bezier(.3,.72,.16,1)";
+
+  function cloneOf(n) {
+    const src = pageEls[n];
+    const el = src ? src.cloneNode(true) : document.createElement("article");
+    if (!src) el.className = "book-page is-blank";
+    el.removeAttribute("inert");
+    el.classList.add("is-current");
+    el.querySelectorAll("[id]").forEach(x => x.removeAttribute("id"));
+    return el;
+  }
+
+  function makeFlip(dir) {
+    const target = reader.view + dir * step;
+    if (target < 0 || target > maxView) return null;
+    const scene = document.createElement("div");
+    scene.className = "flip-scene";
+    scene.setAttribute("aria-hidden", "true");
+    const slot = (el, k) => { el.classList.add("flip-under"); el.style.left = `${k * (reader.pageW + reader.gap)}px`; scene.appendChild(el); };
+    let front, back, at;
+    if (step === 1) {
+      slot(cloneOf(dir > 0 ? target : reader.view), 0);
+      front = cloneOf(dir > 0 ? reader.view : target);
+      back = document.createElement("article"); back.className = "book-page is-back";
+      at = 0;
+    } else if (dir > 0) {
+      slot(cloneOf(reader.view), 0); slot(cloneOf(target + 1), 1);
+      front = cloneOf(reader.view + 1); back = cloneOf(target); at = 1;
+    } else {
+      slot(cloneOf(target), 0); slot(cloneOf(reader.view + 1), 1);
+      front = cloneOf(reader.view); back = cloneOf(target + 1); at = 0;
+    }
+    const leaf = document.createElement("div");
+    // hoja derecha (o única) gira sobre su borde izquierdo; hoja izquierda, sobre el derecho
+    const hingeLeft = step === 1 || dir > 0;
+    leaf.className = "flip-leaf" + (hingeLeft ? " hinge-left" : " hinge-right");
+    leaf.style.left = `${at * (reader.pageW + reader.gap)}px`;
+    front.classList.add("flip-front"); back.classList.add("flip-back");
+    const shade = document.createElement("span"); shade.className = "flip-shade";
+    const shadeBack = document.createElement("span"); shadeBack.className = "flip-shade";
+    front.appendChild(shade); back.appendChild(shadeBack);
+    leaf.append(front, back);
+    const cast = document.createElement("span"); cast.className = "flip-cast";
+    scene.append(cast, leaf);
+    stage.appendChild(scene);
+    track.style.visibility = "hidden";
+    // en página única, al volver atrás la hoja entra desde «doblada»
+    const sign = hingeLeft ? -1 : 1;
+    const startA = step === 1 && dir < 0 ? 180 : 0;
+    const endA = step === 1 && dir < 0 ? 0 : 180;
+    const angleAt = p => sign * (startA + (endA - startA) * p);
+    const apply = p => {
+      const a = angleAt(p);
+      leaf.style.transform = `rotateY(${a}deg)`;
+      const fold = Math.sin(Math.abs(a) * Math.PI / 180); // 0 plano, 1 de canto
+      shade.style.opacity = String(0.42 * Math.min(1, Math.abs(a) / 90));
+      shadeBack.style.opacity = String(0.42 * Math.max(0, (180 - Math.abs(a)) / 90 - 0));
+      cast.style.opacity = String(0.55 * fold);
+    };
+    apply(0);
+    return { target, apply, scene, progress: 0, startView: reader.view };
+  }
+
+  function finishFlip(f, commit, fromP) {
+    const to = commit ? 1 : 0;
+    const t0 = performance.now();
+    const dur = DUR * Math.max(0.35, Math.abs(to - fromP));
+    const ease = p => 1 - Math.pow(1 - p, 3.2); // salida rápida y suave al final
+    return new Promise(resolve => {
+      const tick = now => {
+        const k = Math.min(1, (now - t0) / dur);
+        f.apply(fromP + (to - fromP) * ease(k));
+        if (k < 1) requestAnimationFrame(tick);
+        else {
+          // si mientras tanto se saltó a otra página (índice, barra), esa gana
+          if (commit && reader.view === f.startView) show(f.target, false);
+          f.scene.remove();
+          track.style.visibility = "";
+          resolve();
+        }
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function turn(dir) {
+    if (flip) return;
+    const target = reader.view + dir * step;
+    if (target < 0 || target > maxView) { show(reader.view); return; }
+    if (reduceMotion.matches) { show(target, false); return; }
+    flip = makeFlip(dir);
+    if (!flip) return;
+    finishFlip(flip, true, 0).then(() => { flip = null; });
+  }
+
+  prevBtn.addEventListener("click", () => turn(-1));
+  nextBtn.addEventListener("click", () => turn(1));
   range.addEventListener("input", () => show((Number(range.value) - 1) * step, false));
   document.getElementById("rd-toc").addEventListener("click", () => show(reader.atomPage["toc-title"] || 0));
 
@@ -392,31 +495,49 @@ function renderBookView(target) {
       const ch = book.chapters.find(c => c.key === chKey);
       const unit = ch.units.find(u => String(u.n) === uN);
       const topicIdx = Number(pr.getAttribute("data-practice-topic"));
-      appStore.activeQuizzes[ch.topic] = createTopicSession(topicIdx, { onlySkills: unit.skills, focusLabel: unit.title });
+      appStore.activeQuizzes[TOPICS[topicIdx].key] = createTopicSession(topicIdx, { onlySkills: unit.skills, focusLabel: unit.title });
       saveStore();
       selectTab("topic", topicIdx);
     }
   });
 
-  // deslizar con el dedo o el mouse (con impulso y resistencia en los bordes)
+  // arrastrar: la hoja sigue al dedo y, al soltar, termina de pasar o vuelve
   let drag = null;
+  let suppressClick = false;
+  stage.addEventListener("click", e => {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+  }, true);
   stage.addEventListener("pointerdown", e => {
-    if (drag || e.button > 0) return;
-    if (e.target.closest("button, a, input, summary, details[open], .bk-table-wrap, .bk-math")) return;
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), dx: 0, locked: null };
+    suppressClick = false;
+    if (drag || flip || e.button > 0) return;
+    // se puede empezar a arrastrar sobre un botón; si el gesto es horizontal, el toque no cuenta
+    if (e.target.closest("input, .bk-table-wrap, .bk-math")) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), dx: 0, locked: null, f: null, p: 0 };
   });
   stage.addEventListener("pointermove", e => {
     if (!drag || e.pointerId !== drag.id) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (drag.locked === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
       drag.locked = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
-      if (drag.locked === "x") { stage.setPointerCapture(e.pointerId); stage.classList.add("is-dragging"); }
+      if (drag.locked === "x") {
+        stage.setPointerCapture(e.pointerId);
+        stage.classList.add("is-dragging");
+        suppressClick = true;
+        if (!reduceMotion.matches) drag.f = makeFlip(dx < 0 ? 1 : -1);
+        drag.dir = dx < 0 ? 1 : -1;
+      }
     }
     if (drag.locked !== "x") return;
-    const atStart = reader.view === 0 && dx > 0;
-    const atEnd = reader.view >= maxView && dx < 0;
-    drag.dx = atStart || atEnd ? dx * 0.3 : dx;
-    setTransform(offset(reader.view) - drag.dx, false);
+    drag.dx = dx;
+    if (drag.f) {
+      // avance de 0 a 1 según cuánto se arrastró, en la dirección inicial
+      const span = reader.pageW * (step === 2 ? 1.1 : 0.9);
+      drag.p = Math.max(0, Math.min(1, (-drag.dir * dx) / span));
+      drag.f.apply(drag.p);
+    } else {
+      // sin página siguiente (o sin animaciones): resistencia en el borde
+      setTransform(offset(reader.view) - dx * 0.3, false);
+    }
   });
   const endDrag = e => {
     if (!drag || e.pointerId !== drag.id) return;
@@ -424,18 +545,23 @@ function renderBookView(target) {
     stage.classList.remove("is-dragging");
     if (d.locked !== "x") return;
     const v = Math.abs(d.dx) / Math.max(1, performance.now() - d.t);
-    const far = Math.abs(d.dx) > reader.pageW * 0.22;
-    if ((far || v > 0.11) && d.dx < 0) show(reader.view + step);
-    else if ((far || v > 0.11) && d.dx > 0) show(reader.view - step);
-    else show(reader.view);
+    const commit = d.p > 0.35 || (v > 0.11 && Math.sign(-d.dx) === d.dir);
+    if (d.f) {
+      flip = d.f;
+      finishFlip(d.f, commit, d.p).then(() => { flip = null; });
+    } else if (commit && reduceMotion.matches) {
+      show(reader.view + d.dir * step, false);
+    } else {
+      show(reader.view);
+    }
   };
   stage.addEventListener("pointerup", endDrag);
   stage.addEventListener("pointercancel", endDrag);
 
   const onKey = e => {
     if (currentMode !== "book" || e.target.closest("input, textarea")) return;
-    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); show(reader.view + step); }
-    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(reader.view - step); }
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); turn(1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); turn(-1); }
     else if (e.key === "Home") show(0);
     else if (e.key === "End") show(maxView);
   };

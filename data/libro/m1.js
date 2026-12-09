@@ -1496,8 +1496,1574 @@ window.PAES_BOOK = {
    "topic": "algebra",
    "roman": "II",
    "title": "Álgebra y funciones",
-   "soon": true,
-   "units": []
+   "intro": "Expresiones, proporciones, ecuaciones, sistemas y funciones: el lenguaje para modelar situaciones.",
+   "units": [
+    {
+     "n": 5,
+     "title": "Expresiones algebraicas",
+     "skills": [
+      "Productos algebraicos",
+      "Factorización",
+      "Reducción de términos",
+      "Lenguaje algebraico",
+      "Evaluación de expresiones",
+      "Modelación algebraica"
+     ],
+     "sections": [
+      {
+       "id": "5.1",
+       "title": "Lenguaje algebraico y términos semejantes",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "En álgebra, una letra representa un número que no conocemos o que puede cambiar. Así se pueden escribir reglas generales: «el doble de un número aumentado en 3» es $2x + 3$."
+        },
+        {
+         "t": "table",
+         "head": [
+          "En palabras",
+          "En álgebra"
+         ],
+         "rows": [
+          [
+           "El doble de un número",
+           "$2x$"
+          ],
+          [
+           "Un número disminuido en 5",
+           "$x - 5$"
+          ],
+          [
+           "La mitad de un número",
+           "$\\frac{x}{2}$"
+          ],
+          [
+           "El cuadrado de un número",
+           "$x^2$"
+          ],
+          [
+           "Dos números consecutivos",
+           "$n$ y $n + 1$"
+          ],
+          [
+           "El triple de la suma de dos números",
+           "$3(a + b)$"
+          ]
+         ]
+        },
+        {
+         "t": "def",
+         "title": "Términos semejantes",
+         "text": "Son los que tienen <strong>las mismas letras con los mismos exponentes</strong>; solo pueden cambiar los coeficientes. $5x^2y$ y $-3x^2y$ son semejantes; $5x^2y$ y $5xy^2$ no lo son. Para <strong>reducir</strong>, se suman o restan los coeficientes de los semejantes."
+        },
+        {
+         "t": "example",
+         "statement": "Reduce $3a + 2b - 5a + 7b - b$.",
+         "steps": [
+          "Agrupamos los términos con $a$: $3a - 5a = -2a$.",
+          "Agrupamos los términos con $b$: $2b + 7b - b = 8b$."
+         ],
+         "answer": "$-2a + 8b$"
+        },
+        {
+         "t": "example",
+         "statement": "Evalúa $x^2 - 3xy$ cuando $x = -2$ e $y = 5$.",
+         "steps": [
+          "Reemplazamos con paréntesis: $(-2)^2 - 3 \\cdot (-2) \\cdot 5$.",
+          "$4 - (-30) = 4 + 30$."
+         ],
+         "answer": "$34$"
+        },
+        {
+         "t": "mistake",
+         "wrong": "$3x + 2y = 5xy$",
+         "right": "$3x + 2y$ no se puede reducir",
+         "why": "Solo se suman términos semejantes: $x$ e $y$ son letras distintas."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Escribe en álgebra: «el triple de un número disminuido en 4».",
+           "a": "$3x - 4$",
+           "sol": "Primero el triple, luego se resta 4."
+          },
+          {
+           "q": "Reduce $4x^2 - 3x + 2x^2 + 5x - 1$.",
+           "a": "$6x^2 + 2x - 1$",
+           "sol": "$4x^2 + 2x^2 = 6x^2$ y $-3x + 5x = 2x$."
+          },
+          {
+           "q": "Evalúa $2a - b^2$ si $a = 3$ y $b = -4$.",
+           "a": "$-10$",
+           "sol": "$6 - 16 = -10$."
+          },
+          {
+           "q": "Si $n$ es un número par, ¿cómo se escribe el par siguiente?",
+           "a": "$n + 2$",
+           "sol": "Los pares van de 2 en 2."
+          },
+          {
+           "q": "Reduce $-(2a - 3b) + 4(a - b)$.",
+           "a": "$2a - b$",
+           "sol": "$-2a + 3b + 4a - 4b$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "5.2",
+       "title": "Productos notables",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Algunas multiplicaciones aparecen tanto que conviene conocer su resultado de memoria. Ahorran tiempo y son la base para factorizar."
+        },
+        {
+         "t": "math",
+         "lines": [
+          "(a + b)^2 = a^2 + 2ab + b^2",
+          "(a - b)^2 = a^2 - 2ab + b^2",
+          "(a + b)(a - b) = a^2 - b^2",
+          "(x + a)(x + b) = x^2 + (a + b)x + ab"
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Desarrolla $(2x - 3)^2$.",
+         "steps": [
+          "Es un cuadrado de binomio con $a = 2x$ y $b = 3$.",
+          "$a^2 = 4x^2$; $2ab = 2 \\cdot 2x \\cdot 3 = 12x$; $b^2 = 9$.",
+          "Como es una resta, el término del medio es negativo."
+         ],
+         "answer": "$4x^2 - 12x + 9$"
+        },
+        {
+         "t": "example",
+         "statement": "Calcula $103 \\cdot 97$ sin calculadora.",
+         "steps": [
+          "$103 \\cdot 97 = (100 + 3)(100 - 3)$, una suma por su diferencia.",
+          "$100^2 - 3^2 = 10.000 - 9$."
+         ],
+         "answer": "$9.991$"
+        },
+        {
+         "t": "mistake",
+         "wrong": "$(a + b)^2 = a^2 + b^2$",
+         "right": "$(a + b)^2 = a^2 + 2ab + b^2$",
+         "why": "Falta el doble producto. Pruébalo con números: $(3 + 4)^2 = 49$, pero $9 + 16 = 25$."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Desarrolla $(x + 5)^2$.",
+           "a": "$x^2 + 10x + 25$",
+           "sol": "$2 \\cdot x \\cdot 5 = 10x$."
+          },
+          {
+           "q": "Desarrolla $(3a - 2b)(3a + 2b)$.",
+           "a": "$9a^2 - 4b^2$",
+           "sol": "Suma por su diferencia."
+          },
+          {
+           "q": "Desarrolla $(x + 4)(x - 7)$.",
+           "a": "$x^2 - 3x - 28$",
+           "sol": "$4 + (-7) = -3$ y $4 \\cdot (-7) = -28$."
+          },
+          {
+           "q": "Calcula $51^2$ usando un producto notable.",
+           "a": "$2.601$",
+           "sol": "$(50 + 1)^2 = 2.500 + 100 + 1$."
+          },
+          {
+           "q": "¿Cuánto es $(x - 1)^2 - (x + 1)^2$?",
+           "a": "$-4x$",
+           "sol": "$x^2 - 2x + 1 - x^2 - 2x - 1$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "5.3",
+       "title": "Factorización",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Factorizar es lo contrario de desarrollar: escribir una expresión como <strong>multiplicación</strong>. Sirve para simplificar fracciones y para resolver ecuaciones. Revisa los casos en este orden:"
+        },
+        {
+         "t": "table",
+         "head": [
+          "Caso",
+          "Cómo se reconoce",
+          "Ejemplo"
+         ],
+         "rows": [
+          [
+           "Factor común",
+           "Todos los términos comparten algo",
+           "$6x^2 + 9x = 3x(2x + 3)$"
+          ],
+          [
+           "Diferencia de cuadrados",
+           "Dos cuadrados restados",
+           "$x^2 - 49 = (x + 7)(x - 7)$"
+          ],
+          [
+           "Trinomio cuadrado perfecto",
+           "Dos cuadrados y su doble producto",
+           "$x^2 + 6x + 9 = (x + 3)^2$"
+          ],
+          [
+           "Trinomio $x^2 + bx + c$",
+           "Dos números que sumen $b$ y multipliquen $c$",
+           "$x^2 + 5x + 6 = (x + 2)(x + 3)$"
+          ]
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Factoriza $x^2 - x - 12$.",
+         "steps": [
+          "Buscamos dos números que multiplicados den $-12$ y sumados den $-1$.",
+          "Probamos: $-4 \\cdot 3 = -12$ y $-4 + 3 = -1$. Sirven."
+         ],
+         "answer": "$(x - 4)(x + 3)$"
+        },
+        {
+         "t": "tip",
+         "text": "Siempre saca primero el factor común: $2x^2 - 18 = 2(x^2 - 9) = 2(x + 3)(x - 3)$."
+        },
+        {
+         "t": "mistake",
+         "wrong": "$x^2 + 9 = (x + 3)(x - 3)$",
+         "right": "$x^2 - 9 = (x + 3)(x - 3)$; $x^2 + 9$ no se factoriza en los reales",
+         "why": "La diferencia de cuadrados necesita una <strong>resta</strong>."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Factoriza $15a^2b - 10ab^2$.",
+           "a": "$5ab(3a - 2b)$",
+           "sol": "Factor común $5ab$."
+          },
+          {
+           "q": "Factoriza $4x^2 - 25$.",
+           "a": "$(2x + 5)(2x - 5)$",
+           "sol": "$4x^2 = (2x)^2$ y $25 = 5^2$."
+          },
+          {
+           "q": "Factoriza $x^2 - 10x + 25$.",
+           "a": "$(x - 5)^2$",
+           "sol": "$2 \\cdot x \\cdot 5 = 10x$."
+          },
+          {
+           "q": "Factoriza $x^2 + 2x - 15$.",
+           "a": "$(x + 5)(x - 3)$",
+           "sol": "$5 \\cdot (-3) = -15$ y $5 - 3 = 2$."
+          },
+          {
+           "q": "Factoriza completamente $3x^3 - 12x$.",
+           "a": "$3x(x + 2)(x - 2)$",
+           "sol": "$3x(x^2 - 4)$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "5.4",
+       "title": "Fracciones algebraicas",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Se trabajan igual que las fracciones numéricas. La clave es <strong>factorizar primero</strong>: solo se simplifican factores (lo que está multiplicando), nunca términos sueltos."
+        },
+        {
+         "t": "example",
+         "statement": "Simplifica $\\dfrac{x^2 - 9}{x^2 + 3x}$.",
+         "steps": [
+          "Factorizamos arriba: $x^2 - 9 = (x + 3)(x - 3)$.",
+          "Factorizamos abajo: $x^2 + 3x = x(x + 3)$.",
+          "Simplificamos el factor común $(x + 3)$, con $x \\neq -3$ y $x \\neq 0$."
+         ],
+         "answer": "$\\dfrac{x - 3}{x}$"
+        },
+        {
+         "t": "example",
+         "statement": "Calcula $\\dfrac{2}{x} + \\dfrac{3}{x + 1}$.",
+         "steps": [
+          "Denominador común: $x(x + 1)$.",
+          "$\\dfrac{2(x + 1) + 3x}{x(x + 1)} = \\dfrac{5x + 2}{x(x + 1)}$."
+         ],
+         "answer": "$\\dfrac{5x + 2}{x(x + 1)}$"
+        },
+        {
+         "t": "mistake",
+         "wrong": "$\\dfrac{x + 6}{x} = 6$",
+         "right": "$\\dfrac{x + 6}{x} = 1 + \\dfrac{6}{x}$",
+         "why": "La $x$ de arriba está sumando, no multiplicando: no se puede «tachar»."
+        },
+        {
+         "t": "note",
+         "text": "Una fracción algebraica no está definida cuando su denominador vale cero. Por eso se indican los valores prohibidos, como $x \\neq 0$."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Simplifica $\\dfrac{6x^2}{9x}$.",
+           "a": "$\\dfrac{2x}{3}$",
+           "sol": "Se simplifica 3 y una $x$."
+          },
+          {
+           "q": "Simplifica $\\dfrac{x^2 - 4}{x - 2}$.",
+           "a": "$x + 2$",
+           "sol": "$\\frac{(x + 2)(x - 2)}{x - 2}$, con $x \\neq 2$."
+          },
+          {
+           "q": "Simplifica $\\dfrac{x^2 + 5x + 6}{x + 3}$.",
+           "a": "$x + 2$",
+           "sol": "$x^2 + 5x + 6 = (x + 2)(x + 3)$."
+          },
+          {
+           "q": "Calcula $\\dfrac{a}{2} - \\dfrac{a}{3}$.",
+           "a": "$\\dfrac{a}{6}$",
+           "sol": "$\\frac{3a - 2a}{6}$."
+          },
+          {
+           "q": "Calcula $\\dfrac{x}{x - 1} \\cdot \\dfrac{x^2 - 1}{x^2}$.",
+           "a": "$\\dfrac{x + 1}{x}$",
+           "sol": "$x^2 - 1 = (x + 1)(x - 1)$."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "title": "Proporcionalidad",
+     "topic": "numeros",
+     "skills": [
+      "Proporcionalidad",
+      "Razones y proporciones",
+      "Proporcionalidad inversa"
+     ],
+     "sections": [
+      {
+       "id": "6.1",
+       "title": "Razones y proporciones",
+       "blocks": [
+        {
+         "t": "def",
+         "title": "Razón y proporción",
+         "text": "Una <strong>razón</strong> compara dos cantidades por cociente: $a : b$ o $\\frac{a}{b}$. Una <strong>proporción</strong> es una igualdad de dos razones: $\\frac{a}{b} = \\frac{c}{d}$."
+        },
+        {
+         "t": "math",
+         "lines": [
+          "\\frac{a}{b} = \\frac{c}{d} \\iff a \\cdot d = b \\cdot c"
+         ]
+        },
+        {
+         "t": "p",
+         "text": "Esa regla (el producto de los extremos es igual al de los medios) permite encontrar un término desconocido. Y si dos cantidades están en razón $a : b$, se pueden escribir como $ak$ y $bk$ para algún $k$."
+        },
+        {
+         "t": "example",
+         "statement": "Las edades de Ana y Bruno están en razón $3 : 5$ y suman 40 años. ¿Qué edad tiene cada uno?",
+         "steps": [
+          "Escribimos las edades como $3k$ y $5k$.",
+          "$3k + 5k = 40$, así que $8k = 40$ y $k = 5$.",
+          "Ana: $3 \\cdot 5 = 15$; Bruno: $5 \\cdot 5 = 25$."
+         ],
+         "answer": "Ana 15 años y Bruno 25"
+        },
+        {
+         "t": "tip",
+         "text": "Con razones, piensa en «partes»: $3 : 5$ son 8 partes en total. Divide el total por 8 y multiplica."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Si $\\dfrac{x}{12} = \\dfrac{5}{4}$, ¿cuánto vale $x$?",
+           "a": "$x = 15$",
+           "sol": "$4x = 60$."
+          },
+          {
+           "q": "En un curso hay 18 mujeres y 12 hombres. ¿En qué razón están mujeres y hombres?",
+           "a": "$3 : 2$",
+           "sol": "$\\frac{18}{12} = \\frac{3}{2}$."
+          },
+          {
+           "q": "Se reparten $\\$56.000$ en razón $2 : 5$. ¿Cuánto recibe cada parte?",
+           "a": "$\\$16.000$ y $\\$40.000$",
+           "sol": "7 partes de $\\$8.000$."
+          },
+          {
+           "q": "Un mapa tiene escala $1 : 50.000$. Si dos puntos están a 6 cm en el mapa, ¿qué distancia real hay?",
+           "a": "3 km",
+           "sol": "$6 \\cdot 50.000 = 300.000$ cm."
+          },
+          {
+           "q": "Dos números están en razón $4 : 7$ y su diferencia es 15. ¿Cuál es el mayor?",
+           "a": "$35$",
+           "sol": "$7k - 4k = 3k = 15$, $k = 5$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "6.2",
+       "title": "Proporcionalidad directa",
+       "blocks": [
+        {
+         "t": "def",
+         "title": "Proporcionalidad directa",
+         "text": "Dos variables son directamente proporcionales si su <strong>cociente es constante</strong>: $\\frac{y}{x} = k$, o sea, $y = kx$. Si una se duplica, la otra también."
+        },
+        {
+         "t": "table",
+         "head": [
+          "Kilos de pan ($x$)",
+          "1",
+          "2",
+          "3",
+          "5"
+         ],
+         "rows": [
+          [
+           "Precio en $\\$$ ($y$)",
+           "$1.800$",
+           "$3.600$",
+           "$5.400$",
+           "$9.000$"
+          ]
+         ]
+        },
+        {
+         "t": "p",
+         "text": "En la tabla, $\\frac{y}{x} = 1.800$ siempre. Ese número es la <strong>constante de proporcionalidad</strong>. Su gráfico es una <strong>recta que pasa por el origen</strong>."
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Gráfico en el plano cartesiano\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><line x1=\"26.0\" y1=\"26\" x2=\"26.0\" y2=\"214\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"77.3\" y1=\"26\" x2=\"77.3\" y2=\"214\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"128.7\" y1=\"26\" x2=\"128.7\" y2=\"214\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"180.0\" y1=\"26\" x2=\"180.0\" y2=\"214\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"231.3\" y1=\"26\" x2=\"231.3\" y2=\"214\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"282.7\" y1=\"26\" x2=\"282.7\" y2=\"214\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"334.0\" y1=\"26\" x2=\"334.0\" y2=\"214\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"214.0\" x2=\"334\" y2=\"214.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"193.1\" x2=\"334\" y2=\"193.1\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"172.2\" x2=\"334\" y2=\"172.2\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"151.3\" x2=\"334\" y2=\"151.3\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"130.4\" x2=\"334\" y2=\"130.4\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"109.6\" x2=\"334\" y2=\"109.6\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"88.7\" x2=\"334\" y2=\"88.7\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"67.8\" x2=\"334\" y2=\"67.8\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"46.9\" x2=\"334\" y2=\"46.9\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"26.0\" x2=\"334\" y2=\"26.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"18\" y1=\"214.0\" x2=\"342\" y2=\"214.0\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><line x1=\"26.0\" y1=\"222\" x2=\"26.0\" y2=\"18\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><text x=\"338\" y=\"208.0\" font-size=\"13\" fill=\"#1D3A9A\" font-style=\"italic\">x</text><text x=\"32.0\" y=\"22\" font-size=\"13\" fill=\"#1D3A9A\" font-style=\"italic\">y</text><text x=\"77.3\" y=\"229.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">1</text><text x=\"128.7\" y=\"229.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">2</text><text x=\"180.0\" y=\"229.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">3</text><text x=\"231.3\" y=\"229.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">4</text><text x=\"282.7\" y=\"229.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">5</text><text x=\"334.0\" y=\"229.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">6</text><text x=\"20.0\" y=\"197.1\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">1</text><text x=\"20.0\" y=\"176.2\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">2</text><text x=\"20.0\" y=\"155.3\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">3</text><text x=\"20.0\" y=\"134.4\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">4</text><text x=\"20.0\" y=\"113.6\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">5</text><text x=\"20.0\" y=\"92.7\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">6</text><text x=\"20.0\" y=\"71.8\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">7</text><text x=\"20.0\" y=\"50.9\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">8</text><text x=\"20.0\" y=\"30.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">9</text><clipPath id=\"clip136024009\"><rect x=\"26\" y=\"26\" width=\"308\" height=\"188\"/></clipPath><polyline clip-path=\"url(#clip136024009)\" fill=\"none\" stroke=\"#1D3A9A\" stroke-width=\"2\" points=\"26.0,214.0 27.9,212.8 29.9,211.7 31.8,210.5 33.7,209.3 35.6,208.1 37.5,206.9 39.5,205.8 41.4,204.6 43.3,203.4 45.2,202.2 47.2,201.1 49.1,199.9 51.0,198.7 53.0,197.6 54.9,196.4 56.8,195.2 58.7,194.0 60.6,192.8 62.6,191.7 64.5,190.5 66.4,189.3 68.3,188.2 70.3,187.0 72.2,185.8 74.1,184.6 76.1,183.4 78.0,182.3 79.9,181.1 81.8,179.9 83.8,178.8 85.7,177.6 87.6,176.4 89.5,175.2 91.5,174.1 93.4,172.9 95.3,171.7 97.2,170.5 99.2,169.3 101.1,168.2 103.0,167.0 104.9,165.8 106.9,164.7 108.8,163.5 110.7,162.3 112.6,161.1 114.6,159.9 116.5,158.8 118.4,157.6 120.3,156.4 122.2,155.2 124.2,154.1 126.1,152.9 128.0,151.7 129.9,150.6 131.9,149.4 133.8,148.2 135.7,147.0 137.6,145.9 139.6,144.7 141.5,143.5 143.4,142.3 145.4,141.1 147.3,140.0 149.2,138.8 151.1,137.6 153.1,136.4 155.0,135.3 156.9,134.1 158.8,132.9 160.8,131.8 162.7,130.6 164.6,129.4 166.5,128.2 168.4,127.1 170.4,125.9 172.3,124.7 174.2,123.5 176.2,122.4 178.1,121.2 180.0,120.0 181.9,118.8 183.9,117.6 185.8,116.5 187.7,115.3 189.6,114.1 191.5,112.9 193.5,111.8 195.4,110.6 197.3,109.4 199.2,108.2 201.2,107.1 203.1,105.9 205.0,104.7 207.0,103.6 208.9,102.4 210.8,101.2 212.7,100.0 214.6,98.9 216.6,97.7 218.5,96.5 220.4,95.3 222.4,94.1 224.3,93.0 226.2,91.8 228.1,90.6 230.0,89.4 232.0,88.3 233.9,87.1 235.8,85.9 237.8,84.8 239.7,83.6 241.6,82.4 243.5,81.2 245.5,80.0 247.4,78.9 249.3,77.7 251.2,76.5 253.1,75.4 255.1,74.2 257.0,73.0 258.9,71.8 260.9,70.6 262.8,69.5 264.7,68.3 266.6,67.1 268.5,66.0 270.5,64.8 272.4,63.6 274.3,62.4 276.2,61.2 278.2,60.1 280.1,58.9 282.0,57.7 283.9,56.5 285.9,55.4 287.8,54.2 289.7,53.0 291.6,51.9 293.6,50.7 295.5,49.5 297.4,48.3 299.4,47.1 301.3,46.0 303.2,44.8 305.1,43.6 307.1,42.5 309.0,41.3 310.9,40.1 312.8,38.9 314.8,37.8 316.7,36.6 318.6,35.4 320.5,34.2 322.4,33.0 324.4,31.9 326.3,30.7 328.2,29.5 330.1,28.4 332.1,27.2 334.0,26.0\"/><text x=\"321.7\" y=\"30.5\" font-size=\"13\" fill=\"#1D3A9A\" font-style=\"italic\" text-anchor=\"end\">y = kx</text></svg>",
+         "caption": "Proporcionalidad directa: recta que pasa por el origen."
+        },
+        {
+         "t": "example",
+         "statement": "Si 4 cuadernos cuestan $\\$6.000$, ¿cuánto cuestan 7?",
+         "steps": [
+          "Constante: $\\frac{6.000}{4} = 1.500$ por cuaderno.",
+          "$7 \\cdot 1.500$."
+         ],
+         "answer": "$\\$10.500$"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Si 3 kg de manzanas cuestan $\\$2.700$, ¿cuánto cuestan 8 kg?",
+           "a": "$\\$7.200$",
+           "sol": "$900$ por kilo."
+          },
+          {
+           "q": "Un auto recorre 150 km con 10 litros. ¿Cuántos litros necesita para 420 km?",
+           "a": "28 litros",
+           "sol": "15 km por litro."
+          },
+          {
+           "q": "Si $y$ es directamente proporcional a $x$ y $y = 12$ cuando $x = 4$, ¿cuánto vale $y$ cuando $x = 10$?",
+           "a": "$30$",
+           "sol": "$k = 3$."
+          },
+          {
+           "q": "¿Representa proporcionalidad directa $y = 2x + 1$?",
+           "a": "No",
+           "sol": "Su recta no pasa por el origen: $\\frac{y}{x}$ no es constante."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "6.3",
+       "title": "Proporcionalidad inversa",
+       "blocks": [
+        {
+         "t": "def",
+         "title": "Proporcionalidad inversa",
+         "text": "Dos variables son inversamente proporcionales si su <strong>producto es constante</strong>: $x \\cdot y = k$, o sea, $y = \\frac{k}{x}$. Si una se duplica, la otra se reduce a la mitad."
+        },
+        {
+         "t": "table",
+         "head": [
+          "Trabajadores ($x$)",
+          "2",
+          "3",
+          "4",
+          "6"
+         ],
+         "rows": [
+          [
+           "Días ($y$)",
+           "12",
+           "8",
+           "6",
+           "4"
+          ]
+         ]
+        },
+        {
+         "t": "p",
+         "text": "En la tabla, $x \\cdot y = 24$ siempre. Su gráfico es una curva llamada <strong>hipérbola</strong>, que nunca toca los ejes."
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"Gráfico en el plano cartesiano\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><line x1=\"26.0\" y1=\"26\" x2=\"26.0\" y2=\"214\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"64.5\" y1=\"26\" x2=\"64.5\" y2=\"214\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"103.0\" y1=\"26\" x2=\"103.0\" y2=\"214\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"141.5\" y1=\"26\" x2=\"141.5\" y2=\"214\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"180.0\" y1=\"26\" x2=\"180.0\" y2=\"214\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"218.5\" y1=\"26\" x2=\"218.5\" y2=\"214\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"257.0\" y1=\"26\" x2=\"257.0\" y2=\"214\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"295.5\" y1=\"26\" x2=\"295.5\" y2=\"214\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"334.0\" y1=\"26\" x2=\"334.0\" y2=\"214\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"214.0\" x2=\"334\" y2=\"214.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"190.5\" x2=\"334\" y2=\"190.5\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"167.0\" x2=\"334\" y2=\"167.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"143.5\" x2=\"334\" y2=\"143.5\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"120.0\" x2=\"334\" y2=\"120.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"96.5\" x2=\"334\" y2=\"96.5\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"73.0\" x2=\"334\" y2=\"73.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"49.5\" x2=\"334\" y2=\"49.5\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"26.0\" x2=\"334\" y2=\"26.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"18\" y1=\"214.0\" x2=\"342\" y2=\"214.0\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><line x1=\"26.0\" y1=\"222\" x2=\"26.0\" y2=\"18\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><text x=\"338\" y=\"208.0\" font-size=\"13\" fill=\"#1D3A9A\" font-style=\"italic\">x</text><text x=\"32.0\" y=\"22\" font-size=\"13\" fill=\"#1D3A9A\" font-style=\"italic\">y</text><text x=\"64.5\" y=\"229.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">1</text><text x=\"103.0\" y=\"229.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">2</text><text x=\"141.5\" y=\"229.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">3</text><text x=\"180.0\" y=\"229.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">4</text><text x=\"218.5\" y=\"229.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">5</text><text x=\"257.0\" y=\"229.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">6</text><text x=\"295.5\" y=\"229.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">7</text><text x=\"334.0\" y=\"229.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">8</text><text x=\"20.0\" y=\"194.5\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">1</text><text x=\"20.0\" y=\"171.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">2</text><text x=\"20.0\" y=\"147.5\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">3</text><text x=\"20.0\" y=\"124.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">4</text><text x=\"20.0\" y=\"100.5\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">5</text><text x=\"20.0\" y=\"77.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">6</text><text x=\"20.0\" y=\"53.5\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">7</text><text x=\"20.0\" y=\"30.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">8</text><clipPath id=\"clip136024008\"><rect x=\"26\" y=\"26\" width=\"308\" height=\"188\"/></clipPath><polyline clip-path=\"url(#clip136024008)\" fill=\"none\" stroke=\"#1D3A9A\" stroke-width=\"2\" points=\"26.0,-23262.5 27.9,-23262.5 29.9,-1196.0 31.8,-726.0 33.7,-491.0 35.6,-350.0 37.5,-256.0 39.5,-188.9 41.4,-138.5 43.3,-99.3 45.2,-68.0 47.2,-42.4 49.1,-21.0 51.0,-2.9 53.0,12.6 54.9,26.0 56.8,37.8 58.7,48.1 60.6,57.3 62.6,65.6 64.5,73.0 66.4,79.7 68.3,85.8 70.3,91.4 72.2,96.5 74.1,101.2 76.1,105.5 78.0,109.6 79.9,113.3 81.8,116.8 83.8,120.0 85.7,123.0 87.6,125.9 89.5,128.5 91.5,131.1 93.4,133.4 95.3,135.7 97.2,137.8 99.1,139.8 101.1,141.7 103.0,143.5 104.9,145.2 106.9,146.9 108.8,148.4 110.7,149.9 112.6,151.3 114.5,152.7 116.5,154.0 118.4,155.2 120.3,156.4 122.2,157.6 124.2,158.7 126.1,159.8 128.0,160.8 129.9,161.8 131.9,162.7 133.8,163.6 135.7,164.5 137.6,165.4 139.6,166.2 141.5,167.0 143.4,167.8 145.4,168.5 147.3,169.2 149.2,169.9 151.1,170.6 153.1,171.3 155.0,171.9 156.9,172.5 158.8,173.1 160.8,173.7 162.7,174.3 164.6,174.8 166.5,175.4 168.5,175.9 170.4,176.4 172.3,176.9 174.2,177.4 176.2,177.8 178.1,178.3 180.0,178.8 181.9,179.2 183.8,179.6 185.8,180.0 187.7,180.4 189.6,180.8 191.5,181.2 193.5,181.6 195.4,182.0 197.3,182.3 199.2,182.7 201.2,183.0 203.1,183.3 205.0,183.7 207.0,184.0 208.9,184.3 210.8,184.6 212.7,184.9 214.7,185.2 216.6,185.5 218.5,185.8 220.4,186.1 222.3,186.4 224.3,186.6 226.2,186.9 228.1,187.1 230.0,187.4 232.0,187.6 233.9,187.9 235.8,188.1 237.8,188.4 239.7,188.6 241.6,188.8 243.5,189.0 245.5,189.3 247.4,189.5 249.3,189.7 251.2,189.9 253.2,190.1 255.1,190.3 257.0,190.5 258.9,190.7 260.9,190.9 262.8,191.1 264.7,191.3 266.6,191.4 268.5,191.6 270.5,191.8 272.4,192.0 274.3,192.1 276.2,192.3 278.2,192.5 280.1,192.6 282.0,192.8 283.9,193.0 285.9,193.1 287.8,193.3 289.7,193.4 291.7,193.6 293.6,193.7 295.5,193.9 297.4,194.0 299.3,194.1 301.3,194.3 303.2,194.4 305.1,194.6 307.1,194.7 309.0,194.8 310.9,194.9 312.8,195.1 314.8,195.2 316.7,195.3 318.6,195.4 320.5,195.6 322.4,195.7 324.4,195.8 326.3,195.9 328.2,196.0 330.2,196.2 332.1,196.3 334.0,196.4\"/><text x=\"321.7\" y=\"187.6\" font-size=\"13\" fill=\"#1D3A9A\" font-style=\"italic\" text-anchor=\"end\">y = k/x</text></svg>",
+         "caption": "Proporcionalidad inversa: una hipérbola."
+        },
+        {
+         "t": "example",
+         "statement": "6 llaves llenan un estanque en 10 horas. ¿Cuánto tardan 4 llaves iguales?",
+         "steps": [
+          "Menos llaves, más tiempo: es inversa.",
+          "$k = 6 \\cdot 10 = 60$.",
+          "$4 \\cdot y = 60$, así que $y = 15$."
+         ],
+         "answer": "15 horas"
+        },
+        {
+         "t": "mistake",
+         "wrong": "Con menos trabajadores se termina en menos días.",
+         "right": "Con menos trabajadores se demoran <strong>más</strong> días.",
+         "why": "Antes de calcular, pregúntate: si una aumenta, ¿la otra aumenta o disminuye?"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "5 pintores pintan una casa en 12 días. ¿Cuántos días tardan 6 pintores?",
+           "a": "10 días",
+           "sol": "$5 \\cdot 12 = 60$; $60 : 6$."
+          },
+          {
+           "q": "A 60 km/h un viaje dura 3 horas. ¿Cuánto dura a 90 km/h?",
+           "a": "2 horas",
+           "sol": "$60 \\cdot 3 = 180$ km; $180 : 90$."
+          },
+          {
+           "q": "Si $x$ e $y$ son inversamente proporcionales e $y = 8$ cuando $x = 3$, ¿cuánto vale $y$ cuando $x = 4$?",
+           "a": "$6$",
+           "sol": "$k = 24$."
+          },
+          {
+           "q": "Una bolsa de comida alcanza 20 días para 3 perros. ¿Para cuántos días alcanza con 5 perros?",
+           "a": "12 días",
+           "sol": "$3 \\cdot 20 = 60$; $60 : 5$."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "title": "Ecuaciones e inecuaciones lineales",
+     "skills": [
+      "Ecuaciones lineales",
+      "Ecuaciones con fracciones",
+      "Inecuaciones",
+      "Modelación algebraica",
+      "Modelación lineal"
+     ],
+     "sections": [
+      {
+       "id": "7.1",
+       "title": "Ecuaciones de primer grado",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Una ecuación es una igualdad con una incógnita. Resolverla es encontrar el valor que la hace verdadera. Lo que se hace a un lado se hace al otro: así la igualdad se mantiene."
+        },
+        {
+         "t": "list",
+         "items": [
+          "Si hay paréntesis, se eliminan multiplicando.",
+          "Si hay fracciones, se multiplica toda la ecuación por el MCM de los denominadores.",
+          "Se dejan las $x$ a un lado y los números al otro.",
+          "Se despeja dividiendo por el coeficiente de $x$."
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Resuelve $3(x - 2) = x + 8$.",
+         "steps": [
+          "Eliminamos el paréntesis: $3x - 6 = x + 8$.",
+          "Agrupamos: $3x - x = 8 + 6$, es decir, $2x = 14$.",
+          "Dividimos por 2."
+         ],
+         "answer": "$x = 7$"
+        },
+        {
+         "t": "example",
+         "statement": "Resuelve $\\dfrac{x}{2} + \\dfrac{x}{3} = 10$.",
+         "steps": [
+          "Multiplicamos todo por 6: $3x + 2x = 60$.",
+          "$5x = 60$."
+         ],
+         "answer": "$x = 12$"
+        },
+        {
+         "t": "tip",
+         "text": "Comprueba siempre reemplazando: si $x = 7$, entonces $3(7 - 2) = 15$ y $7 + 8 = 15$. ✓"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Resuelve $5x - 7 = 2x + 8$.",
+           "a": "$x = 5$",
+           "sol": "$3x = 15$."
+          },
+          {
+           "q": "Resuelve $4(x + 1) - 2(x - 3) = 20$.",
+           "a": "$x = 5$",
+           "sol": "$4x + 4 - 2x + 6 = 20$; $2x = 10$."
+          },
+          {
+           "q": "Resuelve $\\dfrac{2x}{5} = 6$.",
+           "a": "$x = 15$",
+           "sol": "$2x = 30$."
+          },
+          {
+           "q": "Resuelve $\\dfrac{x - 1}{4} = \\dfrac{x + 2}{6}$.",
+           "a": "$x = 7$",
+           "sol": "$6(x - 1) = 4(x + 2)$; $2x = 14$."
+          },
+          {
+           "q": "Resuelve $0{,}5x + 3 = 0{,}2x + 6$.",
+           "a": "$x = 10$",
+           "sol": "$0{,}3x = 3$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "7.2",
+       "title": "Problemas con ecuaciones",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Para plantear un problema: <strong>1)</strong> elige qué es $x$, <strong>2)</strong> traduce cada frase, <strong>3)</strong> resuelve y <strong>4)</strong> responde lo que se pregunta (no siempre es $x$)."
+        },
+        {
+         "t": "example",
+         "statement": "La suma de tres números consecutivos es 87. ¿Cuál es el mayor?",
+         "steps": [
+          "Los números son $n$, $n + 1$ y $n + 2$.",
+          "$3n + 3 = 87$, así que $n = 28$.",
+          "El mayor es $n + 2$."
+         ],
+         "answer": "$30$"
+        },
+        {
+         "t": "example",
+         "statement": "Un taxi cobra $\\$400$ al subir y $\\$150$ por cada 200 m. Si un viaje costó $\\$3.400$, ¿cuántos metros se recorrieron?",
+         "steps": [
+          "Sea $t$ el número de tramos de 200 m: $400 + 150t = 3.400$.",
+          "$150t = 3.000$, así que $t = 20$ tramos.",
+          "$20 \\cdot 200 = 4.000$ m."
+         ],
+         "answer": "4.000 m (4 km)"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "El doble de un número, aumentado en 7, es 31. ¿Cuál es el número?",
+           "a": "$12$",
+           "sol": "$2x + 7 = 31$."
+          },
+          {
+           "q": "Un padre tiene 3 veces la edad de su hijo y entre ambos suman 52 años. ¿Qué edad tiene el hijo?",
+           "a": "13 años",
+           "sol": "$x + 3x = 52$."
+          },
+          {
+           "q": "Un rectángulo tiene perímetro 50 cm y su largo mide 5 cm más que el ancho. ¿Cuánto mide el ancho?",
+           "a": "10 cm",
+           "sol": "$2x + 2(x + 5) = 50$."
+          },
+          {
+           "q": "Entre monedas de $\\$100$ y $\\$500$ hay 20 monedas que suman $\\$5.200$. ¿Cuántas son de $\\$500$?",
+           "a": "8",
+           "sol": "$100(20 - x) + 500x = 5.200$; $400x = 3.200$."
+          },
+          {
+           "q": "Gasté la tercera parte de mi dinero y luego $\\$4.000$; me quedan $\\$8.000$. ¿Cuánto tenía?",
+           "a": "$\\$18.000$",
+           "sol": "$x - \\frac{x}{3} - 4.000 = 8.000$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "7.3",
+       "title": "Inecuaciones lineales",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Una inecuación usa $<$, $>$, $\\le$ o $\\ge$ en vez de $=$. Se resuelve casi igual que una ecuación, con <strong>una regla especial</strong>:"
+        },
+        {
+         "t": "def",
+         "title": "Regla de oro",
+         "text": "Si se multiplica o divide por un número <strong>negativo</strong>, el signo de la desigualdad se invierte: si $-2x < 6$, entonces $x > -3$."
+        },
+        {
+         "t": "table",
+         "head": [
+          "Desigualdad",
+          "Intervalo",
+          "En la recta"
+         ],
+         "rows": [
+          [
+           "$x > 2$",
+           "$\\left]2, +\\infty\\right[$",
+           "punto abierto en 2, hacia la derecha"
+          ],
+          [
+           "$x \\le -1$",
+           "$\\left]-\\infty, -1\\right]$",
+           "punto lleno en $-1$, hacia la izquierda"
+          ],
+          [
+           "$-1 < x \\le 3$",
+           "$\\left]-1, 3\\right]$",
+           "entre $-1$ (abierto) y 3 (lleno)"
+          ]
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Resuelve $5 - 3x \\ge 11$.",
+         "steps": [
+          "Restamos 5: $-3x \\ge 6$.",
+          "Dividimos por $-3$ e invertimos el signo: $x \\le -2$."
+         ],
+         "answer": "$x \\le -2$, es decir, $\\left]-\\infty, -2\\right]$"
+        },
+        {
+         "t": "mistake",
+         "wrong": "$-x > 4 \\Rightarrow x > -4$",
+         "right": "$-x > 4 \\Rightarrow x < -4$",
+         "why": "Multiplicar por $-1$ invierte el signo. Compruébalo: $x = -5$ cumple $-(-5) = 5 > 4$."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Resuelve $2x - 3 < 9$.",
+           "a": "$x < 6$",
+           "sol": "$2x < 12$."
+          },
+          {
+           "q": "Resuelve $4 - 2x \\le 10$.",
+           "a": "$x \\ge -3$",
+           "sol": "$-2x \\le 6$; se invierte al dividir por $-2$."
+          },
+          {
+           "q": "Resuelve $\\dfrac{x}{3} + 1 > 2$.",
+           "a": "$x > 3$",
+           "sol": "$\\frac{x}{3} > 1$."
+          },
+          {
+           "q": "¿Cuál es el menor entero que cumple $3x + 2 > 14$?",
+           "a": "$5$",
+           "sol": "$x > 4$."
+          },
+          {
+           "q": "Escribe como intervalo: $-2 \\le x < 5$.",
+           "a": "$\\left[-2, 5\\right[$",
+           "sol": "Cerrado en $-2$, abierto en 5."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "7.4",
+       "title": "Problemas con inecuaciones",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Aparecen con frases como <strong>«a lo más»</strong> ($\\le$), <strong>«al menos»</strong> o <strong>«como mínimo»</strong> ($\\ge$), <strong>«más de»</strong> ($>$) y <strong>«menos de»</strong> ($<$). Al final, revisa si la respuesta debe ser un número entero."
+        },
+        {
+         "t": "example",
+         "statement": "Un ascensor soporta a lo más 600 kg. Si un operario de 80 kg lleva cajas de 40 kg, ¿cuántas cajas puede subir como máximo?",
+         "steps": [
+          "$80 + 40c \\le 600$.",
+          "$40c \\le 520$, así que $c \\le 13$."
+         ],
+         "answer": "13 cajas"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Para aprobar se necesita promedio al menos 4,0. Tengo un 3,5 y un 4,0, y falta una nota (todas valen lo mismo). ¿Qué nota necesito como mínimo?",
+           "a": "$4{,}5$",
+           "sol": "$\\frac{3{,}5 + 4{,}0 + x}{3} \\ge 4$, $x \\ge 4{,}5$."
+          },
+          {
+           "q": "Un plan cobra $\\$8.000$ fijos más $\\$50$ por minuto. Si tengo $\\$15.000$, ¿cuántos minutos puedo hablar como máximo?",
+           "a": "140 minutos",
+           "sol": "$8.000 + 50m \\le 15.000$."
+          },
+          {
+           "q": "El triple de un número menos 5 es mayor que 16. ¿Cuál es el menor entero posible?",
+           "a": "$8$",
+           "sol": "$3x - 5 > 16$; $x > 7$."
+          },
+          {
+           "q": "Una empresa A cobra $\\$20.000 + \\$300$ por km y otra B, $\\$500$ por km. ¿Desde cuántos km conviene A (es más barata)?",
+           "a": "Más de 100 km",
+           "sol": "$20.000 + 300k < 500k$; $k > 100$."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "title": "Sistemas de ecuaciones",
+     "skills": [
+      "Sistemas de ecuaciones"
+     ],
+     "sections": [
+      {
+       "id": "8.1",
+       "title": "Métodos de resolución",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Un sistema $2 \\times 2$ son dos ecuaciones con dos incógnitas. La solución es el par $(x, y)$ que cumple <strong>ambas</strong> a la vez. Hay tres métodos; todos llegan al mismo resultado."
+        },
+        {
+         "t": "table",
+         "head": [
+          "Método",
+          "Qué se hace",
+          "Conviene cuando…"
+         ],
+         "rows": [
+          [
+           "Sustitución",
+           "Despejar una letra y reemplazarla en la otra ecuación",
+           "una letra ya está casi despejada"
+          ],
+          [
+           "Igualación",
+           "Despejar la misma letra en ambas e igualar",
+           "las dos están despejadas"
+          ],
+          [
+           "Reducción",
+           "Sumar o restar las ecuaciones para eliminar una letra",
+           "los coeficientes son opuestos o fáciles de igualar"
+          ]
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Resuelve $\\begin{cases} 2x + y = 11 \\\\ x - y = 1 \\end{cases}$",
+         "steps": [
+          "Por reducción: sumamos las ecuaciones y se elimina $y$: $3x = 12$.",
+          "$x = 4$.",
+          "Reemplazamos en $x - y = 1$: $4 - y = 1$, así que $y = 3$."
+         ],
+         "answer": "$(x, y) = (4, 3)$"
+        },
+        {
+         "t": "example",
+         "statement": "Resuelve $\\begin{cases} y = 2x - 1 \\\\ 3x + 2y = 12 \\end{cases}$",
+         "steps": [
+          "Por sustitución: $3x + 2(2x - 1) = 12$.",
+          "$7x - 2 = 12$, $x = 2$.",
+          "$y = 2 \\cdot 2 - 1 = 3$."
+         ],
+         "answer": "$(2, 3)$"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Resuelve: $x + y = 10$, $x - y = 4$.",
+           "a": "$(7, 3)$",
+           "sol": "Sumando: $2x = 14$."
+          },
+          {
+           "q": "Resuelve: $3x + 2y = 16$, $x + 2y = 8$.",
+           "a": "$(4, 2)$",
+           "sol": "Restando: $2x = 8$."
+          },
+          {
+           "q": "Resuelve: $y = x + 3$, $2x + y = 18$.",
+           "a": "$(5, 8)$",
+           "sol": "$2x + x + 3 = 18$."
+          },
+          {
+           "q": "Resuelve: $2x - 3y = 1$, $4x + y = 9$.",
+           "a": "$(2, 1)$",
+           "sol": "Multiplica la 2.ª por 3 y suma: $14x = 28$."
+          },
+          {
+           "q": "Si $x + y = 7$ y $x - y = 3$, ¿cuánto vale $x \\cdot y$?",
+           "a": "$10$",
+           "sol": "$x = 5$, $y = 2$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8.2",
+       "title": "Problemas con sistemas",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Cuando un problema tiene <strong>dos cantidades desconocidas</strong> y <strong>dos datos</strong> que las relacionan, plantea un sistema: una ecuación por cada dato."
+        },
+        {
+         "t": "example",
+         "statement": "En una boletería se vendieron 120 entradas: de adulto a $\\$5.000$ y de niño a $\\$3.000$. Se recaudaron $\\$480.000$. ¿Cuántas de adulto se vendieron?",
+         "steps": [
+          "Sean $a$ adultos y $n$ niños: $a + n = 120$ y $5.000a + 3.000n = 480.000$.",
+          "De la 1.ª, $n = 120 - a$. Reemplazamos: $5.000a + 3.000(120 - a) = 480.000$.",
+          "$2.000a = 120.000$, así que $a = 60$."
+         ],
+         "answer": "60 entradas de adulto"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Dos números suman 45 y su diferencia es 9. ¿Cuáles son?",
+           "a": "27 y 18",
+           "sol": "$x + y = 45$, $x - y = 9$."
+          },
+          {
+           "q": "3 cuadernos y 2 lápices cuestan $\\$5.300$; 1 cuaderno y 4 lápices, $\\$3.100$. ¿Cuánto cuesta un cuaderno?",
+           "a": "$\\$1.500$",
+           "sol": "Lápiz: $\\$400$."
+          },
+          {
+           "q": "En una granja hay gallinas y conejos: 30 cabezas y 84 patas. ¿Cuántos conejos hay?",
+           "a": "12",
+           "sol": "$g + c = 30$, $2g + 4c = 84$."
+          },
+          {
+           "q": "Hace 5 años, la edad de Marta era el doble que la de Luis. Hoy suman 40 años. ¿Qué edad tiene Marta hoy?",
+           "a": "25 años",
+           "sol": "$m + l = 40$ y $m - 5 = 2(l - 5)$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8.3",
+       "title": "¿Cuántas soluciones tiene?",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Cada ecuación de un sistema es una recta en el plano. La solución es donde se cortan. Por eso hay tres posibilidades:"
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 300 220\" role=\"img\" aria-label=\"Gráfico en el plano cartesiano\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><line x1=\"26.0\" y1=\"26\" x2=\"26.0\" y2=\"194\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"57.0\" y1=\"26\" x2=\"57.0\" y2=\"194\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"88.0\" y1=\"26\" x2=\"88.0\" y2=\"194\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"119.0\" y1=\"26\" x2=\"119.0\" y2=\"194\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"150.0\" y1=\"26\" x2=\"150.0\" y2=\"194\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"181.0\" y1=\"26\" x2=\"181.0\" y2=\"194\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"212.0\" y1=\"26\" x2=\"212.0\" y2=\"194\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"243.0\" y1=\"26\" x2=\"243.0\" y2=\"194\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"274.0\" y1=\"26\" x2=\"274.0\" y2=\"194\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"194.0\" x2=\"274\" y2=\"194.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"170.0\" x2=\"274\" y2=\"170.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"146.0\" x2=\"274\" y2=\"146.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"122.0\" x2=\"274\" y2=\"122.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"98.0\" x2=\"274\" y2=\"98.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"74.0\" x2=\"274\" y2=\"74.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"50.0\" x2=\"274\" y2=\"50.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"26.0\" x2=\"274\" y2=\"26.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"18\" y1=\"146.0\" x2=\"282\" y2=\"146.0\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><line x1=\"119.0\" y1=\"202\" x2=\"119.0\" y2=\"18\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><text x=\"278\" y=\"140.0\" font-size=\"13\" fill=\"#1D3A9A\" font-style=\"italic\">x</text><text x=\"125.0\" y=\"22\" font-size=\"13\" fill=\"#1D3A9A\" font-style=\"italic\">y</text><text x=\"26.0\" y=\"161.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-3</text><text x=\"57.0\" y=\"161.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-2</text><text x=\"88.0\" y=\"161.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-1</text><text x=\"150.0\" y=\"161.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">1</text><text x=\"181.0\" y=\"161.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">2</text><text x=\"212.0\" y=\"161.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">3</text><text x=\"243.0\" y=\"161.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">4</text><text x=\"274.0\" y=\"161.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">5</text><text x=\"113.0\" y=\"198.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-2</text><text x=\"113.0\" y=\"174.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-1</text><text x=\"113.0\" y=\"126.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">1</text><text x=\"113.0\" y=\"102.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">2</text><text x=\"113.0\" y=\"78.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">3</text><text x=\"113.0\" y=\"54.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">4</text><text x=\"113.0\" y=\"30.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">5</text><clipPath id=\"clip2300220-35\"><rect x=\"26\" y=\"26\" width=\"248\" height=\"168\"/></clipPath><polyline clip-path=\"url(#clip2300220-35)\" fill=\"none\" stroke=\"#1D3A9A\" stroke-width=\"2\" points=\"26.0,194.0 27.5,192.8 29.1,191.6 30.6,190.4 32.2,189.2 33.8,188.0 35.3,186.8 36.9,185.6 38.4,184.4 40.0,183.2 41.5,182.0 43.0,180.8 44.6,179.6 46.1,178.4 47.7,177.2 49.2,176.0 50.8,174.8 52.4,173.6 53.9,172.4 55.5,171.2 57.0,170.0 58.6,168.8 60.1,167.6 61.6,166.4 63.2,165.2 64.8,164.0 66.3,162.8 67.8,161.6 69.4,160.4 70.9,159.2 72.5,158.0 74.1,156.8 75.6,155.6 77.2,154.4 78.7,153.2 80.2,152.0 81.8,150.8 83.3,149.6 84.9,148.4 86.4,147.2 88.0,146.0 89.5,144.8 91.1,143.6 92.6,142.4 94.2,141.2 95.8,140.0 97.3,138.8 98.9,137.6 100.4,136.4 102.0,135.2 103.5,134.0 105.0,132.8 106.6,131.6 108.1,130.4 109.7,129.2 111.2,128.0 112.8,126.8 114.4,125.6 115.9,124.4 117.5,123.2 119.0,122.0 120.5,120.8 122.1,119.6 123.6,118.4 125.2,117.2 126.8,116.0 128.3,114.8 129.9,113.6 131.4,112.4 132.9,111.2 134.5,110.0 136.1,108.8 137.6,107.6 139.1,106.4 140.7,105.2 142.2,104.0 143.8,102.8 145.4,101.6 146.9,100.4 148.4,99.2 150.0,98.0 151.6,96.8 153.1,95.6 154.7,94.4 156.2,93.2 157.8,92.0 159.3,90.8 160.8,89.6 162.4,88.4 164.0,87.2 165.5,86.0 167.0,84.8 168.6,83.6 170.2,82.4 171.7,81.2 173.2,80.0 174.8,78.8 176.3,77.6 177.9,76.4 179.5,75.2 181.0,74.0 182.5,72.8 184.1,71.6 185.7,70.4 187.2,69.2 188.8,68.0 190.3,66.8 191.8,65.6 193.4,64.4 195.0,63.2 196.5,62.0 198.0,60.8 199.6,59.6 201.2,58.4 202.7,57.2 204.2,56.0 205.8,54.8 207.3,53.6 208.9,52.4 210.5,51.2 212.0,50.0 213.5,48.8 215.1,47.6 216.7,46.4 218.2,45.2 219.8,44.0 221.3,42.8 222.8,41.6 224.4,40.4 226.0,39.2 227.5,38.0 229.0,36.8 230.6,35.6 232.2,34.4 233.7,33.2 235.2,32.0 236.8,30.8 238.3,29.6 239.9,28.4 241.5,27.2 243.0,26.0 244.5,24.8 246.1,23.6 247.7,22.4 249.2,21.2 250.8,20.0 252.3,18.8 253.8,17.6 255.4,16.4 257.0,15.2 258.5,14.0 260.0,12.8 261.6,11.6 263.1,10.4 264.7,9.2 266.2,8.0 267.8,6.8 269.4,5.6 270.9,4.4 272.5,3.2 274.0,2.0\"/><polyline clip-path=\"url(#clip2300220-35)\" fill=\"none\" stroke=\"#A8322A\" stroke-width=\"2\" points=\"26.0,2.0 27.5,3.2 29.1,4.4 30.6,5.6 32.2,6.8 33.8,8.0 35.3,9.2 36.9,10.4 38.4,11.6 40.0,12.8 41.5,14.0 43.0,15.2 44.6,16.4 46.1,17.6 47.7,18.8 49.2,20.0 50.8,21.2 52.4,22.4 53.9,23.6 55.5,24.8 57.0,26.0 58.6,27.2 60.1,28.4 61.6,29.6 63.2,30.8 64.8,32.0 66.3,33.2 67.8,34.4 69.4,35.6 70.9,36.8 72.5,38.0 74.1,39.2 75.6,40.4 77.2,41.6 78.7,42.8 80.2,44.0 81.8,45.2 83.3,46.4 84.9,47.6 86.4,48.8 88.0,50.0 89.5,51.2 91.1,52.4 92.6,53.6 94.2,54.8 95.8,56.0 97.3,57.2 98.9,58.4 100.4,59.6 102.0,60.8 103.5,62.0 105.0,63.2 106.6,64.4 108.1,65.6 109.7,66.8 111.2,68.0 112.8,69.2 114.4,70.4 115.9,71.6 117.5,72.8 119.0,74.0 120.5,75.2 122.1,76.4 123.6,77.6 125.2,78.8 126.8,80.0 128.3,81.2 129.9,82.4 131.4,83.6 132.9,84.8 134.5,86.0 136.1,87.2 137.6,88.4 139.1,89.6 140.7,90.8 142.2,92.0 143.8,93.2 145.4,94.4 146.9,95.6 148.4,96.8 150.0,98.0 151.6,99.2 153.1,100.4 154.7,101.6 156.2,102.8 157.8,104.0 159.3,105.2 160.8,106.4 162.4,107.6 164.0,108.8 165.5,110.0 167.0,111.2 168.6,112.4 170.2,113.6 171.7,114.8 173.2,116.0 174.8,117.2 176.3,118.4 177.9,119.6 179.5,120.8 181.0,122.0 182.5,123.2 184.1,124.4 185.7,125.6 187.2,126.8 188.8,128.0 190.3,129.2 191.8,130.4 193.4,131.6 195.0,132.8 196.5,134.0 198.0,135.2 199.6,136.4 201.2,137.6 202.7,138.8 204.2,140.0 205.8,141.2 207.3,142.4 208.9,143.6 210.5,144.8 212.0,146.0 213.5,147.2 215.1,148.4 216.7,149.6 218.2,150.8 219.8,152.0 221.3,153.2 222.8,154.4 224.4,155.6 226.0,156.8 227.5,158.0 229.0,159.2 230.6,160.4 232.2,161.6 233.7,162.8 235.2,164.0 236.8,165.2 238.3,166.4 239.9,167.6 241.5,168.8 243.0,170.0 244.5,171.2 246.1,172.4 247.7,173.6 249.2,174.8 250.8,176.0 252.3,177.2 253.8,178.4 255.4,179.6 257.0,180.8 258.5,182.0 260.0,183.2 261.6,184.4 263.1,185.6 264.7,186.8 266.2,188.0 267.8,189.2 269.4,190.4 270.9,191.6 272.5,192.8 274.0,194.0\"/><circle cx=\"150.0\" cy=\"98.0\" r=\"4\" fill=\"#A8322A\"/><text x=\"157.0\" y=\"91.0\" font-size=\"12\" fill=\"#A8322A\">(1, 2)</text></svg>",
+         "caption": "Rectas que se cortan: una solución."
+        },
+        {
+         "t": "table",
+         "head": [
+          "Las rectas…",
+          "Soluciones",
+          "Se reconoce porque…"
+         ],
+         "rows": [
+          [
+           "se cortan en un punto",
+           "una",
+           "tienen distinta pendiente"
+          ],
+          [
+           "son paralelas",
+           "ninguna",
+           "misma pendiente y distinto coeficiente de posición"
+          ],
+          [
+           "son la misma recta",
+           "infinitas",
+           "una ecuación es múltiplo de la otra"
+          ]
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "¿Cuántas soluciones tiene $\\begin{cases} 2x + 4y = 6 \\\\ x + 2y = 5 \\end{cases}$?",
+         "steps": [
+          "La primera ecuación, dividida por 2, es $x + 2y = 3$.",
+          "Entonces $x + 2y$ tendría que valer 3 y 5 a la vez: imposible."
+         ],
+         "answer": "Ninguna: las rectas son paralelas"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "¿Cuántas soluciones tiene: $x + y = 4$ y $2x + 2y = 8$?",
+           "a": "Infinitas",
+           "sol": "La 2.ª es el doble de la 1.ª."
+          },
+          {
+           "q": "¿Cuántas soluciones tiene: $y = 3x + 1$ e $y = 3x - 2$?",
+           "a": "Ninguna",
+           "sol": "Misma pendiente, distinto coeficiente de posición."
+          },
+          {
+           "q": "¿Cuántas soluciones tiene: $y = x$ e $y = -x + 4$?",
+           "a": "Una: $(2, 2)$",
+           "sol": "Pendientes distintas."
+          },
+          {
+           "q": "¿Qué valor de $k$ hace que $\\begin{cases} x + ky = 1 \\\\ 2x + 6y = 5 \\end{cases}$ no tenga solución?",
+           "a": "$k = 3$",
+           "sol": "Con $k = 3$, la 2.ª sería $2(x + 3y) = 5$, pero $2(x + 3y) = 2$."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "title": "Función lineal y afín",
+     "skills": [
+      "Funciones lineales",
+      "Evaluación de funciones",
+      "Funciones",
+      "Modelación lineal"
+     ],
+     "sections": [
+      {
+       "id": "9.1",
+       "title": "Concepto de función",
+       "blocks": [
+        {
+         "t": "def",
+         "title": "Función",
+         "text": "Una función $f$ asigna a cada valor $x$ de un conjunto (el <strong>dominio</strong>) <strong>exactamente un</strong> valor $f(x)$. Al conjunto de valores que toma $f(x)$ se le llama <strong>recorrido</strong>."
+        },
+        {
+         "t": "p",
+         "text": "Evaluar una función es reemplazar: si $f(x) = 3x - 2$, entonces $f(4) = 3 \\cdot 4 - 2 = 10$. Se dice que 10 es la <strong>imagen</strong> de 4, y 4 es la <strong>preimagen</strong> de 10."
+        },
+        {
+         "t": "example",
+         "statement": "Si $f(x) = x^2 - 2x$, calcula $f(-3) + f(2)$.",
+         "steps": [
+          "$f(-3) = 9 + 6 = 15$.",
+          "$f(2) = 4 - 4 = 0$."
+         ],
+         "answer": "$15$"
+        },
+        {
+         "t": "note",
+         "text": "En un gráfico, una curva es función si <strong>cualquier recta vertical</strong> la corta a lo más una vez."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Si $f(x) = 5 - 2x$, ¿cuánto es $f(-3)$?",
+           "a": "$11$",
+           "sol": "$5 + 6$."
+          },
+          {
+           "q": "Si $g(x) = \\dfrac{x + 1}{2}$, ¿para qué $x$ se cumple $g(x) = 6$?",
+           "a": "$x = 11$",
+           "sol": "$x + 1 = 12$."
+          },
+          {
+           "q": "Si $h(x) = x^2 + 1$, ¿cuánto es $h(3) - h(-3)$?",
+           "a": "$0$",
+           "sol": "Ambos valen 10."
+          },
+          {
+           "q": "Si $f(x) = 2x + 1$, ¿cuánto es $f(f(1))$?",
+           "a": "$7$",
+           "sol": "$f(1) = 3$ y $f(3) = 7$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "9.2",
+       "title": "Función lineal y afín",
+       "blocks": [
+        {
+         "t": "math",
+         "lines": [
+          "\\text{Lineal: } f(x) = mx \\qquad \\text{Afín: } f(x) = mx + n"
+         ]
+        },
+        {
+         "t": "list",
+         "items": [
+          "$m$ es la <strong>pendiente</strong>: cuánto sube (o baja) $y$ cuando $x$ aumenta en 1. Si $m > 0$, la recta sube; si $m < 0$, baja; si $m = 0$, es horizontal.",
+          "$n$ es el <strong>coeficiente de posición</strong>: el punto donde la recta corta al eje $y$, $(0, n)$.",
+          "La función lineal es una afín con $n = 0$: siempre pasa por el origen."
+         ]
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 380 280\" role=\"img\" aria-label=\"Gráfico en el plano cartesiano\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><line x1=\"26.0\" y1=\"26\" x2=\"26.0\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"62.4\" y1=\"26\" x2=\"62.4\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"98.9\" y1=\"26\" x2=\"98.9\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"135.3\" y1=\"26\" x2=\"135.3\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"171.8\" y1=\"26\" x2=\"171.8\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"208.2\" y1=\"26\" x2=\"208.2\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"244.7\" y1=\"26\" x2=\"244.7\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"281.1\" y1=\"26\" x2=\"281.1\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"317.6\" y1=\"26\" x2=\"317.6\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"354.0\" y1=\"26\" x2=\"354.0\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"254.0\" x2=\"354\" y2=\"254.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"231.2\" x2=\"354\" y2=\"231.2\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"208.4\" x2=\"354\" y2=\"208.4\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"185.6\" x2=\"354\" y2=\"185.6\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"162.8\" x2=\"354\" y2=\"162.8\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"140.0\" x2=\"354\" y2=\"140.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"117.2\" x2=\"354\" y2=\"117.2\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"94.4\" x2=\"354\" y2=\"94.4\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"71.6\" x2=\"354\" y2=\"71.6\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"48.8\" x2=\"354\" y2=\"48.8\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"26.0\" x2=\"354\" y2=\"26.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"18\" y1=\"162.8\" x2=\"362\" y2=\"162.8\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><line x1=\"171.8\" y1=\"262\" x2=\"171.8\" y2=\"18\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><text x=\"358\" y=\"156.8\" font-size=\"13\" fill=\"#1D3A9A\" font-style=\"italic\">x</text><text x=\"177.8\" y=\"22\" font-size=\"13\" fill=\"#1D3A9A\" font-style=\"italic\">y</text><text x=\"26.0\" y=\"177.8\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-4</text><text x=\"62.4\" y=\"177.8\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-3</text><text x=\"98.9\" y=\"177.8\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-2</text><text x=\"135.3\" y=\"177.8\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-1</text><text x=\"208.2\" y=\"177.8\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">1</text><text x=\"244.7\" y=\"177.8\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">2</text><text x=\"281.1\" y=\"177.8\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">3</text><text x=\"317.6\" y=\"177.8\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">4</text><text x=\"354.0\" y=\"177.8\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">5</text><text x=\"165.8\" y=\"258.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-4</text><text x=\"165.8\" y=\"235.2\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-3</text><text x=\"165.8\" y=\"212.4\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-2</text><text x=\"165.8\" y=\"189.6\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-1</text><text x=\"165.8\" y=\"144.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">1</text><text x=\"165.8\" y=\"121.2\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">2</text><text x=\"165.8\" y=\"98.4\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">3</text><text x=\"165.8\" y=\"75.6\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">4</text><text x=\"165.8\" y=\"52.8\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">5</text><text x=\"165.8\" y=\"30.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">6</text><clipPath id=\"clip2380280-46\"><rect x=\"26\" y=\"26\" width=\"328\" height=\"228\"/></clipPath><polyline clip-path=\"url(#clip2380280-46)\" fill=\"none\" stroke=\"#1D3A9A\" stroke-width=\"2\" points=\"26.0,322.4 28.0,319.8 30.1,317.3 32.2,314.7 34.2,312.1 36.2,309.6 38.3,307.0 40.3,304.4 42.4,301.9 44.5,299.3 46.5,296.8 48.5,294.2 50.6,291.6 52.7,289.1 54.7,286.5 56.8,283.9 58.8,281.4 60.8,278.8 62.9,276.2 65.0,273.7 67.0,271.1 69.0,268.5 71.1,266.0 73.2,263.4 75.2,260.8 77.2,258.3 79.3,255.7 81.3,253.1 83.4,250.6 85.5,248.0 87.5,245.4 89.5,242.9 91.6,240.3 93.7,237.8 95.7,235.2 97.8,232.6 99.8,230.1 101.8,227.5 103.9,224.9 106.0,222.4 108.0,219.8 110.0,217.2 112.1,214.7 114.2,212.1 116.2,209.5 118.2,207.0 120.3,204.4 122.3,201.8 124.4,199.3 126.5,196.7 128.5,194.2 130.6,191.6 132.6,189.0 134.7,186.5 136.7,183.9 138.8,181.3 140.8,178.8 142.8,176.2 144.9,173.6 146.9,171.1 149.0,168.5 151.1,165.9 153.1,163.4 155.2,160.8 157.2,158.2 159.2,155.7 161.3,153.1 163.3,150.5 165.4,148.0 167.5,145.4 169.5,142.9 171.5,140.3 173.6,137.7 175.7,135.2 177.7,132.6 179.8,130.0 181.8,127.5 183.8,124.9 185.9,122.3 187.9,119.8 190.0,117.2 192.1,114.6 194.1,112.1 196.2,109.5 198.2,106.9 200.2,104.4 202.3,101.8 204.3,99.2 206.4,96.7 208.4,94.1 210.5,91.5 212.6,89.0 214.6,86.4 216.7,83.9 218.7,81.3 220.8,78.7 222.8,76.2 224.8,73.6 226.9,71.0 228.9,68.5 231.0,65.9 233.1,63.3 235.1,60.8 237.2,58.2 239.2,55.6 241.2,53.1 243.3,50.5 245.3,47.9 247.4,45.4 249.4,42.8 251.5,40.2 253.6,37.7 255.6,35.1 257.6,32.6 259.7,30.0 261.8,27.4 263.8,24.9 265.9,22.3 267.9,19.7 269.9,17.2 272.0,14.6 274.1,12.0 276.1,9.5 278.1,6.9 280.2,4.3 282.2,1.8 284.3,-0.8 286.3,-3.4 288.4,-5.9 290.4,-8.5 292.5,-11.1 294.6,-13.6 296.6,-16.2 298.7,-18.7 300.7,-21.3 302.8,-23.9 304.8,-26.4 306.8,-29.0 308.9,-31.6 310.9,-34.1 313.0,-36.7 315.1,-39.3 317.1,-41.8 319.1,-44.4 321.2,-47.0 323.2,-49.5 325.3,-52.1 327.4,-54.7 329.4,-57.2 331.4,-59.8 333.5,-62.3 335.6,-64.9 337.6,-67.5 339.6,-70.0 341.7,-72.6 343.8,-75.2 345.8,-77.7 347.9,-80.3 349.9,-82.9 351.9,-85.4 354.0,-88.0\"/><text x=\"340.9\" y=\"31.7\" font-size=\"13\" fill=\"#1D3A9A\" font-style=\"italic\" text-anchor=\"end\">y = 2x + 1</text><polyline clip-path=\"url(#clip2380280-46)\" fill=\"none\" stroke=\"#A8322A\" stroke-width=\"2\" points=\"26.0,48.8 28.0,49.4 30.1,50.1 32.2,50.7 34.2,51.4 36.2,52.0 38.3,52.6 40.3,53.3 42.4,53.9 44.5,54.6 46.5,55.2 48.5,55.9 50.6,56.5 52.7,57.1 54.7,57.8 56.8,58.4 58.8,59.1 60.8,59.7 62.9,60.3 65.0,61.0 67.0,61.6 69.0,62.3 71.1,62.9 73.2,63.5 75.2,64.2 77.2,64.8 79.3,65.5 81.3,66.1 83.4,66.8 85.5,67.4 87.5,68.0 89.5,68.7 91.6,69.3 93.7,70.0 95.7,70.6 97.8,71.2 99.8,71.9 101.8,72.5 103.9,73.2 106.0,73.8 108.0,74.5 110.0,75.1 112.1,75.7 114.2,76.4 116.2,77.0 118.2,77.7 120.3,78.3 122.3,78.9 124.4,79.6 126.5,80.2 128.5,80.9 130.6,81.5 132.6,82.1 134.7,82.8 136.7,83.4 138.8,84.1 140.8,84.7 142.8,85.4 144.9,86.0 146.9,86.6 149.0,87.3 151.1,87.9 153.1,88.6 155.2,89.2 157.2,89.8 159.2,90.5 161.3,91.1 163.3,91.8 165.4,92.4 167.5,93.0 169.5,93.7 171.5,94.3 173.6,95.0 175.7,95.6 177.7,96.3 179.8,96.9 181.8,97.5 183.8,98.2 185.9,98.8 187.9,99.5 190.0,100.1 192.1,100.7 194.1,101.4 196.2,102.0 198.2,102.7 200.2,103.3 202.3,103.9 204.3,104.6 206.4,105.2 208.4,105.9 210.5,106.5 212.6,107.2 214.6,107.8 216.7,108.4 218.7,109.1 220.8,109.7 222.8,110.4 224.8,111.0 226.9,111.6 228.9,112.3 231.0,112.9 233.1,113.6 235.1,114.2 237.2,114.8 239.2,115.5 241.2,116.1 243.3,116.8 245.3,117.4 247.4,118.1 249.4,118.7 251.5,119.3 253.6,120.0 255.6,120.6 257.6,121.3 259.7,121.9 261.8,122.5 263.8,123.2 265.9,123.8 267.9,124.5 269.9,125.1 272.0,125.8 274.1,126.4 276.1,127.0 278.1,127.7 280.2,128.3 282.2,129.0 284.3,129.6 286.3,130.2 288.4,130.9 290.4,131.5 292.5,132.2 294.6,132.8 296.6,133.4 298.7,134.1 300.7,134.7 302.8,135.4 304.8,136.0 306.8,136.7 308.9,137.3 310.9,137.9 313.0,138.6 315.1,139.2 317.1,139.9 319.1,140.5 321.2,141.1 323.2,141.8 325.3,142.4 327.4,143.1 329.4,143.7 331.4,144.3 333.5,145.0 335.6,145.6 337.6,146.3 339.6,146.9 341.7,147.6 343.8,148.2 345.8,148.8 347.9,149.5 349.9,150.1 351.9,150.8 354.0,151.4\"/><text x=\"340.9\" y=\"139.3\" font-size=\"13\" fill=\"#A8322A\" font-style=\"italic\" text-anchor=\"end\">y = −x/2 + 3</text><circle cx=\"171.8\" cy=\"140.0\" r=\"4\" fill=\"#A8322A\"/><text x=\"178.8\" y=\"133.0\" font-size=\"12\" fill=\"#A8322A\">n = 1</text><circle cx=\"171.8\" cy=\"94.4\" r=\"4\" fill=\"#A8322A\"/><text x=\"178.8\" y=\"87.4\" font-size=\"12\" fill=\"#A8322A\">n = 3</text></svg>",
+         "caption": "Dos funciones afines: una con pendiente positiva y otra con pendiente negativa."
+        },
+        {
+         "t": "math",
+         "lines": [
+          "m = \\frac{y_2 - y_1}{x_2 - x_1}"
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Encuentra la función afín que pasa por $(1, 5)$ y $(3, 9)$.",
+         "steps": [
+          "Pendiente: $m = \\frac{9 - 5}{3 - 1} = 2$.",
+          "Reemplazamos $(1, 5)$ en $y = 2x + n$: $5 = 2 + n$, así que $n = 3$."
+         ],
+         "answer": "$f(x) = 2x + 3$"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "¿Cuál es la pendiente y el coeficiente de posición de $f(x) = -3x + 7$?",
+           "a": "$m = -3$, $n = 7$",
+           "sol": "Se leen directamente."
+          },
+          {
+           "q": "¿Cuál es la pendiente de la recta que pasa por $(2, 1)$ y $(6, 9)$?",
+           "a": "$2$",
+           "sol": "$\\frac{9 - 1}{6 - 2}$."
+          },
+          {
+           "q": "¿Dónde corta al eje $x$ la recta $y = 2x - 8$?",
+           "a": "En $(4, 0)$",
+           "sol": "$2x - 8 = 0$."
+          },
+          {
+           "q": "¿Qué función afín pasa por $(0, -2)$ y tiene pendiente $\\frac{1}{2}$?",
+           "a": "$f(x) = \\frac{1}{2}x - 2$",
+           "sol": "$n = -2$."
+          },
+          {
+           "q": "¿El punto $(3, 4)$ pertenece a $y = 3x - 5$?",
+           "a": "Sí",
+           "sol": "$3 \\cdot 3 - 5 = 4$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "9.3",
+       "title": "Problemas con funciones afines",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Muchas situaciones tienen un <strong>valor fijo</strong> (el coeficiente de posición) y un <strong>valor que cambia a ritmo constante</strong> (la pendiente): tarifas, sueldos con comisión, estanques que se llenan o se vacían."
+        },
+        {
+         "t": "example",
+         "statement": "Un estanque tiene 500 litros y se vacía a razón de 20 litros por minuto. ¿En cuánto tiempo queda vacío?",
+         "steps": [
+          "Litros que quedan: $V(t) = 500 - 20t$.",
+          "Vacío cuando $V(t) = 0$: $20t = 500$."
+         ],
+         "answer": "25 minutos"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Un gasfíter cobra $\\$15.000$ por visita más $\\$12.000$ por hora. Escribe el costo $C$ en función de las horas $h$.",
+           "a": "$C(h) = 12.000h + 15.000$",
+           "sol": "Fijo $\\$15.000$, pendiente $\\$12.000$."
+          },
+          {
+           "q": "Con la función anterior, ¿cuánto cuesta un trabajo de 3 horas?",
+           "a": "$\\$51.000$",
+           "sol": "$36.000 + 15.000$."
+          },
+          {
+           "q": "Una vela de 30 cm se consume 2 cm por hora. ¿Cuánto mide después de 6 horas?",
+           "a": "18 cm",
+           "sol": "$30 - 2 \\cdot 6$."
+          },
+          {
+           "q": "Un vendedor gana $\\$400.000$ más el $5\\,\\%$ de lo que vende. ¿Cuánto debe vender para ganar $\\$650.000$?",
+           "a": "$\\$5.000.000$",
+           "sol": "$0{,}05v = 250.000$."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "title": "Función cuadrática",
+     "skills": [
+      "Funciones cuadráticas",
+      "Ecuaciones cuadráticas"
+     ],
+     "sections": [
+      {
+       "id": "10.1",
+       "title": "Ecuación de segundo grado",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Una ecuación de la forma $ax^2 + bx + c = 0$ con $a \\neq 0$ puede tener dos, una o ninguna solución real. Hay dos formas principales de resolverla:"
+        },
+        {
+         "t": "list",
+         "items": [
+          "<strong>Factorizando</strong>, si es fácil: si un producto vale 0, alguno de los factores vale 0.",
+          "<strong>Con la fórmula general</strong>, que sirve siempre:"
+         ]
+        },
+        {
+         "t": "math",
+         "lines": [
+          "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}"
+         ]
+        },
+        {
+         "t": "table",
+         "head": [
+          "Discriminante $\\Delta = b^2 - 4ac$",
+          "Soluciones reales"
+         ],
+         "rows": [
+          [
+           "$\\Delta > 0$",
+           "dos soluciones distintas"
+          ],
+          [
+           "$\\Delta = 0$",
+           "una solución (repetida)"
+          ],
+          [
+           "$\\Delta < 0$",
+           "ninguna"
+          ]
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Resuelve $x^2 - 5x + 6 = 0$.",
+         "steps": [
+          "Factorizamos: $(x - 2)(x - 3) = 0$.",
+          "Entonces $x - 2 = 0$ o $x - 3 = 0$."
+         ],
+         "answer": "$x = 2$ o $x = 3$"
+        },
+        {
+         "t": "example",
+         "statement": "Resuelve $2x^2 + 3x - 2 = 0$.",
+         "steps": [
+          "$a = 2$, $b = 3$, $c = -2$; $\\Delta = 9 + 16 = 25$.",
+          "$x = \\frac{-3 \\pm 5}{4}$."
+         ],
+         "answer": "$x = \\frac{1}{2}$ o $x = -2$"
+        },
+        {
+         "t": "mistake",
+         "wrong": "$x^2 = 9 \\Rightarrow x = 3$",
+         "right": "$x^2 = 9 \\Rightarrow x = 3$ o $x = -3$",
+         "why": "Los dos números al cuadrado dan 9."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Resuelve $x^2 - 16 = 0$.",
+           "a": "$x = 4$ o $x = -4$",
+           "sol": "$(x + 4)(x - 4) = 0$."
+          },
+          {
+           "q": "Resuelve $x^2 + 2x - 15 = 0$.",
+           "a": "$x = 3$ o $x = -5$",
+           "sol": "$(x + 5)(x - 3) = 0$."
+          },
+          {
+           "q": "Resuelve $3x^2 - 12x = 0$.",
+           "a": "$x = 0$ o $x = 4$",
+           "sol": "$3x(x - 4) = 0$."
+          },
+          {
+           "q": "¿Cuántas soluciones reales tiene $x^2 + 4x + 5 = 0$?",
+           "a": "Ninguna",
+           "sol": "$\\Delta = 16 - 20 = -4 < 0$."
+          },
+          {
+           "q": "¿Para qué valor de $k$ la ecuación $x^2 - 6x + k = 0$ tiene una sola solución?",
+           "a": "$k = 9$",
+           "sol": "$\\Delta = 36 - 4k = 0$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "10.2",
+       "title": "Gráfico de la función cuadrática",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "El gráfico de $f(x) = ax^2 + bx + c$ es una <strong>parábola</strong>. Con cuatro datos se dibuja casi sola:"
+        },
+        {
+         "t": "table",
+         "head": [
+          "Elemento",
+          "Cómo se obtiene"
+         ],
+         "rows": [
+          [
+           "Concavidad",
+           "$a > 0$: abre hacia arriba (∪); $a < 0$: hacia abajo (∩)"
+          ],
+          [
+           "Corte con el eje $y$",
+           "el punto $(0, c)$"
+          ],
+          [
+           "Ceros (cortes con el eje $x$)",
+           "las soluciones de $ax^2 + bx + c = 0$"
+          ],
+          [
+           "Vértice",
+           "$x_v = \\dfrac{-b}{2a}$ e $y_v = f(x_v)$"
+          ]
+         ]
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 380 280\" role=\"img\" aria-label=\"Gráfico en el plano cartesiano\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><line x1=\"26.0\" y1=\"26\" x2=\"26.0\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"67.0\" y1=\"26\" x2=\"67.0\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"108.0\" y1=\"26\" x2=\"108.0\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"149.0\" y1=\"26\" x2=\"149.0\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"190.0\" y1=\"26\" x2=\"190.0\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"231.0\" y1=\"26\" x2=\"231.0\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"272.0\" y1=\"26\" x2=\"272.0\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"313.0\" y1=\"26\" x2=\"313.0\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"354.0\" y1=\"26\" x2=\"354.0\" y2=\"254\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"254.0\" x2=\"354\" y2=\"254.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"233.3\" x2=\"354\" y2=\"233.3\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"212.5\" x2=\"354\" y2=\"212.5\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"191.8\" x2=\"354\" y2=\"191.8\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"171.1\" x2=\"354\" y2=\"171.1\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"150.4\" x2=\"354\" y2=\"150.4\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"129.6\" x2=\"354\" y2=\"129.6\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"108.9\" x2=\"354\" y2=\"108.9\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"88.2\" x2=\"354\" y2=\"88.2\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"67.5\" x2=\"354\" y2=\"67.5\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"46.7\" x2=\"354\" y2=\"46.7\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"26.0\" x2=\"354\" y2=\"26.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"18\" y1=\"150.4\" x2=\"362\" y2=\"150.4\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><line x1=\"149.0\" y1=\"262\" x2=\"149.0\" y2=\"18\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><text x=\"358\" y=\"144.4\" font-size=\"13\" fill=\"#1D3A9A\" font-style=\"italic\">x</text><text x=\"155.0\" y=\"22\" font-size=\"13\" fill=\"#1D3A9A\" font-style=\"italic\">y</text><text x=\"26.0\" y=\"165.4\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-3</text><text x=\"67.0\" y=\"165.4\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-2</text><text x=\"108.0\" y=\"165.4\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-1</text><text x=\"190.0\" y=\"165.4\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">1</text><text x=\"231.0\" y=\"165.4\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">2</text><text x=\"272.0\" y=\"165.4\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">3</text><text x=\"313.0\" y=\"165.4\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">4</text><text x=\"354.0\" y=\"165.4\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">5</text><text x=\"143.0\" y=\"258.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-5</text><text x=\"143.0\" y=\"237.3\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-4</text><text x=\"143.0\" y=\"216.5\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-3</text><text x=\"143.0\" y=\"195.8\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-2</text><text x=\"143.0\" y=\"175.1\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-1</text><text x=\"143.0\" y=\"133.6\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">1</text><text x=\"143.0\" y=\"112.9\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">2</text><text x=\"143.0\" y=\"92.2\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">3</text><text x=\"143.0\" y=\"71.5\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">4</text><text x=\"143.0\" y=\"50.7\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">5</text><text x=\"143.0\" y=\"30.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">6</text><clipPath id=\"clip1380280-36\"><rect x=\"26\" y=\"26\" width=\"328\" height=\"228\"/></clipPath><polyline clip-path=\"url(#clip1380280-36)\" fill=\"none\" stroke=\"#1D3A9A\" stroke-width=\"2\" points=\"26.0,-98.4 28.0,-90.1 30.1,-82.0 32.1,-74.0 34.2,-66.0 36.2,-58.2 38.3,-50.5 40.4,-42.9 42.4,-35.4 44.5,-27.9 46.5,-20.6 48.5,-13.4 50.6,-6.3 52.6,0.7 54.7,7.6 56.8,14.3 58.8,21.0 60.9,27.6 62.9,34.1 65.0,40.5 67.0,46.7 69.1,52.9 71.1,59.0 73.2,64.9 75.2,70.8 77.2,76.5 79.3,82.2 81.3,87.7 83.4,93.2 85.4,98.5 87.5,103.7 89.6,108.9 91.6,113.9 93.6,118.8 95.7,123.6 97.8,128.3 99.8,133.0 101.9,137.5 103.9,141.9 106.0,146.2 108.0,150.4 110.0,154.5 112.1,158.4 114.1,162.3 116.2,166.1 118.2,169.8 120.3,173.4 122.4,176.8 124.4,180.2 126.5,183.5 128.5,186.6 130.6,189.7 132.6,192.6 134.6,195.5 136.7,198.2 138.8,200.9 140.8,203.4 142.9,205.9 144.9,208.2 146.9,210.4 149.0,212.5 151.1,214.6 153.1,216.5 155.2,218.3 157.2,220.0 159.2,221.6 161.3,223.1 163.3,224.5 165.4,225.8 167.5,227.0 169.5,228.1 171.5,229.1 173.6,230.0 175.7,230.7 177.7,231.4 179.8,232.0 181.8,232.4 183.8,232.8 185.9,233.1 188.0,233.2 190.0,233.3 192.0,233.2 194.1,233.1 196.2,232.8 198.2,232.4 200.2,232.0 202.3,231.4 204.3,230.7 206.4,230.0 208.5,229.1 210.5,228.1 212.5,227.0 214.6,225.8 216.7,224.5 218.7,223.1 220.8,221.6 222.8,220.0 224.8,218.3 226.9,216.5 229.0,214.6 231.0,212.5 233.0,210.4 235.1,208.2 237.2,205.9 239.2,203.4 241.2,200.9 243.3,198.2 245.3,195.5 247.4,192.6 249.5,189.7 251.5,186.6 253.5,183.5 255.6,180.2 257.6,176.8 259.7,173.4 261.8,169.8 263.8,166.1 265.9,162.3 267.9,158.4 270.0,154.5 272.0,150.4 274.0,146.2 276.1,141.9 278.1,137.5 280.2,133.0 282.2,128.3 284.3,123.6 286.3,118.8 288.4,113.9 290.4,108.9 292.5,103.7 294.6,98.5 296.6,93.2 298.7,87.7 300.7,82.2 302.8,76.5 304.8,70.8 306.8,64.9 308.9,59.0 310.9,52.9 313.0,46.7 315.1,40.5 317.1,34.1 319.2,27.6 321.2,21.0 323.2,14.3 325.3,7.6 327.3,0.7 329.4,-6.3 331.4,-13.4 333.5,-20.6 335.6,-27.9 337.6,-35.4 339.7,-42.9 341.7,-50.5 343.8,-58.2 345.8,-66.0 347.8,-74.0 349.9,-82.0 351.9,-90.1 354.0,-98.4\"/><text x=\"340.9\" y=\"30.4\" font-size=\"13\" fill=\"#1D3A9A\" font-style=\"italic\" text-anchor=\"end\">f(x) = x² − 2x − 3</text><circle cx=\"108.0\" cy=\"150.4\" r=\"4\" fill=\"#A8322A\"/><text x=\"115.0\" y=\"143.4\" font-size=\"12\" fill=\"#A8322A\">−1</text><circle cx=\"272.0\" cy=\"150.4\" r=\"4\" fill=\"#A8322A\"/><text x=\"279.0\" y=\"143.4\" font-size=\"12\" fill=\"#A8322A\">3</text><circle cx=\"190.0\" cy=\"233.3\" r=\"4\" fill=\"#A8322A\"/><text x=\"197.0\" y=\"226.3\" font-size=\"12\" fill=\"#A8322A\">V(1, −4)</text><circle cx=\"149.0\" cy=\"212.5\" r=\"4\" fill=\"#A8322A\"/></svg>",
+         "caption": "Parábola con ceros en $-1$ y $3$, y vértice en $(1, -4)$."
+        },
+        {
+         "t": "example",
+         "statement": "Encuentra el vértice de $f(x) = x^2 - 2x - 3$.",
+         "steps": [
+          "$x_v = \\frac{-(-2)}{2 \\cdot 1} = 1$.",
+          "$y_v = f(1) = 1 - 2 - 3 = -4$."
+         ],
+         "answer": "$V = (1, -4)$"
+        },
+        {
+         "t": "note",
+         "text": "El eje de simetría es la recta vertical $x = x_v$. Los ceros quedan a la misma distancia de él: aquí, $-1$ y $3$ están a 2 unidades de $x = 1$."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "¿Hacia dónde abre $f(x) = -2x^2 + 3x + 1$?",
+           "a": "Hacia abajo",
+           "sol": "$a = -2 < 0$."
+          },
+          {
+           "q": "¿Dónde corta al eje $y$ la parábola $f(x) = x^2 + 4x - 7$?",
+           "a": "En $(0, -7)$",
+           "sol": "Es el valor de $c$."
+          },
+          {
+           "q": "Encuentra el vértice de $f(x) = x^2 + 6x + 5$.",
+           "a": "$(-3, -4)$",
+           "sol": "$x_v = -3$; $f(-3) = 9 - 18 + 5$."
+          },
+          {
+           "q": "¿Cuáles son los ceros de $f(x) = x^2 - x - 6$?",
+           "a": "$x = 3$ y $x = -2$",
+           "sol": "$(x - 3)(x + 2)$."
+          },
+          {
+           "q": "¿Cuál es el valor mínimo de $f(x) = x^2 - 8x + 20$?",
+           "a": "$4$",
+           "sol": "Vértice en $x = 4$: $16 - 32 + 20$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "10.3",
+       "title": "Efecto de los parámetros",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Partiendo de $f(x) = x^2$, cada parámetro mueve o deforma la parábola de una forma predecible:"
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 380 300\" role=\"img\" aria-label=\"Gráfico en el plano cartesiano\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><line x1=\"26.0\" y1=\"26\" x2=\"26.0\" y2=\"274\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"67.0\" y1=\"26\" x2=\"67.0\" y2=\"274\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"108.0\" y1=\"26\" x2=\"108.0\" y2=\"274\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"149.0\" y1=\"26\" x2=\"149.0\" y2=\"274\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"190.0\" y1=\"26\" x2=\"190.0\" y2=\"274\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"231.0\" y1=\"26\" x2=\"231.0\" y2=\"274\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"272.0\" y1=\"26\" x2=\"272.0\" y2=\"274\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"313.0\" y1=\"26\" x2=\"313.0\" y2=\"274\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"354.0\" y1=\"26\" x2=\"354.0\" y2=\"274\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"274.0\" x2=\"354\" y2=\"274.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"253.3\" x2=\"354\" y2=\"253.3\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"232.7\" x2=\"354\" y2=\"232.7\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"212.0\" x2=\"354\" y2=\"212.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"191.3\" x2=\"354\" y2=\"191.3\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"170.7\" x2=\"354\" y2=\"170.7\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"150.0\" x2=\"354\" y2=\"150.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"129.3\" x2=\"354\" y2=\"129.3\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"108.7\" x2=\"354\" y2=\"108.7\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"88.0\" x2=\"354\" y2=\"88.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"67.3\" x2=\"354\" y2=\"67.3\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"46.7\" x2=\"354\" y2=\"46.7\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"26\" y1=\"26.0\" x2=\"354\" y2=\"26.0\" stroke=\"#1D3A9A\" stroke-opacity=\".08\"/><line x1=\"18\" y1=\"191.3\" x2=\"362\" y2=\"191.3\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><line x1=\"190.0\" y1=\"282\" x2=\"190.0\" y2=\"18\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><text x=\"358\" y=\"185.3\" font-size=\"13\" fill=\"#1D3A9A\" font-style=\"italic\">x</text><text x=\"196.0\" y=\"22\" font-size=\"13\" fill=\"#1D3A9A\" font-style=\"italic\">y</text><text x=\"26.0\" y=\"206.3\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-4</text><text x=\"67.0\" y=\"206.3\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-3</text><text x=\"108.0\" y=\"206.3\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-2</text><text x=\"149.0\" y=\"206.3\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">-1</text><text x=\"231.0\" y=\"206.3\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">1</text><text x=\"272.0\" y=\"206.3\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">2</text><text x=\"313.0\" y=\"206.3\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">3</text><text x=\"354.0\" y=\"206.3\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"middle\">4</text><text x=\"184.0\" y=\"278.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-4</text><text x=\"184.0\" y=\"257.3\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-3</text><text x=\"184.0\" y=\"236.7\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-2</text><text x=\"184.0\" y=\"216.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">-1</text><text x=\"184.0\" y=\"174.7\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">1</text><text x=\"184.0\" y=\"154.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">2</text><text x=\"184.0\" y=\"133.3\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">3</text><text x=\"184.0\" y=\"112.7\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">4</text><text x=\"184.0\" y=\"92.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">5</text><text x=\"184.0\" y=\"71.3\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">6</text><text x=\"184.0\" y=\"50.7\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">7</text><text x=\"184.0\" y=\"30.0\" font-size=\"10\" fill=\"#46558F\" text-anchor=\"end\">8</text><clipPath id=\"clip4380300-48\"><rect x=\"26\" y=\"26\" width=\"328\" height=\"248\"/></clipPath><polyline clip-path=\"url(#clip4380300-48)\" fill=\"none\" stroke=\"#1D3A9A\" stroke-width=\"2\" points=\"26.0,-139.3 28.0,-131.1 30.1,-123.0 32.1,-115.0 34.2,-107.1 36.2,-99.3 38.3,-91.6 40.4,-84.0 42.4,-76.5 44.5,-69.1 46.5,-61.8 48.5,-54.7 50.6,-47.6 52.6,-40.6 54.7,-33.7 56.8,-27.0 58.8,-20.3 60.9,-13.7 62.9,-7.3 65.0,-0.9 67.0,5.3 69.0,11.5 71.1,17.5 73.2,23.5 75.2,29.3 77.2,35.0 79.3,40.7 81.3,46.2 83.4,51.6 85.5,56.9 87.5,62.2 89.5,67.3 91.6,72.3 93.6,77.2 95.7,82.0 97.8,86.7 99.8,91.3 101.9,95.8 103.9,100.2 106.0,104.5 108.0,108.7 110.0,112.7 112.1,116.7 114.1,120.6 116.2,124.4 118.2,128.0 120.3,131.6 122.4,135.1 124.4,138.4 126.5,141.7 128.5,144.8 130.6,147.9 132.6,150.8 134.6,153.7 136.7,156.4 138.8,159.0 140.8,161.6 142.9,164.0 144.9,166.3 146.9,168.5 149.0,170.7 151.1,172.7 153.1,174.6 155.2,176.4 157.2,178.1 159.2,179.7 161.3,181.2 163.3,182.6 165.4,183.9 167.5,185.1 169.5,186.2 171.5,187.1 173.6,188.0 175.7,188.8 177.7,189.5 179.8,190.0 181.8,190.5 183.8,190.9 185.9,191.1 188.0,191.3 190.0,191.3 192.0,191.3 194.1,191.1 196.2,190.9 198.2,190.5 200.2,190.0 202.3,189.5 204.3,188.8 206.4,188.0 208.5,187.1 210.5,186.2 212.5,185.1 214.6,183.9 216.7,182.6 218.7,181.2 220.8,179.7 222.8,178.1 224.8,176.4 226.9,174.6 229.0,172.7 231.0,170.7 233.0,168.5 235.1,166.3 237.2,164.0 239.2,161.6 241.2,159.0 243.3,156.4 245.3,153.7 247.4,150.8 249.5,147.9 251.5,144.8 253.5,141.7 255.6,138.4 257.6,135.1 259.7,131.6 261.8,128.0 263.8,124.4 265.9,120.6 267.9,116.7 270.0,112.7 272.0,108.7 274.0,104.5 276.1,100.2 278.1,95.8 280.2,91.3 282.2,86.7 284.3,82.0 286.3,77.2 288.4,72.3 290.4,67.3 292.5,62.2 294.6,56.9 296.6,51.6 298.7,46.2 300.7,40.7 302.8,35.0 304.8,29.3 306.8,23.5 308.9,17.5 310.9,11.5 313.0,5.3 315.1,-0.9 317.1,-7.3 319.2,-13.7 321.2,-20.3 323.2,-27.0 325.3,-33.7 327.3,-40.6 329.4,-47.6 331.4,-54.7 333.5,-61.8 335.6,-69.1 337.6,-76.5 339.7,-84.0 341.7,-91.6 343.8,-99.3 345.8,-107.1 347.8,-115.0 349.9,-123.0 351.9,-131.1 354.0,-139.3\"/><polyline clip-path=\"url(#clip4380300-48)\" fill=\"none\" stroke=\"#245a78\" stroke-width=\"2\" points=\"26.0,-470.0 28.0,-453.6 30.1,-437.3 32.1,-421.3 34.2,-405.5 36.2,-389.9 38.3,-374.5 40.4,-359.3 42.4,-344.3 44.5,-329.6 46.5,-315.0 48.5,-300.6 50.6,-286.5 52.6,-272.5 54.7,-258.8 56.8,-245.2 58.8,-231.9 60.9,-218.8 62.9,-205.9 65.0,-193.2 67.0,-180.7 69.0,-168.4 71.1,-156.3 73.2,-144.4 75.2,-132.7 77.2,-121.2 79.3,-110.0 81.3,-98.9 83.4,-88.1 85.5,-77.4 87.5,-67.0 89.5,-56.8 91.6,-46.7 93.6,-36.9 95.7,-27.3 97.8,-17.9 99.8,-8.7 101.9,0.3 103.9,9.1 106.0,17.6 108.0,26.0 110.0,34.2 112.1,42.1 114.1,49.9 116.2,57.4 118.2,64.8 120.3,71.9 122.4,78.8 124.4,85.5 126.5,92.0 128.5,98.3 130.6,104.4 132.6,110.3 134.6,116.0 136.7,121.5 138.8,126.8 140.8,131.8 142.9,136.7 144.9,141.3 146.9,145.8 149.0,150.0 151.1,154.0 153.1,157.9 155.2,161.5 157.2,164.9 159.2,168.1 161.3,171.1 163.3,173.9 165.4,176.5 167.5,178.8 169.5,181.0 171.5,183.0 173.6,184.7 175.7,186.3 177.7,187.6 179.8,188.8 181.8,189.7 183.8,190.4 185.9,190.9 188.0,191.2 190.0,191.3 192.0,191.2 194.1,190.9 196.2,190.4 198.2,189.7 200.2,188.8 202.3,187.6 204.3,186.3 206.4,184.7 208.5,183.0 210.5,181.0 212.5,178.8 214.6,176.5 216.7,173.9 218.7,171.1 220.8,168.1 222.8,164.9 224.8,161.5 226.9,157.9 229.0,154.0 231.0,150.0 233.0,145.8 235.1,141.3 237.2,136.7 239.2,131.8 241.2,126.8 243.3,121.5 245.3,116.0 247.4,110.3 249.5,104.4 251.5,98.3 253.5,92.0 255.6,85.5 257.6,78.8 259.7,71.9 261.8,64.8 263.8,57.4 265.9,49.9 267.9,42.1 270.0,34.2 272.0,26.0 274.0,17.6 276.1,9.1 278.1,0.3 280.2,-8.7 282.2,-17.9 284.3,-27.3 286.3,-36.9 288.4,-46.7 290.4,-56.8 292.5,-67.0 294.6,-77.4 296.6,-88.1 298.7,-98.9 300.7,-110.0 302.8,-121.2 304.8,-132.7 306.8,-144.4 308.9,-156.3 310.9,-168.4 313.0,-180.7 315.1,-193.2 317.1,-205.9 319.2,-218.8 321.2,-231.9 323.2,-245.2 325.3,-258.8 327.3,-272.5 329.4,-286.5 331.4,-300.6 333.5,-315.0 335.6,-329.6 337.6,-344.3 339.7,-359.3 341.7,-374.5 343.8,-389.9 345.8,-405.5 347.8,-421.3 349.9,-437.3 351.9,-453.6 354.0,-470.0\"/><polyline clip-path=\"url(#clip4380300-48)\" fill=\"none\" stroke=\"#4a5a18\" stroke-width=\"2\" points=\"26.0,26.0 28.0,30.1 30.1,34.2 32.1,38.2 34.2,42.1 36.2,46.0 38.3,49.9 40.4,53.7 42.4,57.4 44.5,61.1 46.5,64.8 48.5,68.3 50.6,71.9 52.6,75.4 54.7,78.8 56.8,82.2 58.8,85.5 60.9,88.8 62.9,92.0 65.0,95.2 67.0,98.3 69.0,101.4 71.1,104.4 73.2,107.4 75.2,110.3 77.2,113.2 79.3,116.0 81.3,118.8 83.4,121.5 85.5,124.1 87.5,126.8 89.5,129.3 91.6,131.8 93.6,134.3 95.7,136.7 97.8,139.0 99.8,141.3 101.9,143.6 103.9,145.8 106.0,147.9 108.0,150.0 110.0,152.0 112.1,154.0 114.1,156.0 116.2,157.9 118.2,159.7 120.3,161.5 122.4,163.2 124.4,164.9 126.5,166.5 128.5,168.1 130.6,169.6 132.6,171.1 134.6,172.5 136.7,173.9 138.8,175.2 140.8,176.5 142.9,177.7 144.9,178.8 146.9,179.9 149.0,181.0 151.1,182.0 153.1,183.0 155.2,183.9 157.2,184.7 159.2,185.5 161.3,186.3 163.3,187.0 165.4,187.6 167.5,188.2 169.5,188.8 171.5,189.2 173.6,189.7 175.7,190.1 177.7,190.4 179.8,190.7 181.8,190.9 183.8,191.1 185.9,191.2 188.0,191.3 190.0,191.3 192.0,191.3 194.1,191.2 196.2,191.1 198.2,190.9 200.2,190.7 202.3,190.4 204.3,190.1 206.4,189.7 208.5,189.2 210.5,188.8 212.5,188.2 214.6,187.6 216.7,187.0 218.7,186.3 220.8,185.5 222.8,184.7 224.8,183.9 226.9,183.0 229.0,182.0 231.0,181.0 233.0,179.9 235.1,178.8 237.2,177.7 239.2,176.5 241.2,175.2 243.3,173.9 245.3,172.5 247.4,171.1 249.5,169.6 251.5,168.1 253.5,166.5 255.6,164.9 257.6,163.2 259.7,161.5 261.8,159.7 263.8,157.9 265.9,156.0 267.9,154.0 270.0,152.0 272.0,150.0 274.0,147.9 276.1,145.8 278.1,143.6 280.2,141.3 282.2,139.0 284.3,136.7 286.3,134.3 288.4,131.8 290.4,129.3 292.5,126.8 294.6,124.1 296.6,121.5 298.7,118.8 300.7,116.0 302.8,113.2 304.8,110.3 306.8,107.4 308.9,104.4 310.9,101.4 313.0,98.3 315.1,95.2 317.1,92.0 319.2,88.8 321.2,85.5 323.2,82.2 325.3,78.8 327.3,75.4 329.4,71.9 331.4,68.3 333.5,64.8 335.6,61.1 337.6,57.4 339.7,53.7 341.7,49.9 343.8,46.0 345.8,42.1 347.8,38.2 349.9,34.2 351.9,30.1 354.0,26.0\"/><polyline clip-path=\"url(#clip4380300-48)\" fill=\"none\" stroke=\"#A8322A\" stroke-width=\"2\" points=\"26.0,-77.3 28.0,-69.1 30.1,-61.0 32.1,-53.0 34.2,-45.1 36.2,-37.3 38.3,-29.6 40.4,-22.0 42.4,-14.5 44.5,-7.1 46.5,0.2 48.5,7.3 50.6,14.4 52.6,21.4 54.7,28.3 56.8,35.0 58.8,41.7 60.9,48.3 62.9,54.7 65.0,61.1 67.0,67.3 69.0,73.5 71.1,79.5 73.2,85.5 75.2,91.3 77.2,97.0 79.3,102.7 81.3,108.2 83.4,113.6 85.5,118.9 87.5,124.2 89.5,129.3 91.6,134.3 93.6,139.2 95.7,144.0 97.8,148.7 99.8,153.3 101.9,157.8 103.9,162.2 106.0,166.5 108.0,170.7 110.0,174.7 112.1,178.7 114.1,182.6 116.2,186.4 118.2,190.0 120.3,193.6 122.4,197.1 124.4,200.4 126.5,203.7 128.5,206.8 130.6,209.9 132.6,212.8 134.6,215.7 136.7,218.4 138.8,221.0 140.8,223.6 142.9,226.0 144.9,228.3 146.9,230.5 149.0,232.7 151.1,234.7 153.1,236.6 155.2,238.4 157.2,240.1 159.2,241.7 161.3,243.2 163.3,244.6 165.4,245.9 167.5,247.1 169.5,248.2 171.5,249.1 173.6,250.0 175.7,250.8 177.7,251.5 179.8,252.0 181.8,252.5 183.8,252.9 185.9,253.1 188.0,253.3 190.0,253.3 192.0,253.3 194.1,253.1 196.2,252.9 198.2,252.5 200.2,252.0 202.3,251.5 204.3,250.8 206.4,250.0 208.5,249.1 210.5,248.2 212.5,247.1 214.6,245.9 216.7,244.6 218.7,243.2 220.8,241.7 222.8,240.1 224.8,238.4 226.9,236.6 229.0,234.7 231.0,232.7 233.0,230.5 235.1,228.3 237.2,226.0 239.2,223.6 241.2,221.0 243.3,218.4 245.3,215.7 247.4,212.8 249.5,209.9 251.5,206.8 253.5,203.7 255.6,200.4 257.6,197.1 259.7,193.6 261.8,190.0 263.8,186.4 265.9,182.6 267.9,178.7 270.0,174.7 272.0,170.7 274.0,166.5 276.1,162.2 278.1,157.8 280.2,153.3 282.2,148.7 284.3,144.0 286.3,139.2 288.4,134.3 290.4,129.3 292.5,124.2 294.6,118.9 296.6,113.6 298.7,108.2 300.7,102.7 302.8,97.0 304.8,91.3 306.8,85.5 308.9,79.5 310.9,73.5 313.0,67.3 315.1,61.1 317.1,54.7 319.2,48.3 321.2,41.7 323.2,35.0 325.3,28.3 327.3,21.4 329.4,14.4 331.4,7.3 333.5,0.2 335.6,-7.1 337.6,-14.5 339.7,-22.0 341.7,-29.6 343.8,-37.3 345.8,-45.1 347.8,-53.0 349.9,-61.0 351.9,-69.1 354.0,-77.3\"/><rect x=\"32\" y=\"30\" width=\"104\" height=\"90\" rx=\"8\" fill=\"#FFFDF7\" stroke=\"#1D3A9A\" stroke-opacity=\".35\"/><line x1=\"42\" y1=\"44\" x2=\"62\" y2=\"44\" stroke=\"#1D3A9A\" stroke-width=\"2.4\"/><text x=\"68\" y=\"48\" font-size=\"13\" fill=\"#1D3A9A\" font-style=\"italic\">y = x²</text><line x1=\"42\" y1=\"64\" x2=\"62\" y2=\"64\" stroke=\"#245a78\" stroke-width=\"2.4\"/><text x=\"68\" y=\"68\" font-size=\"13\" fill=\"#245a78\" font-style=\"italic\">y = 2x²</text><line x1=\"42\" y1=\"84\" x2=\"62\" y2=\"84\" stroke=\"#4a5a18\" stroke-width=\"2.4\"/><text x=\"68\" y=\"88\" font-size=\"13\" fill=\"#4a5a18\" font-style=\"italic\">y = ½x²</text><line x1=\"42\" y1=\"104\" x2=\"62\" y2=\"104\" stroke=\"#A8322A\" stroke-width=\"2.4\"/><text x=\"68\" y=\"108\" font-size=\"13\" fill=\"#A8322A\" font-style=\"italic\">y = x² − 3</text></svg>",
+         "caption": "Cambiar $a$ abre o cierra la parábola; sumar una constante la sube o la baja."
+        },
+        {
+         "t": "table",
+         "head": [
+          "Cambio",
+          "Efecto en la gráfica"
+         ],
+         "rows": [
+          [
+           "$f(x) = ax^2$ con $|a| > 1$",
+           "se cierra (más angosta)"
+          ],
+          [
+           "$f(x) = ax^2$ con $0 < |a| < 1$",
+           "se abre (más ancha)"
+          ],
+          [
+           "$f(x) = -x^2$",
+           "se refleja: abre hacia abajo"
+          ],
+          [
+           "$f(x) = x^2 + k$",
+           "se traslada $k$ unidades hacia arriba (o abajo si $k < 0$)"
+          ],
+          [
+           "$f(x) = (x - h)^2$",
+           "se traslada $h$ unidades a la derecha (a la izquierda si $h < 0$)"
+          ]
+         ]
+        },
+        {
+         "t": "mistake",
+         "wrong": "$f(x) = (x - 2)^2$ se mueve 2 unidades a la izquierda.",
+         "right": "Se mueve 2 unidades a la <strong>derecha</strong>.",
+         "why": "Su vértice está donde $x - 2 = 0$, es decir, en $x = 2$."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "¿Dónde está el vértice de $f(x) = (x + 1)^2 - 5$?",
+           "a": "$(-1, -5)$",
+           "sol": "Se movió 1 a la izquierda y 5 hacia abajo."
+          },
+          {
+           "q": "¿Cuál es más angosta: $y = 3x^2$ o $y = \\frac{1}{3}x^2$?",
+           "a": "$y = 3x^2$",
+           "sol": "Mayor $|a|$, más cerrada."
+          },
+          {
+           "q": "¿Qué se le hace a $y = x^2$ para obtener $y = x^2 + 4$?",
+           "a": "Subirla 4 unidades",
+           "sol": "Se suma 4 a cada imagen."
+          },
+          {
+           "q": "¿Qué función resulta de trasladar $y = x^2$ tres unidades a la derecha?",
+           "a": "$y = (x - 3)^2$",
+           "sol": "Vértice en $(3, 0)$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "10.4",
+       "title": "Problemas con funciones cuadráticas",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Cuando se pregunta por un <strong>máximo</strong> o un <strong>mínimo</strong> (la mayor altura, la mayor área, el menor costo), la respuesta está en el <strong>vértice</strong>."
+        },
+        {
+         "t": "example",
+         "statement": "Una pelota se lanza hacia arriba y su altura en metros es $h(t) = -5t^2 + 20t$. ¿Cuál es la altura máxima?",
+         "steps": [
+          "$a = -5 < 0$: tiene un máximo en el vértice.",
+          "$t_v = \\frac{-20}{2 \\cdot (-5)} = 2$ segundos.",
+          "$h(2) = -20 + 40 = 20$."
+         ],
+         "answer": "20 m, a los 2 segundos"
+        },
+        {
+         "t": "example",
+         "statement": "Con 40 m de reja se quiere cercar un terreno rectangular. ¿Cuál es la mayor área posible?",
+         "steps": [
+          "Si un lado mide $x$, el otro mide $20 - x$ (el semiperímetro es 20).",
+          "Área: $A(x) = x(20 - x) = -x^2 + 20x$.",
+          "Vértice: $x = 10$; $A(10) = 100$."
+         ],
+         "answer": "$100\\ \\text{m}^2$, con un cuadrado de 10 m de lado"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Con la pelota del ejemplo, ¿en qué momento vuelve al suelo?",
+           "a": "A los 4 segundos",
+           "sol": "$-5t^2 + 20t = 0$; $t = 0$ o $t = 4$."
+          },
+          {
+           "q": "El costo de producir $x$ unidades es $C(x) = x^2 - 40x + 500$. ¿Con cuántas unidades el costo es mínimo?",
+           "a": "20 unidades",
+           "sol": "$x_v = \\frac{40}{2}$."
+          },
+          {
+           "q": "Dos números suman 14 y su producto es el mayor posible. ¿Cuál es ese producto?",
+           "a": "$49$",
+           "sol": "$P(x) = x(14 - x)$; vértice en $x = 7$."
+          },
+          {
+           "q": "El área de un rectángulo de lados $x$ y $x + 3$ es $40\\ \\text{cm}^2$. ¿Cuánto mide el lado menor?",
+           "a": "5 cm",
+           "sol": "$x^2 + 3x - 40 = 0$; $(x + 8)(x - 5) = 0$."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "key": "geometria",
