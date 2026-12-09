@@ -951,7 +951,7 @@ body[data-route="book"] main{max-width:none;padding:10px 14px 0}
 
 /* Descarga y autor en el libro */
 .pg-cover-author{margin-top:14px!important;color:var(--ink)!important;font-family:var(--display);font-size:19px!important;font-style:italic}
-.pg-download{display:inline-flex;align-items:center;min-height:40px;margin-top:16px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);font-size:14px;text-decoration:none;transition:transform 160ms var(--ease-out),background-color 160ms ease}
+.pg-download{display:inline-flex;background:transparent;font:inherit;cursor:pointer;align-items:center;min-height:40px;margin-top:16px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);font-size:14px;text-decoration:none;transition:transform 160ms var(--ease-out),background-color 160ms ease}
 .pg-download:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.pg-download:hover{background:rgba(29,58,154,.07)}}
 .pg-end .pg-download{margin-top:10px}
