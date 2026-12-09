@@ -113,7 +113,7 @@ themeBtn.addEventListener("click", () => {
 (function setupExamPicker() {
   const titleEl = document.getElementById("exam-title");
   if (titleEl) titleEl.textContent = `Ensayo ${EXAM.name}`;
-  document.title = `Ensayo ${EXAM.name} · Práctica y simulación`;
+  document.title = `Jitaku · Ensayo ${EXAM.name}`;
 
   const select = document.getElementById("exam-select");
   if (!select) return;

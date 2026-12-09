@@ -104,13 +104,15 @@ try { window.localStorage.setItem(EXAM_PREF_KEY, ACTIVE_EXAM.key); } catch (_) {
 // Se espera a DOMContentLoaded para que KaTeX (defer) ya esté disponible.
 function loadExamScripts() {
   const files = ACTIVE_EXAM.topics.map(t => `data/${ACTIVE_EXAM.key}/${t.key}.js`).concat([
+    "js/config.js",
     "js/core.js",
     "js/store.js",
     "js/sessions.js",
     "js/scratchpad.js",
     "js/views.js",
     "js/interactions.js",
-    "js/main.js"
+    "js/main.js",
+    "js/cloud.js"
   ]);
   files.forEach(src => {
     const el = document.createElement("script");

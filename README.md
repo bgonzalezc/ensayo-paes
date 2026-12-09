@@ -1,4 +1,4 @@
-# Ensayo PAES M1
+# Jitaku · Preparación PAES
 
 Aplicación estática, sin frameworks ni dependencias externas. Abre `index.html` directamente en el navegador o publícala en GitHub Pages.
 
@@ -39,3 +39,14 @@ node tools/validar-banco.js m1     # una prueba
 El validador revisa IDs duplicados, alternativas, metadatos, texto atrapado dentro de fórmulas y, si KaTeX está instalado (`npm install --no-save katex@0.16.9`), que cada fórmula se pueda dibujar. La GitHub Action lo ejecuta en cada cambio. Escribe los precios dentro de la fórmula, por ejemplo `$\\$1.200$`, cuando el enunciado también usa `$` para matemática.
 
 No se requiere instalación, servidor local, compilación ni conexión a internet para usar la aplicación (KaTeX se carga desde CDN).
+
+## Cuentas y progreso en la nube (Supabase)
+
+La app funciona sin cuentas mientras `js/config.js` esté vacío. Para activarlas:
+
+1. Crea un proyecto en supabase.com.
+2. En SQL Editor, ejecuta `supabase/schema.sql` completo.
+3. Copia la Project URL y la anon key (Project Settings → API) en `js/config.js`. Nunca uses la service_role key en la app.
+4. En Authentication → URL Configuration, agrega la dirección del sitio como Site URL y Redirect URL.
+
+Tablas: `profiles`, `course_codes` (códigos de profesor con descuento), `passes` (pases pagados; solo los crea el servidor de pagos) y `progress` (historial por prueba). Todas con Row Level Security; las pruebas de seguridad están en `supabase/tests/`.
