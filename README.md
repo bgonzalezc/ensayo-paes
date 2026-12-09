@@ -6,7 +6,9 @@ Sitio publicado: https://bgonzalezc.github.io/ensayo-paes
 
 ## Contenido
 
-- 270 preguntas: 65 de Números, 65 de Álgebra y funciones, 65 de Geometría y 75 de Probabilidad y estadística.
+- PAES M1: 270 preguntas (65 de Números, 65 de Álgebra y funciones, 65 de Geometría y 75 de Probabilidad y estadística).
+- PAES M2: 64 preguntas (16 por eje): logaritmos, matemática financiera, números reales, sistemas, funciones potencia, exponencial y logarítmica, trigonometría, circunferencia, dispersión, combinatoria, probabilidad condicional y modelo binomial. Se generan con `python3 tools/gen_m2.py`, que verifica cada respuesta.
+- App instalable en el celular y funcionamiento sin conexión (`manifest.webmanifest`, `sw.js`).
 - Práctica por eje, corrección opcional mientras respondes, repaso de errores y explicaciones al finalizar.
 - Ensayo aleatorio de 65 preguntas (17 de Números y 16 por cada eje restante), con temporizador de 140 minutos, cuadrícula de navegación y desglose de resultados por eje.
 - Historial, respuestas en curso y preferencias guardados en `localStorage`, incluido el traslado automático del historial anterior de Estadística a Probabilidad y estadística.

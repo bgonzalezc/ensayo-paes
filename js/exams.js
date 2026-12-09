@@ -38,8 +38,10 @@ const PAES_EXAMS = {
     key: "m2",
     name: "PAES M2",
     fullName: "Competencia Matemática 2",
-    ready: false,
+    ready: true,
     seconds: 140 * 60,
+    // Sin tabla oficial publicada: el puntaje se estima de forma lineal (100–1.000).
+    temarioUrl: "https://portaldemre.demre.cl/publicaciones/pdf/2026-25-03-20-temario-paes-regular-m2.pdf",
     topics: [
       { key: "numeros", name: "Números", color: "#b83920", simQuota: 14 },
       { key: "algebra", name: "Álgebra y funciones", color: "#245a78", simQuota: 14 },
