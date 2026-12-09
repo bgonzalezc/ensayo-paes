@@ -29,6 +29,7 @@ function gradeSingleCardInPlace(cardEl, item, session) {
     cardEl.insertBefore(note, scratch);
     renderMath(note);
   }
+  if (typeof rateSessionItem === "function") announceLevelChange(cardEl, rateSessionItem(session, item));
 }
 
 function finalizeTopicSession(session) {
@@ -47,6 +48,8 @@ function finalizeTopicSession(session) {
     if (isRight) score += 1;
     else bucket.wrong += 1;
   });
+
+  if (typeof rateSessionItem === "function") session.items.forEach(item => rateSessionItem(session, item));
 
   appStore.history[session.topicKey].push({
     date: new Date().toISOString(),
@@ -95,6 +98,8 @@ function finalizeSimulation(expired) {
       bucket.wrong += 1;
     }
   });
+
+  if (typeof rateSessionItem === "function") sim.items.forEach(item => rateSessionItem(sim, item));
 
   sim.completed = true;
   sim.expired = Boolean(expired);
@@ -355,6 +360,9 @@ function bindCommonInteractions(session, mode) {
           }
           if (imported.questionStats && typeof imported.questionStats === "object") {
             appStore.questionStats = imported.questionStats;
+          }
+          if (imported.levels && typeof imported.levels === "object") {
+            appStore.levels = imported.levels;
           }
           saveStore();
           if (mode === "simulation") renderSimulationView();

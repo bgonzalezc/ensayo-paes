@@ -143,6 +143,7 @@ function buildQuestionCardHtml(item, displayIndex, session, allowInstantCheck) {
       ${optionsHtml}
       ${noteHtml}
       <div class="card-actions">
+        ${isReviewed && session.rated && typeof deltaBadgeHtml === "function" ? deltaBadgeHtml(session.rated[item.id]) : ""}
         ${checkBtnHtml}
         <button type="button" class="flag-btn" data-flag-qid="${escapeHtml(item.id)}" aria-pressed="${isFlagged}">${isFlagged ? "⚑ Marcada" : "⚑ Marcar duda"}</button>
         <span class="question-meta" title="Habilidad: ${escapeHtml(qData.skill)}">Dificultad ${escapeHtml(qData.level)}</span>
@@ -209,6 +210,7 @@ function renderTopicView(topicIndex) {
         <div>
           <h3>Revisión del intento ${session.attempt}${session.isErrorDrill ? " (Repaso de errores)" : ""}</h3>
           <p>Tiempo promedio por ficha: <strong>${avgSec} s</strong>. Revisa las explicaciones marcadas en rojo.</p>
+          ${typeof levelSummaryHtml === "function" ? levelSummaryHtml(session) : ""}
         </div>
         <strong class="score-stamp">${latestRecord.score}/${totalQ}</strong>
         <button class="new-attempt" type="button" id="btn-new-attempt">Nuevo intento</button>
@@ -238,7 +240,7 @@ function renderTopicView(topicIndex) {
         kicker: `${pad2(topicIndex + 1)} // Eje`,
         title: topic.name,
         lede: escapeHtml(ledeBits.join(" · ")),
-        extra: `<div class="head-actions">${chapter ? `<a class="chip-link" href="#/libro/${chapter.units[0].sections[0].id}" data-route="">Leer la teoría en el libro</a>` : ""}${failedQuestionsCount && !session.isErrorDrill
+        extra: `${typeof levelChipHtml === "function" ? levelChipHtml(topic.key) : ""}<div class="head-actions">${chapter ? `<a class="chip-link" href="#/libro/${chapter.units[0].sections[0].id}" data-route="">Leer la teoría en el libro</a>` : ""}${failedQuestionsCount && !session.isErrorDrill
           ? `<button type="button" class="chip-btn" id="btn-practice-errors">Repasar mis errores <span>${failedQuestionsCount}</span></button>`
           : ""}</div>`
       })}
@@ -393,6 +395,7 @@ function renderSimulationView() {
             </div>
             ${axisBreakdown}
           </div>
+          ${typeof levelSummaryHtml === "function" ? levelSummaryHtml(sim) : ""}
         </div>
         <button class="new-attempt" type="button" id="btn-new-simulation">Nuevo ensayo</button>
       </section>`;

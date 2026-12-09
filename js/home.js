@@ -37,6 +37,7 @@ function renderHomeView() {
     let status = "Sin empezar";
     if (r.estimate !== null) status = `Último ensayo ~${r.estimate} pts`;
     else if (r.practices) status = `${r.practices} práctica${r.practices === 1 ? "" : "s"}`;
+    if (r.rank) status = `${r.rank}${r.estimate !== null ? ` · ~${r.estimate} pts` : ""}`;
     const href = r.active ? "#/prueba" : `?prueba=${exam.key}#/prueba`;
     return `
       <a class="exam-card reveal${r.active ? " is-active" : ""}" style="--i:${i}" href="${href}" data-exam="${exam.key}"${r.active ? ' data-route=""' : ""}>
@@ -72,11 +73,14 @@ function renderExamView() {
   const axisCards = TOPICS.map((topic, idx) => {
     const t = p.topics[idx];
     const accuracy = t.accuracy === null ? "Aún sin responder" : `${t.accuracy} % de aciertos`;
+    const lv = typeof getLevel === "function" ? getLevel(topic.key) : null;
+    const levelLine = lv && lv.n ? `<span class="axis-card-level">${rankSealHtml(lv.r, "is-small")}${escapeHtml(rankFor(lv.r).name)} · ${levelValueText(lv)}</span>` : "";
     return `
       <a class="axis-card reveal" style="--i:${idx + 1};--axis:${topic.color}" href="#/eje/${idx}" data-route="">
         <span class="axis-card-num">${pad2(idx + 1)} //</span>
         <h3>${escapeHtml(topic.name)}</h3>
         <p>${escapeHtml(topic.desc || "")}</p>
+        ${levelLine}
         <span class="axis-card-foot">
           <span class="axis-card-stats"><strong>${t.bankSize} preguntas</strong><span>${escapeHtml(accuracy)}</span></span>
           ${ringSvg(t.coverage, `Banco visto de ${topic.name}`)}

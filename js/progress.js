@@ -66,7 +66,13 @@ function summarizeAllExams() {
     return {
       exam, practices, sims: sims.length,
       estimate: last ? estimatePaesScore(last.score, last.total, exam) : null,
-      active: exam.key === EXAM.key
+      active: exam.key === EXAM.key,
+      rank: (() => {
+        const lv = (store && store.levels) || {};
+        if (typeof rankFor !== "function" || !exam.topics.some(t => lv[t.key] && lv[t.key].n)) return "";
+        const avg = exam.topics.reduce((s, t) => s + (lv[t.key] && lv[t.key].n ? lv[t.key].r : LEVEL_START), 0) / exam.topics.length;
+        return `Nivel ${rankFor(avg).name}`;
+      })()
     };
   });
 }
@@ -138,6 +144,8 @@ function renderProgressView() {
         ${kpi("Prácticas", String(p.practiceSessions), "Sesiones por eje terminadas")}
         ${kpi("Ensayos", String(p.sims.length), "Simulaciones completas")}
       </div>
+
+      ${typeof levelPanelHtml === "function" ? levelPanelHtml() : ""}
 
       <section class="file-folder">
         <h3 class="file-heading"><span>Avance por eje</span><span>Aciertos · banco visto</span></h3>
