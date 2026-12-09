@@ -90,7 +90,7 @@ const PAES_EXAMS = {
     shortName: "Historia y C. Sociales",
     fullName: "Historia y Ciencias Sociales (versión inicial)",
     ready: true,
-    // Banco inicial de 30 preguntas: el ensayo dura lo proporcional (45 minutos).
+    // Ensayo de 30 preguntas (10 por eje, elegidas del banco): 45 minutos.
     seconds: 45 * 60,
     topics: [
       { key: "historia", name: "Historia", color: "#9e6212", simQuota: 10 },

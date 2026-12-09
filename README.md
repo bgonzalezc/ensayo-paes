@@ -9,8 +9,8 @@ Sitio publicado: https://bgonzalezc.github.io/ensayo-paes
 - PAES M1: 270 preguntas (65 de Números, 65 de Álgebra y funciones, 65 de Geometría y 75 de Probabilidad y estadística).
 - PAES M2: 96 preguntas (24 por eje): logaritmos, matemática financiera, números reales, sistemas, funciones potencia, exponencial y logarítmica, trigonometría, circunferencia, dispersión, combinatoria, probabilidad condicional y modelo binomial. Se generan con `python3 tools/gen_m2.py`, que verifica cada respuesta.
 - Competencia Lectora (versión inicial): 9 textos originales (expositivo, informativo, instructivo, columna de opinión, carta al director, entrevista, narrativo, microcuento y poema) con 54 preguntas en Localizar, Interpretar y Evaluar. Los textos se muestran con párrafos numerados y las preguntas de un mismo texto van juntas. Se generan con `python3 tools/gen_lectora.py`.
-- Ciencias (versión inicial): 45 preguntas (15 de Biología, 15 de Química y 15 de Física), con cálculos verificados. Se generan con `python3 tools/gen_ciencias.py`.
-- Historia y Ciencias Sociales (versión inicial): 45 preguntas (15 de Historia, 15 de Formación ciudadana y 15 de Sistema económico). Se generan con `python3 tools/gen_historia.py`.
+- Ciencias (versión inicial): 60 preguntas (20 de Biología, 20 de Química y 20 de Física), con cálculos verificados. Se generan con `python3 tools/gen_ciencias.py`.
+- Historia y Ciencias Sociales (versión inicial): 60 preguntas (20 de Historia, 20 de Formación ciudadana y 20 de Sistema económico). Se generan con `python3 tools/gen_historia.py`.
 - Pestaña «Mi progreso»: puntaje estimado, aciertos, avance del banco por eje, evolución de los ensayos y habilidades para reforzar con acceso directo al repaso.
 - App instalable en el celular y funcionamiento sin conexión (`manifest.webmanifest`, `sw.js`).
 - Práctica por eje, corrección opcional mientras respondes, repaso de errores y explicaciones al finalizar.

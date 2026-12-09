@@ -121,6 +121,43 @@ FIS += [
   "En serie, $R = 2 + 3 + 5 = 10$ Ω. Por la ley de Ohm: $I = \\frac{20}{10} = 2$ A.", lambda: 20 / (2 + 3 + 5) == 2),
 ]
 
+BIO += [
+ ("¿En qué organelo de la célula vegetal ocurre la fotosíntesis?", ["Mitocondria","Núcleo","Cloroplasto","Vacuola"], 2, "Fotosíntesis", "básica",
+  "La fotosíntesis ocurre en los cloroplastos, que contienen clorofila para captar la energía de la luz.", lambda: True),
+ ("¿Qué células producen los anticuerpos?", ["Glóbulos rojos","Plaquetas","Neuronas","Linfocitos B"], 3, "Sistema inmune", "intermedia",
+  "Los linfocitos B, activados frente a un antígeno, producen anticuerpos específicos.", lambda: True),
+ ("¿Cómo protege una vacuna contra una enfermedad?", ["Estimula una respuesta inmune y una memoria sin causar la enfermedad","Elimina todas las bacterias del cuerpo","Reemplaza a los glóbulos blancos","Aumenta la cantidad de glóbulos rojos"], 0, "Sistema inmune", "intermedia",
+  "La vacuna presenta antígenos inofensivos que activan la respuesta inmune y generan memoria, para reaccionar rápido ante el patógeno real.", lambda: True),
+ ("¿Cómo se llama la zona de comunicación entre dos neuronas?", ["Axón","Sinapsis","Dendrita","Mielina"], 1, "Sistema nervioso", "intermedia",
+  "En la sinapsis, el impulso pasa de una neurona a otra, generalmente mediante neurotransmisores.", lambda: True),
+ ("¿Dónde se encuentra principalmente el ADN en una célula animal?", ["En la membrana plasmática","En los ribosomas","En el núcleo","En el citoplasma, libre"], 2, "Célula", "básica",
+  "En las células eucariotas, como las animales, el ADN está principalmente en el núcleo (también hay un poco en las mitocondrias).", lambda: True),
+]
+QUI += [
+ ("Si las masas atómicas son Na = 23 y Cl = 35,5, ¿cuál es la masa molar del NaCl?", ["58,5 g/mol","12,5 g/mol","35,5 g/mol","23 g/mol"], 0, "Estequiometría", "básica",
+  "$23 + 35,5 = 58,5$ g/mol.", lambda: 23 + 35.5 == 58.5),
+ ("Reaccionan 10 g de una sustancia A con 5 g de B y se forma solo el producto C. ¿Qué masa de C se obtiene?", ["5 g","10 g","50 g","15 g"], 3, "Reacciones químicas", "intermedia",
+  "Por la ley de conservación de la masa, la masa de los productos es igual a la de los reactivos: $10 + 5 = 15$ g.", lambda: 10 + 5 == 15),
+ ("Se disuelven 2 mol de soluto hasta completar 4 L de solución. ¿Cuál es su molaridad?", ["8 M","0,5 M","2 M","4 M"], 1, "Disoluciones", "intermedia",
+  "Molaridad = moles / litros = $\\frac{2}{4} = 0,5$ M.", lambda: 2 / 4 == 0.5),
+ ("El oxígeno está en el grupo 16 de la tabla periódica. ¿Cuántos electrones de valencia tiene?", ["2","8","6","16"], 2, "Tabla periódica", "intermedia",
+  "Los elementos del grupo 16 tienen 6 electrones de valencia; por eso el oxígeno tiende a ganar 2 electrones.", lambda: 16 - 10 == 6),
+ ("¿Qué se obtiene en una reacción de neutralización entre un ácido y una base?", ["Un metal y oxígeno","Un gas noble","Dos ácidos","Una sal y agua"], 3, "Ácidos y bases", "básica",
+  "Un ácido y una base reaccionan formando una sal y agua; por ejemplo, $\\text{HCl} + \\text{NaOH} \\rightarrow \\text{NaCl} + \\text{H}_2\\text{O}$.", lambda: True),
+]
+FIS += [
+ ("Se deja caer una piedra desde el reposo. ¿Qué rapidez tiene a los 2 s? (Considera $g = 10 \\text{ m/s}^2$ y desprecia el roce)", ["20 m/s","10 m/s","5 m/s","40 m/s"], 0, "Movimiento", "intermedia",
+  "En caída libre, $v = g \\cdot t = 10 \\cdot 2 = 20$ m/s.", lambda: 10 * 2 == 20),
+ ("En la misma caída libre, ¿qué distancia recorre la piedra en esos 2 s?", ["40 m","10 m","20 m","5 m"], 2, "Movimiento", "alta",
+  "$d = \\frac{1}{2} g t^2 = \\frac{1}{2} \\cdot 10 \\cdot 2^2 = 20$ m.", lambda: 0.5 * 10 * 2 ** 2 == 20),
+ ("Un objeto de 200 g ocupa un volumen de 100 cm³. ¿Cuál es su densidad?", ["0,5 g/cm³","2 g/cm³","20 g/cm³","300 g/cm³"], 1, "Materia", "básica",
+  "Densidad = masa / volumen = $\\frac{200}{100} = 2$ g/cm³.", lambda: 200 / 100 == 2),
+ ("Una fuerza de 100 N actúa sobre una superficie de 0,5 m². ¿Qué presión ejerce?", ["50 Pa","100,5 Pa","20 Pa","200 Pa"], 3, "Fluidos", "intermedia",
+  "Presión = fuerza / área = $\\frac{100}{0,5} = 200$ Pa.", lambda: 100 / 0.5 == 200),
+ ("Una onda tiene un período de 0,25 s. ¿Cuál es su frecuencia?", ["4 Hz","0,25 Hz","25 Hz","2,5 Hz"], 0, "Ondas", "intermedia",
+  "La frecuencia es el inverso del período: $f = \\frac{1}{0,25} = 4$ Hz.", lambda: 1 / 0.25 == 4),
+]
+
 def emit(items, prefix, topic):
     out = []
     for i, (q, opts, c, skill, level, why, check) in enumerate(items, 1):

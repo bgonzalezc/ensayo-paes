@@ -110,6 +110,43 @@ ECO += [
   "Hay superávit comercial cuando el valor de lo que el país vende al exterior es mayor que el de lo que compra.", lambda: True),
 ]
 
+HIS += [
+ ("¿Quién ejerció como Director Supremo de Chile entre 1817 y 1823?", ["Bernardo O'Higgins","José Miguel Carrera","Diego Portales","Manuel Rodríguez"], 0, "Independencia de Chile", "básica",
+  "Bernardo O'Higgins fue Director Supremo desde 1817 hasta su abdicación en 1823.", lambda: True),
+ ("¿En qué año ocurrió la Revolución Rusa?", ["1789","1848","1945","1917"], 3, "Siglo XX", "básica",
+  "La Revolución Rusa ocurrió en 1917 y llevó a la formación de la Unión Soviética.", lambda: True),
+ ("¿Cuál era la capital del Imperio inca?", ["Lima","Quito","Cusco","Tenochtitlan"], 2, "Pueblos originarios de América", "básica",
+  "Cusco fue la capital del Tawantinsuyu. Tenochtitlan fue la capital mexica.", lambda: True),
+ ("¿Qué caracterizó al feudalismo en la Europa medieval?", ["El comercio global y la industria","Las relaciones entre señores y vasallos basadas en la tierra","El voto universal","La separación de poderes"], 1, "Edad Media", "intermedia",
+  "El feudalismo se basó en vínculos de fidelidad: el señor entregaba tierras y protección, y el vasallo le debía servicios.", lambda: True),
+ ("¿En qué año se abolió completamente la esclavitud en Chile?", ["1810","1823","1891","1925"], 1, "Chile en el siglo XIX", "intermedia",
+  "Chile abolió la esclavitud en 1823. En 1811 ya se había dictado la «libertad de vientres».", lambda: True),
+]
+CIU += [
+ ("¿Qué es la Constitución Política de un país?", ["Un reglamento municipal","La ley fundamental que organiza el Estado y reconoce derechos","Un tratado entre empresas","Un programa de gobierno"], 1, "Organización del Estado", "básica",
+  "La Constitución es la norma suprema: organiza los poderes del Estado y establece los derechos y deberes de las personas.", lambda: True),
+ ("¿Quiénes dirigen una municipalidad en Chile?", ["El Presidente y los ministros","El Senado","El alcalde y el concejo municipal","La Corte Suprema"], 2, "Gobierno local", "básica",
+  "La municipalidad administra la comuna y está constituida por el alcalde y el concejo municipal.", lambda: True),
+ ("¿Cuál es el principal propósito de la separación de los poderes del Estado?", ["Aumentar el número de autoridades","Que un solo poder tome todas las decisiones","Reducir los impuestos","Evitar la concentración del poder y sus abusos"], 3, "Democracia", "intermedia",
+  "Al distribuir funciones entre poderes que se controlan mutuamente, se evita que una sola autoridad concentre el poder.", lambda: True),
+ ("¿Qué tipo de derecho es el derecho a votar?", ["Un derecho político","Un derecho económico","Un derecho de propiedad","Un deber exclusivo de las autoridades"], 0, "Ciudadanía", "intermedia",
+  "El sufragio es un derecho político: permite participar en la elección de autoridades y en las decisiones colectivas.", lambda: True),
+ ("¿Cuál de las siguientes acciones es un ejemplo de participación ciudadana local?", ["Ver noticias en televisión","Comprar en el comercio del barrio","Participar en la junta de vecinos","Viajar de vacaciones"], 2, "Participación ciudadana", "básica",
+  "La junta de vecinos es una organización comunitaria donde los vecinos se organizan y participan en asuntos de su barrio.", lambda: True),
+]
+ECO += [
+ ("¿Cuál es una de las funciones del dinero?", ["Producir bienes","Servir como medio de cambio","Reemplazar al trabajo","Eliminar la escasez"], 1, "Conceptos económicos", "básica",
+  "El dinero sirve como medio de cambio, unidad de cuenta y reserva de valor.", lambda: True),
+ ("Un producto cuesta $\\$10.000$ sin impuestos. Si se le aplica un IVA del 19 %, ¿cuál es su precio final?", ["$10.190","$1.900","$12.900","$11.900"], 3, "Impuestos", "intermedia",
+  "IVA: $10.000 \\cdot 0,19 = 1.900$. Precio final: $10.000 + 1.900 = 11.900$.", lambda: isclose(10000 * 1.19, 11900)),
+ ("¿Qué representa la tasa de interés en un crédito?", ["El costo de pedir dinero prestado","El precio de un bien","El sueldo mínimo","El valor del dólar"], 0, "Finanzas personales", "intermedia",
+  "La tasa de interés es el precio del dinero: lo que se paga, en porcentaje, por usar dinero ajeno durante un tiempo.", lambda: True),
+ ("¿Qué es un monopolio?", ["Un mercado con muchas empresas pequeñas","Un acuerdo entre países","Un mercado donde una sola empresa ofrece un bien sin sustitutos cercanos","Un tipo de impuesto"], 2, "Mercados", "intermedia",
+  "En un monopolio hay un único oferente, lo que le da poder para influir en el precio.", lambda: True),
+ ("¿Cuáles son los factores productivos clásicos?", ["Dinero, bancos y bolsa","Tierra, trabajo y capital","Exportaciones e importaciones","Precios, salarios e impuestos"], 1, "Conceptos económicos", "básica",
+  "Para producir bienes y servicios se combinan recursos naturales (tierra), trabajo humano y capital (herramientas, maquinaria).", lambda: True),
+]
+
 def emit(items, prefix, topic):
     out = []
     for i, (q, opts, c, skill, level, why, check) in enumerate(items, 1):
