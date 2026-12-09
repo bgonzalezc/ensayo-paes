@@ -74,5 +74,5 @@ Las ilustraciones (`assets/emblema.svg`, `assets/jitaku-marca.svg`, `assets/pais
 
 Cada eje tiene un nivel que parte en 1000 (`js/levels.js`). Cada pregunta tiene una dificultad según su campo `level`: básica 850, intermedia 1150 y alta 1450. Al comprobar una pregunta, o al terminar una práctica o un ensayo, el nivel cambia según la fórmula Elo: acertar una pregunta más difícil que tu nivel sube mucho, y fallar una más fácil baja mucho. El factor K parte en 64 y baja hasta 16, así que las primeras 15 preguntas de cada eje ubican rápido al estudiante (el nivel se muestra con «?») y después los cambios son pequeños. Cada pregunta se califica una sola vez por sesión.
 
-Rangos: Aprendiz (menos de 900), Estudiante (900), Avanzado (1100), Sabio (1300), Gran Sabio (1500) y Maestro (1700). El nivel se guarda en `levels` del progreso y se sincroniza con la cuenta (gana la copia con más preguntas).
+Rangos: Aprendiz (menos de 900), Estudiante (900), Avanzado (1100), Sabio (1300), Gran Sabio (1500) y Maestro (1700). Cada rango tiene un escudo del mismo color con un emblema distinto: brote, libro, libro con estrella, búho, búho con laureles y búho con laureles y corona. El nivel se guarda en `levels` del progreso y se sincroniza con la cuenta (gana la copia con más preguntas).
 

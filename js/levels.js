@@ -13,12 +13,12 @@ const LEVEL_PROVISIONAL = 15; // preguntas antes de que el nivel deje de ser pro
 const LEVEL_LOG_MAX = 80;
 
 const RANKS = [
-  { min: -Infinity, name: "Aprendiz",   mark: "I" },
-  { min: 900,       name: "Estudiante", mark: "II" },
-  { min: 1100,      name: "Avanzado",   mark: "III" },
-  { min: 1300,      name: "Sabio",      mark: "IV" },
-  { min: 1500,      name: "Gran Sabio", mark: "V" },
-  { min: 1700,      name: "Maestro",    mark: "VI" }
+  { min: -Infinity, name: "Aprendiz",   mark: "I" },   // escudo con un brote
+  { min: 900,       name: "Estudiante", mark: "II" },  // libro abierto
+  { min: 1100,      name: "Avanzado",   mark: "III" }, // libro y estrella
+  { min: 1300,      name: "Sabio",      mark: "IV" },  // búho
+  { min: 1500,      name: "Gran Sabio", mark: "V" },   // búho y laureles
+  { min: 1700,      name: "Maestro",    mark: "VI" }   // búho, laureles y corona
 ];
 
 // Dificultad de cada pregunta según su nivel en el banco.
@@ -87,9 +87,31 @@ function overallLevel(levels) {
   return { r, n };
 }
 
+// Escudos de rango: todos del mismo color; cambia el emblema y su adorno.
+const SHIELD_BODY = "M24 10 L37 15 V28 C37 37 31.5 44 24 48 C16.5 44 11 37 11 28 V15 Z";
+const SHIELD_INNER = "M24 13 L34.5 17 V28 C34.5 35.5 30 41.5 24 45 C18 41.5 13.5 35.5 13.5 28 V17 Z";
+const EMBLEM_SPROUT = '<path class="sh-line" d="M24 39 V29 M19 39 H29"/><path class="sh-line" d="M24 32 C20 32 18.5 29 18.5 26.5 C21.5 26.5 24 28.5 24 32 Z M24 30 C28 30 29.5 27 29.5 24.5 C26.5 24.5 24 26.5 24 30 Z"/>';
+const EMBLEM_BOOK = '<path class="sh-line" d="M17 25 C19.8 24 22 24.5 24 26 C26 24.5 28.2 24 31 25 V36 C28.2 35 26 35.5 24 37 C22 35.5 19.8 35 17 36 Z M24 26 V37"/>';
+const EMBLEM_STAR = '<path class="sh-fill" d="M24 17.2 L25 19.6 L27.5 19.7 L25.6 21.3 L26.2 23.7 L24 22.4 L21.8 23.7 L22.4 21.3 L20.5 19.7 L23 19.6 Z"/>';
+const EMBLEM_OWL = '<path class="sh-line" d="M18.5 37 V27 L19.8 22.2 L22.3 24.6 H25.7 L28.2 22.2 L29.5 27 V37 Z M16.5 37.2 H31.5"/><circle class="sh-line" cx="21.7" cy="28.6" r="2.3"/><circle class="sh-line" cx="26.3" cy="28.6" r="2.3"/><circle class="sh-fill" cx="21.7" cy="28.6" r=".9"/><circle class="sh-fill" cx="26.3" cy="28.6" r=".9"/><path class="sh-fill" d="M24 30.6 L22.9 32.2 H25.1 Z"/>';
+const LAUREL_SIDE = '<path class="sh-out" d="M12 50 C6 44 4.5 33 7.5 22"/><g class="sh-leaf"><ellipse cx="8.2" cy="45" rx="1.5" ry="3" transform="rotate(-50 8.2 45)"/><ellipse cx="5.8" cy="39" rx="1.5" ry="3" transform="rotate(-25 5.8 39)"/><ellipse cx="5" cy="32.5" rx="1.5" ry="3" transform="rotate(-5 5 32.5)"/><ellipse cx="5.6" cy="26" rx="1.5" ry="3" transform="rotate(15 5.6 26)"/></g>';
+const LAURELS = LAUREL_SIDE + '<g transform="translate(48 0) scale(-1 1)">' + LAUREL_SIDE + "</g>";
+const CROWN = '<path class="sh-crown" d="M17 9 L16.5 3 L20.5 6 L24 1.5 L27.5 6 L31.5 3 L31 9 Z"/>';
+const RANK_SHIELDS = [
+  { solid: false, inner: false, emblem: EMBLEM_SPROUT, extra: "" },
+  { solid: false, inner: true,  emblem: EMBLEM_BOOK, extra: "" },
+  { solid: false, inner: true,  emblem: EMBLEM_BOOK + EMBLEM_STAR, extra: "" },
+  { solid: true,  inner: true,  emblem: EMBLEM_OWL, extra: "" },
+  { solid: true,  inner: true,  emblem: EMBLEM_OWL, extra: LAURELS },
+  { solid: true,  inner: true,  emblem: EMBLEM_OWL, extra: LAURELS + CROWN }
+];
+
 function rankSealHtml(r, extraClass = "") {
   const rk = rankFor(r);
-  return `<span class="rank-seal rank-${rk.idx}${extraClass ? " " + extraClass : ""}" aria-hidden="true">${rk.mark}</span>`;
+  const sh = RANK_SHIELDS[rk.idx];
+  return `<span class="rank-seal rank-${rk.idx}${sh.solid ? " is-solid" : ""}${extraClass ? " " + extraClass : ""}" aria-hidden="true">` +
+    `<svg viewBox="0 0 48 52">${sh.extra}<path class="sh-body" d="${SHIELD_BODY}"/>` +
+    `${sh.inner ? `<path class="sh-inner" d="${SHIELD_INNER}"/>` : ""}${sh.emblem}</svg></span>`;
 }
 
 function levelValueText(lv) {
