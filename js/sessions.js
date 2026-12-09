@@ -46,6 +46,16 @@ function createTopicSession(topicIndex, options = {}) {
     }
   }
 
+  // Práctica de un tema del libro: solo las habilidades de esa unidad.
+  let focusLabel = "";
+  if (!selectedQuestions.length && Array.isArray(options.onlySkills)) {
+    const focused = pool.filter(q => options.onlySkills.includes(q.skill));
+    if (focused.length) {
+      selectedQuestions = shuffled(focused, rng).slice(0, 10);
+      focusLabel = options.focusLabel || "";
+    }
+  }
+
   if (!selectedQuestions.length) {
     // Priorizar levemente preguntas nunca vistas o falladas mediante orden ponderado + shuffle
     const weighted = shuffled(pool, rng).sort((a, b) => {
@@ -66,6 +76,7 @@ function createTopicSession(topicIndex, options = {}) {
     topicKey: topic.key,
     attempt,
     isErrorDrill,
+    focusLabel,
     items,
     responses: {},
     checked: {},

@@ -33,6 +33,8 @@ function updateReadingProgress() {
   if (currentMode === "home") label.textContent = "Preparación PAES";
   else if (currentMode === "exam") label.textContent = EXAM.shortName || EXAM.name;
   else if (currentMode === "progress") label.textContent = "Mi progreso";
+  else if (currentMode === "book") label.textContent = "Libro";
+  else if (currentMode === "bookSection") label.textContent = `Libro · ${activeBookSection}`;
   else if (!cards.length) label.textContent = title;
   else label.textContent = currentStep ? `${title} · ${currentStep} de ${totalQ}` : `${title} · ${totalQ} preguntas`;
 }
@@ -47,6 +49,8 @@ function routeHash(mode, idx) {
   if (mode === "topic") return `#/eje/${idx}`;
   if (mode === "simulation") return "#/ensayo";
   if (mode === "progress") return "#/progreso";
+  if (mode === "book") return "#/libro";
+  if (mode === "bookSection") return `#/libro/${idx}`;
   return "#/";
 }
 
@@ -57,6 +61,10 @@ function parseRoute(hash) {
   if (parts[0] === "prueba") return { mode: "exam", idx: 0 };
   if (parts[0] === "ensayo") return { mode: "simulation", idx: 0 };
   if (parts[0] === "progreso") return { mode: "progress", idx: 0 };
+  if (parts[0] === "libro") {
+    if (typeof getBook !== "function" || !getBook()) return { mode: "exam", idx: 0 };
+    return parts[1] ? { mode: "bookSection", idx: decodeURIComponent(parts[1]) } : { mode: "book", idx: 0 };
+  }
   if (parts[0] === "eje") {
     const idx = Number(parts[1]);
     if (Number.isInteger(idx) && idx >= 0 && idx < TOPICS.length) return { mode: "topic", idx };
@@ -64,26 +72,36 @@ function parseRoute(hash) {
   return { mode: "home", idx: 0 };
 }
 
+let activeBookSection = "";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let hasRendered = false;
+let inTransition = false;
 
 function renderRoute(mode, idx = 0) {
   const run = () => {
     currentMode = mode;
     if (mode === "topic") activeTopicIndex = idx;
+    if (mode === "bookSection") activeBookSection = idx;
     document.body.setAttribute("data-route", mode);
     mainContainer.onclick = null;
     if (mode === "home") renderHomeView();
     else if (mode === "exam") renderExamView();
     else if (mode === "simulation") renderSimulationView();
     else if (mode === "progress") renderProgressView();
+    else if (mode === "book") renderBookView();
+    else if (mode === "bookSection") renderBookSection(idx);
     else renderTopicView(idx);
     window.scrollTo(0, 0);
     updateReadingProgress();
   };
   // Transición entre pantallas con la View Transitions API, si existe.
-  if (hasRendered && document.startViewTransition && !reduceMotion.matches) {
-    document.startViewTransition(run);
+  if (hasRendered && document.startViewTransition && !reduceMotion.matches && !inTransition) {
+    inTransition = true;
+    const vt = document.startViewTransition(() => {
+      try { run(); } finally { inTransition = false; }
+    });
+    // Si otra pantalla interrumpe la transición, no es un error.
+    [vt.ready, vt.finished, vt.updateCallbackDone].forEach(pr => pr && pr.catch(() => {}));
   } else {
     run();
   }

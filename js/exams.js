@@ -30,6 +30,7 @@ const PAES_EXAMS = {
     temarioUrl: "https://demre.cl/publicaciones/pdf/2027-26-03-19-temario-paes-regular-m1.pdf",
     // Se conserva la clave original para no perder el historial ya guardado.
     storageKey: "visaq-studios-m1-stats-v2",
+    extraFiles: ["data/libro/m1.js"],
     legacyStorageKey: "visaq-studios-m1-stats-v1",
     topics: [
       { key: "numeros", name: "Números", desc: "Enteros, fracciones, porcentajes, potencias y raíces.", color: "#b83920", simQuota: 17 },
@@ -113,7 +114,7 @@ const PAES_EXAMS = {
 const EXAM_PREF_KEY = "paes-active-exam";
 // Súbelo junto con VERSION en sw.js e index.html (?v=) en cada cambio:
 // así el teléfono nunca mezcla archivos nuevos con otros guardados de antes.
-const APP_VERSION = "14";
+const APP_VERSION = "15";
 
 function resolveActiveExam() {
   let requested = "";
@@ -142,6 +143,7 @@ function loadExamScripts() {
     "js/views.js",
     "js/progress.js",
     "js/home.js",
+    "js/book.js",
     "js/interactions.js",
     "js/main.js",
     "js/cloud.js"

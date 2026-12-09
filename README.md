@@ -12,6 +12,7 @@ Sitio publicado: https://bgonzalezc.github.io/ensayo-paes
 - Ciencias (versión inicial): 60 preguntas (20 de Biología, 20 de Química y 20 de Física), con cálculos verificados. Se generan con `python3 tools/gen_ciencias.py`.
 - Historia y Ciencias Sociales (versión inicial): 60 preguntas (20 de Historia, 20 de Formación ciudadana y 20 de Sistema económico). Se generan con `python3 tools/gen_historia.py`.
 - Navegación por pantallas: inicio con las pruebas, portada de cada prueba con sus ejes, práctica por eje y ensayo con pantalla previa (el cronómetro parte al tocar «Comenzar»). Cada pantalla tiene su dirección (`#/prueba`, `#/eje/0`, `#/ensayo`, `#/progreso`), así que el botón atrás funciona.
+- Libro de M1 (`#/libro`): capítulo de Números con 4 unidades y 18 secciones de contenido original (teoría breve, ejemplos resueltos, errores comunes, trucos y 97 ejercicios con respuesta). Cada unidad enlaza a una práctica de sus habilidades en el banco. Se genera con `python3 tools/gen_libro_m1.py`, que comprueba cada respuesta.
 - «Mi progreso»: puntaje estimado, aciertos, avance del banco por eje, evolución de los ensayos y habilidades para reforzar con acceso directo al repaso.
 - App instalable en el celular y funcionamiento sin conexión (`manifest.webmanifest`, `sw.js`).
 - Práctica por eje, corrección opcional mientras respondes, repaso de errores y explicaciones al finalizar.
@@ -29,6 +30,7 @@ Sitio publicado: https://bgonzalezc.github.io/ensayo-paes
 - `js/views.js`: dibujo de las vistas de práctica y simulación.
 - `js/progress.js`: «Mi progreso».
 - `js/home.js`: inicio y portada de cada prueba.
+- `js/book.js`: índice y lectura del libro.
 - `js/interactions.js`: corrección y eventos.
 - `js/main.js`: navegación entre pantallas, transiciones y app instalable.
 - `data/<prueba>/<eje>.js`: bancos de preguntas, un archivo por eje.

@@ -13,6 +13,7 @@ function createEmptyStore() {
     questionStats: {}, // { [id]: { attempts, wrong, lastWrongAt, streak } }
     activeQuizzes: {}, // { [topicKey]: sessionObj }
     activeSimulation: null,
+    bookRead: {}, // { [id de sección del libro]: fecha en que se leyó }
     preferences: {
       instantFeedback: false,
       singleViewSim: false,
@@ -58,6 +59,7 @@ function loadStore() {
           });
         }
         base.preferences = Object.assign(base.preferences, parsed.preferences || {});
+        base.bookRead = parsed.bookRead && typeof parsed.bookRead === "object" ? parsed.bookRead : {};
         return base;
       }
     }

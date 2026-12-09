@@ -229,6 +229,8 @@ function renderTopicView(topicIndex) {
   const instantOn = appStore.preferences.instantFeedback;
   const ledeBits = [`${totalQ} preguntas de un banco de ${pool.length}`];
   if (session.isErrorDrill) ledeBits.push("repaso de tus errores");
+  else if (session.focusLabel) ledeBits.push(`práctica de ${session.focusLabel.toLowerCase()}`);
+  const chapter = typeof bookChapterForTopic === "function" ? bookChapterForTopic(topic.key) : null;
 
   mainContainer.innerHTML = `
     <section class="archive-board view topic-view" style="--folder-color:${topic.color};--axis:${topic.color}">
@@ -236,9 +238,9 @@ function renderTopicView(topicIndex) {
         kicker: `${pad2(topicIndex + 1)} // Eje`,
         title: topic.name,
         lede: escapeHtml(ledeBits.join(" · ")),
-        extra: failedQuestionsCount && !session.isErrorDrill
+        extra: `<div class="head-actions">${chapter ? `<a class="chip-link" href="#/libro/${chapter.units[0].sections[0].id}" data-route="">Leer la teoría en el libro</a>` : ""}${failedQuestionsCount && !session.isErrorDrill
           ? `<button type="button" class="chip-btn" id="btn-practice-errors">Repasar mis errores <span>${failedQuestionsCount}</span></button>`
-          : ""
+          : ""}</div>`
       })}
 
       ${storageWarning ? `<p class="storage-warning" role="status">${escapeHtml(storageWarning)}</p>` : ""}
