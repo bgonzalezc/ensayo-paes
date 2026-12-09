@@ -216,35 +216,47 @@ def catmull(pts, per=22):
     return out
 
 def road(p, clip, center, w0, w1):
-    """Camino: bordes con sombra, huellas que se pierden en la distancia."""
-    c = catmull(center)
+    """Camino: banda continua que se angosta con la distancia.
+
+    Se dibuja como una cadena de segmentos con puntas redondas: primero la
+    tinta (un poco corrida hacia la derecha, el lado en sombra) y encima el
+    papel. Así los bordes nunca se cruzan, ni en las curvas cerradas.
+    """
+    c = catmull(center, per=30)
     n = len(c)
-    L, R, M1, M2 = [], [], [], []
+    jit = p.wobble(0.5)
+    acc, pts = 0.0, []
     for i, (x, y) in enumerate(c):
-        a, b = c[max(0, i - 1)], c[min(n - 1, i + 1)]
-        dx, dy = b[0] - a[0], b[1] - a[1]
-        ln = math.hypot(dx, dy) or 1
-        nx, ny = -dy / ln, dx / ln
-        hw = (w0 + (w1 - w0) * i / (n - 1)) / 2
-        if 0 < i < n - 1:  # radio de curvatura con tres puntos
-            ax_, ay_ = c[i - 1]; bx_, by_ = c[i + 1]
-            la, lb, lc = math.hypot(x - ax_, y - ay_), math.hypot(bx_ - x, by_ - y), math.hypot(bx_ - ax_, by_ - ay_)
-            area = abs((x - ax_) * (by_ - ay_) - (y - ay_) * (bx_ - ax_)) / 2
-            if area > 1e-6:
-                hw = max(min(hw, 0.85 * la * lb * lc / (4 * area)), hw * 0.6)
-        L.append((x + nx * hw, y + ny * hw)); R.append((x - nx * hw, y - ny * hw))
-        M1.append((x + nx * hw * 0.42, y + ny * hw * 0.42)); M2.append((x - nx * hw * 0.42, y - ny * hw * 0.42))
-    poly = L + R[::-1]
-    d = "M" + "L".join(f"{fmt(x)},{fmt(y)}" for x, y in poly) + "Z"
-    p.paper(d, clip)
-    fade = [1 - 0.8 * i / (n - 1) for i in range(n)]
-    o = [p.ribbon(L, [2.0 * f for f in fade], taper=0.03, wob=0.3),
-         p.ribbon(R, [1.1 * f for f in fade], taper=0.03, wob=0.3)]
-    for M in (M1, M2):  # huellas discontinuas
-        for s in range(0, n - 8, 13):
-            seg = M[s:s + 6]
-            o.append(p.ribbon(seg, [0.8 * fade[s]] * len(seg), taper=0.45, wob=0.05))
-    p.group("".join(o), clip)
+        if i:
+            acc += math.hypot(x - c[i - 1][0], y - c[i - 1][1])
+        pts.append((x + jit(acc) * 0.6, y))
+    width = lambda i: w0 + (w1 - w0) * (i / (n - 1)) ** 0.85
+    ink, paper, ruts = [], [], []
+    for i in range(n - 1):
+        (x1, y1), (x2, y2) = pts[i], pts[i + 1]
+        w = width(i)
+        edge = 1.2 + 1.6 * (1 - i / n)          # borde más marcado cerca
+        ink.append(f'<line x1="{fmt(x1 + 0.9)}" y1="{fmt(y1)}" x2="{fmt(x2 + 0.9)}" y2="{fmt(y2)}" stroke-width="{fmt(w + edge)}"/>')
+        ink.append(f'<line x1="{fmt(x1 - 0.3)}" y1="{fmt(y1)}" x2="{fmt(x2 - 0.3)}" y2="{fmt(y2)}" stroke-width="{fmt(w + 0.9)}"/>')
+        paper.append(f'<line x1="{fmt(x1)}" y1="{fmt(y1)}" x2="{fmt(x2)}" y2="{fmt(y2)}" stroke-width="{fmt(w)}"/>')
+    # huellas: dos trazos finos y discontinuos, solo en la parte cercana
+    for side in (-1, 1):
+        run, rw = [], []
+        for i in range(int(n * 0.62)):
+            (x, y) = pts[i]
+            a, b = pts[max(0, i - 1)], pts[min(n - 1, i + 1)]
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            ln = math.hypot(dx, dy) or 1
+            off = side * width(i) * 0.2
+            q = (x - dy / ln * off, y + dx / ln * off)
+            if (i // 16) % 3 != 2:
+                run.append(q); rw.append(0.9 * (1 - i / n))
+            elif run:
+                ruts.append(p.ribbon(run, rw, taper=0.3, wob=0.1)); run, rw = [], []
+        if len(run) > 2:
+            ruts.append(p.ribbon(run, rw, taper=0.3, wob=0.1))
+    p.group(f'<g stroke="{INK}" stroke-linecap="round">{"".join(ink)}</g>'
+            f'<g stroke="{PAPER}" stroke-linecap="round">{"".join(paper)}</g>{"".join(ruts)}', clip)
 
 def temple(p, clip, cx, base, k=1.0, ground=None):
     """Pórtico clásico con volumen: luz desde la izquierda."""
@@ -395,7 +407,7 @@ def casa_en_la_cima(size=400, mark=False):
         cypress(p, c, 300, 248 + 0.0036 * (300 - 322) ** 2 + 4, 46, 8)
     hill(p, c, lambda x: 330 + 9 * math.sin(x / 37) + 0.0012 * (x - 200) ** 2, 18, 382, 383,
          spacing=7 if mark else 3.4, wmax=3.2 if mark else 2.1, far=-0.1)
-    road(p, c, [(208, 392), (238, 352), (184, 308), (222, 262), (192, 220), (206, 190), (200, 166)], 46 if mark else 36, 3)
+    road(p, c, [(214, 396), (240, 354), (186, 310), (222, 264), (194, 222), (206, 190), (200, 167)], 34, 2.5)
     if not mark:
         cypress(p, c, 40, 388, 92, 13)
         cypress(p, c, 364, 388, 78, 12)
@@ -414,7 +426,7 @@ def camino_a_la_cima():
     for x, h, w in [(296, 44, 8), (312, 56, 9), (352, 38, 7)]:
         cypress(p, c, x, 238 + 0.0036 * (x - 318) ** 2 + 4, h, w)
     hill(p, c, lambda x: 326 + 9 * math.sin(x / 37) + 0.0012 * (x - 200) ** 2, 18, 382, 383, spacing=3.4, wmax=2.1, far=-0.1)
-    road(p, c, [(208, 392), (236, 348), (182, 302), (222, 256), (190, 212), (208, 178), (200, 154)], 38, 2)
+    road(p, c, [(214, 396), (238, 350), (184, 304), (222, 258), (192, 214), (208, 180), (200, 155)], 36, 2.5)
     cypress(p, c, 42, 388, 92, 13); cypress(p, c, 362, 388, 78, 12)
     return p.svg()
 
@@ -447,7 +459,7 @@ def paisaje():
         cypress(p, c, x, r3(x) + 4, h, w)
     r4 = lambda x: 284 + 10 * math.sin(x / 61) + 6 * math.sin(x / 17)
     hill(p, c, r4, 0, W, H, spacing=3.8, wmax=2.1, far=-0.08, step=12, cross_step=4.6)
-    road(p, c, [(570, 340), (625, 304), (590, 266), (690, 236), (670, 204), (780, 172), (860, 134)], 42, 3)
+    road(p, c, [(560, 344), (630, 306), (592, 268), (690, 238), (672, 206), (780, 172), (860, 136)], 34, 2.5)
     for x, h, w in [(60, 104, 14), (1170, 92, 13), (92, 76, 11)]:
         cypress(p, c, x, 336, h, w)
     return p.svg()
