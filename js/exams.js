@@ -81,13 +81,14 @@ const PAES_EXAMS = {
   historia: {
     key: "historia",
     name: "PAES Historia",
-    fullName: "Historia y Ciencias Sociales",
-    ready: false,
-    seconds: 120 * 60,
+    fullName: "Historia y Ciencias Sociales (versión inicial)",
+    ready: true,
+    // Banco inicial de 30 preguntas: el ensayo dura lo proporcional (45 minutos).
+    seconds: 45 * 60,
     topics: [
-      { key: "historia", name: "Historia", color: "#9e6212", simQuota: 25 },
-      { key: "geografia", name: "Formación ciudadana", color: "#245a78", simQuota: 20 },
-      { key: "economia", name: "Sistema económico", color: "#4a5a18", simQuota: 20 }
+      { key: "historia", name: "Historia", color: "#9e6212", simQuota: 10 },
+      { key: "ciudadania", name: "Formación ciudadana", color: "#245a78", simQuota: 10 },
+      { key: "economia", name: "Sistema económico", color: "#4a5a18", simQuota: 10 }
     ]
   }
 };

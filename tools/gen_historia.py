@@ -1,0 +1,95 @@
+"""Banco inicial PAES Historia y Ciencias Sociales.
+Solo hechos establecidos y conceptos estables; los cálculos se verifican.
+Uso: python3 tools/gen_historia.py   (escribe data/historia/*.js)"""
+import json, os
+from math import isclose
+
+HIS = [
+ ("¿En qué año se proclamó la Independencia de Chile?", ["1810","1818","1823","1891"], 1, "Independencia de Chile", "básica",
+  "La Independencia se proclamó en 1818. En 1810 se formó la Primera Junta Nacional de Gobierno, el inicio del proceso.", lambda: True),
+ ("¿Qué ocurrió en Chile el 18 de septiembre de 1810?", ["Se proclamó la Independencia","Se dictó la primera Constitución","Se formó la Primera Junta Nacional de Gobierno","Terminó la Guerra del Pacífico"], 2, "Independencia de Chile", "básica",
+  "Ese día se formó la Primera Junta Nacional de Gobierno, que dio inicio al proceso de independencia.", lambda: True),
+ ("¿Qué principios difundió la Revolución Francesa?", ["Orden, disciplina y obediencia","Fe, rey y patria","Propiedad, herencia y nobleza","Libertad, igualdad y fraternidad"], 3, "Revoluciones", "básica",
+  "El lema de la Revolución Francesa (1789) fue «libertad, igualdad, fraternidad», ideas que influyeron en las independencias americanas.", lambda: True),
+ ("¿En qué país se inició la Revolución Industrial, en el siglo XVIII?", ["Gran Bretaña","Francia","Estados Unidos","Alemania"], 0, "Revolución Industrial", "básica",
+  "La Revolución Industrial comenzó en Gran Bretaña, con la máquina a vapor y la mecanización de la industria textil.", lambda: True),
+ ("¿Qué pensador de la Ilustración planteó la separación de los poderes del Estado?", ["Rousseau","Montesquieu","Voltaire","Adam Smith"], 1, "Ilustración", "intermedia",
+  "Montesquieu, en «El espíritu de las leyes», propuso separar los poderes ejecutivo, legislativo y judicial para evitar abusos.", lambda: True),
+ ("¿Qué territorios incorporó Chile tras la Guerra del Pacífico (1879–1884)?", ["Magallanes y Aysén","Arica y Valdivia","Tarapacá y Antofagasta","Atacama y Coquimbo"], 2, "Chile en el siglo XIX", "intermedia",
+  "Tras la guerra contra Perú y Bolivia, Chile incorporó Tarapacá (cedida por Perú) y la región de Antofagasta (antes boliviana), ricas en salitre.", lambda: True),
+ ("¿Qué caracterizó a la Guerra Fría?", ["Una guerra directa entre Francia y Alemania","La unión de todos los países en un solo bloque","El fin de los conflictos internacionales","La rivalidad entre Estados Unidos y la Unión Soviética, sin enfrentarse directamente"], 3, "Siglo XX", "intermedia",
+  "Fue un conflicto entre dos bloques liderados por Estados Unidos y la URSS, con competencia ideológica, armamentista y guerras indirectas, pero sin choque militar directo entre ambos.", lambda: True),
+ ("¿En qué año cayó el Muro de Berlín?", ["1989","1945","1961","1991"], 0, "Siglo XX", "básica",
+  "El Muro cayó en 1989. Se había construido en 1961, y la Unión Soviética se disolvió en 1991.", lambda: True),
+ ("¿Cuál fue el resultado del plebiscito de 1988 en Chile?", ["Ganó la opción «Sí» y se extendió el régimen","Ganó la opción «No», lo que llevó a elecciones presidenciales en 1989","Se aprobó una nueva Constitución","Se suspendieron las elecciones"], 1, "Chile reciente", "intermedia",
+  "Triunfó el «No», que puso fin a la extensión del régimen militar y abrió paso a elecciones presidenciales y parlamentarias en 1989.", lambda: True),
+ ("¿Qué hecho desencadenó la Primera Guerra Mundial en 1914?", ["La caída del Muro de Berlín","La invasión de Polonia","El asesinato del archiduque Francisco Fernando en Sarajevo","La Revolución Francesa"], 2, "Siglo XX", "intermedia",
+  "El asesinato del heredero austrohúngaro en Sarajevo activó las alianzas entre potencias. La invasión de Polonia (1939) inició la Segunda Guerra Mundial.", lambda: True),
+]
+
+CIU = [
+ ("¿Cuáles son los tres poderes del Estado en Chile?", ["Ejecutivo, Legislativo y Judicial","Ejecutivo, Militar y Judicial","Legislativo, Electoral y Municipal","Judicial, Policial y Ejecutivo"], 0, "Organización del Estado", "básica",
+  "Siguiendo la separación de poderes, el Estado se organiza en Poder Ejecutivo, Poder Legislativo (Congreso) y Poder Judicial.", lambda: True),
+ ("¿Cuántas cámaras forman el Congreso Nacional de Chile?", ["Una","Dos","Tres","Cuatro"], 1, "Organización del Estado", "básica",
+  "El Congreso es bicameral: lo forman el Senado y la Cámara de Diputados.", lambda: True),
+ ("¿Desde qué edad se puede votar en Chile?", ["16 años","21 años","18 años","25 años"], 2, "Ciudadanía", "básica",
+  "Son ciudadanos y pueden votar los chilenos que han cumplido 18 años y no han sido condenados a pena aflictiva.", lambda: True),
+ ("¿Qué derecho protege el recurso de amparo (hábeas corpus)?", ["El derecho de propiedad","La libertad de enseñanza","El derecho a la salud","La libertad personal y la seguridad individual"], 3, "Derechos y garantías", "intermedia",
+  "El recurso de amparo protege a quien es detenido o amenazado en su libertad de forma ilegal o arbitraria.", lambda: True),
+ ("¿Cuál es la función principal del Poder Judicial?", ["Resolver conflictos aplicando la ley","Dictar las leyes","Administrar el Estado","Fiscalizar al Gobierno"], 0, "Organización del Estado", "básica",
+  "Los tribunales conocen y resuelven conflictos aplicando las leyes. Dictar leyes corresponde al Congreso, con participación del Presidente.", lambda: True),
+ ("¿Qué significa que los derechos humanos sean universales?", ["Que solo rigen en algunos países","Que pertenecen a todas las personas, sin distinción","Que pueden venderse o cederse","Que los otorga cada gobierno"], 1, "Derechos humanos", "básica",
+  "Los derechos humanos corresponden a todas las personas por el solo hecho de serlo, sin distinción de origen, sexo, religión u otra condición.", lambda: True),
+ ("¿Qué caracteriza a una democracia representativa?", ["Las decisiones las toma un solo líder","El poder se hereda en una familia","La ciudadanía elige a representantes que toman decisiones en su nombre","No existen elecciones periódicas"], 2, "Democracia", "básica",
+  "En una democracia representativa, los ciudadanos eligen mediante votaciones periódicas a autoridades que gobiernan y legislan en su nombre.", lambda: True),
+ ("¿Cuál es una función de la Contraloría General de la República?", ["Dictar sentencias penales","Elegir al Presidente","Redactar las leyes","Controlar la legalidad de los actos de la administración del Estado"], 3, "Organización del Estado", "intermedia",
+  "La Contraloría controla que los actos de la administración se ajusten a la ley y fiscaliza el uso de los recursos públicos.", lambda: True),
+ ("Una vez aprobado un proyecto de ley por el Congreso, ¿quién lo promulga?", ["El Presidente de la República","El Senado","La Corte Suprema","La Contraloría"], 0, "Formación de la ley", "intermedia",
+  "El Presidente de la República promulga la ley mediante un decreto, y luego se publica en el Diario Oficial.", lambda: True),
+ ("¿Qué significa que exista un Estado de derecho?", ["Que el Gobierno puede actuar sin límites","Que todas las personas, incluidas las autoridades, están sometidas a la ley","Que solo los ciudadanos deben respetar la ley","Que las leyes cambian según cada gobierno"], 1, "Democracia", "intermedia",
+  "En un Estado de derecho, el poder se ejerce dentro de la ley, y gobernantes y gobernados deben respetarla por igual.", lambda: True),
+]
+
+ECO = [
+ ("Si el precio de un bien aumenta y todo lo demás se mantiene, ¿qué ocurre con la cantidad demandada?", ["Aumenta","No cambia","Disminuye","Se duplica"], 2, "Oferta y demanda", "básica",
+  "Según la ley de la demanda, a mayor precio, menor cantidad demandada, si los demás factores no cambian.", lambda: True),
+ ("¿Qué es la inflación?", ["Una baja generalizada de los precios","El aumento del desempleo","El crecimiento de la producción","Un aumento sostenido y generalizado de los precios"], 3, "Macroeconomía", "básica",
+  "La inflación es el alza sostenida y generalizada del nivel de precios, que reduce el poder de compra del dinero.", lambda: True),
+ ("Si el índice de precios al consumidor (IPC) sube de 100 a 104 en un año, ¿cuál fue la inflación de ese año?", ["4 %","104 %","0,4 %","40 %"], 0, "Macroeconomía", "intermedia",
+  "Inflación = $\\frac{104 - 100}{100} \\cdot 100 = 4$ %.", lambda: isclose((104 - 100) / 100 * 100, 4)),
+ ("¿Qué es el costo de oportunidad?", ["El precio más bajo de un producto","El valor de la mejor alternativa a la que se renuncia al elegir","El costo de producir una unidad adicional","El dinero ahorrado en un año"], 1, "Conceptos económicos", "intermedia",
+  "Toda elección implica renunciar a algo: el costo de oportunidad es el valor de la mejor alternativa no elegida.", lambda: True),
+ ("Si sube el precio del té, ¿qué se espera que ocurra con la demanda de café, considerando que son bienes sustitutos?", ["Disminuya","No cambie","Aumente","Desaparezca"], 2, "Oferta y demanda", "intermedia",
+  "Los bienes sustitutos satisfacen la misma necesidad: si el té se encarece, parte de los consumidores se cambia al café y su demanda aumenta.", lambda: True),
+ ("En una comuna, la fuerza de trabajo es de 200 personas y 16 están desocupadas. ¿Cuál es la tasa de desempleo?", ["16 %","4 %","12,5 %","8 %"], 3, "Mercado laboral", "intermedia",
+  "Tasa de desempleo = $\\frac{16}{200} \\cdot 100 = 8$ %.", lambda: isclose(16 / 200 * 100, 8)),
+ ("¿Qué mide el producto interno bruto (PIB)?", ["El valor de los bienes y servicios finales producidos en un país en un período","El dinero que tiene el Banco Central","La cantidad de exportaciones de un país","El total de impuestos recaudados"], 0, "Macroeconomía", "intermedia",
+  "El PIB es el valor de mercado de todos los bienes y servicios finales producidos dentro de un país durante un período.", lambda: True),
+ ("¿Cuál es el problema económico fundamental?", ["Que existe demasiado dinero","La escasez: necesidades ilimitadas frente a recursos limitados","Que los precios siempre bajan","Que no existen empresas"], 1, "Conceptos económicos", "básica",
+  "La economía estudia cómo asignar recursos escasos para satisfacer necesidades que son múltiples e ilimitadas.", lambda: True),
+ ("¿Cuál es uno de los objetivos principales del Banco Central de Chile?", ["Cobrar los impuestos","Fijar los sueldos de los trabajadores","Velar por la estabilidad de la moneda, controlando la inflación","Administrar las empresas del Estado"], 2, "Instituciones económicas", "intermedia",
+  "El Banco Central, organismo autónomo, debe velar por la estabilidad de la moneda; para ello usa herramientas como la tasa de política monetaria.", lambda: True),
+ ("Si el precio de un bien está por debajo del precio de equilibrio, ¿qué ocurre en el mercado?", ["Hay exceso de oferta","El mercado está en equilibrio","Los productores aumentan su producción sin límite","Hay exceso de demanda (escasez)"], 3, "Oferta y demanda", "alta",
+  "A un precio bajo, los consumidores quieren comprar más de lo que los productores ofrecen: falta producto y hay exceso de demanda.", lambda: True),
+]
+
+def emit(items, prefix, topic):
+    out = []
+    for i, (q, opts, c, skill, level, why, check) in enumerate(items, 1):
+        qid = f"{prefix}-{i:02d}"
+        assert check(), f"{qid}: la verificación falló"
+        assert len(opts) == 4 and len(set(opts)) == 4 and 0 <= c <= 3, qid
+        d = lambda v: json.dumps(v, ensure_ascii=False)
+        out.append(f'  {{ id:{d(qid)}, topic:{d(topic)}, q:{d(q)}, opts:[{",".join(d(o) for o in opts)}], '
+                   f'correct:{c}, skill:{d(skill)}, level:{d(level)}, why:{d(why)} }}')
+    return out
+
+if __name__ == "__main__":
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "historia")
+    os.makedirs(root, exist_ok=True)
+    for topic, prefix, items in (("historia", "his", HIS), ("ciudadania", "ciu", CIU), ("economia", "eco", ECO)):
+        lines = emit(items, prefix, topic)
+        with open(os.path.join(root, f"{topic}.js"), "w") as fh:
+            fh.write("window.PAES_DATA = window.PAES_DATA || {};\n")
+            fh.write(f"window.PAES_DATA.{topic} = [\n" + ",\n".join(lines) + "\n];\n")
+        print(topic, len(lines), "preguntas")
