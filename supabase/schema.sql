@@ -221,3 +221,28 @@ revoke execute on function public.handle_new_user() from public, anon, authentic
 grant execute on function public.has_active_pass() to authenticated;
 grant execute on function public.redeem_course_code(text) to authenticated;
 grant execute on function private.is_teacher_of(uuid) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 8. Libros descargables (PDF) en un espacio privado de Storage
+--    Solo quien tiene un pase vigente, o es profesor, puede obtener el enlace
+--    temporal de descarga. El archivo se sube en Supabase → Storage → libros.
+-- ---------------------------------------------------------------------------
+create or replace function public.can_download_books()
+returns boolean
+language sql stable
+security definer set search_path = public
+as $$
+  select public.has_active_pass()
+      or exists (select 1 from public.profiles where id = auth.uid() and role = 'teacher');
+$$;
+revoke execute on function public.can_download_books() from public, anon;
+grant execute on function public.can_download_books() to authenticated;
+
+insert into storage.buckets (id, name, public)
+values ('libros', 'libros', false)
+on conflict (id) do update set public = false;
+
+drop policy if exists "libros: descarga con pase" on storage.objects;
+create policy "libros: descarga con pase" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'libros' and (select public.can_download_books()));

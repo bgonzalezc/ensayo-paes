@@ -43,6 +43,8 @@ const JitakuCloud = (function () {
   let syncTimer = null;
   let syncing = false;
   let status = "";
+  let ready = null; // promesa que se resuelve cuando la sesión ya se revisó
+  let loginIntro = "";
 
   function setStatus(text) {
     status = text;
@@ -67,8 +69,9 @@ const JitakuCloud = (function () {
     if (modal) modal.remove();
   }
 
-  function openModal() {
+  function openModal(intro = "") {
     closeModal();
+    loginIntro = typeof intro === "string" ? intro : "";
     const modal = document.createElement("div");
     modal.id = "account-modal";
     modal.className = "account-modal";
@@ -93,7 +96,7 @@ const JitakuCloud = (function () {
       </div>` : `
       <div class="account-card">
         <h2 id="account-title">Inicia sesión en Jitaku</h2>
-        <p>Guarda tu avance en la nube y continúa desde cualquier dispositivo.</p>
+        <p>${escapeHtml(loginIntro || "Guarda tu avance en la nube y continúa desde cualquier dispositivo.")}</p>
         <button type="button" class="action-btn is-accent account-google" id="btn-google">Continuar con Google</button>
         <form id="email-form" class="account-form">
           <label for="email-input">O recibe un enlace en tu correo</label>
@@ -146,6 +149,65 @@ const JitakuCloud = (function () {
     if (first) first.focus();
   }
 
+  // Ventana simple con un mensaje (misma apariencia que la de la cuenta).
+  function notice(title, html, actions = "") {
+    closeModal();
+    const modal = document.createElement("div");
+    modal.id = "account-modal";
+    modal.className = "account-modal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "account-title");
+    modal.innerHTML = `
+      <div class="account-card">
+        <h2 id="account-title">${escapeHtml(title)}</h2>
+        ${html}
+        <div class="account-actions">${actions}<button type="button" class="action-btn is-accent" data-close>Entendido</button></div>
+      </div>`;
+    modal.addEventListener("click", e => {
+      if (e.target === modal || e.target.closest("[data-close]")) closeModal();
+      if (e.target.closest("[data-open-account]")) openModal();
+    });
+    modal.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+    document.body.appendChild(modal);
+    const btn = modal.querySelector("[data-close]");
+    if (btn) btn.focus();
+  }
+
+  /* Descarga protegida: el archivo está en un espacio privado de Supabase
+     (bucket «libros»). Solo quien tiene un pase vigente (o es profesor)
+     obtiene un enlace temporal; las reglas de seguridad lo exigen en el
+     servidor, no solo aquí. */
+  async function downloadProtected(path, filename) {
+    if (!enabled) {
+      notice("Descarga no disponible", "<p>La descarga del libro necesita la conexión con las cuentas de Jitaku.</p>");
+      return;
+    }
+    if (ready) await ready;
+    if (!client) {
+      notice("Sin conexión", "<p>No se pudo conectar con Jitaku. Revisa tu internet e inténtalo de nuevo.</p>");
+      return;
+    }
+    if (!user) {
+      openModal("Para descargar el libro, inicia sesión con la cuenta que tiene tu pase.");
+      return;
+    }
+    const allowed = await client.rpc("can_download_books");
+    if (allowed.error || allowed.data !== true) {
+      notice("La descarga es parte del pase", `
+        <p>El libro en PDF se descarga con un <strong>pase vigente</strong> de Jitaku (2 semanas, 1 mes o 6 meses). Mientras tanto, puedes leerlo completo aquí, en la app.</p>
+        <p>Si eres estudiante de un curso con código, canjéalo en <strong>Mi cuenta</strong> para tener el descuento.</p>`,
+        '<button type="button" class="action-btn" data-open-account>Mi cuenta</button>');
+      return;
+    }
+    const { data, error } = await client.storage.from("libros").createSignedUrl(path, 120, { download: filename });
+    if (error || !data || !data.signedUrl) {
+      notice("No se pudo preparar la descarga", "<p>Inténtalo de nuevo en unos minutos. Si el problema sigue, avísale a tu profesor.</p>");
+      return;
+    }
+    window.location.assign(data.signedUrl);
+  }
+
   async function pushNow() {
     if (!client || !user || syncing) return;
     syncing = true;
@@ -186,6 +248,8 @@ const JitakuCloud = (function () {
 
   async function init() {
     if (!enabled) return;
+    let markReady;
+    ready = new Promise(res => { markReady = res; });
     const bar = document.querySelector(".scroll-progress");
     if (bar && !document.getElementById("account-btn")) {
       const btn = document.createElement("button");
@@ -202,6 +266,7 @@ const JitakuCloud = (function () {
     } catch (err) {
       const btn = document.getElementById("account-btn");
       if (btn) btn.hidden = true;
+      markReady();
       return;
     }
     client.auth.onAuthStateChange((event, session) => {
@@ -212,12 +277,13 @@ const JitakuCloud = (function () {
     });
     const { data } = await client.auth.getSession();
     user = data.session ? data.session.user : null;
+    markReady();
     renderAccountButton();
     if (user) pullAndMerge();
     window.addEventListener("pagehide", () => { if (user) pushNow(); });
   }
 
-  return { enabled, init, scheduleSync, mergeStores };
+  return { enabled, init, scheduleSync, mergeStores, downloadProtected, openModal };
 })();
 
 window.JitakuCloud = JitakuCloud;

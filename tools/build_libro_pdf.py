@@ -2,6 +2,8 @@
 """Genera el PDF descargable del libro de M1 con marca de agua del autor.
 
 Uso:  python3 tools/build_libro_pdf.py
+Después, súbelo en Supabase → Storage → libros, en la carpeta m1/ (mismo nombre).
+El archivo no se publica en el sitio: solo se descarga con un pase vigente.
 Necesita Playwright y Google Chrome. Sirve la app localmente, abre el libro en
 modo impresión (?imprimir=1), espera a que se paginen las hojas A4 y lo
 imprime a PDF. Luego agrega los metadatos de autor con pypdf.
@@ -10,7 +12,8 @@ import os, subprocess, sys, time
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "assets", "libro", "Libro-M1-Benjamin-Gonzalez.pdf")
+# No va al sitio público: se sube a Supabase → Storage → libros → m1/
+OUT = os.path.join(ROOT, "tools", "salida", "Libro-M1-Benjamin-Gonzalez.pdf")
 AUTHOR = "Benjamín González"
 PORT = 8799
 KATEX = os.environ.get("KATEX_DIST", "")  # carpeta local de KaTeX, si no hay internet
@@ -29,6 +32,7 @@ def main():
     srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT)], cwd=ROOT,
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
     tmp = OUT + ".tmp"
     try:
         with sync_playwright() as p:

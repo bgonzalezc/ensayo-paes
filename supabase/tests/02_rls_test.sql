@@ -36,7 +36,13 @@ do $$ begin insert into progress (user_id, exam_key, data) values ('00000000-000
 do $$ begin insert into passes (user_id, plan, ends_at, price_clp) values (auth.uid(),'6m', now()+interval '180 days', 0); raise exception 'no falló';
   exception when insufficient_privilege then raise notice 'Ana no puede regalarse un pase: true'; end $$;
 select 'Ana sin pase vigente: ' || (not has_active_pass());
+select 'Ana sin pase no puede descargar libros: ' || (not can_download_books());
+select 'Ana sin pase no ve el PDF: ' || (count(*) = 0) from storage.objects;
 reset role;
+
+-- ===== El libro en PDF, guardado en el espacio privado «libros» =====
+insert into storage.objects (bucket_id, name) values ('libros', 'm1/Libro-M1-Benjamin-Gonzalez.pdf');
+select 'El espacio «libros» es privado: ' || (not public) from storage.buckets where id = 'libros';
 
 -- ===== El servidor de pagos registra un pase de Ana =====
 insert into passes (user_id, plan, ends_at, price_clp, discount_pct, payment_ref)
@@ -45,12 +51,15 @@ values ('00000000-0000-0000-0000-00000000000a','2w', now()+interval '14 days', 2
 select pg_temp.como('00000000-0000-0000-0000-00000000000a'); set role authenticated;
 select 'Ana con pase vigente tras pagar: ' || has_active_pass();
 select 'Ana ve su pase: ' || (count(*) = 1) from passes;
+select 'Ana con pase puede descargar libros: ' || can_download_books();
+select 'Ana con pase ve el PDF: ' || (count(*) = 1) from storage.objects where bucket_id = 'libros';
 reset role;
 
 -- ===== Beto =====
 select pg_temp.como('00000000-0000-0000-0000-00000000000b'); set role authenticated;
 select 'Beto no ve el progreso de Ana: ' || (count(*) = 0) from progress;
 select 'Beto no ve el pase de Ana: ' || (count(*) = 0) from passes;
+select 'Beto sin pase no ve el PDF: ' || (count(*) = 0) from storage.objects;
 select 'Beto no ve el perfil de Ana: ' || (count(*) = 1) from profiles;
 update progress set data='{}' where user_id='00000000-0000-0000-0000-00000000000a';
 reset role;
@@ -62,6 +71,7 @@ select pg_temp.como('00000000-0000-0000-0000-00000000000f'); set role authentica
 select 'Profesor ve el progreso de Ana (usó su código): ' || (count(*) = 1) from progress where user_id='00000000-0000-0000-0000-00000000000a';
 select 'Profesor no ve a Beto (sin código): ' || (count(*) = 0) from progress where user_id='00000000-0000-0000-0000-00000000000b';
 select 'Profesor ve su código: ' || (count(*) = 1) from course_codes;
+select 'Profesor puede descargar libros: ' || can_download_books();
 update progress set data='{}' where user_id='00000000-0000-0000-0000-00000000000a';
 reset role;
 select 'Profesor no puede modificar el progreso de Ana: ' || (data ? 'history') from progress where user_id='00000000-0000-0000-0000-00000000000a';
@@ -69,4 +79,5 @@ select 'Profesor no puede modificar el progreso de Ana: ' || (data ? 'history') 
 -- ===== Visitante sin sesión =====
 select set_config('request.jwt.claims','',false); set role anon;
 select 'Visitante no ve nada: ' || ((select count(*) from progress)+(select count(*) from profiles)+(select count(*) from passes) = 0);
+select 'Visitante no ve el PDF: ' || (count(*) = 0) from storage.objects;
 reset role;
