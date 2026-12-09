@@ -82,7 +82,7 @@ function blockHtml(b, ctx) {
     case "svg":
       return `<figure class="bk-figure">${b.svg}${b.caption ? `<figcaption>${b.caption}</figcaption>` : ""}</figure>`;
     case "exercises-head":
-      return `<div class="bk-ex-head"><span class="bk-label">Ejercicios</span><span>Toca «Ver respuesta» para revisar</span></div>`;
+      return `<div class="bk-ex-head"><span class="bk-label">Ejercicios</span><span>${BOOK_PRINT ? "Respuestas en el solucionario, al final del libro" : "Toca «Ver respuesta» para revisar"}</span></div>`;
     case "exercise":
       return `
         <div class="bk-ex bk-ex-card">
@@ -126,9 +126,14 @@ function blockHtml(b, ctx) {
    se reparten en páginas. Luego se pasa de página deslizando, con flechas o
    con el teclado. En pantallas anchas se ven dos páginas, como un libro.
    ============================================================================ */
+// Modo impresión (?imprimir=1): páginas A4 apiladas, con marca de agua y solucionario.
+// Lo usa tools/build_libro_pdf.py para generar el PDF descargable.
+const BOOK_PRINT = (() => { try { return new URLSearchParams(window.location.search).has("imprimir"); } catch (_) { return false; } })();
+const BOOK_PDF = "assets/libro/Libro-M1-Benjamin-Gonzalez.pdf";
+
 const reader = { pages: [], view: 0, perView: 1, pageW: 0, gap: 0, atomPage: {}, sectionLastAtom: {}, cleanup: null };
 
-function buildBookAtoms(book, narrow = false) {
+function buildBookAtoms(book, narrow = false, print = false) {
   const atoms = [];
   const add = (key, html, opt = {}) => atoms.push(Object.assign({ key, html }, opt));
   const all = bookSections(book);
@@ -139,8 +144,10 @@ function buildBookAtoms(book, narrow = false) {
       <img class="pg-cover-emblem" src="assets/emblema.svg" alt="" width="150" height="150">
       <h2>${escapeHtml(book.title)}</h2>
       <p>Teoría breve, ejemplos resueltos y ejercicios con su respuesta.</p>
+      ${book.author ? `<p class="pg-cover-author">Por ${escapeHtml(book.author)}</p>` : ""}
       <span class="pg-cover-foot">${escapeHtml(book.edition || "Jitaku")}</span>
-      <span class="pg-hint" aria-hidden="true">Desliza para pasar la página →</span>
+      ${print ? "" : `<a class="pg-download" href="${BOOK_PDF}" download>Descargar el libro en PDF</a>
+      <span class="pg-hint" aria-hidden="true">Desliza para pasar la página →</span>`}
     </div>`, { full: true, chapter: "" });
 
   // Índice: una pieza por capítulo; los números de página se completan al final.
@@ -153,11 +160,11 @@ function buildBookAtoms(book, narrow = false) {
       <ol class="toc-list">
         <li class="toc-unit">${u.n}. ${escapeHtml(u.title)}</li>
         ${u.sections.map(s => `
-          <li><button type="button" class="toc-row" data-go-section="${s.id}">
+          <li><${print ? `a href="#sec-${s.id}"` : "button type=\"button\""} class="toc-row" data-go-section="${s.id}">
             <span class="toc-id">${s.id}</span><span class="toc-title">${escapeHtml(s.title)}</span>
             <span class="toc-dots" aria-hidden="true"></span>
             <span class="toc-page" data-toc-page="${s.id}"></span>
-          </button></li>`).join("")}
+          </${print ? "a" : "button"}></li>`).join("")}
       </ol>`, { chapter: "" }));
   });
 
@@ -176,7 +183,7 @@ function buildBookAtoms(book, narrow = false) {
       add(`u-${ch.key}-${u.n}`, `<div class="pg-unit"><span>Unidad ${u.n}</span><h3>${escapeHtml(u.title)}</h3></div>`, { chapter: chLabel, keep: true, breakBefore: true });
       u.sections.forEach(sec => {
         const ctx = { example: 0 };
-        add(`s-${sec.id}`, `<h3 class="pg-sec"><span>${sec.id}</span>${escapeHtml(sec.title)}</h3>`, { chapter: chLabel, section: sec.id, keep: true });
+        add(`s-${sec.id}`, `<h3 class="pg-sec" id="sec-${sec.id}"><span>${sec.id}</span>${escapeHtml(sec.title)}</h3>`, { chapter: chLabel, section: sec.id, keep: true });
         sec.blocks.forEach((b, k) => {
           if (b.t === "table" && narrow) {
             // En pantallas angostas, cada fila de la tabla es una ficha que puede pasar a la página siguiente.
@@ -198,6 +205,14 @@ function buildBookAtoms(book, narrow = false) {
       const unitTopic = u.topic || ch.topic;
       const topicIdx = TOPICS.findIndex(t => t.key === unitTopic);
       const pool = (QUESTIONS_BY_TOPIC[unitTopic] || []).filter(q => u.skills.includes(q.skill));
+      if (print) {
+        add(`u-${ch.key}-${u.n}-practice`, `
+          <div class="bk-practice">
+            <div><span class="bk-label">Fin de la unidad ${u.n}</span>
+            <p>Practica <strong>${escapeHtml(u.title)}</strong> con ${pool.length} preguntas tipo PAES, corrección y explicación en Jitaku.</p></div>
+          </div>`, { chapter: chLabel });
+        return;
+      }
       add(`u-${ch.key}-${u.n}-practice`, `
         <div class="bk-practice is-strong">
           <div><span class="bk-label">Fin de la unidad ${u.n}</span>
@@ -207,21 +222,46 @@ function buildBookAtoms(book, narrow = false) {
     });
   });
 
+  if (print) {
+    // Solucionario: todas las respuestas al final, ordenadas por sección.
+    add("sol-title", `<div class="pg-unit"><span>Anexo</span><h3>Solucionario</h3></div>`, { chapter: "Solucionario", keep: true, breakBefore: true });
+    all.forEach(({ sec }) => {
+      const ex = sec.blocks.find(b => b.t === "exercises");
+      if (!ex) return;
+      add(`sol-${sec.id}`, `
+        <div class="sol-sec"><p class="sol-h"><span>${sec.id}</span>${escapeHtml(sec.title)}</p>
+          <ol class="sol-list">${ex.items.map((it, n) => `<li><b>${n + 1}.</b> ${it.a.replace(/\\dfrac/g, "\\frac")}</li>`).join("")}</ol></div>`, { chapter: "Solucionario" });
+    });
+    add("credits", `
+      <div class="pg-end">
+        <img src="assets/jitaku-marca.svg" alt="" width="64" height="64">
+        <h2>${escapeHtml(book.title)}</h2>
+        <p>© ${new Date().getFullYear()} ${escapeHtml(book.author || "Jitaku")}. Todos los derechos reservados.</p>
+        <p class="pg-legal">Material de uso personal. Se prohíbe su reproducción, distribución o venta, total o parcial, sin autorización escrita del autor.</p>
+      </div>`, { full: true, chapter: "" });
+    return atoms;
+  }
+
   add("end", `
     <div class="pg-end">
       <img src="assets/jitaku-marca.svg" alt="" width="64" height="64">
-      <h2>Fin del libro, por ahora</h2>
-      <p>Leíste ${all.filter(x => isRead(x.sec.id)).length} de ${all.length} secciones. Los próximos capítulos están en preparación.</p>
+      <h2>Fin del libro</h2>
+      <p>Leíste ${all.filter(x => isRead(x.sec.id)).length} de ${all.length} secciones.${book.author ? ` Un libro de ${escapeHtml(book.author)}.` : ""}</p>
       <a class="submit-button" href="#/prueba" data-route="">Volver a ${escapeHtml(EXAM.shortName || EXAM.name)}</a>
+      <a class="pg-download" href="${BOOK_PDF}" download>Descargar el libro en PDF</a>
     </div>`, { full: true, chapter: "" });
   return atoms;
 }
 
 function pageHtml(chapter, num, total) {
+  const book = getBook();
+  const mark = BOOK_PRINT && book.author ? `
+      <span class="pg-watermark" aria-hidden="true">${escapeHtml(book.author)}</span>
+      <footer class="pg-foot"><span>© ${escapeHtml(book.author)} · ${escapeHtml(book.title)}</span><span>Jitaku</span></footer>` : "";
   return `
     <article class="book-page" aria-roledescription="página" aria-label="Página ${num} de ${total}">
-      <header class="pg-head"><span>${escapeHtml(chapter || getBook().title)}</span><span class="pg-num">${num}</span></header>
-      <div class="pg-body"></div>
+      <header class="pg-head"><span>${escapeHtml(chapter || book.title)}</span><span class="pg-num">${num}</span></header>
+      <div class="pg-body"></div>${mark}
       <span class="pg-more" aria-hidden="true">Sigue abajo ↓</span>
     </article>`;
 }
@@ -246,6 +286,8 @@ function renderBookView(target) {
           <input type="range" id="rd-range" min="1" max="1" value="1">
           <span class="reader-count" id="rd-count" aria-live="polite">1 / 1</span>
         </label>
+        <a class="reader-btn" href="${BOOK_PDF}" download aria-label="Descargar el libro en PDF">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg></a>
         <button type="button" class="reader-btn" id="rd-next" aria-label="Página siguiente">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
@@ -256,15 +298,19 @@ function renderBookView(target) {
   const track = mainContainer.querySelector(".reader-track");
   const measure = mainContainer.querySelector(".reader-measure");
 
-  // Tamaño de página según la pantalla
-  const W = stage.clientWidth;
-  const H = Math.min(stage.clientHeight - 76, 980); // 76 px reservados para la barra
+  const readerEl = mainContainer.querySelector(".reader");
+  if (BOOK_PRINT) {
+    document.body.classList.add("is-printing");
+    readerEl.classList.add("is-print");
+  }
+  // Tamaño de página según la pantalla (en impresión, A4)
+  const W = BOOK_PRINT ? 794 : stage.clientWidth;
+  const H = BOOK_PRINT ? 1122 : Math.min(stage.clientHeight - 76, 980); // 76 px reservados para la barra
   reader.gap = 28;
-  reader.perView = W >= 980 ? 2 : 1;
-  reader.pageW = reader.perView === 2 ? Math.min(560, Math.floor((W - reader.gap) / 2)) : Math.min(W, 640);
+  reader.perView = !BOOK_PRINT && W >= 980 ? 2 : 1;
+  reader.pageW = BOOK_PRINT ? 794 : reader.perView === 2 ? Math.min(560, Math.floor((W - reader.gap) / 2)) : Math.min(W, 640);
   const pageH = H;
   const viewW = reader.perView * reader.pageW + (reader.perView - 1) * reader.gap;
-  const readerEl = mainContainer.querySelector(".reader");
   readerEl.style.setProperty("--page-w", reader.pageW + "px");
   readerEl.style.setProperty("--page-h", pageH + "px");
   readerEl.style.setProperty("--view-w", viewW + "px");
@@ -272,7 +318,7 @@ function renderBookView(target) {
   readerEl.classList.toggle("is-spread", reader.perView === 2);
 
   // 1) medir cada pieza dentro de una página invisible del mismo tamaño
-  const atoms = buildBookAtoms(book, reader.pageW < 520);
+  const atoms = buildBookAtoms(book, reader.pageW < 520, BOOK_PRINT);
   measure.innerHTML = pageHtml("", 0, 0);
   const mBody = measure.querySelector(".pg-body");
   mBody.innerHTML = atoms.map(a => `<div class="pg-atom${a.full ? " is-full" : ""}" data-atom="${a.key}">${a.html}</div>`).join("");
@@ -335,6 +381,12 @@ function renderBookView(target) {
   track.querySelectorAll("[data-go-section]").forEach(btn => {
     if (isRead(btn.getAttribute("data-go-section"))) btn.classList.add("is-read");
   });
+
+  if (BOOK_PRINT) {
+    // listo para imprimir: el generador de PDF espera esta marca
+    document.body.setAttribute("data-print-ready", String(total));
+    return;
+  }
 
   // 4) navegación
   const range = document.getElementById("rd-range");
