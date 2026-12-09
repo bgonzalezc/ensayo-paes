@@ -52,9 +52,9 @@ TEXTOS = {
       "Señor Director: leí con preocupación que algunas bibliotecas municipales estarían evaluando reducir sus horarios por la baja cantidad de préstamos de libros. Entiendo la lógica de los números, pero creo que se está midiendo lo que no corresponde.",
       "Una biblioteca no es solo un depósito de libros. Es uno de los pocos lugares públicos y gratuitos donde un estudiante puede quedarse varias horas sin pagar, con calefacción, internet y silencio. En mi barrio, las mesas se llenan cada tarde de jóvenes que preparan la PAES, aunque muchos nunca se lleven un libro a la casa.",
       "Si el préstamo de libros es el único indicador, la biblioteca parecerá vacía aunque esté repleta. Propongo que también se cuenten las visitas, las horas de uso de las salas y la participación en talleres. Solo así sabremos cuánto vale realmente este espacio.",
-      "Cerrar antes una biblioteca es apagar la luz de muchas casas que no tienen dónde estudiar.",
-      "Una vecina y usuaria de la biblioteca de su barrio."
-    ]
+      "Cerrar antes una biblioteca es apagar la luz de muchas casas que no tienen dónde estudiar."
+    ],
+    "firma": "Una vecina y usuaria de la biblioteca de su barrio"
   }
 }
 
@@ -192,7 +192,10 @@ if __name__ == "__main__":
     with open(os.path.join(root, "textos.js"), "w") as fh:
         fh.write("window.PAES_PASSAGES = window.PAES_PASSAGES || {};\n")
         for key, t in TEXTOS.items():
-            fh.write(f"window.PAES_PASSAGES[{d(key)}] = {d({'title': t['titulo'], 'kind': t['tipo'], 'paragraphs': t['parrafos']})};\n")
+            entry = {'title': t['titulo'], 'kind': t['tipo'], 'paragraphs': t['parrafos']}
+            if t.get('firma'):
+                entry['signature'] = t['firma']
+            fh.write(f"window.PAES_PASSAGES[{d(key)}] = {d(entry)};\n")
     counters = {}
     for eje in ("localizar", "interpretar", "evaluar"):
         items = [q for q in PREGUNTAS if q[0] == eje]

@@ -96,6 +96,7 @@ function buildPassageHtml(passageId) {
       <article class="passage-body">
         <h4>${escapeHtml(p.title)}</h4>
         ${p.paragraphs.map((t, i) => `<p><span class="par-num">${i + 1}</span>${escapeHtml(t)}</p>`).join("")}
+        ${p.signature ? `<p class="passage-sign">${escapeHtml(p.signature)}</p>` : ""}
       </article>
     </details>`;
 }
@@ -245,7 +246,7 @@ function renderTopicView(topicIndex) {
           <div class="stats-actions">
             <button type="button" class="action-btn" id="btn-export-json">Exportar JSON</button>
             <button type="button" class="action-btn" id="btn-import-json">Importar JSON</button>
-            <input type="file" id="input-import-file" accept="application/json" class="sr-only">
+            <input type="file" id="input-import-file" accept="application/json" class="sr-only" tabindex="-1" aria-label="Archivo de progreso en formato JSON">
           </div>
         </div>
         <div>
@@ -336,7 +337,7 @@ function renderSimulationView() {
           <div class="stats-actions">
             <button type="button" class="action-btn" id="btn-export-json">Exportar JSON</button>
             <button type="button" class="action-btn" id="btn-import-json">Importar JSON</button>
-            <input type="file" id="input-import-file" accept="application/json" class="sr-only">
+            <input type="file" id="input-import-file" accept="application/json" class="sr-only" tabindex="-1" aria-label="Archivo de progreso en formato JSON">
           </div>
         </div>
       </section>`;

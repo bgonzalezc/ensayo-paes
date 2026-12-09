@@ -301,6 +301,7 @@ main{max-width:1100px;margin:0 auto;padding:26px 20px 72px}
 .passage-body{padding:6px 20px 18px}
 .passage-body h4{margin:14px 0 10px;color:var(--ink);font-family:var(--display);font-size:28px;font-weight:600;line-height:1.1}
 .passage-body p{position:relative;margin:0 0 12px;padding-left:30px;font-size:17px;line-height:1.7;hyphens:auto}
+.passage-body .passage-sign{padding-left:30px;color:var(--muted);font-style:italic;text-align:right}
 .par-num{position:absolute;left:0;top:.2em;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 
 /* ---------------------------------------------------------------- Paginado */
