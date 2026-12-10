@@ -221,6 +221,7 @@ function renderTopicView(topicIndex) {
           <h3>Revisión del intento ${session.attempt}${session.isErrorDrill ? " (Repaso de errores)" : ""}</h3>
           <p>Tiempo promedio por ficha: <strong>${avgSec} s</strong>. Revisa las explicaciones marcadas en rojo.</p>
           ${typeof levelSummaryHtml === "function" ? levelSummaryHtml(session) : ""}
+          ${typeof streakResultHtml === "function" ? streakResultHtml() : ""}
         </div>
         <strong class="score-stamp">${latestRecord.score}/${totalQ}</strong>
         ${blocked ? "" : '<button class="new-attempt" type="button" id="btn-new-attempt">Nuevo intento</button>'}
@@ -409,6 +410,7 @@ function renderSimulationView() {
             ${axisBreakdown}
           </div>
           ${typeof levelSummaryHtml === "function" ? levelSummaryHtml(sim) : ""}
+          ${typeof streakResultHtml === "function" ? streakResultHtml() : ""}
         </div>
         <button class="new-attempt" type="button" id="btn-new-simulation">Nuevo ensayo</button>
       </section>`;

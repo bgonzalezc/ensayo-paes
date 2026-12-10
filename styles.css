@@ -1434,3 +1434,64 @@ body[data-route="book"] .legal-links{display:none}
   .today-card{padding:18px 16px 16px}
 }
 @media (prefers-reduced-motion:reduce){.diag-progress>span{transition:none}}
+
+/* ============================================================================
+   RACHAS
+   ============================================================================ */
+:root{--flame:#D4561C;--flame-2:#F2A33A;--flame-tint:#FBE9D8}
+.flame{width:28px;height:28px;flex:0 0 auto}
+.flame .flame-outer{fill:var(--flame)}
+.flame .flame-inner{fill:var(--flame-2)}
+.flame.is-mini{width:16px;height:16px}
+.freeze-icon{width:16px;height:16px;flex:0 0 auto;fill:#5B8BD6}
+
+.streak-bar{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 16px 10px 12px;border:1px solid var(--hair-strong);border-radius:999px;background:var(--paper);color:var(--text);text-decoration:none;transition:transform 160ms var(--ease-out),background-color 160ms ease}
+.streak-bar:hover{background:#FFFDF7}
+.streak-bar:active{transform:scale(.98)}
+.streak-bar:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.streak-bar.is-done{border-color:rgba(212,86,28,.5);background:linear-gradient(90deg,var(--flame-tint),var(--paper) 70%)}
+.streak-bar.is-risk .flame .flame-outer,.streak-bar.is-rest .flame .flame-outer{fill:none;stroke:var(--flame);stroke-width:1.6}
+.streak-bar.is-risk .flame .flame-inner,.streak-bar.is-rest .flame .flame-inner{fill:none}
+.streak-bar.is-off .flame .flame-outer{fill:none;stroke:var(--hair-strong);stroke-width:1.6}
+.streak-bar.is-off .flame .flame-inner{fill:none}
+.streak-count{display:flex;align-items:baseline;gap:4px;color:var(--ink);white-space:nowrap}
+.streak-count strong{font-family:var(--display);font-size:26px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.streak-count span{font-size:14px}
+.streak-msg{flex:1 1 auto;min-width:0;color:var(--muted);font-size:14px;line-height:1.35}
+.streak-freezes{display:inline-flex;align-items:center;gap:3px;color:#2F5FA8;font-size:14px;font-variant-numeric:tabular-nums}
+
+.streak-flash{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:10px 14px;border-radius:14px;background:var(--flame-tint);color:#7A2E0C;font-size:15px}
+.streak-flash .flame{animation:flame-pop 520ms var(--ease-out) both}
+.streak-flash.is-milestone{border:1.5px solid var(--flame);font-weight:600}
+@keyframes flame-pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+
+.kpi-grid.is-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.streak-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:420px;margin:16px 0 10px}
+.sc-head{color:var(--muted);font-size:12px;letter-spacing:.08em;text-align:center}
+.sc-day{display:grid;place-items:center;aspect-ratio:1;border-radius:10px;background:var(--paper-2);color:var(--muted);font-size:12px}
+.sc-day em{font-style:normal;font-variant-numeric:tabular-nums}
+.sc-day.is-active,.sc-day.is-earned{background:var(--flame-tint)}
+.sc-day.is-earned{box-shadow:inset 0 0 0 1.5px #5B8BD6}
+.sc-day.is-rest{background:var(--tint)}
+.sc-day.is-freeze{background:#E3ECF9}
+.sc-day.is-missed{background:transparent;box-shadow:inset 0 0 0 1px rgba(168,50,42,.45)}
+.sc-day.is-future{background:transparent;opacity:.35}
+.sc-day.is-today{outline:2px solid var(--ink);outline-offset:1px}
+.streak-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px;padding:0;list-style:none;color:var(--muted);font-size:13px}
+.streak-legend li{display:inline-flex;align-items:center;gap:6px}
+.sc-dot{display:inline-block;width:14px;height:14px;border-radius:4px}
+.sc-dot.is-rest{background:var(--tint)}
+.sc-dot.is-missed{box-shadow:inset 0 0 0 1px rgba(168,50,42,.45)}
+.streak-how summary{cursor:pointer;color:var(--ink);font-size:14px}
+.streak-how p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.tp-streak{display:inline-flex;align-items:center;gap:4px}
+.tp-streak:not(.is-done) .flame .flame-outer{fill:none;stroke:var(--flame);stroke-width:1.8}
+.tp-streak:not(.is-done) .flame .flame-inner{fill:none}
+@media (max-width:560px){
+  .kpi-grid.is-three{grid-template-columns:1fr 1fr}
+  .kpi-grid.is-three .kpi:last-child{grid-column:1/-1}
+  .streak-bar{border-radius:18px}
+}
+@media (prefers-reduced-motion:reduce){.streak-flash .flame{animation:none}}
+.result-card .streak-flash{background:rgba(242,163,58,.16);border:1px solid rgba(242,163,58,.45);color:#FFE6CC}
+.result-card .streak-flash.is-milestone{border-color:var(--flame-2)}

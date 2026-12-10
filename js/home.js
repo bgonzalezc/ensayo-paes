@@ -54,6 +54,7 @@ function renderHomeView() {
 
   mainContainer.innerHTML = `
     <section class="view home-view" aria-labelledby="home-title">
+      ${typeof streakBarHtml === "function" ? streakBarHtml() : ""}
       <div class="section-rule reveal" style="--i:0"><span>02 //</span><span id="home-title">Elige tu prueba</span></div>
       <div class="exam-grid">${cards}</div>
       <ol class="how-steps reveal" style="--i:6" aria-label="Cómo funciona">
@@ -107,6 +108,7 @@ function renderExamView() {
         <p class="view-lede">Elige un eje para practicar, o rinde un ensayo completo con cronómetro.</p>
       </header>
 
+      ${typeof streakBarHtml === "function" ? streakBarHtml() : ""}
       ${typeof todayCardHtml === "function" ? todayCardHtml() : ""}
 
       <div class="axis-grid">${axisCards}</div>

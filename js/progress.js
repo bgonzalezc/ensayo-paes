@@ -145,6 +145,8 @@ function renderProgressView() {
         ${kpi("Ensayos", String(p.sims.length), "Simulaciones completas")}
       </div>
 
+      ${typeof streakPanelHtml === "function" ? streakPanelHtml() : ""}
+
       ${typeof levelPanelHtml === "function" ? levelPanelHtml() : ""}
 
       <section class="file-folder">

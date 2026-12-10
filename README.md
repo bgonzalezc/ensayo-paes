@@ -104,6 +104,15 @@ Privacidad: el estudiante se une con su nombre (`join_course`) desde «Mi cuenta
   - Al terminar una práctica o un ensayo, la tarea de la semana se marca sola.
 - **Portada de la prueba**: muestra «Tu tarea de hoy» con un solo botón, o la invitación al diagnóstico si todavía no hay plan.
 
+## Rachas
+
+`js/streak.js`. Hay una sola racha para toda la app: un día suma cuando el estudiante termina una práctica, un ensayo o el diagnóstico en cualquier prueba.
+
+- **Protectores**: gana uno cada 7 días seguidos, con un máximo de 2. Si un día no estudia, se usa uno y la racha sigue.
+- **Días de descanso del plan**: no cortan la racha ni suman. Cada día pasado se cierra una sola vez con el plan vigente, así que cambiar el plan no corta una racha hacia atrás.
+- **Datos**: cada prueba guarda `activeDays` y `restDays`. La racha se calcula juntando todas las pruebas del navegador y, con cuenta, también las de la nube. Para quienes ya practicaban, se reconstruye desde el historial.
+- **Dónde se ve**: barra en el inicio y en cada prueba, aviso en el resumen al sumar el día, panel con calendario en Mi progreso, y columna en el panel del profesor (también en el CSV).
+
 ## Planes y plan gratis
 
 `js/access.js` y la página `#/planes`.
