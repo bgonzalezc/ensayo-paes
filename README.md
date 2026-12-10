@@ -114,3 +114,6 @@ Privacidad: el estudiante se une con su nombre (`join_course`) desde «Mi cuenta
 - Sin cookies de publicidad ni de analítica: solo almacenamiento local necesario, así que no hay aviso de cookies.
 - Es un borrador: conviene que lo revise un abogado.
 
+## Calidad del banco
+
+`tools/validar-banco.js` también avisa si dos preguntas tienen los mismos datos y la misma respuesta, y si en una prueba la correcta suele ser la alternativa más larga. La revisión completa de diciembre de 2026 está en `docs/revision-banco-2026-12.md`.
