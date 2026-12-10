@@ -67,6 +67,10 @@ function loadStore() {
         base.plan = parsed.plan && typeof parsed.plan === "object" ? parsed.plan : null;
         base.diagnostic = parsed.diagnostic && typeof parsed.diagnostic === "object" ? parsed.diagnostic : null;
         base.bookPos = typeof parsed.bookPos === "string" ? parsed.bookPos : "";
+        // Rachas: si faltan, js/streak.js las reconstruye desde el historial.
+        if (parsed.activeDays && typeof parsed.activeDays === "object") base.activeDays = parsed.activeDays;
+        if (parsed.restDays && typeof parsed.restDays === "object") base.restDays = parsed.restDays;
+        if (typeof parsed.streakCheckedTo === "string") base.streakCheckedTo = parsed.streakCheckedTo;
         return base;
       }
     }

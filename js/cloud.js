@@ -52,6 +52,13 @@ function mergeStores(local, remote) {
   } else {
     merged.plan = (lp && rp) ? ((lp.updatedAt || 0) >= (rp.updatedAt || 0) ? lp : rp) : (lp || rp || null);
   }
+  // Rachas: se juntan los días de ambas copias.
+  const days = Object.assign({}, remote.activeDays || {});
+  Object.entries(local.activeDays || {}).forEach(([d, n]) => { days[d] = Math.max(days[d] || 0, n); });
+  merged.activeDays = days;
+  merged.restDays = Object.assign({}, remote.restDays || {}, local.restDays || {});
+  const checked = [local.streakCheckedTo, remote.streakCheckedTo].filter(Boolean).sort();
+  if (checked.length) merged.streakCheckedTo = checked[checked.length - 1];
   const ld = local.diagnostic, rd = remote.diagnostic;
   merged.diagnostic = (ld && rd) ? ((ld.startedAt || 0) >= (rd.startedAt || 0) ? ld : rd) : (ld || rd || null);
   return merged;
@@ -423,6 +430,19 @@ const JitakuCloud = (function () {
     const { data, error } = await client.from("progress")
       .select("data").eq("user_id", user.id).eq("exam_key", EXAM.key).maybeSingle();
     if (error) { setStatus("No se pudo leer tu progreso en la nube."); return; }
+    // La racha junta los días de todas las pruebas de la cuenta.
+    try {
+      const all = await client.from("progress")
+        .select("exam_key,days:data->activeDays,rest:data->restDays").eq("user_id", user.id);
+      if (!all.error && Array.isArray(all.data)) {
+        const cache = { days: {}, rest: {}, at: Date.now() };
+        all.data.forEach(row => {
+          Object.entries(row.days || {}).forEach(([d, n]) => { cache.days[d] = Math.max(cache.days[d] || 0, Number(n) || 1); });
+          Object.keys(row.rest || {}).forEach(d => { cache.rest[d] = 1; });
+        });
+        window.localStorage.setItem("jitaku-racha-nube", JSON.stringify(cache));
+      }
+    } catch (_) {}
     if (data && data.data) {
       const merged = mergeStores(appStore, data.data);
       Object.keys(appStore).forEach(k => delete appStore[k]);

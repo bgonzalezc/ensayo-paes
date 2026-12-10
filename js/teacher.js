@@ -32,6 +32,16 @@ async function tpLoadProgress(ids) {
   if (error) throw new Error("No se pudo leer el progreso de los alumnos.");
   const byId = {};
   (data || []).forEach(row => { byId[row.user_id] = row; });
+  // Racha: junta los días de todas las pruebas del alumno (si falla, se omite).
+  try {
+    const all = await tpDb().from("progress")
+      .select("user_id,days:data->activeDays,rest:data->restDays")
+      .in("user_id", ids);
+    (all.data || []).forEach(row => {
+      const p = byId[row.user_id] || (byId[row.user_id] = {});
+      (p.streakRows || (p.streakRows = [])).push(row);
+    });
+  } catch (_) {}
   return byId;
 }
 
@@ -130,6 +140,7 @@ function summarizeStudent(stu, prog) {
     best: estimates.length ? Math.max(...estimates) : null,
     skills: Object.values(skills),
     sessions: sessions.sort((a, b) => b.date - a.date),
+    streak: typeof streakFromRows === "function" ? streakFromRows(prog && prog.streakRows) : null,
     alerts
   };
 }
@@ -186,6 +197,11 @@ function tpLevelCell(lv) {
   if (!lv) return '<span class="tp-muted">Sin nivel</span>';
   const rk = rankFor(lv.r);
   return `<span class="tp-level">${rankSealHtml(lv.r, "is-small")}<span><strong>${lv.r}</strong><small>${escapeHtml(rk.name)}</small></span></span>`;
+}
+
+function tpStreakCell(s) {
+  if (!s || !s.current) return '<span class="tp-muted">—</span>';
+  return `<span class="tp-streak${s.todayDone ? " is-done" : ""}" title="Mejor racha: ${s.best} días">${flameSvg("is-mini")}<span class="tp-num">${s.current}</span></span>`;
 }
 
 function tpAlertChips(alerts) {
@@ -426,7 +442,7 @@ async function tpRenderCourse(code, stale) {
         <div class="tp-table-tools">
           <label>Ordenar por
             <select id="tp-sort">
-              ${[["name", "Nombre"], ["level", "Nivel"], ["sim", "Último ensayo"], ["accuracy", "Aciertos"], ["active", "Última actividad"]]
+              ${[["name", "Nombre"], ["level", "Nivel"], ["sim", "Último ensayo"], ["accuracy", "Aciertos"], ["active", "Última actividad"], ["streak", "Racha"]]
                 .map(([v, t]) => `<option value="${v}"${tpCourseState.sort === v ? " selected" : ""}>${t}</option>`).join("")}
             </select>
           </label>
@@ -479,7 +495,8 @@ async function tpRenderCourse(code, stale) {
       level: (a, b) => (b.overall ? b.overall.r : -1) - (a.overall ? a.overall.r : -1),
       sim: (a, b) => (b.estimate === null ? -1 : b.estimate) - (a.estimate === null ? -1 : a.estimate),
       accuracy: (a, b) => (b.accuracy === null ? -1 : b.accuracy) - (a.accuracy === null ? -1 : a.accuracy),
-      active: (a, b) => b.lastActive - a.lastActive
+      active: (a, b) => b.lastActive - a.lastActive,
+      streak: (a, b) => (b.streak ? b.streak.current : -1) - (a.streak ? a.streak.current : -1)
     }[tpCourseState.sort];
     list.sort(by);
     wrap.innerHTML = list.length ? `
@@ -487,7 +504,7 @@ async function tpRenderCourse(code, stale) {
         <thead><tr>
           <th scope="col">Alumno</th><th scope="col">Nivel general</th>
           ${TOPICS.map(t => `<th scope="col" class="tp-col-topic" title="${escapeHtml(t.name)}">${escapeHtml(t.name.split(/\s+/)[0])}</th>`).join("")}
-          <th scope="col">Último ensayo</th><th scope="col">Aciertos</th><th scope="col">Última actividad</th>
+          <th scope="col">Último ensayo</th><th scope="col">Aciertos</th><th scope="col">Última actividad</th><th scope="col">Racha</th>
         </tr></thead>
         <tbody>${list.map(r => `
           <tr data-href="#/profe/${encodeURIComponent(code)}/${encodeURIComponent(r.id)}">
@@ -497,6 +514,7 @@ async function tpRenderCourse(code, stale) {
             <td data-label="Último ensayo">${r.estimate === null ? '<span class="tp-muted">Sin ensayos</span>' : `<span class="tp-num">~${r.estimate}</span>`}</td>
             <td data-label="Aciertos">${r.accuracy === null ? '<span class="tp-muted">—</span>' : `<span class="tp-num">${r.accuracy} %</span>`}</td>
             <td data-label="Última actividad">${escapeHtml(tpRelative(r.lastActive))}</td>
+            <td data-label="Racha">${tpStreakCell(r.streak)}</td>
           </tr>`).join("")}
         </tbody>
       </table>` : '<p class="empty-stat">Nadie necesita atención por ahora. ¡Buen trabajo!</p>';
@@ -540,7 +558,7 @@ function tpDownloadCsv(course, rows) {
   };
   const head = ["Alumno", "Nivel general", "Rango"]
     .concat(TOPICS.map(t => `Nivel ${t.name}`))
-    .concat(["Último ensayo (pts)", "Mejor ensayo (pts)", "Ensayos", "Aciertos (%)", "Preguntas esta semana", "Última actividad", "En el curso desde", "Alertas"]);
+    .concat(["Último ensayo (pts)", "Mejor ensayo (pts)", "Ensayos", "Aciertos (%)", "Preguntas esta semana", "Última actividad", "Racha (días)", "Mejor racha (días)", "En el curso desde", "Alertas"]);
   const lines = [head].concat(rows.map(r => [
     r.name,
     r.overall ? r.overall.r : "",
@@ -552,6 +570,8 @@ function tpDownloadCsv(course, rows) {
     r.accuracy === null ? "" : r.accuracy,
     r.weekQuestions,
     r.lastActive ? new Date(r.lastActive).toLocaleDateString("es-CL") : "Nunca",
+    r.streak ? r.streak.current : 0,
+    r.streak ? r.streak.best : 0,
     r.joinedAt ? new Date(r.joinedAt).toLocaleDateString("es-CL") : "",
     r.alerts.map(a => a.text).join(", ")
   ]));
@@ -614,7 +634,7 @@ async function tpRenderStudent(code, studentId, stale) {
       backLabel: course.label || course.code,
       kicker: "Alumno",
       title: r.name,
-      lede: `En el curso desde ${tpDate(r.joinedAt)} · última actividad: ${escapeHtml(tpRelative(r.lastActive).toLowerCase())}`,
+      lede: `En el curso desde ${tpDate(r.joinedAt)} · última actividad: ${escapeHtml(tpRelative(r.lastActive).toLowerCase())}${r.streak && r.streak.current ? ` · racha de ${r.streak.current} ${r.streak.current === 1 ? "día" : "días"}` : ""}`,
       extra: `${r.alerts.length ? `<div class="tp-chips is-head">${tpAlertChips(r.alerts)}</div>` : ""}${tpExamSwitcher(`/${encodeURIComponent(code)}/${encodeURIComponent(studentId)}`)}`
     }),
     `

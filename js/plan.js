@@ -139,6 +139,7 @@ function answerDiagnostic(diag, choice) {
     diag.completed = true;
     diag.finishedAt = Date.now();
     diag.result = diagnosticResult(diag);
+    if (typeof streakRecordActivity === "function") streakRecordActivity();
   } else if (!usesPassages()) {
     diag.items.push(nextAdaptiveItem(diag));
   }
@@ -309,6 +310,7 @@ function renderDiagnosticResult(diag) {
           ? `Tu punto fuerte es ${escapeHtml(strongest.t.name)}. Donde más puedes subir: ${escapeHtml(weakest.t.name)}.`
           : "Ya tienes un nivel en cada eje. Con más práctica se vuelve más preciso."
       })}
+      ${typeof streakResultHtml === "function" ? streakResultHtml() : ""}
       <ul class="diag-results">${rows}</ul>
       <p class="diag-note">El nivel es provisional («?») hasta que respondas 15 preguntas en cada eje. Se ajusta solo cada vez que practicas.</p>
       ${hasPlan ? `
