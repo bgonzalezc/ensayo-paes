@@ -37,6 +37,23 @@ function mergeStores(local, remote) {
     if (!levels[k] || (lv.n || 0) >= (levels[k].n || 0)) levels[k] = lv;
   });
   merged.levels = levels;
+  // Plan de estudio: gana el más reciente; si es el mismo plan, se suman las tareas hechas.
+  const lp = local.plan, rp = remote.plan;
+  if (lp && rp && lp.createdAt === rp.createdAt && lp.updatedAt === rp.updatedAt) {
+    const plan = JSON.parse(JSON.stringify(lp));
+    Object.entries(rp.weeks || {}).forEach(([k, w]) => {
+      if (!plan.weeks[k]) { plan.weeks[k] = w; return; }
+      plan.weeks[k].tasks.forEach(t => {
+        const other = (w.tasks || []).find(o => o.id === t.id);
+        if (other && other.done && !t.done) { t.done = true; t.doneAt = other.doneAt; }
+      });
+    });
+    merged.plan = plan;
+  } else {
+    merged.plan = (lp && rp) ? ((lp.updatedAt || 0) >= (rp.updatedAt || 0) ? lp : rp) : (lp || rp || null);
+  }
+  const ld = local.diagnostic, rd = remote.diagnostic;
+  merged.diagnostic = (ld && rd) ? ((ld.startedAt || 0) >= (rd.startedAt || 0) ? ld : rd) : (ld || rd || null);
   return merged;
 }
 

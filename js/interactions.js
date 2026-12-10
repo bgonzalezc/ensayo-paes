@@ -50,6 +50,7 @@ function finalizeTopicSession(session) {
   });
 
   if (typeof rateSessionItem === "function") session.items.forEach(item => rateSessionItem(session, item));
+  if (typeof planRecordActivity === "function") planRecordActivity("practice", session.topicKey);
 
   appStore.history[session.topicKey].push({
     date: new Date().toISOString(),
@@ -100,6 +101,7 @@ function finalizeSimulation(expired) {
   });
 
   if (typeof rateSessionItem === "function") sim.items.forEach(item => rateSessionItem(sim, item));
+  if (typeof planRecordActivity === "function") planRecordActivity("sim");
 
   sim.completed = true;
   sim.expired = Boolean(expired);
