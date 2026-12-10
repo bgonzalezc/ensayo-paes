@@ -17,7 +17,7 @@ Se revisaron una por una las 822 preguntas: M1 350, M2 160, Lectora 72, Ciencias
 - **eco-37:** describía el sistema de AFP anterior a la reforma de pensiones de 2025 (Ley 21.735). Ahora explica el sistema mixto.
 - **m2est-36:** tenía una alternativa sin sentido («4/10 solo si se elige A»).
 
-## Casi duplicadas reemplazadas (51)
+## Casi duplicadas reemplazadas (43)
 
 Las preguntas nuevas tienen la respuesta verificada por código en su generador.
 
@@ -39,7 +39,7 @@ Porcentaje de preguntas con alternativas de texto en que la correcta era la más
 | Lectora | 81 % | 25 % |
 | Ciencias | 67 % | 29 % |
 
-Se reescribieron las alternativas de unas 140 preguntas. Los distractores absurdos (por ejemplo, «Depende del color del elemento») se cambiaron por errores típicos de estudiantes.
+Se reescribieron las alternativas de 117 preguntas. Los distractores absurdos (por ejemplo, «Depende del color del elemento») se cambiaron por errores típicos de estudiantes.
 
 ## Controles nuevos en `tools/validar-banco.js`
 
