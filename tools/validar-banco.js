@@ -29,6 +29,22 @@ function formulaErrors(text) {
   return found;
 }
 
+// Firma de una pregunta para detectar casi duplicados: los números del enunciado
+// (al menos dos, sin repetir y ordenados) más el texto de la respuesta correcta.
+function nearDuplicateKey(it) {
+  if (!Array.isArray(it.opts) || !Number.isInteger(it.correct)) return null;
+  const nums = (it.q.replace(/\\[a-zA-Z]+/g, " ").match(/\d+(?:[.,]\d+)*/g) || [])
+    .map(n => n.replace(/\./g, "").replace(",", "."));
+  const unique = [...new Set(nums)].sort();
+  if (unique.length < 2) return null;
+  const answer = String(it.opts[it.correct])
+    .replace(/\\d?frac\{([^}]*)\}\{([^}]*)\}/g, "$1/$2")
+    .replace(/[−–]/g, "-")
+    .replace(/\s|\$|\\[a-z]+|[{}]/gi, "")
+    .toLowerCase();
+  return unique.join("|") + "=>" + answer;
+}
+
 function loadExams() {
   const ctx = {
     window: { location: { search: "" }, localStorage: { getItem: () => null, setItem() {} } },
@@ -46,6 +62,8 @@ function validateExam(exam) {
   const warnings = [];
   const seenIds = new Set();
   const seenStems = new Map();
+  const seenNear = new Map();
+  const longCue = { total: 0, longest: 0 };
   const levels = new Set(["básica", "intermedia", "alta"]);
   const counts = {};
 
@@ -108,13 +126,34 @@ function validateExam(exam) {
         const stem = it.q.trim().toLowerCase();
         if (seenStems.has(stem)) warnings.push(`${where}: mismo enunciado que ${seenStems.get(stem)}`);
         else seenStems.set(stem, it.id);
+        // Casi duplicadas: mismos números en el enunciado y misma respuesta correcta
+        // (p. ej., la misma pregunta escrita con otras palabras).
+        const key = nearDuplicateKey(it);
+        if (key) {
+          if (seenNear.has(key)) warnings.push(`${where}: parece casi igual a ${seenNear.get(key)} (mismos datos y misma respuesta)`);
+          else seenNear.set(key, it.id);
+        }
       }
+    });
+
+    // Pista de «la más larga»: si la correcta suele ser la alternativa más larga,
+    // se puede adivinar sin saber. Se revisa en preguntas con alternativas de texto.
+    items.forEach(it => {
+      if (!Array.isArray(it.opts) || it.opts.length !== 4) return;
+      const lens = it.opts.map(o => String(o).length);
+      if (Math.max(...lens) < 25) return;
+      longCue.total += 1;
+      if (lens[it.correct] === Math.max(...lens)) longCue.longest += 1;
     });
 
     if (items.length < topic.simQuota) {
       warnings.push(`${topic.key}: ${items.length} preguntas, menos que las ${topic.simQuota} del ensayo`);
     }
   });
+
+  if (longCue.total >= 10 && longCue.longest / longCue.total > 0.5) {
+    warnings.push(`en ${longCue.longest} de ${longCue.total} preguntas de texto la correcta es la alternativa más larga (${Math.round(100 * longCue.longest / longCue.total)} %); conviene alargar distractores`);
+  }
 
   if (exam.simTotal) {
     const sum = exam.topics.reduce((n, t) => n + t.simQuota, 0);
