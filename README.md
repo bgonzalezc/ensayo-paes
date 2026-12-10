@@ -87,6 +87,23 @@ Las cuentas de profesor (`profiles.role = 'teacher'`) ven «Panel del profesor»
 
 Privacidad: el estudiante se une con su nombre (`join_course`) desde «Mi cuenta», ve un aviso de que su profesor verá su progreso, y puede salir cuando quiera (`leave_course`). El profesor nunca ve el correo. Todas las funciones revisan quién llama (`private.require_teacher`, `private.is_teacher_of`). Las pruebas están en `supabase/tests/03_profesor_test.sql`.
 
+## Diagnóstico y plan de estudio
+
+`js/plan.js`. Las dos rutas son por prueba, y su estado se guarda en `appStore.diagnostic` y `appStore.plan`. Ambos se sincronizan con la cuenta.
+
+- **`#/diagnostico`**: muestra una pregunta a la vez y no da feedback hasta el final. Se puede marcar «No sé».
+  - M1, M2, Ciencias e Historia: 4 preguntas por eje, con los ejes intercalados y dificultad adaptativa. Parte en intermedia; si acierta sube un nivel y si falla baja uno.
+  - Lectora: dos textos completos.
+  - Cada respuesta actualiza el nivel Elo del eje. No cuenta como práctica ni gasta el límite del plan gratis, y si se sale a mitad se puede retomar.
+- **`#/plan`**: el estudiante elige la fecha (PAES Regular o de Invierno, que son fechas **estimadas** hasta que el DEMRE publique el calendario, u otra fecha), los días de estudio y una meta opcional.
+  - La semana se arma cada lunes:
+    - más prácticas en los ejes con nivel más bajo;
+    - ensayos según la fase: Base cada 2 semanas, Consolidación (≤ 12 semanas) 1 por semana, Recta final (≤ 3 semanas) 2 por semana;
+    - repaso de errores si hay errores pendientes.
+  - El plan gratis tiene 1 ensayo al mes.
+  - Al terminar una práctica o un ensayo, la tarea de la semana se marca sola.
+- **Portada de la prueba**: muestra «Tu tarea de hoy» con un solo botón, o la invitación al diagnóstico si todavía no hay plan.
+
 ## Planes y plan gratis
 
 `js/access.js` y la página `#/planes`.

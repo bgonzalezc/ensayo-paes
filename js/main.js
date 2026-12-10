@@ -35,6 +35,8 @@ function updateReadingProgress() {
   else if (currentMode === "progress") label.textContent = "Mi progreso";
   else if (currentMode === "teacher") label.textContent = "Panel del profesor";
   else if (currentMode === "plans") label.textContent = "Planes";
+  else if (currentMode === "plan") label.textContent = "Mi plan";
+  else if (currentMode === "diagnostic") label.textContent = "Diagnóstico";
   else if (currentMode === "legal") label.textContent = "Legal";
   else if (currentMode === "book") return; // el lector actualiza su propia etiqueta
   else if (!cards.length) label.textContent = title;
@@ -54,6 +56,8 @@ function routeHash(mode, idx) {
   if (mode === "book") return idx ? `#/libro/${idx}` : "#/libro";
   if (mode === "teacher") return idx ? `#/profe/${idx}` : "#/profe";
   if (mode === "plans") return "#/planes";
+  if (mode === "plan") return "#/plan";
+  if (mode === "diagnostic") return "#/diagnostico";
   if (mode === "legal") return `#/${idx || "privacidad"}`;
   return "#/";
 }
@@ -66,6 +70,8 @@ function parseRoute(hash) {
   if (parts[0] === "ensayo") return { mode: "simulation", idx: 0 };
   if (parts[0] === "progreso") return { mode: "progress", idx: 0 };
   if (parts[0] === "planes" && typeof renderPlansView === "function") return { mode: "plans", idx: 0 };
+  if (parts[0] === "plan" && typeof renderPlanView === "function") return { mode: "plan", idx: 0 };
+  if (parts[0] === "diagnostico" && typeof renderDiagnosticView === "function") return { mode: "diagnostic", idx: 0 };
   if (["privacidad", "terminos", "cookies"].includes(parts[0]) && typeof renderLegalView === "function") return { mode: "legal", idx: parts[0] };
   if (parts[0] === "profe" && typeof renderTeacherView === "function") {
     return { mode: "teacher", idx: parts.slice(1).filter(Boolean).join("/") };
@@ -99,6 +105,8 @@ function renderRoute(mode, idx = 0) {
     else if (mode === "book") renderBookView(idx);
     else if (mode === "teacher") renderTeacherView(idx);
     else if (mode === "plans") renderPlansView();
+    else if (mode === "plan") renderPlanView();
+    else if (mode === "diagnostic") renderDiagnosticView();
     else if (mode === "legal") renderLegalView(idx);
     else renderTopicView(idx);
     window.scrollTo(0, 0);

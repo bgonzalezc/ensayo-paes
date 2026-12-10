@@ -15,6 +15,8 @@ function createEmptyStore() {
     activeSimulation: null,
     bookRead: {}, // { [id de sección del libro]: fecha en que se leyó }
     levels: {}, // { [eje]: { r: nivel, n: preguntas, peak, log: [[fecha, nivel]] } }
+    plan: null, // plan de estudio: fecha meta, días, semanas con tareas
+    diagnostic: null, // diagnóstico inicial (en curso o terminado)
     preferences: {
       instantFeedback: false,
       singleViewSim: false,
@@ -62,6 +64,8 @@ function loadStore() {
         base.preferences = Object.assign(base.preferences, parsed.preferences || {});
         base.bookRead = parsed.bookRead && typeof parsed.bookRead === "object" ? parsed.bookRead : {};
         base.levels = parsed.levels && typeof parsed.levels === "object" ? parsed.levels : {};
+        base.plan = parsed.plan && typeof parsed.plan === "object" ? parsed.plan : null;
+        base.diagnostic = parsed.diagnostic && typeof parsed.diagnostic === "object" ? parsed.diagnostic : null;
         base.bookPos = typeof parsed.bookPos === "string" ? parsed.bookPos : "";
         return base;
       }

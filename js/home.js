@@ -107,6 +107,8 @@ function renderExamView() {
         <p class="view-lede">Elige un eje para practicar, o rinde un ensayo completo con cronómetro.</p>
       </header>
 
+      ${typeof todayCardHtml === "function" ? todayCardHtml() : ""}
+
       <div class="axis-grid">${axisCards}</div>
 
       ${typeof getBook === "function" && getBook() ? bookCardHtml(TOPICS.length + 1) : ""}
