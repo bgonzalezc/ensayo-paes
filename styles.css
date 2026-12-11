@@ -1738,3 +1738,72 @@ body[data-teacher-mode] .teacher-view .back-link[href="#/prueba"]{display:none}
 .aula-req-main p{margin:6px 0 0;color:var(--text);font-size:15px}
 .aula-req-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .aula-req-status{color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+
+/* ============================================================================
+   COLEGIOS (administración del colegio y del equipo)
+   ============================================================================ */
+.tp-school-card{position:relative;display:grid;gap:4px;max-width:620px;margin:8px 0 18px;padding:18px 54px 18px 20px;border:1px solid var(--ink);border-radius:18px;background:var(--tint);color:var(--ink);text-decoration:none;transition:transform 160ms var(--ease-out),box-shadow 200ms ease}
+.tp-school-card strong{font-family:var(--display);font-size:26px;font-weight:600;line-height:1.1}
+.tp-school-card>span:last-of-type{color:var(--muted);font-size:14px}
+.tp-school-card .card-arrow{position:absolute;right:18px;top:50%;width:22px;height:22px;margin-top:-11px}
+.tp-school-card:hover{box-shadow:0 14px 30px -22px rgba(15,42,133,.55)}
+.tp-school-card:active{transform:scale(.985)}
+.tp-code.is-school{letter-spacing:0}
+.tp-invite.is-school .tp-invite-code{font-size:clamp(24px,5vw,32px);letter-spacing:0}
+
+.sc-courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:14px 0 0;padding:0;list-style:none}
+.sc-course{display:grid;gap:10px;padding:16px 18px;border:1px solid var(--hair-strong);border-radius:16px;background:#FFFDF7}
+.sc-course-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.sc-course-head strong{color:var(--ink);font-family:var(--display);font-size:26px;font-weight:600;line-height:1.1}
+.sc-course-head span{color:var(--muted);font-size:13px}
+.sc-teachers{display:flex;flex-wrap:wrap;gap:6px}
+.sc-chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 4px 0 10px;border:1px solid var(--hair-strong);border-radius:99px;background:var(--paper);color:var(--text);font-size:13px}
+.sc-chip strong{color:var(--ink);font-weight:600}
+.sc-chip.is-pending{border-style:dashed;color:var(--muted)}
+.sc-chip button{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:16px;line-height:1;cursor:pointer;transition:background-color 140ms ease,color 140ms ease}
+.sc-chip button:hover{background:var(--seal-tint);color:var(--seal)}
+.sc-more summary{display:inline-flex;align-items:center;min-height:32px;color:var(--ink);font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.sc-more[open] summary{margin-bottom:6px}
+.sc-inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
+.sc-inline input:not([type=checkbox]),.sc-inline select,.sc-search,.tp-table-tools .sc-search{flex:1 1 180px;min-width:0;min-height:42px;padding:0 12px;border:1px solid var(--hair-strong);border-radius:10px;background:#fff;color:var(--text);font:inherit;font-size:15px}
+.sc-inline input[type=number]{flex:0 1 110px}
+.sc-inline input[type=date]{flex:0 1 160px}
+.sc-field{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+.sc-field input{min-width:0}
+.sc-inline input:focus,.sc-inline select:focus,.sc-search:focus{outline:2px solid var(--ink);outline-offset:1px}
+
+.sc-import{max-width:none}
+.sc-import-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.sc-import-row input[type=file]{min-width:0;max-width:100%;font-size:14px}
+.sc-preview-sum{margin:6px 0 0;color:var(--text);font-size:15px}
+.sc-bad{color:var(--seal)}
+.sc-preview{max-height:340px;overflow:auto;margin-top:8px}
+.sc-preview .tp-table{font-size:14px}
+.sc-preview .tp-table th,.sc-preview .tp-table td{padding:8px 10px;white-space:nowrap}
+.sc-preview .tp-table tbody tr{cursor:default}
+.sc-preview tr.is-bad td{background:var(--seal-tint);color:var(--seal)}
+.form-message.is-ok{color:#1F6B3A}
+.sc-share{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:12px 0;padding:12px 16px;border:1px dashed var(--hair-strong);border-radius:14px}
+.sc-share p{margin:0;color:var(--muted);font-size:14px}
+
+.sc-people{display:grid;margin:0;padding:0;list-style:none}
+.sc-person{display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr) auto;align-items:center;gap:6px 14px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.sc-person-main{display:grid;gap:2px;min-width:0}
+.sc-person-main strong{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-person-main small{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-role{padding:2px 9px;border-radius:99px;background:var(--paper-2);color:var(--muted);font-size:12px;white-space:nowrap}
+.sc-role.is-teacher{background:var(--tint);color:var(--ink)}
+.sc-role.is-admin{background:var(--ink);color:var(--paper)}
+.sc-person-course{min-width:0;color:var(--text);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-status{color:var(--muted);font-size:13px;white-space:nowrap}
+.sc-status.is-in{color:#1F6B3A}
+.sc-person .sc-more{grid-column:1/-1}
+@media (max-width:640px){
+  .sc-person{grid-template-columns:minmax(0,1fr) auto}
+  .sc-person-course{grid-column:1}
+  .sc-status{grid-column:2;justify-self:end}
+}
+.sc-meter{margin-top:12px}
+.sc-file-btn{position:relative;overflow:hidden}
+.sc-file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.sc-file-btn:focus-within{outline:2px solid var(--ink);outline-offset:2px}
