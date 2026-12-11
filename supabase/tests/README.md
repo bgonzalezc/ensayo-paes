@@ -13,4 +13,5 @@ psql -d jitaku_test -v ON_ERROR_STOP=1 -f supabase/tests/03_profesor_test.sql
 psql -d jitaku_test -v ON_ERROR_STOP=1 -f supabase/tests/04_planes_test.sql
 psql -d jitaku_test -v ON_ERROR_STOP=1 -f supabase/tests/05_tareas_test.sql
 psql -d jitaku_test -v ON_ERROR_STOP=1 -f supabase/tests/06_aula_test.sql
+psql -d jitaku_test -v ON_ERROR_STOP=1 -f supabase/tests/07_colegios_test.sql
 ```
