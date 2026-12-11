@@ -130,12 +130,19 @@ function blockHtml(b, ctx) {
 // Lo usa tools/build_libro_pdf.py para generar el PDF descargable.
 const BOOK_PRINT = (() => { try { return new URLSearchParams(window.location.search).has("imprimir"); } catch (_) { return false; } })();
 // El PDF vive en el espacio privado «libros» de Supabase: solo se descarga con pase.
-const BOOK_PDF_PATH = "Libro-M1-Benjamin-Gonzalez.pdf"; // en la raíz del espacio «libros»
-const BOOK_PDF_NAME = "Libro M1 - Benjamin Gonzalez.pdf";
+// Un libro sin PDF subido no muestra el botón de descarga.
+const BOOK_PDFS = {
+  m1: { path: "Libro-M1-Benjamin-Gonzalez.pdf", name: "Libro M1 - Benjamin Gonzalez.pdf" } // en la raíz del espacio «libros»
+};
+
+function bookPdf() {
+  return BOOK_PDFS[EXAM.key] || null;
+}
 
 function downloadBookPdf() {
-  if (window.JitakuCloud && typeof window.JitakuCloud.downloadProtected === "function") {
-    window.JitakuCloud.downloadProtected(BOOK_PDF_PATH, BOOK_PDF_NAME);
+  const pdf = bookPdf();
+  if (pdf && window.JitakuCloud && typeof window.JitakuCloud.downloadProtected === "function") {
+    window.JitakuCloud.downloadProtected(pdf.path, pdf.name);
   }
 }
 
@@ -162,7 +169,7 @@ function buildBookAtoms(book, narrow = false, print = false) {
       <p>Teoría breve, ejemplos resueltos y ejercicios con su respuesta.</p>
       ${book.author ? `<p class="pg-cover-author">Por ${escapeHtml(book.author)}</p>` : ""}
       <span class="pg-cover-foot">${escapeHtml(book.edition || "Jitaku")}</span>
-      ${print ? "" : `<button type="button" class="pg-download" data-book-download>Descargar en PDF (con pase)</button>
+      ${print ? "" : `${bookPdf() ? '<button type="button" class="pg-download" data-book-download>Descargar en PDF (con pase)</button>' : ""}
       <span class="pg-hint" aria-hidden="true">Desliza para pasar la página →</span>`}
     </div>`, { full: true, chapter: "" });
 
@@ -273,7 +280,7 @@ function buildBookAtoms(book, narrow = false, print = false) {
       <h2>Fin del libro</h2>
       <p>Leíste ${all.filter(x => isRead(x.sec.id)).length} de ${all.length} secciones.${book.author ? ` Un libro de ${escapeHtml(book.author)}.` : ""}</p>
       <a class="submit-button" href="#/prueba" data-route="">Volver a ${escapeHtml(EXAM.shortName || EXAM.name)}</a>
-      <button type="button" class="pg-download" data-book-download>Descargar en PDF (con pase)</button>
+      ${bookPdf() ? '<button type="button" class="pg-download" data-book-download>Descargar en PDF (con pase)</button>' : ""}
     </div>`, { full: true, chapter: "" });
   return atoms;
 }
@@ -311,8 +318,8 @@ function renderBookView(target) {
           <input type="range" id="rd-range" min="1" max="1" value="1">
           <span class="reader-count" id="rd-count" aria-live="polite">1 / 1</span>
         </label>
-        <button type="button" class="reader-btn" data-book-download aria-label="Descargar el libro en PDF (con pase)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg></button>
+        ${bookPdf() ? `<button type="button" class="reader-btn" data-book-download aria-label="Descargar el libro en PDF (con pase)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg></button>` : ""}
         <button type="button" class="reader-btn" id="rd-next" aria-label="Página siguiente">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>

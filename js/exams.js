@@ -51,6 +51,7 @@ const PAES_EXAMS = {
     seconds: 140 * 60,
     // Sin tabla oficial publicada: el puntaje se estima de forma lineal (100–1.000).
     temarioUrl: "https://portaldemre.demre.cl/publicaciones/pdf/2026-25-03-20-temario-paes-regular-m2.pdf",
+    extraFiles: ["data/libro/m2.js"],
     topics: [
       { key: "numeros", name: "Números", desc: "Números reales, logaritmos y matemática financiera.", color: "#b83920", simQuota: 14 },
       { key: "algebra", name: "Álgebra y funciones", desc: "Sistemas, ecuación cuadrática y funciones exponencial, logarítmica y potencia.", color: "#245a78", simQuota: 14 },
@@ -113,7 +114,7 @@ const PAES_EXAMS = {
 const EXAM_PREF_KEY = "paes-active-exam";
 // Súbelo junto con VERSION en sw.js e index.html (?v=) en cada cambio:
 // así el teléfono nunca mezcla archivos nuevos con otros guardados de antes.
-const APP_VERSION = "38";
+const APP_VERSION = "39";
 
 function resolveActiveExam() {
   let requested = "";
