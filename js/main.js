@@ -61,6 +61,9 @@ function routeHash(mode, idx) {
   if (mode === "diagnostic") return "#/diagnostico";
   if (mode === "ready") return "#/listo";
   if (mode === "legal") return `#/${idx || "privacidad"}`;
+  if (mode === "course") return "#/curso";
+  if (mode === "admin") return "#/admin";
+  if (mode === "teacherRequest") return "#/soy-profe";
   return "#/";
 }
 
@@ -76,6 +79,9 @@ function parseRoute(hash) {
   if (parts[0] === "diagnostico" && typeof renderDiagnosticView === "function") return { mode: "diagnostic", idx: 0 };
   if (parts[0] === "listo" && typeof renderReadyView === "function") return { mode: "ready", idx: 0 };
   if (["privacidad", "terminos", "cookies"].includes(parts[0]) && typeof renderLegalView === "function") return { mode: "legal", idx: parts[0] };
+  if (parts[0] === "curso" && typeof renderCourseSpaceView === "function") return { mode: "course", idx: 0 };
+  if (parts[0] === "admin" && typeof renderAdminView === "function") return { mode: "admin", idx: 0 };
+  if (parts[0] === "soy-profe" && typeof renderTeacherRequestView === "function") return { mode: "teacherRequest", idx: 0 };
   if (parts[0] === "profe" && typeof renderTeacherView === "function") {
     return { mode: "teacher", idx: parts.slice(1).filter(Boolean).join("/") };
   }
@@ -96,6 +102,15 @@ let inTransition = false;
 
 function renderRoute(mode, idx = 0) {
   const run = () => {
+    // El profesor ve solo su aula, salvo que active «Modo estudiante».
+    // Se revisa al dibujar (no antes) por si el perfil llegó mientras tanto.
+    const to = typeof aulaRedirect === "function" ? aulaRedirect(mode) : "";
+    const r = to ? parseRoute(to) : null;
+    if (r && r.mode !== mode) {
+      history.replaceState(null, "", to);
+      mode = r.mode;
+      idx = r.idx;
+    }
     currentMode = mode;
     if (mode === "topic") activeTopicIndex = idx;
     document.body.setAttribute("data-route", mode);
@@ -112,6 +127,9 @@ function renderRoute(mode, idx = 0) {
     else if (mode === "diagnostic") renderDiagnosticView();
     else if (mode === "ready") renderReadyView();
     else if (mode === "legal") renderLegalView(idx);
+    else if (mode === "course") renderCourseSpaceView();
+    else if (mode === "admin") renderAdminView();
+    else if (mode === "teacherRequest") renderTeacherRequestView();
     else renderTopicView(idx);
     window.scrollTo(0, 0);
     updateReadingProgress();

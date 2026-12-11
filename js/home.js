@@ -139,6 +139,7 @@ function renderExamView() {
           ${ARROW}
         </a>` : ""}
         ${typeof teacherEntryCardHtml === "function" ? teacherEntryCardHtml(TOPICS.length + 4) : ""}
+        ${typeof courseEntryCardHtml === "function" ? courseEntryCardHtml(TOPICS.length + 4) : ""}
       </div>
       ${typeof planStripHtml === "function" ? planStripHtml() : ""}
     </section>`;
