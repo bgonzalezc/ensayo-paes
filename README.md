@@ -150,6 +150,12 @@ Privacidad: el estudiante se une con su nombre (`join_course`) desde «Mi cuenta
   - Al terminar una práctica o un ensayo, la tarea de la semana se marca sola.
 - **Portada de la prueba**: muestra «Tu tarea de hoy» con un solo botón, o la invitación al diagnóstico si todavía no hay plan.
 
+## Bienvenida y buscadores
+
+- **Portada (`#/`)**: incluye «Qué es Jitaku» (`js/welcome.js`), con lo que trae la app, el enlace a planes, el acceso para profesores y preguntas frecuentes. Las respuestas usan los límites reales del plan gratis y el precio del pase. Se muestra abierta en la primera visita y recogida para quien ya practicó.
+- **`index.html`**: trae el mismo resumen en texto plano dentro de `<main>`, para buscadores y para quien abre la página sin JavaScript (la app lo reemplaza al cargar). También trae datos estructurados (`WebApplication` y `FAQPage`).
+- **`robots.txt` y `sitemap.xml`**: están en la raíz del sitio. Mientras el sitio esté en `github.io/ensayo-paes`, Google no lee ese `robots.txt`; el sitemap se puede enviar en Search Console. Con un dominio propio, ambos funcionan solos.
+
 ## Rachas
 
 `js/streak.js`. Hay una sola racha para toda la app: un día suma cuando el estudiante termina una práctica, un ensayo o el diagnóstico en cualquier prueba.
