@@ -9,10 +9,10 @@
 const LEGAL = {
   owner: "Benjamín González",
   email: "benjamingonzalezc3@gmail.com",
-  rut: "",       // RUT del responsable (requerido antes de vender)
-  address: "",   // domicilio comercial (requerido antes de vender)
-  updated: "9 de diciembre de 2026",
-  version: "1.0"
+  rut: "21.518.754-3",
+  address: "Alba 3, Oriente 3, Colina, Región Metropolitana",
+  updated: "11 de diciembre de 2026",
+  version: "1.1"
 };
 
 const LEGAL_DOCS = {
