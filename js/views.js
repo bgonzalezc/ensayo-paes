@@ -188,7 +188,7 @@ function renderTopicView(topicIndex) {
   let historyHtml = '<p class="empty-stat">Todavía no hay intentos guardados en este archivador.</p>';
   if (attempts.length) {
     historyHtml = '<ul class="attempt-list">' + attempts.slice(-4).reverse().map((rec, i) => {
-      const num = attempts.length - i;
+      const num = recordNumber(topic.key, attempts.length - 1 - i);
       const pct = Math.round((rec.score / rec.total) * 100);
       return `<li><span>Intento ${num} · ${new Date(rec.date).toLocaleDateString("es-CL")}</span><strong>${rec.score}/${rec.total} (${pct}%)</strong></li>`;
     }).join("") + "</ul>" + buildTrendChartSvg(attempts);
@@ -328,7 +328,7 @@ function buildSimHistoryHtml() {
       <div class="tools-drawer-body">
         <ul class="attempt-list">
           ${prev.map((rec, i) => {
-            const idxNum = hist.length - i;
+            const idxNum = recordNumber("simulation", hist.length - 1 - i);
             const paesEst = estimatePaesScore(rec.score, rec.total);
             const breakdown = TOPICS.map((t, k) => {
               const r = rec.byTopic?.[k];
@@ -406,7 +406,7 @@ function renderSimulationView() {
     resultBanner = `
       <section class="result-card" role="status" aria-live="polite">
         <div>
-          <h3>${sim.expired ? "Tiempo terminado" : "Revisión de la simulación"}</h3>
+          <h3>${sim.expired ? `Tiempo terminado · Ensayo ${lastRec.n || sim.attempt}` : `Revisión del ensayo ${lastRec.n || sim.attempt}`}</h3>
           <p>Cada ficha incluye su explicación paso a paso.</p>
           <div class="simulation-result">
             <div class="paes-badge">

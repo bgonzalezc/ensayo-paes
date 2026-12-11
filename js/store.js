@@ -17,6 +17,7 @@ function createEmptyStore() {
     levels: {}, // { [eje]: { r: nivel, n: preguntas, peak, log: [[fecha, nivel]] } }
     plan: null, // plan de estudio: fecha meta, días, semanas con tareas
     diagnostic: null, // diagnóstico inicial (en curso o terminado)
+    counters: {}, // { [eje o "simulation"]: intentos terminados desde siempre } (el historial guarda solo los últimos 50)
     preferences: {
       instantFeedback: false,
       singleViewSim: false,
@@ -65,6 +66,7 @@ function loadStore() {
         base.bookRead = parsed.bookRead && typeof parsed.bookRead === "object" ? parsed.bookRead : {};
         base.levels = parsed.levels && typeof parsed.levels === "object" ? parsed.levels : {};
         base.goal = Number(parsed.goal) || null;
+        base.counters = parsed.counters && typeof parsed.counters === "object" ? parsed.counters : {};
         base.plan = parsed.plan && typeof parsed.plan === "object" ? parsed.plan : null;
         base.diagnostic = parsed.diagnostic && typeof parsed.diagnostic === "object" ? parsed.diagnostic : null;
         base.bookPos = typeof parsed.bookPos === "string" ? parsed.bookPos : "";
@@ -99,6 +101,35 @@ function loadStore() {
     storageWarning = "No se pudo leer el historial guardado; el progreso se mantendrá mientras esta pestaña permanezca abierta.";
     return base;
   }
+}
+
+/* Numeración de intentos y ensayos. El historial guarda los últimos 50, así que
+   el número no puede salir de su largo: se lleva un contador aparte. */
+function bucketCount(bucket, store = appStore) {
+  const hist = (store.history && store.history[bucket]) || [];
+  const last = hist[hist.length - 1];
+  return Math.max((store.counters && store.counters[bucket]) || 0, hist.length, (last && last.n) || 0);
+}
+
+function nextAttemptNumber(bucket) {
+  return bucketCount(bucket) + 1;
+}
+
+// Número del registro i del historial (los antiguos no traen n: se deducen desde el final).
+function recordNumber(bucket, i, store = appStore) {
+  const hist = store.history[bucket] || [];
+  const rec = hist[i];
+  if (rec && rec.n) return rec.n;
+  return bucketCount(bucket, store) - (hist.length - 1 - i);
+}
+
+// Se llama al guardar un intento terminado: lo numera y sube el contador.
+function pushHistoryRecord(bucket, rec) {
+  const n = nextAttemptNumber(bucket);
+  appStore.counters = appStore.counters || {};
+  appStore.counters[bucket] = n;
+  appStore.history[bucket].push(Object.assign({ n }, rec));
+  return n;
 }
 
 function saveStore(targetStore = appStore) {
