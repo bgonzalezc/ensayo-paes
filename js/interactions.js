@@ -115,6 +115,7 @@ function finalizeSimulation(expired) {
     score,
     total: sim.items.length,
     elapsed,
+    expired: Boolean(sim.expired),
     byTopic,
     skills
   });

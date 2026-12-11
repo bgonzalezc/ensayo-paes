@@ -64,6 +64,7 @@ function loadStore() {
         base.preferences = Object.assign(base.preferences, parsed.preferences || {});
         base.bookRead = parsed.bookRead && typeof parsed.bookRead === "object" ? parsed.bookRead : {};
         base.levels = parsed.levels && typeof parsed.levels === "object" ? parsed.levels : {};
+        base.goal = Number(parsed.goal) || null;
         base.plan = parsed.plan && typeof parsed.plan === "object" ? parsed.plan : null;
         base.diagnostic = parsed.diagnostic && typeof parsed.diagnostic === "object" ? parsed.diagnostic : null;
         base.bookPos = typeof parsed.bookPos === "string" ? parsed.bookPos : "";

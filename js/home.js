@@ -129,7 +129,14 @@ function renderExamView() {
           <span>${escapeHtml(progressNote)}</span>
           ${ARROW}
         </a>
-        ${typeof teacherEntryCardHtml === "function" ? teacherEntryCardHtml(TOPICS.length + 3) : ""}
+        ${typeof readyCardNote === "function" ? `
+        <a class="mode-card reveal" style="--i:${TOPICS.length + 3}" href="#/listo" data-route="">
+          <span class="mode-card-kicker">Tu meta</span>
+          <strong>¿Estoy listo?</strong>
+          <span>${escapeHtml(readyCardNote())}</span>
+          ${ARROW}
+        </a>` : ""}
+        ${typeof teacherEntryCardHtml === "function" ? teacherEntryCardHtml(TOPICS.length + 4) : ""}
       </div>
       ${typeof planStripHtml === "function" ? planStripHtml() : ""}
     </section>`;
