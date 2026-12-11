@@ -3,3 +3,4 @@ tools/arte/salida/
 
 # PDF generado del libro (se sube a Supabase Storage, no al sitio)
 tools/salida/
+__pycache__/
