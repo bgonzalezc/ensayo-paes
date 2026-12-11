@@ -325,6 +325,7 @@ const JitakuCloud = (function () {
     if (!client || !user) {
       profile = null; course = null;
       if (client && typeof Access !== "undefined") Access.set({}); // sin sesión: plan gratis
+      if (client && typeof saveMyAssignments === "function") saveMyAssignments(null, null);
       window.dispatchEvent(new CustomEvent("jitaku:profile"));
       return;
     }
@@ -335,6 +336,15 @@ const JitakuCloud = (function () {
       const res = await client.rpc("my_course");
       const row = res && Array.isArray(res.data) ? res.data[0] : null;
       course = row || { code: profile.course_code, label: "", teacher_name: "" };
+    }
+    // Tareas del profesor (si la función aún no existe en el servidor, no pasa nada).
+    if (typeof saveMyAssignments === "function") {
+      if (course) {
+        const tasks = await client.rpc("my_assignments");
+        if (tasks && !tasks.error && Array.isArray(tasks.data)) saveMyAssignments(user.id, tasks.data);
+      } else {
+        saveMyAssignments(user.id, null);
+      }
     }
     if (typeof Access !== "undefined") {
       const pass = await client.rpc("my_pass");

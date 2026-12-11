@@ -1550,3 +1550,48 @@ body[data-route="book"] .legal-links{display:none}
 .rb-note{grid-area:note;color:var(--muted);font-size:13.5px}
 .ready-brakes .chip-link{grid-area:link}
 .ready-trend{margin:14px 0 0;color:var(--text);font-size:15px;line-height:1.5}
+
+/* ============================================================================
+   TAREAS DEL PROFESOR
+   ============================================================================ */
+.as-card{margin:0 0 18px;padding:18px 20px;border:1.5px solid #9E6212;border-radius:20px;background:linear-gradient(170deg,#FFFDF7,#F7EEDC)}
+.as-card .today-kicker{color:#7A4A0C}
+.as-list{display:grid;gap:8px;margin:6px 0 0;padding:0;list-style:none}
+.as-list.is-done{margin-top:10px;opacity:.8}
+.as-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(158,98,18,.2)}
+.as-row:last-child{border-bottom:0}
+.as-row div{display:grid;gap:2px;min-width:0}
+.as-row strong{color:var(--ink)}
+.as-row span{color:var(--muted);font-size:14px;line-height:1.4}
+.as-row.is-late span{color:#A8322A}
+.as-go{flex:0 0 auto;white-space:nowrap}
+.as-go.submit-button{width:auto;min-height:40px;padding:0 18px}
+.as-empty{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.as-others{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 0;color:var(--muted);font-size:14px}
+
+.tp-task-list{display:grid;gap:12px;margin:12px 0 0;padding:0;list-style:none}
+.tp-task{padding:14px 16px;border:1px solid var(--hair-strong);border-radius:16px;background:var(--paper)}
+.tp-task.is-past{background:var(--paper-2)}
+.tp-task-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.tp-task-head>div{display:grid;gap:3px;min-width:0}
+.tp-task-head strong{color:var(--ink)}
+.tp-task-exam{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--tint);color:var(--ink);font-size:12px;vertical-align:2px}
+.tp-task-meta{color:var(--muted);font-size:14px}
+.tp-task-del{flex:0 0 auto;color:var(--muted);font-size:13px}
+.tp-task-del.is-danger{color:#A8322A}
+.tp-task-count{margin:8px 0 0;color:var(--muted);font-size:14px}
+.tp-task-count strong{color:var(--ink)}
+.tp-task-missing{margin-top:6px}
+.tp-task-missing summary{cursor:pointer;color:var(--ink);font-size:14px}
+.tp-task-missing p{margin:6px 0 0;color:var(--text);font-size:14px;line-height:1.5}
+.tp-task-new{margin-top:14px}
+.tp-task-form{display:grid;gap:14px}
+.tp-task-form fieldset{display:grid;gap:6px;margin:0;padding:0;border:0}
+.tp-task-form legend{margin-bottom:6px;color:var(--ink);font-weight:600}
+.tp-task-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tp-task-form label:not(.tp-check){display:grid;gap:6px;color:var(--ink);font-size:14px;font-weight:600}
+.tp-task-form select,.tp-task-form input[type=date],.tp-task-form input[name=note]{min-height:44px;padding:0 12px;border:1px solid var(--hair-strong);border-radius:12px;background:#FFFDF7;color:var(--ink);font:inherit;font-weight:400;min-width:0;max-width:100%}
+@media (max-width:640px){.tp-task-grid{grid-template-columns:1fr}}
+.tp-task-form label[hidden]{display:none}
+.tp-task-title{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.tp-task-title .tp-task-exam{margin-left:0}

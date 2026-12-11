@@ -383,6 +383,16 @@ async function tpRenderCourse(code, stale) {
   if (stale()) return;
   const rows = students.map(s => summarizeStudent(s, progress[s.student_id]));
   const agg = courseAggregate(rows);
+  // Tareas del curso (si el servidor aún no tiene la función, la sección no aparece).
+  let tasks = null;
+  let taskHist = {};
+  if (typeof tpAssignmentsHtml === "function") {
+    try {
+      tasks = await tpRpc("teacher_assignments", { p_code: code });
+      taskHist = await tpLoadAssignmentHistories(students.map(s => s.student_id), tasks, progress);
+    } catch (_) { tasks = null; }
+    if (stale()) return;
+  }
   const label = course.label || "Curso sin nombre";
 
   const invite = `
@@ -474,6 +484,7 @@ async function tpRenderCourse(code, stale) {
       ${tpKpi("Necesitan atención", String(agg.attention.length), "Inactivos o con un eje bajo")}
     </div>` : ""}
     ${invite}
+    ${typeof tpAssignmentsHtml === "function" ? tpAssignmentsHtml(tasks, rows, taskHist) : ""}
     ${body}
     <details class="tools-drawer tp-options">
       <summary><span>Opciones del curso</span><span class="tools-drawer-hint">Nombre y acceso</span></summary>
@@ -536,6 +547,8 @@ async function tpRenderCourse(code, stale) {
       if (r) selectTab(r.mode, r.idx);
     }
   };
+
+  if (typeof tpBindAssignments === "function") tpBindAssignments(code, () => renderTeacherView(encodeURIComponent(code)));
 
   const opts = document.getElementById("tp-options");
   opts.addEventListener("submit", async e => {
