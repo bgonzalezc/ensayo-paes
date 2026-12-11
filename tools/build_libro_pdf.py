@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Genera el PDF descargable del libro de M1 con marca de agua del autor.
+"""Genera el PDF descargable de un libro (M1 o M2) con marca de agua del autor.
 
-Uso:  python3 tools/build_libro_pdf.py
+Uso:  python3 tools/build_libro_pdf.py [m1|m2]   (por defecto, m1)
 Después, súbelo en Supabase → Storage → libros, en la raíz y con el mismo nombre (reemplazando el anterior).
 El archivo no se publica en el sitio: solo se descarga con un pase vigente.
 Necesita Playwright y Google Chrome. Sirve la app localmente, abre el libro en
@@ -13,7 +13,10 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # No va al sitio público: se sube a Supabase → Storage → libros (raíz)
-OUT = os.path.join(ROOT, "tools", "salida", "Libro-M1-Benjamin-Gonzalez.pdf")
+EXAM = (sys.argv[1] if len(sys.argv) > 1 else "m1").lower()
+assert EXAM in ("m1", "m2"), "Usa m1 o m2"
+NUM = EXAM[1]
+OUT = os.path.join(ROOT, "tools", "salida", f"Libro-M{NUM}-Benjamin-Gonzalez.pdf")
 AUTHOR = "Benjamín González"
 PORT = 8799
 KATEX = os.environ.get("KATEX_DIST", "")  # carpeta local de KaTeX, si no hay internet
@@ -40,7 +43,7 @@ def main():
             ctx = b.new_context(viewport={"width": 794, "height": 1122}, service_workers="block")
             pg = ctx.new_page()
             pg.route("**/*", route)
-            pg.goto(f"http://localhost:{PORT}/?prueba=m1&imprimir=1#/libro")
+            pg.goto(f"http://localhost:{PORT}/?prueba={EXAM}&imprimir=1#/libro")
             pg.wait_for_selector("body[data-print-ready]", timeout=120000)
             pg.evaluate("document.fonts.ready")
             pg.wait_for_timeout(800)
@@ -56,9 +59,9 @@ def main():
     from pypdf import PdfReader, PdfWriter
     r = PdfReader(tmp)
     w = PdfWriter(clone_from=r)
-    w.add_metadata({"/Title": "Libro de Matemática 1 · PAES M1", "/Author": AUTHOR,
-                    "/Subject": "Preparación PAES M1 · Jitaku", "/Creator": "Jitaku",
-                    "/Keywords": "PAES, M1, matemática, Jitaku"})
+    w.add_metadata({"/Title": f"Libro de Matemática {NUM} · PAES M{NUM}", "/Author": AUTHOR,
+                    "/Subject": f"Preparación PAES M{NUM} · Jitaku", "/Creator": "Jitaku",
+                    "/Keywords": f"PAES, M{NUM}, matemática, Jitaku"})
     with open(OUT, "wb") as f:
         w.write(f)
     os.remove(tmp)
