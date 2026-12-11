@@ -87,6 +87,17 @@ Las cuentas de profesor (`profiles.role = 'teacher'`) ven «Panel del profesor»
 
 Privacidad: el estudiante se une con su nombre (`join_course`) desde «Mi cuenta», ve un aviso de que su profesor verá su progreso, y puede salir cuando quiera (`leave_course`). El profesor nunca ve el correo. Todas las funciones revisan quién llama (`private.require_teacher`, `private.is_teacher_of`). Las pruebas están en `supabase/tests/03_profesor_test.sql`.
 
+## Tareas del profesor
+
+`js/assignments.js` y la sección 11 de `supabase/schema.sql`.
+
+- **Qué se asigna**: el profesor asigna a un curso una práctica de un eje, un repaso de errores o un ensayo completo, con fecha límite (23:59 de ese día) y una indicación opcional.
+- **Funciones**: `teacher_assignments`, `teacher_create_assignment` y `teacher_delete_assignment` para el profesor; `my_assignments` para el alumno. La tabla `assignments` no se lee directo.
+- **Cuándo cuenta como hecha**: si hay una práctica de ese eje (o un ensayo) terminada después de asignarla. Si fue después de la fecha límite, queda «atrasada». Se calcula con el historial, sin guardar nada aparte.
+- **Alumno**: tarjeta «Tareas de tu profesor» en la portada de la prueba, con botón para empezar y aviso de las tareas de otras pruebas.
+- **Profesor**: sección «Tareas» del curso, con cuántos la hicieron, quién falta y un formulario para crear tareas.
+- Si el servidor todavía no tiene la sección 11, la función simplemente no aparece.
+
 ## ¿Estoy listo?
 
 `js/ready.js`, ruta `#/listo`. Responde si el estudiante está listo para su meta de puntaje en la prueba.

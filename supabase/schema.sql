@@ -525,3 +525,123 @@ revoke execute on function public.my_pass() from public, anon;
 revoke execute on function public.my_course() from public, anon;
 grant execute on function public.my_pass() to authenticated;
 grant execute on function public.my_course() to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 11. Tareas del profesor
+--     El profesor asigna a un curso una práctica de un eje, un repaso de
+--     errores o un ensayo completo, con fecha límite. Los alumnos del curso
+--     las ven con my_assignments(). Quién la hizo se calcula con el progreso
+--     que el profesor ya puede leer (sección 7), sin guardar nada aparte.
+--     La tabla no se lee directo: todo pasa por funciones que revisan quién llama.
+-- ---------------------------------------------------------------------------
+create table if not exists public.assignments (
+  id          uuid primary key default gen_random_uuid(),
+  course_code text not null references public.course_codes (code) on delete cascade,
+  exam_key    text not null check (exam_key ~ '^[a-z0-9]{1,20}$'),
+  kind        text not null check (kind in ('practice', 'review', 'sim')),
+  topic_key   text check (topic_key is null or topic_key ~ '^[a-z0-9_]{1,30}$'),
+  note        text check (note is null or length(note) <= 200),
+  due_at      timestamptz not null,
+  created_at  timestamptz not null default now(),
+  constraint assignments_topic_check check ((kind = 'sim') = (topic_key is null))
+);
+create index if not exists assignments_course_due_idx on public.assignments (course_code, due_at);
+alter table public.assignments enable row level security;
+revoke all on public.assignments from anon, authenticated;
+
+-- Tareas de un curso del profesor (las vencidas hace más de 60 días no se muestran).
+create or replace function public.teacher_assignments(p_code text)
+returns table (id uuid, course_code text, exam_key text, kind text, topic_key text, note text, due_at timestamptz, created_at timestamptz)
+language plpgsql stable
+security definer set search_path = public
+as $$
+begin
+  perform private.require_teacher();
+  return query
+    select a.id, a.course_code, a.exam_key, a.kind, a.topic_key, a.note, a.due_at, a.created_at
+    from public.assignments a
+    join public.course_codes c on c.code = a.course_code
+    where c.teacher_id = auth.uid()
+      and a.course_code = upper(btrim(p_code))
+      and a.due_at > now() - interval '60 days'
+    order by a.due_at desc, a.created_at desc;
+end;
+$$;
+
+create or replace function public.teacher_create_assignment(
+  p_code text, p_exam text, p_kind text, p_topic text, p_note text, p_due timestamptz)
+returns uuid
+language plpgsql
+security definer set search_path = public
+as $$
+declare
+  v_code text := upper(btrim(coalesce(p_code, '')));
+  v_note text := nullif(btrim(regexp_replace(coalesce(p_note, ''), '\s+', ' ', 'g')), '');
+  v_topic text := case when p_kind = 'sim' then null else nullif(btrim(coalesce(p_topic, '')), '') end;
+  v_id uuid;
+begin
+  perform private.require_teacher();
+  if not exists (select 1 from public.course_codes where code = v_code and teacher_id = auth.uid()) then
+    raise exception 'Ese curso no es tuyo.';
+  end if;
+  if p_kind not in ('practice', 'review', 'sim') then
+    raise exception 'Tipo de tarea no válido.';
+  end if;
+  if p_kind <> 'sim' and v_topic is null then
+    raise exception 'Elige el eje de la tarea.';
+  end if;
+  if p_due is null or p_due < now() or p_due > now() + interval '366 days' then
+    raise exception 'La fecha límite debe ser entre hoy y un año más.';
+  end if;
+  if v_note is not null and length(v_note) > 200 then
+    raise exception 'La indicación puede tener hasta 200 caracteres.';
+  end if;
+  if (select count(*) from public.assignments where course_code = v_code and due_at > now()) >= 30 then
+    raise exception 'El curso ya tiene 30 tareas pendientes.';
+  end if;
+  insert into public.assignments (course_code, exam_key, kind, topic_key, note, due_at)
+  values (v_code, lower(btrim(p_exam)), p_kind, v_topic, v_note, p_due)
+  returning id into v_id;
+  return v_id;
+end;
+$$;
+
+create or replace function public.teacher_delete_assignment(p_id uuid)
+returns void
+language plpgsql
+security definer set search_path = public
+as $$
+begin
+  perform private.require_teacher();
+  delete from public.assignments a
+   using public.course_codes c
+   where a.id = p_id and c.code = a.course_code and c.teacher_id = auth.uid();
+  if not found then
+    raise exception 'Esa tarea no es tuya.';
+  end if;
+end;
+$$;
+
+-- Tareas del curso del estudiante: las que vencen desde hace 14 días en adelante.
+create or replace function public.my_assignments()
+returns table (id uuid, exam_key text, kind text, topic_key text, note text, due_at timestamptz, created_at timestamptz)
+language sql stable
+security definer set search_path = public
+as $$
+  select a.id, a.exam_key, a.kind, a.topic_key, a.note, a.due_at, a.created_at
+  from public.profiles s
+  join public.assignments a on a.course_code = s.course_code
+  where s.id = auth.uid()
+    and a.due_at > now() - interval '14 days'
+    and a.created_at >= coalesce(s.course_joined_at, a.created_at) - interval '30 days'
+  order by a.due_at;
+$$;
+
+revoke execute on function public.teacher_assignments(text) from public, anon;
+revoke execute on function public.teacher_create_assignment(text, text, text, text, text, timestamptz) from public, anon;
+revoke execute on function public.teacher_delete_assignment(uuid) from public, anon;
+revoke execute on function public.my_assignments() from public, anon;
+grant execute on function public.teacher_assignments(text) to authenticated;
+grant execute on function public.teacher_create_assignment(text, text, text, text, text, timestamptz) to authenticated;
+grant execute on function public.teacher_delete_assignment(uuid) to authenticated;
+grant execute on function public.my_assignments() to authenticated;

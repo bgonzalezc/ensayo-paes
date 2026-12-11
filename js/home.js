@@ -110,6 +110,7 @@ function renderExamView() {
       </header>
 
       ${typeof streakBarHtml === "function" ? streakBarHtml() : ""}
+      ${typeof assignmentsCardHtml === "function" ? assignmentsCardHtml() : ""}
       ${typeof todayCardHtml === "function" ? todayCardHtml() : ""}
 
       <div class="axis-grid">${axisCards}</div>
