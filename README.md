@@ -87,6 +87,21 @@ Las cuentas de profesor (`profiles.role = 'teacher'`) ven «Panel del profesor»
 
 Privacidad: el estudiante se une con su nombre (`join_course`) desde «Mi cuenta», ve un aviso de que su profesor verá su progreso, y puede salir cuando quiera (`leave_course`). El profesor nunca ve el correo. Todas las funciones revisan quién llama (`private.require_teacher`, `private.is_teacher_of`). Las pruebas están en `supabase/tests/03_profesor_test.sql`.
 
+## ¿Estoy listo?
+
+`js/ready.js`, ruta `#/listo`. Responde si el estudiante está listo para su meta de puntaje en la prueba.
+
+- **Meta**: la del plan, o `appStore.goal` si no hay plan.
+- **Puntaje estimado**: combina el promedio de los últimos ensayos (hasta 3, dentro de 60 días) con lo que predicen los niveles Elo de cada eje (aciertos esperados en un ensayo completo). Se muestra siempre como rango.
+- **Las 5 señales**:
+  1. al menos 3 ensayos;
+  2. los últimos 3 sobre la meta y estables;
+  3. el último terminado a tiempo;
+  4. todos los ejes en «Avanzado» o más;
+  5. no más de 5 repasos pendientes para hoy.
+- **Veredicto**: «¡Estás listo!», «Casi listo», «Vas bien» o «En camino».
+- **Además**: los ejes donde pierde más puntos y el ritmo de sus ensayos. Si hay plan y el ritmo es creíble, una proyección al día de la prueba.
+
 ## Práctica inteligente
 
 `js/srs.js`. Cada práctica de 20 preguntas se arma así:

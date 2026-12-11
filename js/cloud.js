@@ -59,6 +59,7 @@ function mergeStores(local, remote) {
   merged.restDays = Object.assign({}, remote.restDays || {}, local.restDays || {});
   const checked = [local.streakCheckedTo, remote.streakCheckedTo].filter(Boolean).sort();
   if (checked.length) merged.streakCheckedTo = checked[checked.length - 1];
+  merged.goal = local.goal || remote.goal || null;
   const ld = local.diagnostic, rd = remote.diagnostic;
   merged.diagnostic = (ld && rd) ? ((ld.startedAt || 0) >= (rd.startedAt || 0) ? ld : rd) : (ld || rd || null);
   return merged;
