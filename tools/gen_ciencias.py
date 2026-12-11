@@ -288,6 +288,52 @@ FIS += [
   "El empuje es igual al peso del fluido desalojado: depende del volumen sumergido y de la densidad del fluido.", lambda: True),
 ]
 
+# --- Diciembre 2026: preguntas de nivel alto ---
+def _dihibrido_dominante():
+    gametos = ["AB", "Ab", "aB", "ab"]
+    hijos = [(g1, g2) for g1 in gametos for g2 in gametos]
+    ok = [h for h in hijos if ("A" in h[0] + h[1]) and ("B" in h[0] + h[1])]
+    return F(len(ok), len(hijos))
+
+_COMP = {"A": "U", "T": "A", "G": "C", "C": "G"}
+
+BIO += [
+ ("Se cruzan dos plantas heterocigotas para dos rasgos con dominancia completa (AaBb × AaBb), cuyos genes se heredan de forma independiente. ¿Qué fracción de la descendencia muestra ambos rasgos dominantes?", ["$\\frac{3}{16}$","$\\frac{9}{16}$","$\\frac{1}{16}$","$\\frac{3}{4}$"], 1, "Genética mendeliana", "alta",
+  "Cada rasgo dominante aparece con probabilidad $\\frac{3}{4}$; como se heredan de forma independiente: $\\frac{3}{4} \\cdot \\frac{3}{4} = \\frac{9}{16}$ (proporción 9:3:3:1).", lambda: _dihibrido_dominante() == F(9, 16)),
+ ("Una mujer portadora de daltonismo ($X^DX^d$) y un hombre de visión normal ($X^DY$) tienen un hijo varón. ¿Qué probabilidad tiene ese hijo de ser daltónico?", ["$\\frac{1}{4}$","$0$","$\\frac{1}{2}$","$1$"], 2, "Herencia ligada al sexo", "alta",
+  "Un hijo varón recibe el cromosoma Y del padre y uno de los dos X de la madre: $X^D$ o $X^d$, con igual probabilidad. Por eso la probabilidad es $\\frac{1}{2}$ (si se preguntara por cualquier hijo, sería $\\frac{1}{4}$).", lambda: F(sum(1 for x in ("D", "d") if x == "d"), 2) == F(1, 2)),
+ ("Una hebra molde de ADN tiene la secuencia 3'-TAC GGA-5'. ¿Qué ARN mensajero se transcribe a partir de ella?", ["5'-ATG CCT-3'","5'-UAC GGA-3'","5'-AUG GGA-3'","5'-AUG CCU-3'"], 3, "Síntesis de proteínas", "alta",
+  "El ARNm es complementario a la hebra molde y lleva uracilo (U) en vez de timina: T→A, A→U, C→G, G→C. De TAC GGA resulta AUG CCU. ATG CCT tiene T, así que sería ADN.", lambda: "".join(_COMP[b] for b in "TACGGA") == "AUGCCU"),
+ ("En una cadena trófica, los productores fijan 10.000 kcal y en cada nivel pasa al siguiente cerca del 10 % de la energía. ¿Cuánta energía llega a los consumidores terciarios?", ["10 kcal","100 kcal","1.000 kcal","1 kcal"], 0, "Ecología", "alta",
+  "Productores 10.000 → consumidores primarios 1.000 → secundarios 100 → terciarios 10 kcal. El resto se pierde, sobre todo como calor.", lambda: isclose(10000 * 0.1 ** 3, 10)),
+ ("Una persona no produce insulina. ¿Qué se espera que ocurra con su glucosa en la sangre?", ["Que baje, porque el hígado libera menos glucagón", "Que se mantenga normal, porque el glucagón cumple la misma función", "Que suba, porque las células captan menos glucosa", "Que baje, porque se almacena más glucógeno en el hígado"], 2, "Sistema endocrino", "alta",
+  "La insulina permite que las células capten glucosa y que el hígado la guarde como glucógeno. Sin insulina, la glucosa se acumula en la sangre (hiperglicemia), como en la diabetes tipo 1. El glucagón tiene el efecto contrario: sube la glucosa.", lambda: True),
+ ("Un insecticida mata a la mayoría de los insectos de una población, pero sobreviven algunos que ya tenían una mutación de resistencia. Tras varias generaciones, la mayoría es resistente. ¿Qué explica mejor este cambio?", ["El insecticida provocó en cada insecto la mutación que necesitaba", "La selección natural favoreció una variación que ya existía", "Los insectos aprendieron a evitar el veneno y heredaron ese aprendizaje", "La población no cambió; solo se midió de otra forma"], 1, "Evolución", "alta",
+  "La mutación existía antes del insecticida; este solo eliminó a los no resistentes, y los resistentes dejaron más descendencia. Eso es selección natural. Las mutaciones no aparecen «a pedido» ni se heredan los aprendizajes.", lambda: True),
+]
+
+QUI += [
+ ("¿Cuántos gramos de agua se forman cuando reaccionan completamente 4 g de $H_2$ con suficiente $O_2$? ($2H_2 + O_2 \\rightarrow 2H_2O$; masas molares: H = 1 g/mol, O = 16 g/mol)", ["18 g","36 g","72 g","4 g"], 1, "Estequiometría", "alta",
+  "4 g de $H_2$ son 2 mol ($M = 2$ g/mol). Según la ecuación, 2 mol de $H_2$ forman 2 mol de $H_2O$, y $2 \\cdot 18 = 36$ g.", lambda: isclose(4 / 2 * 18, 36)),
+ ("A 200 mL de una disolución 0,5 M de NaCl se le agrega agua hasta completar 500 mL. ¿Cuál es la nueva concentración?", ["1,25 M","0,5 M","0,1 M","0,2 M"], 3, "Disoluciones", "alta",
+  "Los moles de soluto no cambian: $0,5 \\cdot 0,2 = 0,1$ mol. En 0,5 L: $\\frac{0,1}{0,5} = 0,2$ M. Diluir siempre baja la concentración.", lambda: isclose(0.5 * 0.2 / 0.5, 0.2)),
+ ("Una disolución pasa de pH 5 a pH 3. ¿Cómo cambió la concentración de iones $H^+$?", ["Aumentó 100 veces","Aumentó 2 veces","Disminuyó 100 veces","Aumentó un 20 %"], 0, "Ácidos y bases", "alta",
+  "$[H^+] = 10^{-pH}$: pasa de $10^{-5}$ a $10^{-3}$ M, es decir, se multiplica por $10^2 = 100$. Cada unidad de pH equivale a un factor 10.", lambda: isclose(10 ** -3 / 10 ** -5, 100)),
+ ("Un gas ocupa 4 L a 300 K. Si se calienta a presión constante hasta 450 K, ¿qué volumen ocupa?", ["2,7 L","4 L","6 L","8 L"], 2, "Gases", "alta",
+  "A presión constante, el volumen es proporcional a la temperatura absoluta (ley de Charles): $V_2 = 4 \\cdot \\frac{450}{300} = 6$ L.", lambda: isclose(4 * 450 / 300, 6)),
+ ("¿Cuántos protones, neutrones y electrones tiene el ion $^{27}_{13}Al^{3+}$?", ["13 protones, 14 neutrones y 16 electrones","13 protones, 27 neutrones y 13 electrones","10 protones, 14 neutrones y 13 electrones","13 protones, 14 neutrones y 10 electrones"], 3, "Estructura atómica", "alta",
+  "Z = 13 protones; neutrones = 27 − 13 = 14. La carga 3+ indica que perdió 3 electrones: 13 − 3 = 10.", lambda: (13, 27 - 13, 13 - 3) == (13, 14, 10)),
+]
+
+FIS += [
+ ("Un auto parte del reposo con aceleración constante de $2 \\, m/s^2$. ¿Qué distancia recorre en los primeros 5 s?", ["10 m","25 m","50 m","5 m"], 1, "Movimiento", "alta",
+  "$d = v_0 t + \\frac{1}{2} a t^2 = 0 + \\frac{1}{2} \\cdot 2 \\cdot 5^2 = 25$ m.", lambda: isclose(0.5 * 2 * 5 ** 2, 25)),
+ ("Un cuerpo de 2 kg cae desde 5 m de altura, sin roce. ¿Con qué rapidez llega al suelo? ($g = 10 \\, m/s^2$)", ["100 m/s","50 m/s","5 m/s","10 m/s"], 3, "Energía", "alta",
+  "La energía potencial se transforma en cinética: $mgh = \\frac{1}{2}mv^2$, de donde $v = \\sqrt{2gh} = \\sqrt{100} = 10$ m/s. La masa no influye.", lambda: isclose((2 * 10 * 5) ** 0.5, 10)),
+ ("Dos resistencias de 6 Ω se conectan en paralelo a una batería de 12 V. ¿Qué corriente entrega la batería?", ["4 A","1 A","2 A","24 A"], 0, "Electricidad", "alta",
+  "En paralelo: $\\frac{1}{R} = \\frac{1}{6} + \\frac{1}{6}$, así que $R = 3$ Ω. Por la ley de Ohm, $I = \\frac{12}{3} = 4$ A.", lambda: isclose(12 / (1 / (1 / 6 + 1 / 6)), 4)),
+]
+
 def emit(items, prefix, topic):
     out = []
     qs = [it[0] for it in items]
