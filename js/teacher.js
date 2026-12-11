@@ -315,7 +315,9 @@ async function tpRenderCourses(stale) {
           <strong>${escapeHtml(c.label || "Curso sin nombre")}</strong>
           ${c.active ? "" : '<span class="tp-badge">Cerrado</span>'}
         </span>
-        <span class="tp-code">${escapeHtml(c.code)}</span>
+        ${c.school_id
+          ? `<span class="tp-code is-school">${escapeHtml(c.school_name || "Colegio")}${c.subject ? ` · ${escapeHtml(c.subject)}` : ""}</span>`
+          : `<span class="tp-code">${escapeHtml(c.code)}</span>`}
         <span class="tp-course-stats">
           <span><strong>${agg.total}</strong> alumno${agg.total === 1 ? "" : "s"}</span>
           <span><strong>${agg.activeWeek}</strong> activos esta semana</span>
@@ -335,6 +337,7 @@ async function tpRenderCourses(stale) {
       extra: tpExamSwitcher("")
     }),
     `
+    ${typeof schoolAdminCardsHtml === "function" ? schoolAdminCardsHtml() : ""}
     ${courses.length ? `<div class="tp-course-grid">${cards}</div>` : `
       <div class="tp-empty">
         <h3>Crea tu primer curso</h3>
@@ -396,7 +399,17 @@ async function tpRenderCourse(code, stale) {
   }
   const label = course.label || "Curso sin nombre";
 
-  const invite = `
+  const invite = course.school_id ? `
+    <div class="tp-invite is-school">
+      <div>
+        <span class="kpi-label">Curso de ${escapeHtml(course.school_name || "tu colegio")}</span>
+        <strong class="tp-invite-code">${escapeHtml(course.subject || "Profesor del curso")}</strong>
+        <span class="kpi-note">Los alumnos los agrega el colegio con su correo. Si falta alguien, avísale a la administración.</span>
+      </div>
+      <div class="tp-invite-actions">
+        ${rows.length ? '<button type="button" class="action-btn" id="tp-csv">Descargar planilla</button>' : ""}
+      </div>
+    </div>` : `
     <div class="tp-invite">
       <div>
         <span class="kpi-label">Código del curso</span>
@@ -415,11 +428,11 @@ async function tpRenderCourse(code, stale) {
     body = `
       <div class="tp-empty">
         <h3>Todavía no hay alumnos</h3>
-        <ol class="tp-steps">
+        ${course.school_id ? `<p>Los alumnos aparecen aquí cuando entran a Jitaku con el correo que cargó el colegio.</p>` : `<ol class="tp-steps">
           <li>Comparte el código <strong>${escapeHtml(course.code)}</strong> o el enlace de invitación con tu curso.</li>
           <li>Cada alumno inicia sesión en Jitaku y se une con su nombre.</li>
           <li>Aquí verás su nivel, sus ensayos y los errores más comunes del curso.</li>
-        </ol>
+        </ol>`}
       </div>`;
   } else {
     const attention = agg.attention.slice(0, 8).map(r => `
@@ -472,7 +485,7 @@ async function tpRenderCourse(code, stale) {
     viewHeadHtml({
       back: "#/profe",
       backLabel: "Mis cursos",
-      kicker: `Curso${course.active ? "" : " cerrado"}`,
+      kicker: course.school_id ? escapeHtml(`${course.school_name || "Colegio"}${course.subject ? " · " + course.subject : ""}`) : `Curso${course.active ? "" : " cerrado"}`,
       title: label,
       lede: `${rows.length} alumno${rows.length === 1 ? "" : "s"} · datos de ${escapeHtml(EXAM.shortName || EXAM.name)}`,
       extra: (typeof aulaTabsHtml === "function" ? aulaTabsHtml(code, "") : "") + tpExamSwitcher("/" + encodeURIComponent(code))
@@ -487,7 +500,7 @@ async function tpRenderCourse(code, stale) {
     ${invite}
     ${typeof tpAssignmentsHtml === "function" ? tpAssignmentsHtml(tasks, rows, taskHist) : ""}
     ${body}
-    <details class="tools-drawer tp-options">
+    ${course.school_id ? "" : `<details class="tools-drawer tp-options">
       <summary><span>Opciones del curso</span><span class="tools-drawer-hint">Nombre y acceso</span></summary>
       <form class="tools-drawer-body tp-options-form" id="tp-options" novalidate>
         <label for="tp-label">Nombre del curso</label>
@@ -496,7 +509,7 @@ async function tpRenderCourse(code, stale) {
         <div class="stats-actions"><button type="submit" class="action-btn is-accent">Guardar cambios</button></div>
         <p class="form-message" id="tp-options-msg" role="status" aria-live="polite"></p>
       </form>
-    </details>`);
+    </details>`}`);
 
   const renderTable = () => {
     const wrap = document.getElementById("tp-table-wrap");
@@ -552,7 +565,7 @@ async function tpRenderCourse(code, stale) {
   if (typeof tpBindAssignments === "function") tpBindAssignments(code, () => renderTeacherView(encodeURIComponent(code)));
 
   const opts = document.getElementById("tp-options");
-  opts.addEventListener("submit", async e => {
+  if (opts) opts.addEventListener("submit", async e => {
     e.preventDefault();
     const msg = document.getElementById("tp-options-msg");
     msg.textContent = "Guardando…";
@@ -680,15 +693,16 @@ async function tpRenderStudent(code, studentId, stale) {
       ${recent ? `<ul class="attempt-list">${recent}</ul>` : '<p class="empty-stat">Sin actividad registrada en esta prueba.</p>'}
     </section>
 
+    ${course.school_id ? "" : `
     <div class="tp-danger">
       <p>Si quitas a ${escapeHtml(r.name)} del curso, dejarás de ver su progreso. Su cuenta y su avance no se borran.</p>
       <button type="button" class="action-btn" id="tp-remove">Quitar del curso</button>
       <p class="form-message" id="tp-remove-msg" role="status" aria-live="polite"></p>
-    </div>`);
+    </div>`}`);
 
   let armed = false;
   const removeBtn = document.getElementById("tp-remove");
-  removeBtn.addEventListener("click", async () => {
+  if (removeBtn) removeBtn.addEventListener("click", async () => {
     if (!armed) {
       armed = true;
       removeBtn.textContent = "Confirmar: quitar del curso";

@@ -64,6 +64,7 @@ function routeHash(mode, idx) {
   if (mode === "course") return "#/curso";
   if (mode === "admin") return "#/admin";
   if (mode === "teacherRequest") return "#/soy-profe";
+  if (mode === "school") return `#/colegio/${idx}`;
   return "#/";
 }
 
@@ -82,6 +83,7 @@ function parseRoute(hash) {
   if (parts[0] === "curso" && typeof renderCourseSpaceView === "function") return { mode: "course", idx: 0 };
   if (parts[0] === "admin" && typeof renderAdminView === "function") return { mode: "admin", idx: 0 };
   if (parts[0] === "soy-profe" && typeof renderTeacherRequestView === "function") return { mode: "teacherRequest", idx: 0 };
+  if (parts[0] === "colegio" && parts[1] && typeof renderSchoolView === "function") return { mode: "school", idx: parts.slice(1).filter(Boolean).join("/") };
   if (parts[0] === "profe" && typeof renderTeacherView === "function") {
     return { mode: "teacher", idx: parts.slice(1).filter(Boolean).join("/") };
   }
@@ -130,6 +132,7 @@ function renderRoute(mode, idx = 0) {
     else if (mode === "course") renderCourseSpaceView();
     else if (mode === "admin") renderAdminView();
     else if (mode === "teacherRequest") renderTeacherRequestView();
+    else if (mode === "school") renderSchoolView(idx);
     else renderTopicView(idx);
     window.scrollTo(0, 0);
     updateReadingProgress();

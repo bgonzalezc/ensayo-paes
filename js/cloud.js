@@ -96,6 +96,7 @@ const JitakuCloud = (function () {
   // Perfil (rol y curso) del usuario con sesión
   let profile = null;
   let course = null;
+  let schools = []; // colegios de la cuenta: [{school_id, name, role}]
   let profileReady = null;
   let pendingJoin = "";
   const WANTS_TEACHER_KEY = "jitaku-quiero-profe";
@@ -314,6 +315,7 @@ const JitakuCloud = (function () {
   function planLineHtml() {
     if (typeof Access === "undefined") return "";
     const st = Access.status();
+    if (st.kind === "pass" && st.plan === "school") return `<p class="account-plan is-pass">Acceso completo con la licencia de tu colegio, hasta el <strong>${escapeHtml(untilText(st.until))}</strong>.</p>`;
     if (st.kind === "pass") return `<p class="account-plan is-pass">Pase activo hasta el <strong>${escapeHtml(untilText(st.until))}</strong>.</p>`;
     if (st.kind !== "free") return "";
     return `<p class="account-plan">Plan gratis. <a href="#/planes" data-route="" data-close>Ver planes</a></p>`;
@@ -328,6 +330,7 @@ const JitakuCloud = (function () {
           <p class="account-course-kicker">Cuenta de profesor</p>
           <p>Tus cursos, anuncios, material y notas están en tu aula. Con «Modo estudiante» (arriba) puedes practicar como alumno.</p>
           <a class="action-btn is-accent" href="#/profe" data-route="" data-close>Abrir mi aula</a>
+          ${schools.filter(x => x.role === "admin").map(x => `<a class="action-btn account-course-open" href="#/colegio/${encodeURIComponent(x.school_id)}" data-route="" data-close>Administrar ${escapeHtml(x.name)}</a>`).join("")}
           ${adminLinkHtml()}
         </div>`;
     }
@@ -335,10 +338,12 @@ const JitakuCloud = (function () {
       return `
         <div class="account-course">
           <p class="account-course-kicker">Tu curso</p>
-          <p><strong>${escapeHtml(course.label || course.code)}</strong>${course.teacher_name ? ` · prof. ${escapeHtml(course.teacher_name)}` : ""}</p>
+          <p><strong>${escapeHtml(course.label || course.code)}</strong>${course.school_name ? ` · ${escapeHtml(course.school_name)}` : course.teacher_name ? ` · prof. ${escapeHtml(course.teacher_name)}` : ""}</p>
           <a class="action-btn is-accent account-course-open" href="#/curso" data-route="" data-close>Abrir mi curso</a>
+          ${course.school_name ? `
+          <p class="account-note">Tu colegio te agregó a este curso con tu correo. Tus profesores y la administración del colegio ven tu nombre, tu progreso en Jitaku y tus notas. Para cualquier cambio, habla con tu colegio.</p>` : `
           <p class="account-note">Tu profesor puede ver tu nombre, tu progreso en Jitaku y las notas que te pone, pero no tu correo.</p>
-          <button type="button" class="link-btn" id="btn-leave-course">Salir del curso</button>
+          <button type="button" class="link-btn" id="btn-leave-course">Salir del curso</button>`}
         </div>${adminLinkHtml()}`;
     }
     const name = profile && profile.display_name && profile.course_code ? profile.display_name : "";
@@ -361,12 +366,17 @@ const JitakuCloud = (function () {
 
   async function loadProfile() {
     if (!client || !user) {
-      profile = null; course = null;
+      profile = null; course = null; schools = [];
       if (client && typeof Access !== "undefined") Access.set({}); // sin sesión: plan gratis
       if (client && typeof saveMyAssignments === "function") saveMyAssignments(null, null);
       window.dispatchEvent(new CustomEvent("jitaku:profile"));
       return;
     }
+    // Invitaciones de un colegio (por correo): vincula la cuenta antes de leer el perfil.
+    try {
+      const claim = await client.rpc("claim_school_invites");
+      schools = claim && !claim.error && Array.isArray(claim.data) ? claim.data : [];
+    } catch (_) { schools = []; }
     const { data } = await client.from("profiles").select("role,display_name,course_code,is_admin").eq("id", user.id).maybeSingle();
     profile = data || null;
     course = null;
@@ -576,6 +586,7 @@ const JitakuCloud = (function () {
     db: () => client,
     getUser: () => user,
     getCourse: () => course,
+    getSchools: () => schools.slice(),
     reloadProfile: () => (profileReady = loadProfile()),
     isAdmin: () => Boolean(profile && profile.is_admin),
     isTeacher: () => Boolean(profile && profile.role === "teacher")

@@ -129,6 +129,33 @@ Un espacio tipo aula virtual para cada curso (`js/aula.js`, sección 12 de `supa
   - En Storage, solo el profesor dueño sube o borra archivos de su curso, y solo él y sus alumnos los descargan.
   - Las pruebas están en `supabase/tests/06_aula_test.sql`.
 
+## Colegios
+
+Plan para vender Jitaku a colegios (`js/school.js` y secciones 2b y 13 de `supabase/schema.sql`). Convive con los profesores independientes.
+
+- **Alta**: el equipo de Jitaku crea el colegio en `#/admin` con su licencia (cupos de alumnos y fecha de término) y el correo de su primera persona de administración (dirección o UTP).
+- **Ingreso por correo, sin RUT**:
+  - Cada persona entra con el correo que cargó el colegio y el código de 6 dígitos que le llega.
+  - Al iniciar sesión, `claim_school_invites` vincula la cuenta: el alumno queda en su curso con acceso completo y el profesor o la administración reciben cuenta de profesor.
+- **Administración del colegio** (`#/colegio/ID`):
+  - **Cursos**: crear, renombrar, borrar si están vacíos y asignar profesores con su asignatura (un curso puede tener varios).
+  - **Personas**:
+    - Cargar una planilla pegada desde Excel o en CSV (columnas: nombre, correo, rol, curso, asignatura).
+    - Antes de cargar se ve una vista previa con las filas que tienen problemas. Los cursos que faltan se crean solos.
+    - También se puede buscar, filtrar, mover de curso o quitar a una persona, y copiar instrucciones para los alumnos.
+  - **Licencia**: cupos usados y vigencia.
+- **Profesores del colegio**:
+  - Ven sus cursos con el colegio y la asignatura.
+  - Cada uno lleva sus propias notas y borra solo lo suyo.
+  - No pueden sacar alumnos ni cambiar el curso: eso lo hace el colegio.
+- **Alumnos**:
+  - La licencia vigente cuenta como pase (`my_pass` devuelve el plan `school`).
+  - No pueden salir del curso ni unirse a otro con un código.
+  - En «Mi curso» ven cada nota con su asignatura.
+- **Seguridad**:
+  - `private.teaches` y `private.can_see_course` deciden quién hace clases en un curso y quién ve su avance (sus profesores y la administración de su colegio).
+  - Si un colegio se suspende o su licencia vence, su gente pierde el acceso. Las pruebas están en `supabase/tests/07_colegios_test.sql`.
+
 ## ¿Estoy listo?
 
 `js/ready.js`, ruta `#/listo`. Responde si el estudiante está listo para su meta de puntaje en la prueba.

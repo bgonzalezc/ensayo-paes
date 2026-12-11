@@ -17,7 +17,7 @@ const AULA_MAX_BYTES = 10 * 1024 * 1024;
 const AULA_STUDENT_MODE_KEY = "jitaku-modo-estudiante";
 const AULA_ROLE_KEY = "jitaku-rol";
 const AULA_WANTS_TEACHER_KEY = "jitaku-quiero-profe";
-const AULA_TEACHER_ROUTES = ["teacher", "admin", "legal", "book"];
+const AULA_TEACHER_ROUTES = ["teacher", "admin", "legal", "book", "school"];
 const AULA_MIME = {
   pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif",
   ppt: "application/vnd.ms-powerpoint", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
@@ -186,7 +186,7 @@ function aulaPostHtml(p, teacher) {
     <article class="aula-post${p.pinned ? " is-pinned" : ""}">
       <header>
         <h4>${escapeHtml(p.title)}</h4>
-        <span>${p.pinned ? '<span class="tp-badge">Fijado</span> ' : ""}${escapeHtml(aulaWhen(p.created_at))}</span>
+        <span>${p.pinned ? '<span class="tp-badge">Fijado</span> ' : ""}${p.author && !teacher ? `${escapeHtml(p.author)} · ` : ""}${escapeHtml(aulaWhen(p.created_at))}</span>
       </header>
       <p>${aulaRichText(p.body)}</p>
       ${teacher ? `<button type="button" class="link-btn" data-aula-del-post="${escapeHtml(p.id)}">Eliminar</button>` : ""}
@@ -691,7 +691,7 @@ async function renderCourseSpaceView() {
       back: "#/prueba",
       kicker: "Mi curso",
       title: course.label || course.code,
-      lede: course.teacher_name ? `Prof. ${escapeHtml(course.teacher_name)}` : ""
+      lede: course.school_name ? escapeHtml(course.school_name) : course.teacher_name ? `Prof. ${escapeHtml(course.teacher_name)}` : ""
     }), `
     <nav class="aula-tabs" aria-label="Secciones">
       <a class="aula-tab" href="#aula-anuncios">Anuncios</a>
@@ -713,7 +713,8 @@ async function renderCourseSpaceView() {
         <ul class="aula-mygrades">
           ${myGrades.map(g => {
             const v = g.value === null ? null : Number(g.value);
-            return `<li><span><strong>${escapeHtml(g.title)}</strong>${g.taken_on ? `<small>${escapeHtml(aulaDay(g.taken_on))}</small>` : ""}</span>${v === null ? '<span class="tp-muted">Pendiente</span>' : `<span class="aula-grade is-big${gradeClass(v)}">${fmtGrade(v)}</span>`}</li>`;
+            const meta = [g.subject, g.taken_on ? aulaDay(g.taken_on) : ""].filter(Boolean).join(" · ");
+            return `<li><span><strong>${escapeHtml(g.title)}</strong>${meta ? `<small>${escapeHtml(meta)}</small>` : ""}</span>${v === null ? '<span class="tp-muted">Pendiente</span>' : `<span class="aula-grade is-big${gradeClass(v)}">${fmtGrade(v)}</span>`}</li>`;
           }).join("")}
         </ul>` : '<p class="empty-stat">Aún no hay evaluaciones con nota.</p>'}
     </section>`);
@@ -855,10 +856,17 @@ async function renderAdminView() {
         ${r.status === "pending" ? `<button type="button" class="action-btn" data-decide="${r.user_id}" data-approve="0">Rechazar</button>` : ""}
       </div>
     </li>`;
-  mainContainer.innerHTML = aulaShell(viewHeadHtml({ back: "#/", backLabel: "Inicio", kicker, title,
-    lede: `${pending.length} pendiente${pending.length === 1 ? "" : "s"} · ${rows.length} en total` }), `
-    <p class="form-message" id="aula-admin-msg" role="status" aria-live="polite"></p>
-    ${rows.length ? `<ul class="aula-reqs">${rows.map(card).join("")}</ul>` : '<p class="empty-stat">No hay solicitudes todavía.</p>'}`);
+  const schoolsHtml = typeof adminSchoolsSectionHtml === "function" ? await adminSchoolsSectionHtml() : "";
+  if (stale()) return;
+  mainContainer.innerHTML = aulaShell(viewHeadHtml({ back: "#/", backLabel: "Inicio", kicker, title: "Administración de Jitaku",
+    lede: `${pending.length} solicitud${pending.length === 1 ? "" : "es"} de profesor pendiente${pending.length === 1 ? "" : "s"}` }), `
+    ${schoolsHtml}
+    <section class="file-folder">
+      <h3 class="file-heading"><span>Solicitudes de profesor</span><span>${rows.length}</span></h3>
+      <p class="form-message" id="aula-admin-msg" role="status" aria-live="polite"></p>
+      ${rows.length ? `<ul class="aula-reqs">${rows.map(card).join("")}</ul>` : '<p class="empty-stat">No hay solicitudes todavía.</p>'}
+    </section>`);
+  if (typeof adminSchoolsBind === "function") adminSchoolsBind(renderAdminView);
   mainContainer.onclick = async e => {
     const btn = e.target.closest("[data-decide]");
     if (!btn) return;
