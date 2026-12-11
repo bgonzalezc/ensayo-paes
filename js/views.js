@@ -146,6 +146,7 @@ function buildQuestionCardHtml(item, displayIndex, session, allowInstantCheck) {
         ${isReviewed && session.rated && typeof deltaBadgeHtml === "function" ? deltaBadgeHtml(session.rated[item.id]) : ""}
         ${checkBtnHtml}
         <button type="button" class="flag-btn" data-flag-qid="${escapeHtml(item.id)}" aria-pressed="${isFlagged}">${isFlagged ? "⚑ Marcada" : "⚑ Marcar duda"}</button>
+        ${session.kinds && session.kinds[item.id] === "review" ? '<span class="review-tag" title="La fallaste antes: hoy toca repasarla">Repaso</span>' : ""}
         <span class="question-meta" title="Habilidad: ${escapeHtml(qData.skill)}">Dificultad ${escapeHtml(qData.level)}</span>
       </div>
       ${buildScratchpadHtml(item.id, session)}
@@ -180,7 +181,9 @@ function renderTopicView(topicIndex) {
     .filter(sk => skillSummary[sk].wrong > 0)
     .sort((a, b) => (skillSummary[b].wrong / skillSummary[b].seen) - (skillSummary[a].wrong / skillSummary[a].seen));
 
-  const failedQuestionsCount = pool.filter(q => (appStore.questionStats[q.id]?.wrong || 0) > 0).length;
+  const srsSum = typeof srsTopicSummary === "function" ? srsTopicSummary(topic.key) : null;
+  const failedQuestionsCount = srsSum ? srsSum.review : pool.filter(q => (appStore.questionStats[q.id]?.wrong || 0) > 0).length;
+  const dueToday = srsSum ? srsSum.due : 0;
 
   let historyHtml = '<p class="empty-stat">Todavía no hay intentos guardados en este archivador.</p>';
   if (attempts.length) {
@@ -220,6 +223,7 @@ function renderTopicView(topicIndex) {
         <div>
           <h3>Revisión del intento ${session.attempt}${session.isErrorDrill ? " (Repaso de errores)" : ""}</h3>
           <p>Tiempo promedio por ficha: <strong>${avgSec} s</strong>. Revisa las explicaciones marcadas en rojo.</p>
+          ${typeof sessionMixHtml === "function" ? sessionMixHtml(session) : ""}
           ${typeof levelSummaryHtml === "function" ? levelSummaryHtml(session) : ""}
           ${typeof streakResultHtml === "function" ? streakResultHtml() : ""}
         </div>
@@ -242,6 +246,7 @@ function renderTopicView(topicIndex) {
   const instantOn = appStore.preferences.instantFeedback;
   const ledeBits = [`${totalQ} preguntas de un banco de ${pool.length}`];
   if (session.isErrorDrill) ledeBits.push("repaso de tus errores");
+  else if (session.mix && typeof sessionMixText === "function") ledeBits.push(sessionMixText(session));
   else if (session.focusLabel) ledeBits.push(`práctica de ${session.focusLabel.toLowerCase()}`);
   const chapter = typeof bookChapterForTopic === "function" ? bookChapterForTopic(topic.key) : null;
 
@@ -252,7 +257,7 @@ function renderTopicView(topicIndex) {
         title: topic.name,
         lede: escapeHtml(ledeBits.join(" · ")),
         extra: `${typeof levelChipHtml === "function" ? levelChipHtml(topic.key) : ""}<div class="head-actions">${chapter ? `<a class="chip-link" href="#/libro/${chapter.units[0].sections[0].id}" data-route="">Leer la teoría en el libro</a>` : ""}${failedQuestionsCount && !session.isErrorDrill
-          ? `<button type="button" class="chip-btn" id="btn-practice-errors">Repasar mis errores <span>${failedQuestionsCount}</span></button>`
+          ? `<button type="button" class="chip-btn" id="btn-practice-errors">${dueToday ? "Repasar hoy" : "Repasar mis errores"} <span>${dueToday || failedQuestionsCount}</span></button>`
           : ""}</div>`
       })}
 
@@ -291,9 +296,10 @@ function renderTopicView(topicIndex) {
               ${reinforceHtml}
               <div class="stats-actions">
                 <button type="button" class="action-btn is-accent" id="btn-practice-errors-2" ${failedQuestionsCount === 0 ? "disabled" : ""}>
-                  Practicar mis errores (${failedQuestionsCount})
+                  ${dueToday ? `Repasar hoy (${dueToday})` : `Practicar mis errores (${failedQuestionsCount})`}
                 </button>
               </div>
+              ${typeof srsHowHtml === "function" ? srsHowHtml() : ""}
             </div>
           </section>
           <div class="stats-actions">

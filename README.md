@@ -87,6 +87,25 @@ Las cuentas de profesor (`profiles.role = 'teacher'`) ven «Panel del profesor»
 
 Privacidad: el estudiante se une con su nombre (`join_course`) desde «Mi cuenta», ve un aviso de que su profesor verá su progreso, y puede salir cuando quiera (`leave_course`). El profesor nunca ve el correo. Todas las funciones revisan quién llama (`private.require_teacher`, `private.is_teacher_of`). Las pruebas están en `supabase/tests/03_profesor_test.sql`.
 
+## Práctica inteligente
+
+`js/srs.js`. Cada práctica de 20 preguntas se arma así:
+
+- **Repaso espaciado**: hasta un 30 % son preguntas que toca repasar hoy.
+  - Una pregunta fallada vuelve al día siguiente.
+  - Si se acierta, vuelve en 3, 7, 16 y 35 días. Al acertarla esa última vez queda aprendida.
+  - Fallarla de nuevo la reinicia.
+  - El estado se guarda en `questionStats[id].box/due`. Para el historial anterior se deduce de los errores y los aciertos seguidos.
+- **A tu nivel**: el resto son preguntas nunca vistas, con cuotas por dificultad según la probabilidad de acierto con el nivel Elo del eje (objetivo ≈ 2 de cada 3). Cuando el nivel es provisional se reparte más parejo.
+- **Banco agotado**: si el estudiante ya vio todo, se completa con repasos próximos y luego con las preguntas vistas hace más tiempo.
+- **Dónde se ve**:
+  - «N para repasar hoy» en la tarjeta del eje;
+  - el botón «Repasar hoy»;
+  - la etiqueta «Repaso» en la ficha;
+  - la composición en el resumen;
+  - «aprendidas / en repaso / para hoy» en Mi progreso.
+- El repaso del plan usa estas mismas preguntas.
+
 ## Diagnóstico y plan de estudio
 
 `js/plan.js`. Las dos rutas son por prueba, y su estado se guarda en `appStore.diagnostic` y `appStore.plan`. Ambos se sincronizan con la cuenta.

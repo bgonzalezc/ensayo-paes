@@ -10,7 +10,7 @@ function createEmptyStore() {
       Object.fromEntries(TOPICS.map(t => [t.key, []])),
       { simulation: [] }
     ),
-    questionStats: {}, // { [id]: { attempts, wrong, lastWrongAt, streak } }
+    questionStats: {}, // { [id]: { attempts, wrong, lastWrongAt, streak, box, due, seenAt } } (box y due: repaso espaciado, js/srs.js)
     activeQuizzes: {}, // { [topicKey]: sessionObj }
     activeSimulation: null,
     bookRead: {}, // { [id de sección del libro]: fecha en que se leyó }

@@ -437,7 +437,9 @@ function planPhase(left) {
   return { key: "base", name: "Base", text: "Construyes la base: práctica frecuente, sobre todo en tus ejes más bajos, y un ensayo cada dos semanas." };
 }
 
+// Preguntas para repasar en los próximos 3 días (repaso espaciado, js/srs.js).
 function pendingErrors(topicKey) {
+  if (typeof srsDueCount === "function") return srsDueCount(topicKey, 3);
   return (QUESTIONS_BY_TOPIC[topicKey] || []).filter(q => {
     const st = appStore.questionStats[q.id];
     return st && st.wrong > 0 && (st.streak || 0) === 0;
@@ -591,7 +593,7 @@ function taskInfo(task) {
   if (!t) return { title: "Práctica", meta: "", icon: "P" };
   if (task.type === "review") {
     const n = pendingErrors(t.key);
-    return { title: `Repaso de errores: ${t.name}`, meta: n ? `${Math.min(n, 20)} preguntas que fallaste antes` : "Práctica de refuerzo", icon: "R" };
+    return { title: `Repaso: ${t.name}`, meta: n ? `${Math.min(n, 20)} ${n === 1 ? "pregunta que toca" : "preguntas que tocan"} repasar` : "Práctica de refuerzo", icon: "R" };
   }
   return { title: `Práctica de ${t.name}`, meta: "20 preguntas · unos 30 min", icon: String(task.topicIdx + 1) };
 }
