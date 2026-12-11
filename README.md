@@ -193,12 +193,18 @@ Plan para vender Jitaku a colegios (`js/school.js` y secciones 2b y 13 de `supab
   - Cada persona entra con el correo que cargó el colegio y el código de 6 dígitos que le llega.
   - Al iniciar sesión, `claim_school_invites` vincula la cuenta: el alumno queda en su curso con acceso completo y el profesor o la administración reciben cuenta de profesor.
 - **Administración del colegio** (`#/colegio/ID`):
-  - **Cursos**: crear, renombrar, borrar si están vacíos y asignar profesores con su asignatura (un curso puede tener varios).
+  - **Cursos** (`/cursos`): crear, renombrar, borrar si están vacíos y asignar profesores con su asignatura (un curso puede tener varios).
   - **Personas**:
     - Cargar una planilla pegada desde Excel o en CSV (columnas: nombre, correo, rol, curso, asignatura).
     - Antes de cargar se ve una vista previa con las filas que tienen problemas. Los cursos que faltan se crean solos.
     - También se puede buscar, filtrar, mover de curso o quitar a una persona, y copiar instrucciones para los alumnos.
   - **Licencia**: cupos usados y vigencia.
+- **Avance** (`#/colegio/ID`, la primera pestaña del colegio):
+  - Para dirección y UTP. Empieza con un resumen en una frase: cuántos practicaron esta semana, el eje que más cuesta y cuántos necesitan apoyo.
+  - Indicadores: alumnos con cuenta, activos, nivel promedio y ensayo promedio.
+  - Una tarjeta por curso, el nivel promedio por eje (el más bajo marcado), cuántos alumnos hay en cada rango y los errores más comunes.
+  - La lista de quién necesita apoyo y una planilla con una fila por alumno.
+  - Se cambia de prueba con `?prueba=`. Usa los mismos cálculos que el panel del profesor y lee el progreso que la base de datos deja ver a la administración (`school_students` y `private.can_see_course`). Los alumnos nunca ven a sus compañeros.
 - **Profesores del colegio**:
   - Ven sus cursos con el colegio y la asignatura.
   - Cada uno lleva sus propias notas y borra solo lo suyo.

@@ -1817,3 +1817,25 @@ revoke execute on function private.sync_school_email(text) from public, anon, au
 revoke execute on function private.maybe_demote(uuid) from public, anon, authenticated;
 revoke execute on function private.detach_student(uuid, uuid) from public, anon, authenticated;
 revoke execute on function private.new_course_code() from public, anon, authenticated;
+
+-- 13.4 Avance del colegio ---------------------------------------------------------
+-- Alumnos que ya entraron, con su curso. El progreso se lee aparte: la regla
+-- «progreso: profesor del curso» (private.can_see_course) deja a la
+-- administración ver el de los alumnos de su colegio.
+create or replace function public.school_students(p_school uuid)
+returns table (student_id uuid, display_name text, course_code text, course_label text, joined_at timestamptz)
+language plpgsql stable
+security definer set search_path = public
+as $$
+begin
+  perform private.require_school_admin(p_school);
+  return query
+    select s.id, s.display_name, c.code, c.label, s.course_joined_at
+    from public.profiles s
+    join public.course_codes c on c.code = s.course_code
+    where c.school_id = p_school
+    order by c.label, lower(s.display_name);
+end;
+$$;
+revoke execute on function public.school_students(uuid) from public, anon;
+grant execute on function public.school_students(uuid) to authenticated;
