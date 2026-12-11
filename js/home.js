@@ -62,6 +62,7 @@ function renderHomeView() {
         <li><span>02</span>Practica eje por eje</li>
         <li><span>03</span>Rinde un ensayo y mira tu avance</li>
       </ol>
+      ${typeof welcomeHtml === "function" ? welcomeHtml() : ""}
     </section>`;
 }
 

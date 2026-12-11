@@ -7,6 +7,36 @@
   <meta name="description" content="Jitaku: prepara la PAES practicando por eje, rindiendo ensayos completos con cronómetro y subiendo de nivel. M1, M2, Competencia Lectora, Ciencias e Historia.">
   <title>Jitaku · Preparación PAES</title>
   <link rel="canonical" href="https://bgonzalezc.github.io/ensayo-paes/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Jitaku",
+        "url": "https://bgonzalezc.github.io/ensayo-paes/",
+        "description": "Preparación PAES: más de 1.100 preguntas originales, ensayos con cronómetro, práctica adaptativa, plan de estudio y libros de M1 y M2.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "es-CL",
+        "isAccessibleForFree": true,
+        "author": { "@type": "Person", "name": "Benjamín González" },
+        "audience": { "@type": "EducationalAudience", "educationalRole": "student" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "¿Jitaku es gratis?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí, hay un plan gratis sin límite de tiempo: una práctica al día, un ensayo al mes y los primeros capítulos de cada libro. Un pase desbloquea todo." } },
+          { "@type": "Question", "name": "¿Las preguntas son del DEMRE?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Son preguntas originales escritas siguiendo el temario oficial de cada prueba. El puntaje que se muestra es una estimación." } },
+          { "@type": "Question", "name": "¿Qué pruebas PAES incluye?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Competencia Matemática M1 y M2, Competencia Lectora, Ciencias, e Historia y Ciencias Sociales." } }
+        ]
+      }
+    ]
+  }
+  </script>
   <!-- Vista previa al compartir (WhatsApp, Instagram, redes) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jitaku">
@@ -34,12 +64,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preload" href="assets/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/eb-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=44">
+  <link rel="stylesheet" href="styles.css?v=45">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
   <!-- exams.js elige la prueba activa y carga sus datos y los módulos de js/ -->
-  <script defer src="js/exams.js?v=44"></script>
+  <script defer src="js/exams.js?v=45"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-container">Saltar al contenido</a>
@@ -77,7 +107,23 @@
     </div>
   </header>
 
-  <main id="main-container"></main>
+  <main id="main-container">
+    <!-- Contenido para buscadores y para quien abre la página sin JavaScript. La app lo reemplaza al cargar. -->
+    <section class="view home-view seo-intro">
+      <h2>Prepara la PAES con ensayos, práctica por eje y un plan de estudio</h2>
+      <p>Jitaku es una plataforma chilena para preparar la PAES. Tiene más de 1.100 preguntas originales con explicación para Competencia Matemática M1 y M2, Competencia Lectora, Ciencias e Historia y Ciencias Sociales, siguiendo el temario oficial.</p>
+      <ul>
+        <li><strong>Ensayos con cronómetro</strong>, con el tiempo y la cantidad de preguntas de la prueba real, y un puntaje estimado.</li>
+        <li><strong>Práctica que se adapta</strong>: preguntas a tu nivel en cada eje y repaso espaciado de las que fallaste.</li>
+        <li><strong>Plan de estudio</strong> con diagnóstico inicial, rachas, niveles y un indicador de si estás listo para tu meta.</li>
+        <li><strong>Libros de M1 y M2</strong> con teoría breve, ejemplos resueltos y ejercicios con respuesta.</li>
+        <li><strong>Panel para profesores</strong> con el avance del curso y tareas con fecha límite.</li>
+      </ul>
+      <p>Hay un plan gratis: una práctica al día, un ensayo al mes y los primeros capítulos de cada libro. Funciona en el celular y se puede instalar como app.</p>
+      <p><a href="?prueba=m1#/prueba">PAES M1</a> · <a href="?prueba=m2#/prueba">PAES M2</a> · <a href="?prueba=lectora#/prueba">Competencia Lectora</a> · <a href="?prueba=ciencias#/prueba">Ciencias</a> · <a href="?prueba=historia#/prueba">Historia</a></p>
+      <noscript><p>Para practicar, activa JavaScript en tu navegador.</p></noscript>
+    </section>
+  </main>
   <footer class="site-footer" id="site-footer">Jitaku · Preparación PAES. El historial y las respuestas en curso se guardan en este navegador.</footer>
   <nav class="legal-links" aria-label="Información legal">
     <a href="#/terminos" data-route="">Términos y condiciones</a>
