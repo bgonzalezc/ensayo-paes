@@ -1207,8 +1207,467 @@ window.PAES_BOOK = {
    "topic": "geometria",
    "roman": "III",
    "title": "Geometría",
-   "intro": "Razones trigonométricas y circunferencia.",
-   "units": []
+   "intro": "Razones trigonométricas, circunferencia y homotecia: medir lo que no se puede medir directamente.",
+   "units": [
+    {
+     "n": 7,
+     "title": "Razones trigonométricas",
+     "skills": [
+      "Razones trigonométricas"
+     ],
+     "sections": [
+      {
+       "id": "7.1",
+       "title": "Seno, coseno y tangente",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "En un triángulo rectángulo, los cocientes entre sus lados dependen solo de sus ángulos, no de su tamaño. Esos cocientes son las razones trigonométricas, y permiten calcular distancias que no se pueden medir directamente."
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 340 210\" role=\"img\" aria-label=\"Triángulo rectángulo: hipotenusa, cateto opuesto y cateto adyacente al ángulo alfa\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><polygon points=\"40,175 290,175 290,35\" fill=\"#E6ECFA\" stroke=\"#1D3A9A\" stroke-width=\"1.8\"/><polyline points=\"272,175 272,157 290,157\" fill=\"none\" stroke=\"#1D3A9A\" stroke-width=\"1.3\"/><path d=\"M82 175 A42 42 0 0 0 76.6 154.6\" fill=\"none\" stroke=\"#A8322A\" stroke-width=\"1.6\"/><text x=\"92\" y=\"166\" font-size=\"16\" fill=\"#A8322A\" text-anchor=\"middle\" font-style=\"italic\">α</text><text x=\"165\" y=\"198\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">cateto adyacente a α</text><text x=\"300\" y=\"110\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"start\" font-style=\"italic\">cateto opuesto</text><text x=\"150\" y=\"92\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">hipotenusa</text></svg>",
+         "caption": "Los nombres de los catetos dependen del ángulo que se mire."
+        },
+        {
+         "t": "table",
+         "head": [
+          "Razón",
+          "Definición"
+         ],
+         "rows": [
+          [
+           "$\\sin \\alpha$",
+           "$\\dfrac{\\text{cateto opuesto}}{\\text{hipotenusa}}$"
+          ],
+          [
+           "$\\cos \\alpha$",
+           "$\\dfrac{\\text{cateto adyacente}}{\\text{hipotenusa}}$"
+          ],
+          [
+           "$\\tan \\alpha$",
+           "$\\dfrac{\\text{cateto opuesto}}{\\text{cateto adyacente}}$"
+          ]
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "En un triángulo rectángulo, los catetos miden 6 y 8. Si $\\alpha$ es el ángulo opuesto al cateto de 6, calcula $\\sin \\alpha$, $\\cos \\alpha$ y $\\tan \\alpha$.",
+         "steps": [
+          "Hipotenusa: $\\sqrt{36 + 64} = 10$.",
+          "$\\sin \\alpha = \\frac{6}{10}$, $\\cos \\alpha = \\frac{8}{10}$ y $\\tan \\alpha = \\frac{6}{8}$."
+         ],
+         "answer": "$\\sin \\alpha = \\dfrac{3}{5}$, $\\cos \\alpha = \\dfrac{4}{5}$, $\\tan \\alpha = \\dfrac{3}{4}$"
+        },
+        {
+         "t": "note",
+         "text": "En un triángulo rectángulo, seno y coseno siempre están entre 0 y 1, porque la hipotenusa es el lado más largo. La tangente puede ser mayor que 1."
+        },
+        {
+         "t": "mistake",
+         "wrong": "$\\sin \\alpha = \\dfrac{\\text{hipotenusa}}{\\text{cateto opuesto}}$",
+         "right": "$\\sin \\alpha = \\dfrac{\\text{cateto opuesto}}{\\text{hipotenusa}}$",
+         "why": "Si al calcular un seno te da más de 1, invertiste la fracción."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Los catetos de un triángulo rectángulo miden 5 y 12. Si $\\alpha$ es opuesto al de 5, ¿cuánto vale $\\sin \\alpha$?",
+           "a": "$\\dfrac{5}{13}$",
+           "sol": "Hipotenusa: $\\sqrt{25 + 144} = 13$."
+          },
+          {
+           "q": "Con el mismo triángulo, ¿cuánto vale $\\tan \\alpha$?",
+           "a": "$\\dfrac{5}{12}$",
+           "sol": "Opuesto sobre adyacente."
+          },
+          {
+           "q": "Si $\\sin \\alpha = \\dfrac{3}{5}$ y $\\alpha$ es agudo, ¿cuánto vale $\\cos \\alpha$?",
+           "a": "$\\dfrac{4}{5}$",
+           "sol": "Lados 3, 4 y 5: el adyacente mide 4."
+          },
+          {
+           "q": "En un triángulo rectángulo, la hipotenusa mide 20 y $\\cos \\alpha = 0{,}6$. ¿Cuánto mide el cateto adyacente a $\\alpha$?",
+           "a": "$12$",
+           "sol": "$20 \\cdot 0{,}6$."
+          },
+          {
+           "q": "Si $\\tan \\alpha = 1$ en un triángulo rectángulo, ¿cuánto mide $\\alpha$?",
+           "a": "$45°$",
+           "sol": "Los catetos son iguales: el triángulo es isósceles."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "7.2",
+       "title": "Ángulos notables y problemas",
+       "blocks": [
+        {
+         "t": "table",
+         "head": [
+          "",
+          "$30°$",
+          "$45°$",
+          "$60°$"
+         ],
+         "rows": [
+          [
+           "$\\sin$",
+           "$\\dfrac{1}{2}$",
+           "$\\dfrac{\\sqrt{2}}{2}$",
+           "$\\dfrac{\\sqrt{3}}{2}$"
+          ],
+          [
+           "$\\cos$",
+           "$\\dfrac{\\sqrt{3}}{2}$",
+           "$\\dfrac{\\sqrt{2}}{2}$",
+           "$\\dfrac{1}{2}$"
+          ],
+          [
+           "$\\tan$",
+           "$\\dfrac{\\sqrt{3}}{3}$",
+           "$1$",
+           "$\\sqrt{3}$"
+          ]
+         ]
+        },
+        {
+         "t": "def",
+         "title": "Dos identidades clave",
+         "text": "Para cualquier ángulo: $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$ y $\\tan \\alpha = \\dfrac{\\sin \\alpha}{\\cos \\alpha}$. Además, si $\\alpha + \\beta = 90°$, entonces $\\sin \\alpha = \\cos \\beta$."
+        },
+        {
+         "t": "p",
+         "text": "En los problemas de <strong>ángulo de elevación</strong> (mirar hacia arriba) o de <strong>depresión</strong> (mirar hacia abajo), se dibuja el triángulo rectángulo, se marca el ángulo y se elige la razón que relaciona el dato con la incógnita."
+        },
+        {
+         "t": "example",
+         "statement": "Desde 30 m de la base de un edificio, se ve su punto más alto con un ángulo de elevación de $60°$. ¿Cuánto mide el edificio?",
+         "steps": [
+          "La altura es el cateto opuesto y la distancia, el adyacente: $\\tan 60° = \\frac{h}{30}$.",
+          "$h = 30\\sqrt{3}$."
+         ],
+         "answer": "$h = 30\\sqrt{3} \\approx 52$ m"
+        },
+        {
+         "t": "mistake",
+         "wrong": "$\\sin 60° = 2 \\sin 30°$",
+         "right": "$\\sin 60° = \\dfrac{\\sqrt{3}}{2} \\neq 1 = 2\\sin 30°$",
+         "why": "Las razones trigonométricas no son proporcionales al ángulo."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "$\\sin 30° + \\cos 60° =$",
+           "a": "$1$",
+           "sol": "$\\frac{1}{2} + \\frac{1}{2}$."
+          },
+          {
+           "q": "$\\cos^2 30° =$",
+           "a": "$\\dfrac{3}{4}$",
+           "sol": "$\\left(\\frac{\\sqrt{3}}{2}\\right)^2$."
+          },
+          {
+           "q": "Una escalera de 6 m forma un ángulo de $60°$ con el suelo. ¿A qué altura toca la pared?",
+           "a": "$3\\sqrt{3} \\approx 5{,}2$ m",
+           "sol": "$6 \\sin 60°$."
+          },
+          {
+           "q": "Un poste proyecta una sombra de 8 m cuando el sol tiene una elevación de $45°$. ¿Cuánto mide el poste?",
+           "a": "$8$ m",
+           "sol": "$\\tan 45° = 1$."
+          },
+          {
+           "q": "El cateto adyacente a un ángulo de $60°$ mide 7. ¿Cuánto mide la hipotenusa?",
+           "a": "$14$",
+           "sol": "$\\cos 60° = \\frac{7}{h} = \\frac{1}{2}$."
+          },
+          {
+           "q": "Si $\\cos \\alpha = \\dfrac{5}{13}$ y $\\alpha$ es agudo, ¿cuánto vale $\\tan \\alpha$?",
+           "a": "$\\dfrac{12}{5}$",
+           "sol": "$\\sin \\alpha = \\frac{12}{13}$; divide."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "title": "Circunferencia",
+     "skills": [
+      "Circunferencia",
+      "Homotecia"
+     ],
+     "sections": [
+      {
+       "id": "8.1",
+       "title": "Ángulos en la circunferencia",
+       "blocks": [
+        {
+         "t": "def",
+         "title": "Ángulo central e inscrito",
+         "text": "El <strong>ángulo central</strong> tiene su vértice en el centro y mide lo mismo que el arco que abarca. El <strong>ángulo inscrito</strong> tiene su vértice en la circunferencia y mide <strong>la mitad</strong> del central que abarca el mismo arco."
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"Ángulo central AOB de medida 2 alfa y ángulo inscrito APB de medida alfa sobre el mismo arco\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><circle cx=\"160\" cy=\"110\" r=\"85\" fill=\"#E6ECFA\" stroke=\"#1D3A9A\" stroke-width=\"1.8\"/><polyline points=\"86.4,152.5 160,110 233.6,152.5\" fill=\"none\" stroke=\"#A8322A\" stroke-width=\"1.8\"/><polyline points=\"86.4,152.5 160,25 233.6,152.5\" fill=\"none\" stroke=\"#1D3A9A\" stroke-width=\"1.8\"/><circle cx=\"160\" cy=\"110\" r=\"3.5\" fill=\"#A8322A\"/><circle cx=\"160\" cy=\"25\" r=\"3.5\" fill=\"#1D3A9A\"/><circle cx=\"86.4\" cy=\"152.5\" r=\"3.5\" fill=\"#1D3A9A\"/><circle cx=\"233.6\" cy=\"152.5\" r=\"3.5\" fill=\"#1D3A9A\"/><text x=\"160\" y=\"132\" font-size=\"14\" fill=\"#A8322A\" text-anchor=\"middle\" font-style=\"italic\">O</text><text x=\"160\" y=\"16\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">P</text><text x=\"74\" y=\"166\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">A</text><text x=\"246\" y=\"166\" font-size=\"14\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">B</text><text x=\"160\" y=\"98\" font-size=\"13\" fill=\"#A8322A\" text-anchor=\"middle\" font-style=\"italic\">2α</text><text x=\"160\" y=\"52\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">α</text></svg>",
+         "caption": "Sobre el arco $AB$: el central mide $2\\alpha$ y el inscrito, $\\alpha$."
+        },
+        {
+         "t": "list",
+         "items": [
+          "Todos los ángulos inscritos que abarcan el mismo arco miden lo mismo.",
+          "Un ángulo inscrito en una semicircunferencia mide $90°$ (el central es $180°$).",
+          "En un cuadrilátero inscrito, los ángulos opuestos suman $180°$."
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Un ángulo central mide $140°$. ¿Cuánto mide un ángulo inscrito que abarca el mismo arco?",
+         "steps": [
+          "Es la mitad: $\\frac{140°}{2}$."
+         ],
+         "answer": "$70°$"
+        },
+        {
+         "t": "mistake",
+         "wrong": "El ángulo inscrito mide el doble del central.",
+         "right": "El inscrito mide la mitad del central.",
+         "why": "El vértice más lejos del arco (en la circunferencia) ve el arco con un ángulo más chico."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Un ángulo inscrito mide $35°$. ¿Cuánto mide el central sobre el mismo arco?",
+           "a": "$70°$",
+           "sol": "El doble."
+          },
+          {
+           "q": "En un triángulo inscrito en una semicircunferencia, un ángulo agudo mide $28°$. ¿Cuánto mide el otro?",
+           "a": "$62°$",
+           "sol": "El ángulo opuesto al diámetro mide $90°$."
+          },
+          {
+           "q": "En un cuadrilátero inscrito, un ángulo mide $105°$. ¿Cuánto mide su opuesto?",
+           "a": "$75°$",
+           "sol": "Suman $180°$."
+          },
+          {
+           "q": "Un arco mide $100°$. ¿Cuánto mide un ángulo inscrito que lo abarca?",
+           "a": "$50°$",
+           "sol": "La mitad del arco."
+          },
+          {
+           "q": "Dos ángulos inscritos abarcan el mismo arco; uno mide $3x + 10$ y el otro $5x - 20$. ¿Cuánto vale $x$?",
+           "a": "$15$",
+           "sol": "Son iguales: $3x + 10 = 5x - 20$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8.2",
+       "title": "Cuerdas, tangentes y secantes",
+       "blocks": [
+        {
+         "t": "list",
+         "items": [
+          "La <strong>tangente</strong> toca la circunferencia en un solo punto y es perpendicular al radio en ese punto.",
+          "Desde un punto exterior se trazan dos tangentes de <strong>igual longitud</strong>.",
+          "Si dos cuerdas se cortan en un punto $P$: $AP \\cdot PB = CP \\cdot PD$.",
+          "Desde un punto exterior $P$, con una tangente $PT$ y una secante que corta en $A$ y $B$: $PT^2 = PA \\cdot PB$."
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Dos cuerdas se cortan en $P$. En una, $AP = 4$ y $PB = 6$; en la otra, $CP = 3$. ¿Cuánto mide $PD$?",
+         "steps": [
+          "$4 \\cdot 6 = 3 \\cdot PD$.",
+          "$PD = \\frac{24}{3}$."
+         ],
+         "answer": "$PD = 8$"
+        },
+        {
+         "t": "example",
+         "statement": "Desde $P$, una tangente mide $PT = 6$ y una secante corta a la circunferencia en $A$ y $B$, con $PA = 4$. ¿Cuánto mide $PB$?",
+         "steps": [
+          "$PT^2 = PA \\cdot PB$: $36 = 4 \\cdot PB$."
+         ],
+         "answer": "$PB = 9$"
+        },
+        {
+         "t": "mistake",
+         "wrong": "En la secante se usa $PA \\cdot AB$.",
+         "right": "Se usa $PA \\cdot PB$, ambos medidos desde $P$.",
+         "why": "Los dos segmentos parten del punto exterior: el corto hasta el primer corte y el largo hasta el segundo."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Dos cuerdas se cortan: $AP = 5$, $PB = 8$ y $CP = 10$. ¿Cuánto mide $PD$?",
+           "a": "$4$",
+           "sol": "$40 = 10 \\cdot PD$."
+          },
+          {
+           "q": "Una tangente desde $P$ mide 8 y la secante tiene $PA = 4$. ¿Cuánto mide $PB$?",
+           "a": "$16$",
+           "sol": "$64 = 4 \\cdot PB$."
+          },
+          {
+           "q": "El radio mide 5 y un punto $P$ está a 13 del centro. ¿Cuánto mide la tangente desde $P$?",
+           "a": "$12$",
+           "sol": "Radio y tangente forman ángulo recto: $\\sqrt{169 - 25}$."
+          },
+          {
+           "q": "Desde un punto exterior se trazan dos tangentes; una mide $2x + 1$ y la otra $x + 6$. ¿Cuánto mide cada una?",
+           "a": "$11$",
+           "sol": "Son iguales: $x = 5$."
+          },
+          {
+           "q": "Una secante desde $P$ corta en $A$ y $B$ con $PA = 3$ y $AB = 9$. ¿Cuánto mide la tangente desde $P$?",
+           "a": "$6$",
+           "sol": "$PB = 12$; $PT^2 = 3 \\cdot 12 = 36$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8.3",
+       "title": "Longitud de arco y área de sector",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Un arco es una parte de la circunferencia, y un sector es la parte del círculo encerrada por dos radios y un arco. Ambos son una fracción $\\frac{\\theta}{360°}$ del total."
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 300 200\" role=\"img\" aria-label=\"Sector circular de radio r y ángulo theta\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><circle cx=\"150\" cy=\"110\" r=\"80\" fill=\"none\" stroke=\"#1D3A9A\" stroke-width=\"1.6\"/><path d=\"M150 110 L230 110 A80 80 0 0 0 190 40.7 Z\" fill=\"#E6ECFA\" stroke=\"#A8322A\" stroke-width=\"1.8\"/><text x=\"205\" y=\"128\" font-size=\"14\" fill=\"#A8322A\" text-anchor=\"middle\" font-style=\"italic\">r</text><text x=\"178\" y=\"98\" font-size=\"14\" fill=\"#A8322A\" text-anchor=\"middle\" font-style=\"italic\">θ</text><text x=\"232\" y=\"66\" font-size=\"13\" fill=\"#A8322A\" text-anchor=\"start\" font-style=\"italic\">arco</text></svg>",
+         "caption": "Sector de ángulo $\\theta$ y radio $r$."
+        },
+        {
+         "t": "math",
+         "lines": [
+          "L = 2\\pi r \\cdot \\dfrac{\\theta}{360°}",
+          "A = \\pi r^2 \\cdot \\dfrac{\\theta}{360°}"
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "En un círculo de radio 6, ¿cuánto miden el arco y el área de un sector de $120°$?",
+         "steps": [
+          "$\\frac{120}{360} = \\frac{1}{3}$ del total.",
+          "Arco: $\\frac{1}{3} \\cdot 12\\pi = 4\\pi$. Área: $\\frac{1}{3} \\cdot 36\\pi = 12\\pi$."
+         ],
+         "answer": "Arco $4\\pi$ y área $12\\pi$"
+        },
+        {
+         "t": "mistake",
+         "wrong": "Para el área se usa $2\\pi r$.",
+         "right": "El área usa $\\pi r^2$; el perímetro, $2\\pi r$.",
+         "why": "Revisa las unidades: un área se mide en unidades cuadradas."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Arco de $90°$ en un círculo de radio 8.",
+           "a": "$4\\pi$",
+           "sol": "$\\frac{1}{4} \\cdot 16\\pi$."
+          },
+          {
+           "q": "Área de un sector de $60°$ con radio 6.",
+           "a": "$6\\pi$",
+           "sol": "$\\frac{1}{6} \\cdot 36\\pi$."
+          },
+          {
+           "q": "Un sector de radio 10 tiene área $25\\pi$. ¿Cuánto mide su ángulo?",
+           "a": "$90°$",
+           "sol": "$\\frac{\\theta}{360} \\cdot 100\\pi = 25\\pi$."
+          },
+          {
+           "q": "Un arco mide $3\\pi$ en un círculo de radio 9. ¿Cuánto mide su ángulo central?",
+           "a": "$60°$",
+           "sol": "$\\frac{\\theta}{360} \\cdot 18\\pi = 3\\pi$."
+          },
+          {
+           "q": "¿Cuál es el perímetro de un sector de $180°$ y radio 4?",
+           "a": "$4\\pi + 8$",
+           "sol": "Arco $4\\pi$ más dos radios."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "8.4",
+       "title": "Homotecia",
+       "blocks": [
+        {
+         "t": "def",
+         "title": "Homotecia",
+         "text": "Es una transformación con un <strong>centro</strong> $O$ y una <strong>razón</strong> $k$: cada punto $P$ se lleva a $P'$ sobre la recta $OP$, con $OP' = |k| \\cdot OP$. Si $k > 0$, $P'$ queda del mismo lado de $O$; si $k < 0$, del lado opuesto."
+        },
+        {
+         "t": "list",
+         "items": [
+          "La figura resultante es semejante a la original: conserva los ángulos.",
+          "Las longitudes se multiplican por $|k|$ y las áreas, por $k^2$.",
+          "Con centro en el origen, el punto $(x, y)$ va a $(kx, ky)$."
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Un triángulo de área 12 se transforma con una homotecia de razón $k = -3$. ¿Cuál es el área de la imagen?",
+         "steps": [
+          "Las áreas se multiplican por $k^2 = 9$; el signo solo invierte la figura."
+         ],
+         "answer": "$108$"
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Con centro en el origen y razón 2, ¿a qué punto va $(3, -1)$?",
+           "a": "$(6, -2)$",
+           "sol": "Se multiplica cada coordenada por 2."
+          },
+          {
+           "q": "Con centro en el origen y razón $-\\frac{1}{2}$, ¿a qué punto va $(4, 6)$?",
+           "a": "$(-2, -3)$",
+           "sol": "Multiplica por $-\\frac{1}{2}$."
+          },
+          {
+           "q": "Un segmento de 5 cm se transforma con razón 3. ¿Cuánto mide la imagen?",
+           "a": "$15$ cm",
+           "sol": "$|k| \\cdot 5$."
+          },
+          {
+           "q": "Un cuadrado de área 50 se transforma con razón $\\frac{1}{5}$. ¿Cuál es el área de la imagen?",
+           "a": "$2$",
+           "sol": "$50 \\cdot \\frac{1}{25}$."
+          },
+          {
+           "q": "Una figura de área 8 se transforma y su imagen tiene área 72. ¿Qué valores puede tener $k$?",
+           "a": "$k = 3$ o $k = -3$",
+           "sol": "$k^2 = 9$."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "key": "probabilidad",
@@ -1216,7 +1675,570 @@ window.PAES_BOOK = {
    "roman": "IV",
    "title": "Probabilidad y estadística",
    "intro": "Combinatoria, probabilidad condicional, modelo binomial y medidas de dispersión.",
-   "units": []
+   "units": [
+    {
+     "n": 9,
+     "title": "Combinatoria",
+     "skills": [
+      "Principio multiplicativo",
+      "Permutaciones",
+      "Variaciones",
+      "Combinaciones"
+     ],
+     "sections": [
+      {
+       "id": "9.1",
+       "title": "Principio multiplicativo y permutaciones",
+       "blocks": [
+        {
+         "t": "def",
+         "title": "Principio multiplicativo",
+         "text": "Si una decisión tiene $m$ opciones y otra, independiente, tiene $n$, juntas tienen $m \\cdot n$ opciones. Se extiende a cualquier número de etapas."
+        },
+        {
+         "t": "def",
+         "title": "Permutaciones",
+         "text": "Las formas de ordenar $n$ elementos distintos son $n! = n \\cdot (n - 1) \\cdots 2 \\cdot 1$. Si hay elementos repetidos ($a$ iguales de un tipo, $b$ de otro…), se divide por $a! \\cdot b! \\cdots$"
+        },
+        {
+         "t": "example",
+         "statement": "¿De cuántas formas se pueden ordenar las letras de la palabra CASA?",
+         "steps": [
+          "Son 4 letras con la A repetida 2 veces.",
+          "$\\frac{4!}{2!} = \\frac{24}{2}$."
+         ],
+         "answer": "$12$"
+        },
+        {
+         "t": "tip",
+         "text": "Antes de calcular, pregúntate: ¿importa el orden?, ¿se usan todos los elementos?, ¿hay repetidos?"
+        },
+        {
+         "t": "mistake",
+         "wrong": "Ordenar CASA da $4! = 24$ formas.",
+         "right": "Son $\\frac{4!}{2!} = 12$.",
+         "why": "Intercambiar las dos A no produce una palabra distinta, así que cada orden se contaría dos veces."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Una pizzería ofrece 3 masas, 5 ingredientes principales y 2 tamaños. ¿Cuántas pizzas distintas se pueden pedir eligiendo uno de cada uno?",
+           "a": "$30$",
+           "sol": "$3 \\cdot 5 \\cdot 2$."
+          },
+          {
+           "q": "¿De cuántas formas se pueden sentar 5 personas en una fila de 5 sillas?",
+           "a": "$120$",
+           "sol": "$5!$."
+          },
+          {
+           "q": "¿Cuántos códigos de 2 letras (de 26) seguidas de 3 dígitos se pueden formar?",
+           "a": "$676.000$",
+           "sol": "$26^2 \\cdot 10^3$."
+          },
+          {
+           "q": "¿De cuántas formas se ordenan las letras de PAPAYA?",
+           "a": "$60$",
+           "sol": "$\\frac{6!}{3! \\cdot 2!}$ (tres A y dos P)."
+          },
+          {
+           "q": "¿Cuántos números de 3 cifras distintas se forman con los dígitos 1, 2, 3, 4 y 5?",
+           "a": "$60$",
+           "sol": "$5 \\cdot 4 \\cdot 3$."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "9.2",
+       "title": "Variaciones y combinaciones",
+       "blocks": [
+        {
+         "t": "table",
+         "head": [
+          "",
+          "¿Importa el orden?",
+          "Fórmula"
+         ],
+         "rows": [
+          [
+           "Variación: elegir $k$ de $n$ <strong>en orden</strong>",
+           "Sí (presidente y tesorero no es lo mismo)",
+           "$V_k^n = \\dfrac{n!}{(n - k)!}$"
+          ],
+          [
+           "Combinación: elegir $k$ de $n$ <strong>sin orden</strong>",
+           "No (un grupo es el mismo grupo)",
+           "$C_k^n = \\dbinom{n}{k} = \\dfrac{n!}{k!\\,(n - k)!}$"
+          ]
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "En un curso de 10 personas, ¿de cuántas formas se elige una comisión de 3? ¿Y un presidente, un secretario y un tesorero?",
+         "steps": [
+          "Comisión: no importa el orden, $\\binom{10}{3} = \\frac{10 \\cdot 9 \\cdot 8}{3 \\cdot 2 \\cdot 1} = 120$.",
+          "Cargos: sí importa, $V_3^{10} = 10 \\cdot 9 \\cdot 8 = 720$."
+         ],
+         "answer": "$120$ comisiones y $720$ directivas"
+        },
+        {
+         "t": "note",
+         "text": "Cada combinación de 3 personas se puede ordenar de $3! = 6$ formas: por eso $720 = 120 \\cdot 6$."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "$\\dbinom{6}{2} =$",
+           "a": "$15$",
+           "sol": "$\\frac{6 \\cdot 5}{2}$."
+          },
+          {
+           "q": "¿De cuántas formas se eligen 2 delegados de un curso de 30?",
+           "a": "$435$",
+           "sol": "$\\binom{30}{2}$."
+          },
+          {
+           "q": "En una carrera de 8 atletas, ¿de cuántas formas se reparten oro, plata y bronce?",
+           "a": "$336$",
+           "sol": "$8 \\cdot 7 \\cdot 6$."
+          },
+          {
+           "q": "Una prueba tiene 7 preguntas y hay que responder 5. ¿De cuántas formas se eligen?",
+           "a": "$21$",
+           "sol": "$\\binom{7}{5} = \\binom{7}{2}$."
+          },
+          {
+           "q": "De 5 mujeres y 4 hombres se forma un comité de 2 mujeres y 2 hombres. ¿De cuántas formas?",
+           "a": "$60$",
+           "sol": "$\\binom{5}{2} \\cdot \\binom{4}{2} = 10 \\cdot 6$."
+          },
+          {
+           "q": "¿Cuántos apretones de mano hay si 12 personas se saludan todas entre sí una vez?",
+           "a": "$66$",
+           "sol": "Cada saludo es un par: $\\binom{12}{2}$."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "title": "Probabilidad condicional",
+     "skills": [
+      "Probabilidad condicional",
+      "Probabilidad total",
+      "Probabilidad"
+     ],
+     "sections": [
+      {
+       "id": "10.1",
+       "title": "Probabilidad condicional",
+       "blocks": [
+        {
+         "t": "def",
+         "title": "Probabilidad condicional",
+         "text": "La probabilidad de $A$ sabiendo que ocurrió $B$ es $P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}$. Saber que ocurrió $B$ reduce el espacio muestral a los casos de $B$."
+        },
+        {
+         "t": "table",
+         "head": [
+          "",
+          "Practica deporte",
+          "No practica",
+          "Total"
+         ],
+         "rows": [
+          [
+           "Tercero medio",
+           "30",
+           "20",
+           "50"
+          ],
+          [
+           "Cuarto medio",
+           "15",
+           "35",
+           "50"
+          ],
+          [
+           "Total",
+           "45",
+           "55",
+           "100"
+          ]
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Con la tabla, se elige al azar a un estudiante que practica deporte. ¿Cuál es la probabilidad de que sea de tercero medio?",
+         "steps": [
+          "El espacio se reduce a los 45 que practican deporte.",
+          "De ellos, 30 son de tercero: $\\frac{30}{45}$."
+         ],
+         "answer": "$\\dfrac{2}{3}$"
+        },
+        {
+         "t": "def",
+         "title": "Independencia",
+         "text": "$A$ y $B$ son independientes si saber uno no cambia la probabilidad del otro: $P(A \\mid B) = P(A)$, o lo que es lo mismo, $P(A \\cap B) = P(A) \\cdot P(B)$."
+        },
+        {
+         "t": "mistake",
+         "wrong": "$P(\\text{tercero} \\mid \\text{deporte}) = P(\\text{deporte} \\mid \\text{tercero})$",
+         "right": "$\\frac{30}{45} \\neq \\frac{30}{50}$",
+         "why": "El orden importa: la condición define sobre qué total se divide."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Con la tabla, ¿cuál es la probabilidad de practicar deporte sabiendo que el estudiante es de cuarto medio?",
+           "a": "$\\dfrac{3}{10}$",
+           "sol": "$\\frac{15}{50}$."
+          },
+          {
+           "q": "Con la tabla, ¿son independientes «ser de tercero» y «practicar deporte»?",
+           "a": "No.",
+           "sol": "$P(\\text{deporte}) = 0{,}45$, pero $P(\\text{deporte} \\mid \\text{tercero}) = 0{,}6$."
+          },
+          {
+           "q": "Se lanza un dado. ¿Cuál es la probabilidad de obtener 6 sabiendo que salió un número par?",
+           "a": "$\\dfrac{1}{3}$",
+           "sol": "Los pares son 2, 4 y 6."
+          },
+          {
+           "q": "Si $P(A \\cap B) = 0{,}12$ y $P(B) = 0{,}4$, ¿cuánto vale $P(A \\mid B)$?",
+           "a": "$0{,}3$",
+           "sol": "$\\frac{0{,}12}{0{,}4}$."
+          },
+          {
+           "q": "Se sacan dos cartas sin reponer de 5 rojas y 3 negras. ¿Cuál es la probabilidad de que la segunda sea roja si la primera fue roja?",
+           "a": "$\\dfrac{4}{7}$",
+           "sol": "Quedan 4 rojas de 7 cartas."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "10.2",
+       "title": "Probabilidad total",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Cuando un resultado puede ocurrir por varios caminos, su probabilidad es la suma de las probabilidades de cada camino. Un diagrama de árbol ordena el cálculo: se multiplica a lo largo de cada rama y se suman las ramas que llevan al resultado."
+        },
+        {
+         "t": "svg",
+         "svg": "<svg viewBox=\"0 0 440 220\" role=\"img\" aria-label=\"Árbol: la máquina A hace 60 % de las piezas con 5 % de fallas y la B hace 40 % con 10 % de fallas\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia, serif\"><circle cx=\"30\" cy=\"110\" r=\"5\" fill=\"#1D3A9A\"/><line x1=\"30\" y1=\"110\" x2=\"170\" y2=\"55\" stroke=\"#1D3A9A\" stroke-width=\"1.4\"/><line x1=\"30\" y1=\"110\" x2=\"170\" y2=\"165\" stroke=\"#1D3A9A\" stroke-width=\"1.4\"/><text x=\"95\" y=\"70\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">0,6</text><text x=\"95\" y=\"158\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">0,4</text><text x=\"184\" y=\"60\" font-size=\"15\" fill=\"#1D3A9A\" text-anchor=\"start\">A</text><text x=\"184\" y=\"170\" font-size=\"15\" fill=\"#1D3A9A\" text-anchor=\"start\">B</text><line x1=\"200\" y1=\"55\" x2=\"330\" y2=\"25\" stroke=\"#1D3A9A\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"55\" x2=\"330\" y2=\"85\" stroke=\"#1D3A9A\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"165\" x2=\"330\" y2=\"135\" stroke=\"#1D3A9A\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"165\" x2=\"330\" y2=\"195\" stroke=\"#1D3A9A\" stroke-width=\"1.2\"/><text x=\"262\" y=\"30\" font-size=\"12\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">0,05</text><text x=\"262\" y=\"84\" font-size=\"12\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">0,95</text><text x=\"262\" y=\"140\" font-size=\"12\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">0,10</text><text x=\"262\" y=\"196\" font-size=\"12\" fill=\"#1D3A9A\" text-anchor=\"middle\" font-style=\"italic\">0,90</text><text x=\"340\" y=\"30\" font-size=\"13\" fill=\"#A8322A\" text-anchor=\"start\">falla</text><text x=\"340\" y=\"90\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"start\">buena</text><text x=\"340\" y=\"140\" font-size=\"13\" fill=\"#A8322A\" text-anchor=\"start\">falla</text><text x=\"340\" y=\"200\" font-size=\"13\" fill=\"#1D3A9A\" text-anchor=\"start\">buena</text></svg>",
+         "caption": "Máquina A: 60 % de las piezas, 5 % fallan. Máquina B: 40 %, 10 % fallan."
+        },
+        {
+         "t": "math",
+         "lines": [
+          "P(\\text{falla}) = 0{,}6 \\cdot 0{,}05 + 0{,}4 \\cdot 0{,}10 = 0{,}03 + 0{,}04 = 0{,}07"
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Con el árbol, se elige una pieza y falla. ¿Cuál es la probabilidad de que venga de la máquina B?",
+         "steps": [
+          "Es una probabilidad condicional: $P(B \\mid \\text{falla}) = \\frac{P(B \\cap \\text{falla})}{P(\\text{falla})}$.",
+          "$= \\frac{0{,}04}{0{,}07}$."
+         ],
+         "answer": "$\\dfrac{4}{7} \\approx 0{,}57$"
+        },
+        {
+         "t": "note",
+         "text": "Aunque B hace menos piezas, produce más de la mitad de las fallas, porque falla el doble."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Con el árbol, ¿cuál es la probabilidad de que una pieza sea buena?",
+           "a": "$0{,}93$",
+           "sol": "$1 - 0{,}07$, o $0{,}6 \\cdot 0{,}95 + 0{,}4 \\cdot 0{,}9$."
+          },
+          {
+           "q": "Una urna se elige al azar: la 1 tiene 2 blancas y 3 negras; la 2, 4 blancas y 1 negra. ¿Cuál es la probabilidad de sacar blanca?",
+           "a": "$\\dfrac{3}{5}$",
+           "sol": "$\\frac{1}{2} \\cdot \\frac{2}{5} + \\frac{1}{2} \\cdot \\frac{4}{5}$."
+          },
+          {
+           "q": "En el caso anterior, salió blanca. ¿Cuál es la probabilidad de que sea de la urna 2?",
+           "a": "$\\dfrac{2}{3}$",
+           "sol": "$\\frac{0{,}4}{0{,}6}$."
+          },
+          {
+           "q": "El 30 % de un curso usa bus; de ellos, 20 % llega tarde. Del resto, 5 % llega tarde. ¿Qué porcentaje del curso llega tarde?",
+           "a": "$9{,}5$ %",
+           "sol": "$0{,}3 \\cdot 0{,}2 + 0{,}7 \\cdot 0{,}05$."
+          },
+          {
+           "q": "Un test detecta una enfermedad en el 90 % de los enfermos y da falso positivo en el 10 % de los sanos. Si el 1 % de la población está enferma, ¿qué fracción de los positivos está realmente enferma?",
+           "a": "$\\dfrac{1}{12} \\approx 8$ %",
+           "sol": "$\\frac{0{,}01 \\cdot 0{,}9}{0{,}01 \\cdot 0{,}9 + 0{,}99 \\cdot 0{,}1} = \\frac{0{,}009}{0{,}108}$."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "title": "Modelo binomial",
+     "skills": [
+      "Modelo binomial"
+     ],
+     "sections": [
+      {
+       "id": "11.1",
+       "title": "Experimentos repetidos",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Muchos experimentos se repiten varias veces en las mismas condiciones, con solo dos resultados posibles: éxito o fracaso (acertar o no, defectuoso o no). Si los intentos son independientes y la probabilidad de éxito $p$ no cambia, el número de éxitos sigue un <strong>modelo binomial</strong>."
+        },
+        {
+         "t": "math",
+         "lines": [
+          "P(X = k) = \\dbinom{n}{k} \\, p^k \\, (1 - p)^{n - k}"
+         ]
+        },
+        {
+         "t": "list",
+         "items": [
+          "$n$: número de intentos; $k$: número de éxitos buscado.",
+          "$\\binom{n}{k}$ cuenta en qué intentos pueden caer los éxitos.",
+          "El valor esperado es $E(X) = n \\cdot p$."
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Se lanza una moneda 4 veces. ¿Cuál es la probabilidad de obtener exactamente 3 caras?",
+         "steps": [
+          "$n = 4$, $k = 3$, $p = \\frac{1}{2}$.",
+          "$\\binom{4}{3} \\left(\\frac{1}{2}\\right)^3 \\left(\\frac{1}{2}\\right)^1 = 4 \\cdot \\frac{1}{16}$."
+         ],
+         "answer": "$\\dfrac{1}{4}$"
+        },
+        {
+         "t": "mistake",
+         "wrong": "$P(X = 3) = \\left(\\frac{1}{2}\\right)^3$",
+         "right": "Falta el factor $\\binom{4}{3}$ y el fracaso $\\left(\\frac{1}{2}\\right)^1$.",
+         "why": "$\\left(\\frac{1}{2}\\right)^3$ sería la probabilidad de una secuencia específica de 3 lanzamientos."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Se lanza un dado 3 veces. ¿Cuál es la probabilidad de obtener exactamente un 6?",
+           "a": "$\\dfrac{25}{72}$",
+           "sol": "$3 \\cdot \\frac{1}{6} \\cdot \\left(\\frac{5}{6}\\right)^2$."
+          },
+          {
+           "q": "Un jugador encesta el 70 % de sus tiros. En 2 tiros, ¿cuál es la probabilidad de encestar ambos?",
+           "a": "$0{,}49$",
+           "sol": "$0{,}7^2$."
+          },
+          {
+           "q": "Se responden al azar 5 preguntas de 4 alternativas. ¿Cuántas se espera acertar?",
+           "a": "$1{,}25$",
+           "sol": "$E = 5 \\cdot \\frac{1}{4}$."
+          },
+          {
+           "q": "Se lanza una moneda 5 veces. ¿Cuál es la probabilidad de no obtener ninguna cara?",
+           "a": "$\\dfrac{1}{32}$",
+           "sol": "$\\left(\\frac{1}{2}\\right)^5$."
+          },
+          {
+           "q": "El 10 % de las ampolletas de una caja falla. Si se prueban 3, ¿cuál es la probabilidad de que falle al menos una?",
+           "a": "$0{,}271$",
+           "sol": "$1 - 0{,}9^3$."
+          },
+          {
+           "q": "Se lanza una moneda 6 veces. ¿Cuál es la probabilidad de obtener exactamente 2 caras?",
+           "a": "$\\dfrac{15}{64}$",
+           "sol": "$\\binom{6}{2} \\left(\\frac{1}{2}\\right)^6$."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "title": "Medidas de dispersión",
+     "skills": [
+      "Medidas de dispersión"
+     ],
+     "sections": [
+      {
+       "id": "12.1",
+       "title": "Rango, varianza y desviación estándar",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Dos cursos pueden tener el mismo promedio y comportarse muy distinto: en uno todos tienen notas parecidas y en el otro hay notas muy altas y muy bajas. Las medidas de dispersión miden qué tan separados están los datos."
+        },
+        {
+         "t": "table",
+         "head": [
+          "Medida",
+          "Cálculo"
+         ],
+         "rows": [
+          [
+           "Rango",
+           "Dato mayor − dato menor"
+          ],
+          [
+           "Varianza",
+           "$\\sigma^2 = \\dfrac{\\sum (x_i - \\bar{x})^2}{n}$: promedio de los cuadrados de las distancias a la media"
+          ],
+          [
+           "Desviación estándar",
+           "$\\sigma = \\sqrt{\\sigma^2}$, en las mismas unidades que los datos"
+          ]
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Calcula la desviación estándar de 2, 4, 4, 4, 5, 5, 7 y 9.",
+         "steps": [
+          "Media: $\\frac{40}{8} = 5$.",
+          "Distancias al cuadrado: $9, 1, 1, 1, 0, 0, 4, 16$, que suman 32.",
+          "Varianza: $\\frac{32}{8} = 4$."
+         ],
+         "answer": "$\\sigma = 2$"
+        },
+        {
+         "t": "mistake",
+         "wrong": "La desviación estándar es el promedio de las distancias a la media.",
+         "right": "Es la raíz del promedio de los <strong>cuadrados</strong> de esas distancias.",
+         "why": "Si se promedian las distancias con signo, siempre da 0."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "¿Cuál es el rango de 12, 7, 19, 3 y 10?",
+           "a": "$16$",
+           "sol": "$19 - 3$."
+          },
+          {
+           "q": "Calcula la varianza de 1, 3 y 5.",
+           "a": "$\\dfrac{8}{3}$",
+           "sol": "Media 3; $\\frac{4 + 0 + 4}{3}$."
+          },
+          {
+           "q": "¿Cuál es la desviación estándar de 6, 6, 6 y 6?",
+           "a": "$0$",
+           "sol": "No hay dispersión."
+          },
+          {
+           "q": "Calcula la desviación estándar de 2, 4, 6 y 8.",
+           "a": "$\\sqrt{5}$",
+           "sol": "Media 5; $\\frac{9 + 1 + 1 + 9}{4} = 5$."
+          },
+          {
+           "q": "Dos cursos tienen promedio 5,5. El curso A tiene $\\sigma = 0{,}4$ y el B, $\\sigma = 1{,}2$. ¿Cuál es más homogéneo?",
+           "a": "El A.",
+           "sol": "Menor desviación: notas más cercanas al promedio."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "12.2",
+       "title": "Transformar y comparar datos",
+       "blocks": [
+        {
+         "t": "p",
+         "text": "Si todos los datos cambian de la misma forma, la dispersión cambia de manera predecible."
+        },
+        {
+         "t": "table",
+         "head": [
+          "Cambio en cada dato",
+          "Media",
+          "Desviación estándar",
+          "Varianza"
+         ],
+         "rows": [
+          [
+           "Sumar una constante $c$",
+           "Aumenta en $c$",
+           "No cambia",
+           "No cambia"
+          ],
+          [
+           "Multiplicar por $k$",
+           "Se multiplica por $k$",
+           "Se multiplica por $|k|$",
+           "Se multiplica por $k^2$"
+          ]
+         ]
+        },
+        {
+         "t": "example",
+         "statement": "Las notas de un curso tienen media 4,8 y $\\sigma = 0{,}9$. El profesor sube 0,5 a todos. ¿Qué pasa con la media y la desviación?",
+         "steps": [
+          "Sumar una constante desplaza todos los datos igual: la distancia entre ellos no cambia."
+         ],
+         "answer": "Media $5{,}3$ y $\\sigma = 0{,}9$"
+        },
+        {
+         "t": "mistake",
+         "wrong": "Si se duplican los datos, la varianza se duplica.",
+         "right": "La varianza se multiplica por 4.",
+         "why": "La varianza usa distancias al cuadrado: $(2d)^2 = 4d^2$."
+        },
+        {
+         "t": "exercises",
+         "items": [
+          {
+           "q": "Un conjunto tiene $\\sigma = 3$. Si a cada dato se le suma 10, ¿cuál es la nueva desviación?",
+           "a": "$3$",
+           "sol": "Sumar no cambia la dispersión."
+          },
+          {
+           "q": "Un conjunto tiene varianza 4. Si cada dato se multiplica por 3, ¿cuál es la nueva varianza?",
+           "a": "$36$",
+           "sol": "$4 \\cdot 3^2$."
+          },
+          {
+           "q": "Un conjunto tiene $\\sigma = 2$. Si cada dato se multiplica por $-5$, ¿cuál es la nueva desviación?",
+           "a": "$10$",
+           "sol": "$|-5| \\cdot 2$."
+          },
+          {
+           "q": "Sueldos con media $\\$800.000$ y $\\sigma = \\$100.000$ suben 10 %. ¿Nueva media y desviación?",
+           "a": "$\\$880.000$ y $\\$110.000$",
+           "sol": "Multiplicar por $1{,}1$."
+          },
+          {
+           "q": "¿Qué conjunto tiene mayor desviación: A = {4, 5, 6} o B = {1, 5, 9}?",
+           "a": "B",
+           "sol": "Misma media, pero B está más disperso."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 };
