@@ -1384,6 +1384,7 @@ $$;
 create or replace function private.course_key(p_label text)
 returns text
 language sql immutable
+set search_path = ''
 as $$ select lower(regexp_replace(coalesce(p_label, ''), '\s+', '', 'g')) $$;
 grant execute on function private.course_key(text) to authenticated;
 
