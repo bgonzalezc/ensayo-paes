@@ -82,6 +82,7 @@ function renderExamView() {
         <h3>${escapeHtml(topic.name)}</h3>
         <p>${escapeHtml(topic.desc || "")}</p>
         ${levelLine}
+        ${typeof srsDueCount === "function" && srsDueCount(topic.key) ? `<span class="axis-card-due">${srsDueCount(topic.key)} para repasar hoy</span>` : ""}
         <span class="axis-card-foot">
           <span class="axis-card-stats"><strong>${t.bankSize} preguntas</strong><span>${escapeHtml(accuracy)}</span></span>
           ${ringSvg(t.coverage, `Banco visto de ${topic.name}`)}

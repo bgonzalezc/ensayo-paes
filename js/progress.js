@@ -104,6 +104,10 @@ function renderProgressView() {
         <div class="meter is-thin" role="img" aria-label="${t.coverage} por ciento del banco visto">
           <span style="width:${t.coverage}%"></span>
         </div>
+        ${typeof srsTopicSummary === "function" ? (() => {
+          const m = srsTopicSummary(TOPICS[t.idx].key);
+          return m.seen ? `<p class="srs-line">${m.mastered} ${m.mastered === 1 ? "aprendida" : "aprendidas"} · ${m.review} en repaso${m.due ? ` · <strong>${m.due} para hoy</strong>` : ""}</p>` : "";
+        })() : ""}
       </div>
       <button type="button" class="action-btn" data-go-topic="${t.idx}">Practicar</button>
     </div>`).join("");

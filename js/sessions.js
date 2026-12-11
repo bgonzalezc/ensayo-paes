@@ -28,7 +28,23 @@ function createTopicSession(topicIndex, options = {}) {
   let selectedQuestions = [];
   let isErrorDrill = false;
 
-  if (options.onlyErrors) {
+  let mix = null;
+  let kinds = null;
+
+  if (options.onlyErrors && typeof srsState === "function") {
+    // Repaso: primero las que tocan hoy, luego las que vienen pronto.
+    const today = srsToday();
+    const inReview = pool.map(q => ({ q, s: srsState(q.id) })).filter(x => x.s.status === "review")
+      .sort((a, b) => (a.s.due <= today ? 0 : 1) - (b.s.due <= today ? 0 : 1) || a.s.due.localeCompare(b.s.due) || a.s.box - b.s.box);
+    if (inReview.length) {
+      selectedQuestions = inReview.slice(0, 20).map(x => x.q);
+      isErrorDrill = true;
+      mix = { review: selectedQuestions.length, fresh: 0, seen: 0 };
+      kinds = Object.fromEntries(selectedQuestions.map(q => [q.id, "review"]));
+    }
+  }
+
+  if (options.onlyErrors && !selectedQuestions.length) {
     const failedPool = pool
       .filter(q => (appStore.questionStats[q.id]?.wrong || 0) > 0)
       .sort((a, b) => {
@@ -56,6 +72,14 @@ function createTopicSession(topicIndex, options = {}) {
     }
   }
 
+  if (!selectedQuestions.length && typeof smartSelect === "function") {
+    // Práctica inteligente: repasos que tocan hoy + preguntas nuevas a tu nivel (js/srs.js).
+    const picked = smartSelect(topic.key, 20, rng);
+    selectedQuestions = picked.questions;
+    mix = picked.mix;
+    kinds = picked.kindOf;
+  }
+
   if (!selectedQuestions.length) {
     // Priorizar levemente preguntas nunca vistas o falladas mediante orden ponderado + shuffle
     const weighted = shuffled(pool, rng).sort((a, b) => {
@@ -77,6 +101,8 @@ function createTopicSession(topicIndex, options = {}) {
     attempt,
     isErrorDrill,
     focusLabel,
+    mix,
+    kinds,
     items,
     responses: {},
     checked: {},
@@ -165,6 +191,7 @@ function countAnswered(session) {
 }
 
 function recordQuestionOutcome(questionId, isCorrect) {
+  const before = typeof srsState === "function" ? srsState(questionId) : null;
   const prev = appStore.questionStats[questionId] || { attempts: 0, wrong: 0, lastWrongAt: null, streak: 0 };
   prev.attempts += 1;
   if (isCorrect) {
@@ -174,6 +201,7 @@ function recordQuestionOutcome(questionId, isCorrect) {
     prev.lastWrongAt = Date.now();
     prev.streak = 0;
   }
+  if (before) srsApplyOutcome(prev, questionId, isCorrect, before);
   appStore.questionStats[questionId] = prev;
 }
 

@@ -1495,3 +1495,17 @@ body[data-route="book"] .legal-links{display:none}
 @media (prefers-reduced-motion:reduce){.streak-flash .flame{animation:none}}
 .result-card .streak-flash{background:rgba(242,163,58,.16);border:1px solid rgba(242,163,58,.45);color:#FFE6CC}
 .result-card .streak-flash.is-milestone{border-color:var(--flame-2)}
+
+/* ============================================================================
+   PRÁCTICA INTELIGENTE (repaso espaciado y preguntas a tu nivel)
+   ============================================================================ */
+.review-tag{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;background:#F3EAD3;color:#6A4E10;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.axis-card-due{display:inline-flex;align-self:flex-start;margin-top:8px;padding:3px 10px;border-radius:999px;background:#F3EAD3;color:#6A4E10;font-size:13px}
+.mix-summary{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.1);font-size:14.5px;line-height:1.45}
+.mix-summary p{margin:0}
+.mix-summary p+p{margin-top:4px;opacity:.85}
+.srs-how{margin-top:12px}
+.srs-how summary{cursor:pointer;color:var(--ink);font-size:14px}
+.srs-how p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.srs-line{margin:6px 0 0;color:var(--muted);font-size:13.5px}
+.srs-line strong{color:#6A4E10}
