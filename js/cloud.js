@@ -311,6 +311,35 @@ const JitakuCloud = (function () {
     if (first) first.focus();
   }
 
+  /* Ingreso desde la página #/ingresar (sin ventana). Devuelven {ok, message}. */
+  const loginRedirect = () => window.location.origin + window.location.pathname;
+  async function requestCode(email) {
+    if (ready) await ready;
+    if (!client) return { ok: false, message: "No se pudo conectar con Jitaku. Revisa tu internet e inténtalo de nuevo." };
+    const { error } = await client.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: loginRedirect() } });
+    if (error) {
+      const wait = /seconds|rate/i.test(error.message || "");
+      return { ok: false, message: wait ? "Espera un momento antes de pedir otro código." : "No se pudo enviar el código. Revisa el correo e intenta de nuevo." };
+    }
+    return { ok: true };
+  }
+  async function confirmCode(email, token) {
+    if (!client) return { ok: false, message: "No se pudo conectar con Jitaku." };
+    const { error } = await client.auth.verifyOtp({ email, token, type: "email" });
+    // Supabase usa el mismo error para código equivocado o vencido
+    return error ? { ok: false, message: "Código incorrecto o vencido. Revísalo o toca «Reenviar código»." } : { ok: true };
+  }
+  async function googleLogin() {
+    if (!client) return { ok: false, message: "No se pudo conectar con Jitaku." };
+    const { error } = await client.auth.signInWithOAuth({ provider: "google", options: { redirectTo: loginRedirect() } });
+    return error ? { ok: false, message: "No se pudo iniciar sesión con Google. Intenta con tu correo." } : { ok: true };
+  }
+  async function signOut() {
+    if (!client) return;
+    await pushNow();
+    await client.auth.signOut();
+  }
+
   // Plan de la cuenta (gratis o pase) dentro de «Mi cuenta».
   function planLineHtml() {
     if (typeof Access === "undefined") return "";
@@ -539,7 +568,11 @@ const JitakuCloud = (function () {
       btn.id = "account-btn";
       btn.className = "theme-toggle account-btn";
       btn.textContent = "Iniciar sesión";
-      btn.addEventListener("click", openModal);
+      // Sin sesión lleva a la página de ingreso; con sesión abre «Mi cuenta».
+      btn.addEventListener("click", () => {
+        if (!user && typeof selectTab === "function" && typeof renderLoginView === "function") selectTab("login");
+        else openModal();
+      });
       bar.appendChild(btn);
     }
     try {
@@ -586,6 +619,9 @@ const JitakuCloud = (function () {
     db: () => client,
     getUser: () => user,
     getCourse: () => course,
+    requestCode, confirmCode, googleLogin, signOut,
+    otpLength: OTP_LENGTH,
+    googleEnabled: Boolean(cfg.googleLogin),
     getSchools: () => schools.slice(),
     reloadProfile: () => (profileReady = loadProfile()),
     isAdmin: () => Boolean(profile && profile.is_admin),
