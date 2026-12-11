@@ -53,7 +53,7 @@ function finalizeTopicSession(session) {
   if (typeof planRecordActivity === "function") planRecordActivity("practice", session.topicKey);
   if (typeof streakRecordActivity === "function") streakRecordActivity();
 
-  appStore.history[session.topicKey].push({
+  pushHistoryRecord(session.topicKey, {
     date: new Date().toISOString(),
     score,
     total: session.items.length,
@@ -110,7 +110,7 @@ function finalizeSimulation(expired) {
   sim.score = score;
   sim.elapsed = elapsed;
 
-  appStore.history.simulation.push({
+  pushHistoryRecord("simulation", {
     date: new Date().toISOString(),
     score,
     total: sim.items.length,

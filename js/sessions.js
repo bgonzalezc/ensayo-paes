@@ -21,7 +21,7 @@ function groupByPassage(questions) {
 
 function createTopicSession(topicIndex, options = {}) {
   const topic = TOPICS[topicIndex];
-  const attempt = appStore.history[topic.key].length + 1;
+  const attempt = nextAttemptNumber(topic.key);
   const pool = QUESTIONS_BY_TOPIC[topic.key];
   const rng = seededRandom(BASE_SEED + (topicIndex + 1) * 1000003 + attempt * 104729);
 
@@ -115,14 +115,21 @@ function createTopicSession(topicIndex, options = {}) {
 }
 
 function createSimulationSession() {
-  const attempt = appStore.history.simulation.length + 1;
-  const rng = seededRandom(BASE_SEED + 7919 + attempt * 104729);
+  const attempt = nextAttemptNumber("simulation");
+  // La semilla mezcla el número con la fecha: dos ensayos nunca salen idénticos.
+  const rng = seededRandom(BASE_SEED + 7919 + attempt * 104729 + (Math.floor(Date.now() / 1000) % 1000003));
   let rawItems = [];
+  const recent = Date.now() - 14 * 864e5;
 
   TOPICS.forEach(topic => {
     const pool = QUESTIONS_BY_TOPIC[topic.key];
     const safeQuota = Math.min(topic.simQuota, pool.length);
-    const chosen = shuffled(pool, rng).slice(0, safeQuota);
+    // Primero las preguntas que no viste en las últimas 2 semanas, para no repetir de un ensayo al siguiente.
+    const fresh = q => {
+      const st = appStore.questionStats[q.id];
+      return st && st.seenAt && st.seenAt > recent ? 1 : 0;
+    };
+    const chosen = shuffled(pool, rng).sort((a, b) => fresh(a) - fresh(b)).slice(0, safeQuota);
     rawItems = rawItems.concat(chosen);
   });
 

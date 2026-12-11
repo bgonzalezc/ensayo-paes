@@ -17,7 +17,19 @@ function mergeStores(local, remote) {
     const all = [].concat(local.history?.[bucket] || [], remote.history?.[bucket] || [])
       .filter(rec => rec && rec.date && !seen.has(keyOf(rec)) && seen.add(keyOf(rec)))
       .sort((a, b) => String(a.date).localeCompare(String(b.date)));
-    merged.history[bucket] = all.slice(-MAX_HISTORY_PER_BUCKET);
+    // Numeración: el mayor contador de los dos dispositivos, más los intentos que
+    // solo estaban en el otro (por ejemplo, un ensayo hecho en el celular y otro en el computador).
+    const lh = local.history?.[bucket] || [];
+    const rh = remote.history?.[bucket] || [];
+    const lc = Math.max((local.counters || {})[bucket] || 0, lh.length);
+    const rc = Math.max((remote.counters || {})[bucket] || 0, rh.length);
+    const extra = Math.max(0, all.length - Math.max(lh.length, rh.length));
+    const total = Math.max(lc, rc) + extra;
+    merged.counters = merged.counters || {};
+    merged.counters[bucket] = total;
+    const kept = all.slice(-MAX_HISTORY_PER_BUCKET).map(rec => Object.assign({}, rec));
+    kept.forEach((rec, i) => { rec.n = total - (kept.length - 1 - i); });
+    merged.history[bucket] = kept;
   });
 
   const stats = Object.assign({}, remote.questionStats || {});
