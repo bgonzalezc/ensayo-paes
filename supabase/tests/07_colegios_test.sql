@@ -171,3 +171,13 @@ select pg_temp.como('00000000-0000-0000-0000-00000000000d'); set role authentica
 select admin_update_school((select id from t_school), 'Colegio Los Andes', 3, current_date + 60, true);
 reset role;
 select 'Al reactivarlo, Luis vuelve a ser profesor: ' || (role = 'teacher') from profiles where id = '00000000-0000-0000-0000-000000000103';
+
+-- ===== Avance del colegio =====
+select pg_temp.como('00000000-0000-0000-0000-000000000101'); set role authenticated;
+select 'La UTP lista a sus alumnos que entraron, con su curso: ' || (count(*) = 1 and bool_and(display_name = 'Diego Paz' and course_label = '4°B'))
+  from school_students((select id from t_school));
+select pg_temp.falla($$select * from school_students((select id from t_other))$$, 'No lista alumnos de otro colegio');
+reset role;
+select pg_temp.como('00000000-0000-0000-0000-000000000103'); set role authenticated;
+select pg_temp.falla($$select * from school_students((select id from t_school))$$, 'Un profesor no usa la lista del colegio');
+reset role;

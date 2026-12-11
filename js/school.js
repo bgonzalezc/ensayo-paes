@@ -2,14 +2,15 @@
 
 /* ============================================================================
    COLEGIOS
-   #/colegio/ID            Cursos: crear, renombrar, asignar profesores
+   #/colegio/ID            Avance PAES del colegio: por curso, por eje y quién necesita apoyo
+   #/colegio/ID/cursos     Cursos: crear, renombrar, asignar profesores
    #/colegio/ID/personas   Personas: cargar planilla, mover, quitar
    #/colegio/ID/licencia   Cupos y vigencia de la licencia
    En #/admin, el equipo de Jitaku crea colegios y ajusta su licencia.
    Las reglas están en la base de datos (sección 13 de supabase/schema.sql).
    ============================================================================ */
 
-const SCHOOL_TABS = [["", "Cursos"], ["personas", "Personas"], ["licencia", "Licencia"]];
+const SCHOOL_TABS = [["", "Avance"], ["cursos", "Cursos"], ["personas", "Personas"], ["licencia", "Licencia"]];
 const SCHOOL_ROLE_NAMES = { admin: "Administración", teacher: "Profesor", student: "Alumno" };
 const SCHOOL_PAGE = 100;
 const SCHOOL_EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -171,7 +172,7 @@ async function renderSchoolView(path) {
   const stale = () => token !== schoolRenderToken || currentMode !== "school";
   const parts = String(path || "").split("/").filter(Boolean);
   const id = decodeURIComponent(parts[0] || "");
-  const tab = parts[1] === "personas" || parts[1] === "licencia" ? parts[1] : "";
+  const tab = ["cursos", "personas", "licencia"].includes(parts[1]) ? parts[1] : "";
   const cloud = await aulaReady("Colegio", "Tu colegio", "Inicia sesión con la cuenta de administración del colegio.", stale);
   if (!cloud || stale()) return;
   let school;
@@ -186,7 +187,8 @@ async function renderSchoolView(path) {
   try {
     if (tab === "personas") await schoolRenderPeople(school, stale);
     else if (tab === "licencia") schoolRenderLicense(school);
-    else await schoolRenderCourses(school, stale);
+    else if (tab === "cursos") await schoolRenderCourses(school, stale);
+    else await schoolRenderProgress(school, stale);
   } catch (err) {
     if (stale()) return;
     mainContainer.innerHTML = aulaMessage("Colegio", "No se pudieron cargar los datos", `<p>${escapeHtml(err.message)}</p>`,
@@ -196,6 +198,194 @@ async function renderSchoolView(path) {
 }
 
 function schoolRerender(id, tab) { return renderSchoolView(`${encodeURIComponent(id)}${tab ? "/" + tab : ""}`); }
+
+// ---- Avance ----------------------------------------------------------------------
+// Lo que dirección y UTP necesitan saber de un vistazo: cuántos practican,
+// cómo va cada curso y cada eje, y quién necesita apoyo. Usa los mismos
+// cálculos que el panel del profesor (summarizeStudent y courseAggregate).
+const SCHOOL_CHUNK = 150;
+
+async function schoolLoadRows(students) {
+  const progress = {};
+  for (let i = 0; i < students.length; i += SCHOOL_CHUNK) {
+    const part = await tpLoadProgress(students.slice(i, i + SCHOOL_CHUNK).map(s => s.student_id));
+    Object.assign(progress, part);
+  }
+  return students.map(s => Object.assign(summarizeStudent(s, progress[s.student_id]), { courseLabel: s.course_label }));
+}
+
+function schoolExamSwitcher(id) {
+  const exams = Object.values(PAES_EXAMS).filter(e => e.ready);
+  if (exams.length < 2) return "";
+  return `
+    <nav class="tp-exams sv-exams" aria-label="Prueba que estás viendo">
+      <span>Ver</span>
+      ${exams.map(e => e.key === EXAM.key
+        ? `<a class="tp-exam is-current" aria-current="page" href="#/colegio/${encodeURIComponent(id)}" data-route="">${escapeHtml(e.code || e.key.toUpperCase())}</a>`
+        : `<a class="tp-exam" href="?prueba=${e.key}#/colegio/${encodeURIComponent(id)}">${escapeHtml(e.code || e.key.toUpperCase())}</a>`).join("")}
+    </nav>`;
+}
+
+function schoolLevelText(r) {
+  return r === null || r === undefined ? "—" : escapeHtml(rankFor(r).name);
+}
+
+async function schoolRenderProgress(school, stale) {
+  mainContainer.innerHTML = aulaShell(schoolHead(school, ""), `
+    <div class="tp-loading" role="status" aria-live="polite"><span></span><span></span><span></span><p>Juntando el avance de los alumnos…</p></div>`);
+  const students = await aulaRpc("school_students", { p_school: school.id });
+  if (stale()) return;
+  if (!students.length) {
+    mainContainer.innerHTML = aulaShell(schoolHead(school, ""), `
+      <div class="tp-empty">
+        <h3>Aún no hay alumnos con cuenta</h3>
+        <p>${school.students ? `Cargaste ${school.students} alumno${school.students === 1 ? "" : "s"}, pero todavía ninguno entra a Jitaku. Envíales las instrucciones desde «Personas»: entran con el correo que cargaste.` : "Carga la planilla de alumnos en «Personas». Cuando entren a Jitaku, aquí verás su avance en la PAES."}</p>
+        <div class="stats-actions"><a class="action-btn is-accent" href="#/colegio/${encodeURIComponent(school.id)}/personas" data-route="">Ir a Personas</a></div>
+      </div>`);
+    return;
+  }
+  const rows = await schoolLoadRows(students);
+  if (stale()) return;
+  const all = courseAggregate(rows);
+  const byCourse = {};
+  rows.forEach(r => { (byCourse[r.course] || (byCourse[r.course] = { code: r.course, label: r.courseLabel, rows: [] })).rows.push(r); });
+  const courses = schoolSortCourses(Object.values(byCourse)).map(c => Object.assign(c, { agg: courseAggregate(c.rows) }));
+
+  // Por eje: nivel promedio de quienes ya tienen nivel en ese eje.
+  const axes = TOPICS.map((t, idx) => {
+    const lv = rows.map(r => r.topics[idx].level).filter(Boolean);
+    const avg = lv.length ? Math.round(lv.reduce((s, l) => s + l.r, 0) / lv.length) : null;
+    const low = lv.filter(l => l.n >= LEVEL_PROVISIONAL && l.r < 900).length;
+    return { idx, name: t.name, color: t.color, avg, n: lv.length, low };
+  });
+  const ranked = axes.filter(a => a.avg !== null).sort((a, b) => a.avg - b.avg);
+  const weakest = ranked[0] || null;
+  // Distribución por rango (nivel general).
+  const dist = RANKS.map(() => 0);
+  rows.forEach(r => { if (r.overall) dist[rankFor(r.overall.r).idx] += 1; });
+  const leveled = dist.reduce((a, b) => a + b, 0);
+  const maxDist = Math.max(1, ...dist);
+  const scale = r => Math.max(0.04, Math.min(1, (r - 700) / 900));
+
+  const courseCards = courses.map(c => {
+    const a = c.agg;
+    const pct = a.total ? Math.round(a.activeWeek / a.total * 100) : 0;
+    return `
+      <li class="sv-course">
+        <div class="sv-course-head"><strong>${escapeHtml(c.label || c.code)}</strong><span>${a.total} alumno${a.total === 1 ? "" : "s"} con cuenta</span></div>
+        <div class="meter" role="img" aria-label="${a.activeWeek} de ${a.total} practicaron esta semana"><span style="width:${pct}%"></span></div>
+        <dl class="sv-stats">
+          <div><dt>Esta semana</dt><dd>${a.activeWeek} de ${a.total}</dd></div>
+          <div><dt>Nivel promedio</dt><dd>${schoolLevelText(a.avgLevel)}</dd></div>
+          <div><dt>Ensayo promedio</dt><dd>${a.avgSim === null ? "—" : `~${a.avgSim}`}</dd></div>
+          <div><dt>Necesitan apoyo</dt><dd class="${a.attention.length ? "is-warn" : ""}">${a.attention.length}</dd></div>
+        </dl>
+      </li>`;
+  }).join("");
+
+  const axisRows = axes.map(a => `
+    <li class="${weakest && a.idx === weakest.idx ? "is-weakest" : ""}">
+      <div class="sv-axis-head"><strong>${escapeHtml(a.name)}</strong><span>${a.avg === null ? "Sin datos aún" : `${weakest && a.idx === weakest.idx ? "El que más cuesta · " : ""}Nivel ${escapeHtml(rankFor(a.avg).name)} · ${a.avg}`}</span></div>
+      <div class="sv-axis-bar" role="img" aria-label="${a.avg === null ? "Sin datos" : `Nivel promedio ${rankFor(a.avg).name}`}"><span style="transform:scaleX(${a.avg === null ? 0 : scale(a.avg).toFixed(3)})"></span></div>
+      <p>${a.n} alumno${a.n === 1 ? "" : "s"} con nivel${a.low ? ` · <strong>${a.low} en nivel inicial</strong>` : ""}</p>
+    </li>`).join("");
+
+  const distRows = RANKS.map((rk, i) => `
+    <li>
+      <span class="sv-dist-name">${rankSealHtml(i === 0 ? 800 : rk.min, "is-small")}${escapeHtml(rk.name)}</span>
+      <span class="sv-dist-bar" aria-hidden="true"><span style="transform:scaleX(${(dist[i] / maxDist).toFixed(3)})"></span></span>
+      <span class="sv-dist-n">${dist[i]}</span>
+    </li>`).join("");
+
+  const common = all.common.slice(0, 6).map(s => {
+    const pct = Math.round(s.rate * 100);
+    return `
+      <li>
+        <div class="tp-common-head"><strong>${escapeHtml(s.skill)}</strong><span>${pct} % de error</span></div>
+        <div class="meter" role="img" aria-label="${pct} por ciento de respuestas con error"><span style="width:${pct}%"></span></div>
+        <div class="tp-common-foot"><span>${escapeHtml(TOPICS[s.topicIdx].name)} · ${s.students} alumno${s.students === 1 ? "" : "s"} con errores</span></div>
+      </li>`;
+  }).join("");
+
+  const attention = all.attention.slice().sort((a, b) => b.alerts.length - a.alerts.length || a.name.localeCompare(b.name, "es"));
+  const attentionHtml = attention.slice(0, 30).map(r => `
+    <li><div><strong>${escapeHtml(r.name)}</strong><span>${escapeHtml(r.courseLabel || "")}</span></div><span class="tp-chips">${tpAlertChips(r.alerts)}</span></li>`).join("");
+
+  const joinedPct = school.students ? Math.round(rows.length / school.students * 100) : 100;
+  mainContainer.innerHTML = aulaShell(schoolHead(school, ""), `
+    ${schoolExamSwitcher(school.id)}
+    ${weakest ? `
+    <section class="pg-next sv-summary" aria-label="Resumen">
+      <span class="pg-next-kicker">En resumen · ${escapeHtml(EXAM.shortName || EXAM.name)}</span>
+      <h3>${all.activeWeek} de ${rows.length} alumnos practicaron esta semana</h3>
+      <p>El eje que más cuesta en el colegio es <strong>${escapeHtml(weakest.name)}</strong>${all.attention.length ? `, y ${all.attention.length} alumno${all.attention.length === 1 ? "" : "s"} necesita${all.attention.length === 1 ? "" : "n"} apoyo` : ""}.</p>
+    </section>` : ""}
+    <div class="kpi-grid">
+      ${tpKpi("Alumnos con cuenta", `${rows.length}`, school.students ? `${joinedPct} % de los cargados` : "Ya entraron")}
+      ${tpKpi("Activos esta semana", String(all.activeWeek), `de ${rows.length}`)}
+      ${tpKpi("Nivel promedio", schoolLevelText(all.avgLevel), all.avgLevel === null ? "Aún sin práctica" : `${all.avgLevel} puntos de nivel`)}
+      ${tpKpi("Ensayo promedio", all.avgSim === null ? "—" : `~${all.avgSim}`, all.avgSim === null ? "Nadie ha rendido un ensayo" : "Último ensayo de cada alumno")}
+    </div>
+
+    <section class="file-folder">
+      <h3 class="file-heading"><span>Por curso</span><span>${courses.length}</span></h3>
+      <ul class="sv-courses">${courseCards}</ul>
+    </section>
+
+    <section class="file-folder">
+      <h3 class="file-heading"><span>Por eje</span><span>Todo el colegio</span></h3>
+      <ul class="sv-axes">${axisRows}</ul>
+    </section>
+
+    <section class="file-folder">
+      <h3 class="file-heading"><span>Niveles de los alumnos</span><span>${leveled} con nivel</span></h3>
+      ${leveled ? `<ul class="sv-dist">${distRows}</ul>` : '<p class="empty-stat">Los niveles aparecen cuando los alumnos practican.</p>'}
+    </section>
+
+    <section class="file-folder">
+      <h3 class="file-heading"><span>Errores comunes</span><span>Para repasar</span></h3>
+      ${common ? `<ul class="tp-common">${common}</ul>` : '<p class="empty-stat">Aparecen cuando los alumnos practican más.</p>'}
+    </section>
+
+    <section class="file-folder">
+      <h3 class="file-heading"><span>Necesitan apoyo</span><span>${attention.length}</span></h3>
+      ${attention.length ? `<ul class="sv-attention">${attentionHtml}</ul>${attention.length > 30 ? `<p class="aula-hint">Se muestran 30 de ${attention.length}. La planilla los trae a todos.</p>` : ""}`
+        : '<p class="empty-stat">Nadie necesita apoyo por ahora.</p>'}
+      <p class="aula-hint">Estos datos los ven solo la administración del colegio y los profesores de cada curso. Los alumnos nunca ven a sus compañeros.</p>
+    </section>
+
+    <div class="stats-actions"><button type="button" class="action-btn" id="sv-csv">Descargar planilla del colegio</button></div>`);
+
+  mainContainer.onclick = e => {
+    if (e.target.closest("#sv-csv")) schoolProgressCsv(school, rows);
+  };
+}
+
+function schoolProgressCsv(school, rows) {
+  const cell = v => {
+    const s = v === null || v === undefined ? "" : String(v);
+    return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const head = ["Curso", "Alumno", "Nivel general", "Rango"].concat(TOPICS.map(t => `Nivel ${t.name}`))
+    .concat(["Último ensayo (pts)", "Ensayos", "Aciertos (%)", "Última actividad", "Necesita apoyo"]);
+  const sorted = rows.slice().sort((a, b) => String(a.courseLabel).localeCompare(String(b.courseLabel), "es", { numeric: true }) || a.name.localeCompare(b.name, "es"));
+  const lines = [head].concat(sorted.map(r => [
+    r.courseLabel || "", r.name,
+    r.overall ? r.overall.r : "", r.overall ? rankFor(r.overall.r).name : "",
+    ...r.topics.map(t => (t.level ? t.level.r : "")),
+    r.estimate === null ? "" : r.estimate, r.sims.length, r.accuracy === null ? "" : r.accuracy,
+    r.lastActive ? new Date(r.lastActive).toLocaleDateString("es-CL") : "Nunca",
+    r.alerts.map(a => a.text).join(", ")
+  ]));
+  const csv = "\ufeff" + lines.map(l => l.map(cell).join(";")).join("\r\n");
+  const safe = String(school.name).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9 _.-]+/g, "").trim().replace(/\s+/g, "-") || "colegio";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = `Avance-${safe}-${(EXAM.code || EXAM.key).toString().replace(/[^A-Za-z0-9]/g, "")}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+}
 
 // ---- Cursos --------------------------------------------------------------------
 async function schoolRenderCourses(school, stale) {
@@ -237,7 +427,7 @@ async function schoolRenderCourses(school, stale) {
       </details>
     </li>`;
 
-  mainContainer.innerHTML = aulaShell(schoolHead(school, ""), `
+  mainContainer.innerHTML = aulaShell(schoolHead(school, "cursos"), `
     <div class="kpi-grid">
       ${tpKpi("Cursos", String(school.courses), "Del colegio")}
       ${tpKpi("Profesores", String(school.teachers), "Cargados")}
@@ -263,7 +453,7 @@ async function schoolRenderCourses(school, stale) {
 
   const msg = document.getElementById("sc-msg");
   const run = async (fn, args) => {
-    try { await aulaRpc(fn, args); schoolRerender(school.id, ""); }
+    try { await aulaRpc(fn, args); schoolRerender(school.id, "cursos"); }
     catch (err) { msg.textContent = err.message; }
   };
   document.getElementById("sc-new-course").addEventListener("submit", e => {

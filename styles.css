@@ -2003,3 +2003,41 @@ body[data-teacher-mode] .teacher-view .back-link[href="#/prueba"]{display:none}
 .pg-next h3{margin:0 0 6px;color:var(--ink);font-family:var(--display);font-size:clamp(24px,5vw,30px);font-weight:600;line-height:1.1}
 .pg-next p{margin:0 0 14px;color:var(--text);font-size:16px;line-height:1.5}
 .elo-delta.is-up{white-space:nowrap}
+
+/* ---- Avance del colegio (#/colegio/ID) ---- */
+.sv-exams{margin:14px 0 4px}
+.sv-summary h3{font-size:clamp(22px,4.6vw,28px)}
+.sv-summary p{margin:0}
+.sv-courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:14px 0 0;padding:0;list-style:none}
+.sv-course{display:grid;gap:10px;padding:16px 18px;border:1px solid var(--hair-strong);border-radius:16px;background:#FFFDF7}
+.sv-course-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.sv-course-head strong{color:var(--ink);font-family:var(--display);font-size:26px;font-weight:600;line-height:1.1}
+.sv-course-head span{color:var(--muted);font-size:13px}
+.sv-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:0}
+.sv-stats div{display:grid;gap:1px;min-width:0}
+.sv-stats dt{color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.sv-stats dd{margin:0;color:var(--ink);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.sv-stats dd.is-warn{color:var(--seal)}
+.sv-axes{display:grid;gap:16px;margin:14px 0 0;padding:0;list-style:none}
+.sv-axis-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin-bottom:6px}
+.sv-axis-head strong{color:var(--ink)}
+.sv-axis-head span{color:var(--muted);font-size:14px}
+.sv-axis-bar{height:8px;border-radius:4px;background:var(--hair);overflow:hidden}
+.sv-axis-bar span{display:block;height:100%;border-radius:inherit;background:var(--ink);transform-origin:left center;transition:transform 400ms var(--ease-out)}
+.sv-axes p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.sv-axes p strong{color:var(--seal);font-weight:500}
+.sv-dist{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.sv-dist li{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 3ch;align-items:center;gap:12px}
+.sv-dist-name{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-size:15px}
+.sv-dist-bar{height:10px;border-radius:5px;background:var(--paper-2);overflow:hidden}
+.sv-dist-bar span{display:block;height:100%;border-radius:inherit;background:var(--ink);transform-origin:left center}
+.sv-dist-n{color:var(--ink);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.sv-attention{display:grid;margin:8px 0 0;padding:0;list-style:none}
+.sv-attention li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.sv-attention li>div{display:grid;gap:2px}
+.sv-attention strong{color:var(--ink)}
+.sv-attention li>div span{color:var(--muted);font-size:13px}
+@media (max-width:560px){.sv-dist li{grid-template-columns:minmax(0,1fr) 3ch;gap:4px 12px}.sv-dist-bar{grid-column:1/-1;grid-row:2}}
+
+.sv-axes li.is-weakest .sv-axis-bar span{background:var(--seal)}
+.sv-axes li.is-weakest .sv-axis-head span{color:var(--seal)}
