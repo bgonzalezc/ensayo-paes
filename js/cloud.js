@@ -619,6 +619,7 @@ const JitakuCloud = (function () {
     db: () => client,
     getUser: () => user,
     getCourse: () => course,
+    getName: () => (profile && profile.display_name) || "",
     requestCode, confirmCode, googleLogin, signOut,
     otpLength: OTP_LENGTH,
     googleEnabled: Boolean(cfg.googleLogin),

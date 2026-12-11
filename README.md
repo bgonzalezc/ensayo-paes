@@ -129,6 +129,17 @@ Un espacio tipo aula virtual para cada curso (`js/aula.js`, sección 12 de `supa
   - En Storage, solo el profesor dueño sube o borra archivos de su curso, y solo él y sus alumnos los descargan.
   - Las pruebas están en `supabase/tests/06_aula_test.sql`.
 
+## Barra de navegación inferior
+
+`js/nav.js`. En el celular (hasta 760 px de ancho) hay una cápsula de vidrio flotante abajo, con íconos y la cuenta a la derecha.
+
+- **Estudiante o visitante**: Inicio · Prueba · Mi progreso · Libro (o Mi curso, si está en uno) · cuenta.
+- **Profesor en su aula**: Mi aula · Colegio (si lo administra) · Libro · Administración (si es del equipo) · cuenta.
+- **Cuenta**: muestra la inicial del nombre. Con sesión abre «Mi cuenta»; sin sesión lleva a `#/ingresar`. En el celular reemplaza al botón de cuenta de la barra de arriba.
+- **Pestaña activa**: lleva detrás una pastilla clara que se desliza entre pestañas (solo transform, ease-in-out, 240 ms). Los íconos se achican al tocarlos.
+- **Cuándo se esconde**: en el ensayo con cronómetro, en el diagnóstico en curso y dentro del lector del libro. Ahí el contenido recupera el espacio de abajo.
+- En el computador se mantiene la barra de arriba.
+
 ## Página principal e ingreso
 
 `js/landing.js`.

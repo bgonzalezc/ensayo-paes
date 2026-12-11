@@ -147,6 +147,7 @@ function renderRoute(mode, idx = 0) {
     else renderTopicView(idx);
     window.scrollTo(0, 0);
     updateReadingProgress();
+    if (typeof navUpdate === "function") navUpdate(mode, idx);
   };
   // Transición entre pantallas con la View Transitions API, si existe.
   if (hasRendered && document.startViewTransition && !reduceMotion.matches && !inTransition) {
