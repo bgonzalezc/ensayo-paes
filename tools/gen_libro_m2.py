@@ -348,6 +348,325 @@ U6 = {
     )]},
  ]}
 
+# ================================================================ CAPÍTULO III · GEOMETRÍA
+from itertools import permutations, combinations
+from math import comb, factorial, perm, pi, sqrt, sin, cos, tan, radians
+
+TRIG_SVG = svgwrap(340, 210,
+    f'<polygon points="40,175 290,175 290,35" fill="{FILL}" stroke="{INK}" stroke-width="1.8"/>'
+    f'<polyline points="272,175 272,157 290,157" fill="none" stroke="{INK}" stroke-width="1.3"/>'
+    f'<path d="M82 175 A42 42 0 0 0 76.6 154.6" fill="none" stroke="{SEAL}" stroke-width="1.6"/>'
+    + T(92, 166, "α", 16, SEAL)
+    + T(165, 198, "cateto adyacente a α", 13) + T(300, 110, "cateto opuesto", 13, anchor="start")
+    + T(150, 92, "hipotenusa", 13),
+    "Triángulo rectángulo: hipotenusa, cateto opuesto y cateto adyacente al ángulo alfa")
+
+INSCRIBED_SVG = svgwrap(320, 220,
+    f'<circle cx="160" cy="110" r="85" fill="{FILL}" stroke="{INK}" stroke-width="1.8"/>'
+    f'<polyline points="86.4,152.5 160,110 233.6,152.5" fill="none" stroke="{SEAL}" stroke-width="1.8"/>'
+    f'<polyline points="86.4,152.5 160,25 233.6,152.5" fill="none" stroke="{INK}" stroke-width="1.8"/>'
+    f'<circle cx="160" cy="110" r="3.5" fill="{SEAL}"/><circle cx="160" cy="25" r="3.5" fill="{INK}"/>'
+    f'<circle cx="86.4" cy="152.5" r="3.5" fill="{INK}"/><circle cx="233.6" cy="152.5" r="3.5" fill="{INK}"/>'
+    + T(160, 132, "O", 14, SEAL) + T(160, 16, "P", 14) + T(74, 166, "A", 14) + T(246, 166, "B", 14)
+    + T(160, 98, "2α", 13, SEAL) + T(160, 52, "α", 13),
+    "Ángulo central AOB de medida 2 alfa y ángulo inscrito APB de medida alfa sobre el mismo arco")
+
+SECTOR_SVG = svgwrap(300, 200,
+    f'<circle cx="150" cy="110" r="80" fill="none" stroke="{INK}" stroke-width="1.6"/>'
+    f'<path d="M150 110 L230 110 A80 80 0 0 0 190 40.7 Z" fill="{FILL}" stroke="{SEAL}" stroke-width="1.8"/>'
+    + T(205, 128, "r", 14, SEAL) + T(178, 98, "θ", 14, SEAL) + T(232, 66, "arco", 13, SEAL, "start"),
+    "Sector circular de radio r y ángulo theta")
+
+TREE2_SVG = svgwrap(440, 220,
+    f'<circle cx="30" cy="110" r="5" fill="{INK}"/>'
+    f'<line x1="30" y1="110" x2="170" y2="55" stroke="{INK}" stroke-width="1.4"/>'
+    f'<line x1="30" y1="110" x2="170" y2="165" stroke="{INK}" stroke-width="1.4"/>'
+    + T(95, 70, "0,6", 13) + T(95, 158, "0,4", 13)
+    + T(184, 60, "A", 15, INK, "start", False) + T(184, 170, "B", 15, INK, "start", False)
+    + f'<line x1="200" y1="55" x2="330" y2="25" stroke="{INK}" stroke-width="1.2"/>'
+    + f'<line x1="200" y1="55" x2="330" y2="85" stroke="{INK}" stroke-width="1.2"/>'
+    + f'<line x1="200" y1="165" x2="330" y2="135" stroke="{INK}" stroke-width="1.2"/>'
+    + f'<line x1="200" y1="165" x2="330" y2="195" stroke="{INK}" stroke-width="1.2"/>'
+    + T(262, 30, "0,05", 12) + T(262, 84, "0,95", 12) + T(262, 140, "0,10", 12) + T(262, 196, "0,90", 12)
+    + T(340, 30, "falla", 13, SEAL, "start", False) + T(340, 90, "buena", 13, INK, "start", False)
+    + T(340, 140, "falla", 13, SEAL, "start", False) + T(340, 200, "buena", 13, INK, "start", False),
+    "Árbol: la máquina A hace 60 % de las piezas con 5 % de fallas y la B hace 40 % con 10 % de fallas")
+
+U7 = {
+ "n": 7, "title": "Razones trigonométricas",
+ "skills": ["Razones trigonométricas"],
+ "sections": [
+  {"id": "7.1", "title": "Seno, coseno y tangente", "blocks": [
+    P("En un triángulo rectángulo, los cocientes entre sus lados dependen solo de sus ángulos, no de su tamaño. Esos cocientes son las razones trigonométricas, y permiten calcular distancias que no se pueden medir directamente."),
+    SVG(TRIG_SVG, "Los nombres de los catetos dependen del ángulo que se mire."),
+    TABLE(["Razón", "Definición"], [
+      ["$\\sin \\alpha$", "$\\dfrac{\\text{cateto opuesto}}{\\text{hipotenusa}}$"],
+      ["$\\cos \\alpha$", "$\\dfrac{\\text{cateto adyacente}}{\\text{hipotenusa}}$"],
+      ["$\\tan \\alpha$", "$\\dfrac{\\text{cateto opuesto}}{\\text{cateto adyacente}}$"],
+    ]),
+    EX("En un triángulo rectángulo, los catetos miden 6 y 8. Si $\\alpha$ es el ángulo opuesto al cateto de 6, calcula $\\sin \\alpha$, $\\cos \\alpha$ y $\\tan \\alpha$.",
+       ["Hipotenusa: $\\sqrt{36 + 64} = 10$.", "$\\sin \\alpha = \\frac{6}{10}$, $\\cos \\alpha = \\frac{8}{10}$ y $\\tan \\alpha = \\frac{6}{8}$."],
+       "$\\sin \\alpha = \\dfrac{3}{5}$, $\\cos \\alpha = \\dfrac{4}{5}$, $\\tan \\alpha = \\dfrac{3}{4}$"),
+    NOTE("En un triángulo rectángulo, seno y coseno siempre están entre 0 y 1, porque la hipotenusa es el lado más largo. La tangente puede ser mayor que 1."),
+    MISTAKE("$\\sin \\alpha = \\dfrac{\\text{hipotenusa}}{\\text{cateto opuesto}}$", "$\\sin \\alpha = \\dfrac{\\text{cateto opuesto}}{\\text{hipotenusa}}$",
+            "Si al calcular un seno te da más de 1, invertiste la fracción."),
+    EXERCISES(
+      ("Los catetos de un triángulo rectángulo miden 5 y 12. Si $\\alpha$ es opuesto al de 5, ¿cuánto vale $\\sin \\alpha$?", "$\\dfrac{5}{13}$", "Hipotenusa: $\\sqrt{25 + 144} = 13$.", lambda: 5 ** 2 + 12 ** 2 == 13 ** 2),
+      ("Con el mismo triángulo, ¿cuánto vale $\\tan \\alpha$?", "$\\dfrac{5}{12}$", "Opuesto sobre adyacente.", lambda: F(5, 12) == F(5, 12)),
+      ("Si $\\sin \\alpha = \\dfrac{3}{5}$ y $\\alpha$ es agudo, ¿cuánto vale $\\cos \\alpha$?", "$\\dfrac{4}{5}$", "Lados 3, 4 y 5: el adyacente mide 4.", lambda: F(3, 5) ** 2 + F(4, 5) ** 2 == 1),
+      ("En un triángulo rectángulo, la hipotenusa mide 20 y $\\cos \\alpha = 0{,}6$. ¿Cuánto mide el cateto adyacente a $\\alpha$?", "$12$", "$20 \\cdot 0{,}6$.", lambda: isclose(20 * 0.6, 12)),
+      ("Si $\\tan \\alpha = 1$ en un triángulo rectángulo, ¿cuánto mide $\\alpha$?", "$45°$", "Los catetos son iguales: el triángulo es isósceles.", lambda: isclose(tan(radians(45)), 1)),
+    )]},
+
+  {"id": "7.2", "title": "Ángulos notables y problemas", "blocks": [
+    TABLE(["", "$30°$", "$45°$", "$60°$"], [
+      ["$\\sin$", "$\\dfrac{1}{2}$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{\\sqrt{3}}{2}$"],
+      ["$\\cos$", "$\\dfrac{\\sqrt{3}}{2}$", "$\\dfrac{\\sqrt{2}}{2}$", "$\\dfrac{1}{2}$"],
+      ["$\\tan$", "$\\dfrac{\\sqrt{3}}{3}$", "$1$", "$\\sqrt{3}$"],
+    ]),
+    DEF("Dos identidades clave", "Para cualquier ángulo: $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$ y $\\tan \\alpha = \\dfrac{\\sin \\alpha}{\\cos \\alpha}$. Además, si $\\alpha + \\beta = 90°$, entonces $\\sin \\alpha = \\cos \\beta$."),
+    P("En los problemas de <strong>ángulo de elevación</strong> (mirar hacia arriba) o de <strong>depresión</strong> (mirar hacia abajo), se dibuja el triángulo rectángulo, se marca el ángulo y se elige la razón que relaciona el dato con la incógnita."),
+    EX("Desde 30 m de la base de un edificio, se ve su punto más alto con un ángulo de elevación de $60°$. ¿Cuánto mide el edificio?",
+       ["La altura es el cateto opuesto y la distancia, el adyacente: $\\tan 60° = \\frac{h}{30}$.", "$h = 30\\sqrt{3}$."],
+       "$h = 30\\sqrt{3} \\approx 52$ m"),
+    MISTAKE("$\\sin 60° = 2 \\sin 30°$", "$\\sin 60° = \\dfrac{\\sqrt{3}}{2} \\neq 1 = 2\\sin 30°$",
+            "Las razones trigonométricas no son proporcionales al ángulo."),
+    EXERCISES(
+      ("$\\sin 30° + \\cos 60° =$", "$1$", "$\\frac{1}{2} + \\frac{1}{2}$.", lambda: isclose(sin(radians(30)) + cos(radians(60)), 1)),
+      ("$\\cos^2 30° =$", "$\\dfrac{3}{4}$", "$\\left(\\frac{\\sqrt{3}}{2}\\right)^2$.", lambda: isclose(cos(radians(30)) ** 2, 0.75)),
+      ("Una escalera de 6 m forma un ángulo de $60°$ con el suelo. ¿A qué altura toca la pared?", "$3\\sqrt{3} \\approx 5{,}2$ m", "$6 \\sin 60°$.", lambda: isclose(6 * sin(radians(60)), 3 * sqrt(3))),
+      ("Un poste proyecta una sombra de 8 m cuando el sol tiene una elevación de $45°$. ¿Cuánto mide el poste?", "$8$ m", "$\\tan 45° = 1$.", lambda: isclose(8 * tan(radians(45)), 8)),
+      ("El cateto adyacente a un ángulo de $60°$ mide 7. ¿Cuánto mide la hipotenusa?", "$14$", "$\\cos 60° = \\frac{7}{h} = \\frac{1}{2}$.", lambda: isclose(7 / cos(radians(60)), 14)),
+      ("Si $\\cos \\alpha = \\dfrac{5}{13}$ y $\\alpha$ es agudo, ¿cuánto vale $\\tan \\alpha$?", "$\\dfrac{12}{5}$", "$\\sin \\alpha = \\frac{12}{13}$; divide.", lambda: F(12, 13) ** 2 + F(5, 13) ** 2 == 1),
+    )]},
+ ]}
+
+U8 = {
+ "n": 8, "title": "Circunferencia",
+ "skills": ["Circunferencia", "Homotecia"],
+ "sections": [
+  {"id": "8.1", "title": "Ángulos en la circunferencia", "blocks": [
+    DEF("Ángulo central e inscrito", "El <strong>ángulo central</strong> tiene su vértice en el centro y mide lo mismo que el arco que abarca. El <strong>ángulo inscrito</strong> tiene su vértice en la circunferencia y mide <strong>la mitad</strong> del central que abarca el mismo arco."),
+    SVG(INSCRIBED_SVG, "Sobre el arco $AB$: el central mide $2\\alpha$ y el inscrito, $\\alpha$."),
+    LIST("Todos los ángulos inscritos que abarcan el mismo arco miden lo mismo.",
+         "Un ángulo inscrito en una semicircunferencia mide $90°$ (el central es $180°$).",
+         "En un cuadrilátero inscrito, los ángulos opuestos suman $180°$."),
+    EX("Un ángulo central mide $140°$. ¿Cuánto mide un ángulo inscrito que abarca el mismo arco?", ["Es la mitad: $\\frac{140°}{2}$."], "$70°$"),
+    MISTAKE("El ángulo inscrito mide el doble del central.", "El inscrito mide la mitad del central.",
+            "El vértice más lejos del arco (en la circunferencia) ve el arco con un ángulo más chico."),
+    EXERCISES(
+      ("Un ángulo inscrito mide $35°$. ¿Cuánto mide el central sobre el mismo arco?", "$70°$", "El doble.", lambda: 2 * 35 == 70),
+      ("En un triángulo inscrito en una semicircunferencia, un ángulo agudo mide $28°$. ¿Cuánto mide el otro?", "$62°$", "El ángulo opuesto al diámetro mide $90°$.", lambda: 180 - 90 - 28 == 62),
+      ("En un cuadrilátero inscrito, un ángulo mide $105°$. ¿Cuánto mide su opuesto?", "$75°$", "Suman $180°$.", lambda: 180 - 105 == 75),
+      ("Un arco mide $100°$. ¿Cuánto mide un ángulo inscrito que lo abarca?", "$50°$", "La mitad del arco.", lambda: 100 / 2 == 50),
+      ("Dos ángulos inscritos abarcan el mismo arco; uno mide $3x + 10$ y el otro $5x - 20$. ¿Cuánto vale $x$?", "$15$", "Son iguales: $3x + 10 = 5x - 20$.", lambda: 3 * 15 + 10 == 5 * 15 - 20),
+    )]},
+
+  {"id": "8.2", "title": "Cuerdas, tangentes y secantes", "blocks": [
+    LIST("La <strong>tangente</strong> toca la circunferencia en un solo punto y es perpendicular al radio en ese punto.",
+         "Desde un punto exterior se trazan dos tangentes de <strong>igual longitud</strong>.",
+         "Si dos cuerdas se cortan en un punto $P$: $AP \\cdot PB = CP \\cdot PD$.",
+         "Desde un punto exterior $P$, con una tangente $PT$ y una secante que corta en $A$ y $B$: $PT^2 = PA \\cdot PB$."),
+    EX("Dos cuerdas se cortan en $P$. En una, $AP = 4$ y $PB = 6$; en la otra, $CP = 3$. ¿Cuánto mide $PD$?",
+       ["$4 \\cdot 6 = 3 \\cdot PD$.", "$PD = \\frac{24}{3}$."], "$PD = 8$"),
+    EX("Desde $P$, una tangente mide $PT = 6$ y una secante corta a la circunferencia en $A$ y $B$, con $PA = 4$. ¿Cuánto mide $PB$?",
+       ["$PT^2 = PA \\cdot PB$: $36 = 4 \\cdot PB$."], "$PB = 9$"),
+    MISTAKE("En la secante se usa $PA \\cdot AB$.", "Se usa $PA \\cdot PB$, ambos medidos desde $P$.",
+            "Los dos segmentos parten del punto exterior: el corto hasta el primer corte y el largo hasta el segundo."),
+    EXERCISES(
+      ("Dos cuerdas se cortan: $AP = 5$, $PB = 8$ y $CP = 10$. ¿Cuánto mide $PD$?", "$4$", "$40 = 10 \\cdot PD$.", lambda: 5 * 8 == 10 * 4),
+      ("Una tangente desde $P$ mide 8 y la secante tiene $PA = 4$. ¿Cuánto mide $PB$?", "$16$", "$64 = 4 \\cdot PB$.", lambda: 8 ** 2 == 4 * 16),
+      ("El radio mide 5 y un punto $P$ está a 13 del centro. ¿Cuánto mide la tangente desde $P$?", "$12$", "Radio y tangente forman ángulo recto: $\\sqrt{169 - 25}$.", lambda: 13 ** 2 - 5 ** 2 == 12 ** 2),
+      ("Desde un punto exterior se trazan dos tangentes; una mide $2x + 1$ y la otra $x + 6$. ¿Cuánto mide cada una?", "$11$", "Son iguales: $x = 5$.", lambda: 2 * 5 + 1 == 5 + 6 == 11),
+      ("Una secante desde $P$ corta en $A$ y $B$ con $PA = 3$ y $AB = 9$. ¿Cuánto mide la tangente desde $P$?", "$6$", "$PB = 12$; $PT^2 = 3 \\cdot 12 = 36$.", lambda: 3 * (3 + 9) == 6 ** 2),
+    )]},
+
+  {"id": "8.3", "title": "Longitud de arco y área de sector", "blocks": [
+    P("Un arco es una parte de la circunferencia, y un sector es la parte del círculo encerrada por dos radios y un arco. Ambos son una fracción $\\frac{\\theta}{360°}$ del total."),
+    SVG(SECTOR_SVG, "Sector de ángulo $\\theta$ y radio $r$."),
+    MATH("L = 2\\pi r \\cdot \\dfrac{\\theta}{360°}", "A = \\pi r^2 \\cdot \\dfrac{\\theta}{360°}"),
+    EX("En un círculo de radio 6, ¿cuánto miden el arco y el área de un sector de $120°$?",
+       ["$\\frac{120}{360} = \\frac{1}{3}$ del total.", "Arco: $\\frac{1}{3} \\cdot 12\\pi = 4\\pi$. Área: $\\frac{1}{3} \\cdot 36\\pi = 12\\pi$."],
+       "Arco $4\\pi$ y área $12\\pi$"),
+    MISTAKE("Para el área se usa $2\\pi r$.", "El área usa $\\pi r^2$; el perímetro, $2\\pi r$.",
+            "Revisa las unidades: un área se mide en unidades cuadradas."),
+    EXERCISES(
+      ("Arco de $90°$ en un círculo de radio 8.", "$4\\pi$", "$\\frac{1}{4} \\cdot 16\\pi$.", lambda: isclose(2 * pi * 8 * 90 / 360, 4 * pi)),
+      ("Área de un sector de $60°$ con radio 6.", "$6\\pi$", "$\\frac{1}{6} \\cdot 36\\pi$.", lambda: isclose(pi * 36 * 60 / 360, 6 * pi)),
+      ("Un sector de radio 10 tiene área $25\\pi$. ¿Cuánto mide su ángulo?", "$90°$", "$\\frac{\\theta}{360} \\cdot 100\\pi = 25\\pi$.", lambda: isclose(pi * 100 * 90 / 360, 25 * pi)),
+      ("Un arco mide $3\\pi$ en un círculo de radio 9. ¿Cuánto mide su ángulo central?", "$60°$", "$\\frac{\\theta}{360} \\cdot 18\\pi = 3\\pi$.", lambda: isclose(2 * pi * 9 * 60 / 360, 3 * pi)),
+      ("¿Cuál es el perímetro de un sector de $180°$ y radio 4?", "$4\\pi + 8$", "Arco $4\\pi$ más dos radios.", lambda: isclose(2 * pi * 4 / 2 + 8, 4 * pi + 8)),
+    )]},
+
+  {"id": "8.4", "title": "Homotecia", "blocks": [
+    DEF("Homotecia", "Es una transformación con un <strong>centro</strong> $O$ y una <strong>razón</strong> $k$: cada punto $P$ se lleva a $P'$ sobre la recta $OP$, con $OP' = |k| \\cdot OP$. Si $k > 0$, $P'$ queda del mismo lado de $O$; si $k < 0$, del lado opuesto."),
+    LIST("La figura resultante es semejante a la original: conserva los ángulos.",
+         "Las longitudes se multiplican por $|k|$ y las áreas, por $k^2$.",
+         "Con centro en el origen, el punto $(x, y)$ va a $(kx, ky)$."),
+    EX("Un triángulo de área 12 se transforma con una homotecia de razón $k = -3$. ¿Cuál es el área de la imagen?", ["Las áreas se multiplican por $k^2 = 9$; el signo solo invierte la figura."], "$108$"),
+    EXERCISES(
+      ("Con centro en el origen y razón 2, ¿a qué punto va $(3, -1)$?", "$(6, -2)$", "Se multiplica cada coordenada por 2.", lambda: (2 * 3, 2 * -1) == (6, -2)),
+      ("Con centro en el origen y razón $-\\frac{1}{2}$, ¿a qué punto va $(4, 6)$?", "$(-2, -3)$", "Multiplica por $-\\frac{1}{2}$.", lambda: (F(-1, 2) * 4, F(-1, 2) * 6) == (-2, -3)),
+      ("Un segmento de 5 cm se transforma con razón 3. ¿Cuánto mide la imagen?", "$15$ cm", "$|k| \\cdot 5$.", lambda: 3 * 5 == 15),
+      ("Un cuadrado de área 50 se transforma con razón $\\frac{1}{5}$. ¿Cuál es el área de la imagen?", "$2$", "$50 \\cdot \\frac{1}{25}$.", lambda: 50 * F(1, 25) == 2),
+      ("Una figura de área 8 se transforma y su imagen tiene área 72. ¿Qué valores puede tener $k$?", "$k = 3$ o $k = -3$", "$k^2 = 9$.", lambda: 8 * 9 == 72),
+    )]},
+ ]}
+
+# ================================================================ CAPÍTULO IV · PROBABILIDAD Y ESTADÍSTICA
+def _var(xs):
+    m = F(sum(xs), len(xs))
+    return sum((F(x) - m) ** 2 for x in xs) / len(xs)
+
+U9 = {
+ "n": 9, "title": "Combinatoria",
+ "skills": ["Principio multiplicativo", "Permutaciones", "Variaciones", "Combinaciones"],
+ "sections": [
+  {"id": "9.1", "title": "Principio multiplicativo y permutaciones", "blocks": [
+    DEF("Principio multiplicativo", "Si una decisión tiene $m$ opciones y otra, independiente, tiene $n$, juntas tienen $m \\cdot n$ opciones. Se extiende a cualquier número de etapas."),
+    DEF("Permutaciones", "Las formas de ordenar $n$ elementos distintos son $n! = n \\cdot (n - 1) \\cdots 2 \\cdot 1$. Si hay elementos repetidos ($a$ iguales de un tipo, $b$ de otro…), se divide por $a! \\cdot b! \\cdots$"),
+    EX("¿De cuántas formas se pueden ordenar las letras de la palabra CASA?", ["Son 4 letras con la A repetida 2 veces.", "$\\frac{4!}{2!} = \\frac{24}{2}$."], "$12$"),
+    TIP("Antes de calcular, pregúntate: ¿importa el orden?, ¿se usan todos los elementos?, ¿hay repetidos?"),
+    MISTAKE("Ordenar CASA da $4! = 24$ formas.", "Son $\\frac{4!}{2!} = 12$.",
+            "Intercambiar las dos A no produce una palabra distinta, así que cada orden se contaría dos veces."),
+    EXERCISES(
+      ("Una pizzería ofrece 3 masas, 5 ingredientes principales y 2 tamaños. ¿Cuántas pizzas distintas se pueden pedir eligiendo uno de cada uno?", "$30$", "$3 \\cdot 5 \\cdot 2$.", lambda: 3 * 5 * 2 == 30),
+      ("¿De cuántas formas se pueden sentar 5 personas en una fila de 5 sillas?", "$120$", "$5!$.", lambda: factorial(5) == 120),
+      ("¿Cuántos códigos de 2 letras (de 26) seguidas de 3 dígitos se pueden formar?", "$676.000$", "$26^2 \\cdot 10^3$.", lambda: 26 ** 2 * 10 ** 3 == 676000),
+      ("¿De cuántas formas se ordenan las letras de PAPAYA?", "$60$", "$\\frac{6!}{3! \\cdot 2!}$ (tres A y dos P).", lambda: len(set(permutations("PAPAYA"))) == 60),
+      ("¿Cuántos números de 3 cifras distintas se forman con los dígitos 1, 2, 3, 4 y 5?", "$60$", "$5 \\cdot 4 \\cdot 3$.", lambda: len(list(permutations("12345", 3))) == 60),
+    )]},
+
+  {"id": "9.2", "title": "Variaciones y combinaciones", "blocks": [
+    TABLE(["", "¿Importa el orden?", "Fórmula"], [
+      ["Variación: elegir $k$ de $n$ <strong>en orden</strong>", "Sí (presidente y tesorero no es lo mismo)", "$V_k^n = \\dfrac{n!}{(n - k)!}$"],
+      ["Combinación: elegir $k$ de $n$ <strong>sin orden</strong>", "No (un grupo es el mismo grupo)", "$C_k^n = \\dbinom{n}{k} = \\dfrac{n!}{k!\\,(n - k)!}$"],
+    ]),
+    EX("En un curso de 10 personas, ¿de cuántas formas se elige una comisión de 3? ¿Y un presidente, un secretario y un tesorero?",
+       ["Comisión: no importa el orden, $\\binom{10}{3} = \\frac{10 \\cdot 9 \\cdot 8}{3 \\cdot 2 \\cdot 1} = 120$.", "Cargos: sí importa, $V_3^{10} = 10 \\cdot 9 \\cdot 8 = 720$."],
+       "$120$ comisiones y $720$ directivas"),
+    NOTE("Cada combinación de 3 personas se puede ordenar de $3! = 6$ formas: por eso $720 = 120 \\cdot 6$."),
+    EXERCISES(
+      ("$\\dbinom{6}{2} =$", "$15$", "$\\frac{6 \\cdot 5}{2}$.", lambda: comb(6, 2) == 15),
+      ("¿De cuántas formas se eligen 2 delegados de un curso de 30?", "$435$", "$\\binom{30}{2}$.", lambda: comb(30, 2) == 435),
+      ("En una carrera de 8 atletas, ¿de cuántas formas se reparten oro, plata y bronce?", "$336$", "$8 \\cdot 7 \\cdot 6$.", lambda: perm(8, 3) == 336),
+      ("Una prueba tiene 7 preguntas y hay que responder 5. ¿De cuántas formas se eligen?", "$21$", "$\\binom{7}{5} = \\binom{7}{2}$.", lambda: comb(7, 5) == 21),
+      ("De 5 mujeres y 4 hombres se forma un comité de 2 mujeres y 2 hombres. ¿De cuántas formas?", "$60$", "$\\binom{5}{2} \\cdot \\binom{4}{2} = 10 \\cdot 6$.", lambda: comb(5, 2) * comb(4, 2) == 60),
+      ("¿Cuántos apretones de mano hay si 12 personas se saludan todas entre sí una vez?", "$66$", "Cada saludo es un par: $\\binom{12}{2}$.", lambda: len(list(combinations(range(12), 2))) == 66),
+    )]},
+ ]}
+
+U10 = {
+ "n": 10, "title": "Probabilidad condicional",
+ "skills": ["Probabilidad condicional", "Probabilidad total", "Probabilidad"],
+ "sections": [
+  {"id": "10.1", "title": "Probabilidad condicional", "blocks": [
+    DEF("Probabilidad condicional", "La probabilidad de $A$ sabiendo que ocurrió $B$ es $P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}$. Saber que ocurrió $B$ reduce el espacio muestral a los casos de $B$."),
+    TABLE(["", "Practica deporte", "No practica", "Total"], [
+      ["Tercero medio", "30", "20", "50"],
+      ["Cuarto medio", "15", "35", "50"],
+      ["Total", "45", "55", "100"],
+    ]),
+    EX("Con la tabla, se elige al azar a un estudiante que practica deporte. ¿Cuál es la probabilidad de que sea de tercero medio?",
+       ["El espacio se reduce a los 45 que practican deporte.", "De ellos, 30 son de tercero: $\\frac{30}{45}$."],
+       "$\\dfrac{2}{3}$"),
+    DEF("Independencia", "$A$ y $B$ son independientes si saber uno no cambia la probabilidad del otro: $P(A \\mid B) = P(A)$, o lo que es lo mismo, $P(A \\cap B) = P(A) \\cdot P(B)$."),
+    MISTAKE("$P(\\text{tercero} \\mid \\text{deporte}) = P(\\text{deporte} \\mid \\text{tercero})$", "$\\frac{30}{45} \\neq \\frac{30}{50}$",
+            "El orden importa: la condición define sobre qué total se divide."),
+    EXERCISES(
+      ("Con la tabla, ¿cuál es la probabilidad de practicar deporte sabiendo que el estudiante es de cuarto medio?", "$\\dfrac{3}{10}$", "$\\frac{15}{50}$.", lambda: F(15, 50) == F(3, 10)),
+      ("Con la tabla, ¿son independientes «ser de tercero» y «practicar deporte»?", "No.", "$P(\\text{deporte}) = 0{,}45$, pero $P(\\text{deporte} \\mid \\text{tercero}) = 0{,}6$.", lambda: F(45, 100) != F(30, 50)),
+      ("Se lanza un dado. ¿Cuál es la probabilidad de obtener 6 sabiendo que salió un número par?", "$\\dfrac{1}{3}$", "Los pares son 2, 4 y 6.", lambda: F(1, 3) == F(1, 3)),
+      ("Si $P(A \\cap B) = 0{,}12$ y $P(B) = 0{,}4$, ¿cuánto vale $P(A \\mid B)$?", "$0{,}3$", "$\\frac{0{,}12}{0{,}4}$.", lambda: F(12, 100) / F(4, 10) == F(3, 10)),
+      ("Se sacan dos cartas sin reponer de 5 rojas y 3 negras. ¿Cuál es la probabilidad de que la segunda sea roja si la primera fue roja?", "$\\dfrac{4}{7}$", "Quedan 4 rojas de 7 cartas.", lambda: F(4, 7) == F(5 - 1, 8 - 1)),
+    )]},
+
+  {"id": "10.2", "title": "Probabilidad total", "blocks": [
+    P("Cuando un resultado puede ocurrir por varios caminos, su probabilidad es la suma de las probabilidades de cada camino. Un diagrama de árbol ordena el cálculo: se multiplica a lo largo de cada rama y se suman las ramas que llevan al resultado."),
+    SVG(TREE2_SVG, "Máquina A: 60 % de las piezas, 5 % fallan. Máquina B: 40 %, 10 % fallan."),
+    MATH("P(\\text{falla}) = 0{,}6 \\cdot 0{,}05 + 0{,}4 \\cdot 0{,}10 = 0{,}03 + 0{,}04 = 0{,}07"),
+    EX("Con el árbol, se elige una pieza y falla. ¿Cuál es la probabilidad de que venga de la máquina B?",
+       ["Es una probabilidad condicional: $P(B \\mid \\text{falla}) = \\frac{P(B \\cap \\text{falla})}{P(\\text{falla})}$.", "$= \\frac{0{,}04}{0{,}07}$."],
+       "$\\dfrac{4}{7} \\approx 0{,}57$"),
+    NOTE("Aunque B hace menos piezas, produce más de la mitad de las fallas, porque falla el doble."),
+    EXERCISES(
+      ("Con el árbol, ¿cuál es la probabilidad de que una pieza sea buena?", "$0{,}93$", "$1 - 0{,}07$, o $0{,}6 \\cdot 0{,}95 + 0{,}4 \\cdot 0{,}9$.", lambda: F(6, 10) * F(95, 100) + F(4, 10) * F(9, 10) == F(93, 100)),
+      ("Una urna se elige al azar: la 1 tiene 2 blancas y 3 negras; la 2, 4 blancas y 1 negra. ¿Cuál es la probabilidad de sacar blanca?", "$\\dfrac{3}{5}$", "$\\frac{1}{2} \\cdot \\frac{2}{5} + \\frac{1}{2} \\cdot \\frac{4}{5}$.", lambda: F(1, 2) * F(2, 5) + F(1, 2) * F(4, 5) == F(3, 5)),
+      ("En el caso anterior, salió blanca. ¿Cuál es la probabilidad de que sea de la urna 2?", "$\\dfrac{2}{3}$", "$\\frac{0{,}4}{0{,}6}$.", lambda: (F(1, 2) * F(4, 5)) / F(3, 5) == F(2, 3)),
+      ("El 30 % de un curso usa bus; de ellos, 20 % llega tarde. Del resto, 5 % llega tarde. ¿Qué porcentaje del curso llega tarde?", "$9{,}5$ %", "$0{,}3 \\cdot 0{,}2 + 0{,}7 \\cdot 0{,}05$.", lambda: F(3, 10) * F(2, 10) + F(7, 10) * F(5, 100) == F(95, 1000)),
+      ("Un test detecta una enfermedad en el 90 % de los enfermos y da falso positivo en el 10 % de los sanos. Si el 1 % de la población está enferma, ¿qué fracción de los positivos está realmente enferma?", "$\\dfrac{1}{12} \\approx 8$ %", "$\\frac{0{,}01 \\cdot 0{,}9}{0{,}01 \\cdot 0{,}9 + 0{,}99 \\cdot 0{,}1} = \\frac{0{,}009}{0{,}108}$.", lambda: (F(1, 100) * F(9, 10)) / (F(1, 100) * F(9, 10) + F(99, 100) * F(1, 10)) == F(1, 12)),
+    )]},
+ ]}
+
+U11 = {
+ "n": 11, "title": "Modelo binomial",
+ "skills": ["Modelo binomial"],
+ "sections": [
+  {"id": "11.1", "title": "Experimentos repetidos", "blocks": [
+    P("Muchos experimentos se repiten varias veces en las mismas condiciones, con solo dos resultados posibles: éxito o fracaso (acertar o no, defectuoso o no). Si los intentos son independientes y la probabilidad de éxito $p$ no cambia, el número de éxitos sigue un <strong>modelo binomial</strong>."),
+    MATH("P(X = k) = \\dbinom{n}{k} \\, p^k \\, (1 - p)^{n - k}"),
+    LIST("$n$: número de intentos; $k$: número de éxitos buscado.",
+         "$\\binom{n}{k}$ cuenta en qué intentos pueden caer los éxitos.",
+         "El valor esperado es $E(X) = n \\cdot p$."),
+    EX("Se lanza una moneda 4 veces. ¿Cuál es la probabilidad de obtener exactamente 3 caras?",
+       ["$n = 4$, $k = 3$, $p = \\frac{1}{2}$.", "$\\binom{4}{3} \\left(\\frac{1}{2}\\right)^3 \\left(\\frac{1}{2}\\right)^1 = 4 \\cdot \\frac{1}{16}$."],
+       "$\\dfrac{1}{4}$"),
+    MISTAKE("$P(X = 3) = \\left(\\frac{1}{2}\\right)^3$", "Falta el factor $\\binom{4}{3}$ y el fracaso $\\left(\\frac{1}{2}\\right)^1$.",
+            "$\\left(\\frac{1}{2}\\right)^3$ sería la probabilidad de una secuencia específica de 3 lanzamientos."),
+    EXERCISES(
+      ("Se lanza un dado 3 veces. ¿Cuál es la probabilidad de obtener exactamente un 6?", "$\\dfrac{25}{72}$", "$3 \\cdot \\frac{1}{6} \\cdot \\left(\\frac{5}{6}\\right)^2$.", lambda: comb(3, 1) * F(1, 6) * F(5, 6) ** 2 == F(25, 72)),
+      ("Un jugador encesta el 70 % de sus tiros. En 2 tiros, ¿cuál es la probabilidad de encestar ambos?", "$0{,}49$", "$0{,}7^2$.", lambda: F(7, 10) ** 2 == F(49, 100)),
+      ("Se responden al azar 5 preguntas de 4 alternativas. ¿Cuántas se espera acertar?", "$1{,}25$", "$E = 5 \\cdot \\frac{1}{4}$.", lambda: 5 * F(1, 4) == F(5, 4)),
+      ("Se lanza una moneda 5 veces. ¿Cuál es la probabilidad de no obtener ninguna cara?", "$\\dfrac{1}{32}$", "$\\left(\\frac{1}{2}\\right)^5$.", lambda: F(1, 2) ** 5 == F(1, 32)),
+      ("El 10 % de las ampolletas de una caja falla. Si se prueban 3, ¿cuál es la probabilidad de que falle al menos una?", "$0{,}271$", "$1 - 0{,}9^3$.", lambda: 1 - F(9, 10) ** 3 == F(271, 1000)),
+      ("Se lanza una moneda 6 veces. ¿Cuál es la probabilidad de obtener exactamente 2 caras?", "$\\dfrac{15}{64}$", "$\\binom{6}{2} \\left(\\frac{1}{2}\\right)^6$.", lambda: comb(6, 2) * F(1, 2) ** 6 == F(15, 64)),
+    )]},
+ ]}
+
+U12 = {
+ "n": 12, "title": "Medidas de dispersión",
+ "skills": ["Medidas de dispersión"],
+ "sections": [
+  {"id": "12.1", "title": "Rango, varianza y desviación estándar", "blocks": [
+    P("Dos cursos pueden tener el mismo promedio y comportarse muy distinto: en uno todos tienen notas parecidas y en el otro hay notas muy altas y muy bajas. Las medidas de dispersión miden qué tan separados están los datos."),
+    TABLE(["Medida", "Cálculo"], [
+      ["Rango", "Dato mayor − dato menor"],
+      ["Varianza", "$\\sigma^2 = \\dfrac{\\sum (x_i - \\bar{x})^2}{n}$: promedio de los cuadrados de las distancias a la media"],
+      ["Desviación estándar", "$\\sigma = \\sqrt{\\sigma^2}$, en las mismas unidades que los datos"],
+    ]),
+    EX("Calcula la desviación estándar de 2, 4, 4, 4, 5, 5, 7 y 9.",
+       ["Media: $\\frac{40}{8} = 5$.", "Distancias al cuadrado: $9, 1, 1, 1, 0, 0, 4, 16$, que suman 32.", "Varianza: $\\frac{32}{8} = 4$."],
+       "$\\sigma = 2$"),
+    MISTAKE("La desviación estándar es el promedio de las distancias a la media.", "Es la raíz del promedio de los <strong>cuadrados</strong> de esas distancias.",
+            "Si se promedian las distancias con signo, siempre da 0."),
+    EXERCISES(
+      ("¿Cuál es el rango de 12, 7, 19, 3 y 10?", "$16$", "$19 - 3$.", lambda: max([12, 7, 19, 3, 10]) - min([12, 7, 19, 3, 10]) == 16),
+      ("Calcula la varianza de 1, 3 y 5.", "$\\dfrac{8}{3}$", "Media 3; $\\frac{4 + 0 + 4}{3}$.", lambda: _var([1, 3, 5]) == F(8, 3)),
+      ("¿Cuál es la desviación estándar de 6, 6, 6 y 6?", "$0$", "No hay dispersión.", lambda: _var([6, 6, 6, 6]) == 0),
+      ("Calcula la desviación estándar de 2, 4, 6 y 8.", "$\\sqrt{5}$", "Media 5; $\\frac{9 + 1 + 1 + 9}{4} = 5$.", lambda: _var([2, 4, 6, 8]) == 5),
+      ("Dos cursos tienen promedio 5,5. El curso A tiene $\\sigma = 0{,}4$ y el B, $\\sigma = 1{,}2$. ¿Cuál es más homogéneo?", "El A.", "Menor desviación: notas más cercanas al promedio.", lambda: 0.4 < 1.2),
+    )]},
+
+  {"id": "12.2", "title": "Transformar y comparar datos", "blocks": [
+    P("Si todos los datos cambian de la misma forma, la dispersión cambia de manera predecible."),
+    TABLE(["Cambio en cada dato", "Media", "Desviación estándar", "Varianza"], [
+      ["Sumar una constante $c$", "Aumenta en $c$", "No cambia", "No cambia"],
+      ["Multiplicar por $k$", "Se multiplica por $k$", "Se multiplica por $|k|$", "Se multiplica por $k^2$"],
+    ]),
+    EX("Las notas de un curso tienen media 4,8 y $\\sigma = 0{,}9$. El profesor sube 0,5 a todos. ¿Qué pasa con la media y la desviación?",
+       ["Sumar una constante desplaza todos los datos igual: la distancia entre ellos no cambia."],
+       "Media $5{,}3$ y $\\sigma = 0{,}9$"),
+    MISTAKE("Si se duplican los datos, la varianza se duplica.", "La varianza se multiplica por 4.",
+            "La varianza usa distancias al cuadrado: $(2d)^2 = 4d^2$."),
+    EXERCISES(
+      ("Un conjunto tiene $\\sigma = 3$. Si a cada dato se le suma 10, ¿cuál es la nueva desviación?", "$3$", "Sumar no cambia la dispersión.", lambda: _var([1, 4, 7]) == _var([11, 14, 17])),
+      ("Un conjunto tiene varianza 4. Si cada dato se multiplica por 3, ¿cuál es la nueva varianza?", "$36$", "$4 \\cdot 3^2$.", lambda: _var([3 * x for x in [1, 3, 5]]) == 9 * _var([1, 3, 5])),
+      ("Un conjunto tiene $\\sigma = 2$. Si cada dato se multiplica por $-5$, ¿cuál es la nueva desviación?", "$10$", "$|-5| \\cdot 2$.", lambda: _var([-5 * x for x in [2, 4, 6, 8]]) == 25 * _var([2, 4, 6, 8])),
+      ("Sueldos con media $\\$800.000$ y $\\sigma = \\$100.000$ suben 10 %. ¿Nueva media y desviación?", "$\\$880.000$ y $\\$110.000$", "Multiplicar por $1{,}1$.", lambda: isclose(800000 * 1.1, 880000) and isclose(100000 * 1.1, 110000)),
+      ("¿Qué conjunto tiene mayor desviación: A = {4, 5, 6} o B = {1, 5, 9}?", "B", "Misma media, pero B está más disperso.", lambda: _var([1, 5, 9]) > _var([4, 5, 6])),
+    )]},
+ ]}
+
 BOOK = {
   "exam": "m2",
   "title": "Libro de Matemática 2",
@@ -361,11 +680,11 @@ BOOK = {
      "intro": "Sistemas, ecuación cuadrática y funciones potencia, exponencial y logarítmica.",
      "units": [U4, U5, U6]},
     {"key": "geometria", "topic": "geometria", "roman": "III", "title": "Geometría",
-     "intro": "Razones trigonométricas y circunferencia.",
-     "units": []},
+     "intro": "Razones trigonométricas, circunferencia y homotecia: medir lo que no se puede medir directamente.",
+     "units": [U7, U8]},
     {"key": "probabilidad", "topic": "probabilidad", "roman": "IV", "title": "Probabilidad y estadística",
      "intro": "Combinatoria, probabilidad condicional, modelo binomial y medidas de dispersión.",
-     "units": []},
+     "units": [U9, U10, U11, U12]},
   ],
 }
 
