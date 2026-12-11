@@ -65,13 +65,21 @@ function routeHash(mode, idx) {
   if (mode === "admin") return "#/admin";
   if (mode === "teacherRequest") return "#/soy-profe";
   if (mode === "school") return `#/colegio/${idx}`;
+  if (mode === "landing") return "#/inicio";
+  if (mode === "login") return idx ? `#/ingresar/${idx}` : "#/ingresar";
   return "#/";
 }
 
 function parseRoute(hash) {
-  if (!hash || hash === "#" || hash === "#/") return { mode: "home", idx: 0 };
+  const hasLanding = typeof renderLandingView === "function";
+  if (!hash || hash === "#" || hash === "#/") {
+    return { mode: hasLanding && landingShouldShow() ? "landing" : "home", idx: 0 };
+  }
   if (!hash.startsWith("#/")) return null; // anclas normales (p. ej., «Saltar al contenido»)
   const parts = hash.slice(2).split("/");
+  if (parts[0] === "inicio" && hasLanding) return { mode: "landing", idx: 0 };
+  if (parts[0] === "pruebas") return { mode: "home", idx: 0 };
+  if (parts[0] === "ingresar" && typeof renderLoginView === "function") return { mode: "login", idx: parts[1] || "" };
   if (parts[0] === "prueba") return { mode: "exam", idx: 0 };
   if (parts[0] === "ensayo") return { mode: "simulation", idx: 0 };
   if (parts[0] === "progreso") return { mode: "progress", idx: 0 };
@@ -114,6 +122,7 @@ function renderRoute(mode, idx = 0) {
       idx = r.idx;
     }
     currentMode = mode;
+    if (typeof landingNoteRoute === "function") landingNoteRoute(mode);
     if (mode === "topic") activeTopicIndex = idx;
     document.body.setAttribute("data-route", mode);
     mainContainer.onclick = null;
@@ -133,6 +142,8 @@ function renderRoute(mode, idx = 0) {
     else if (mode === "admin") renderAdminView();
     else if (mode === "teacherRequest") renderTeacherRequestView();
     else if (mode === "school") renderSchoolView(idx);
+    else if (mode === "landing") renderLandingView();
+    else if (mode === "login") renderLoginView(idx);
     else renderTopicView(idx);
     window.scrollTo(0, 0);
     updateReadingProgress();

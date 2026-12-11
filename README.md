@@ -129,6 +129,35 @@ Un espacio tipo aula virtual para cada curso (`js/aula.js`, sección 12 de `supa
   - En Storage, solo el profesor dueño sube o borra archivos de su curso, y solo él y sus alumnos los descargan.
   - Las pruebas están en `supabase/tests/06_aula_test.sql`.
 
+## Página principal e ingreso
+
+`js/landing.js`.
+
+- **Página principal**:
+  - `#/` la muestra a quien llega por primera vez, sin cuenta y sin práctica guardada. A los demás los lleva directo a elegir prueba. `#/inicio` la muestra siempre.
+  - Contenido:
+    - Qué es Jitaku, con botones «Ingresar» y «Probar sin cuenta».
+    - Cifras.
+    - «Para quién es», con estudiantes, profesores y colegios, y el botón de ingreso de cada uno.
+    - «Cómo funciona» y «Qué incluye».
+    - Preguntas frecuentes (incluida la de colegios).
+    - Una franja final para empezar.
+  - Elegir prueba queda en `#/pruebas`.
+- **Ingreso** (`#/ingresar`, también desde «Iniciar sesión» en la barra):
+  - Tres caminos: «Soy colegio», «Soy profesor» y «Soy estudiante». Cada uno tiene su dirección (`#/ingresar/colegio`, `/profesor`, `/estudiante`), su explicación y su formulario de correo y código, en la misma página.
+  - Al elegir un camino, las tarjetas pasan a ser un selector compacto.
+  - Al entrar, cada camino va a su lugar:
+    - El colegio va a su panel. Si el correo no administra un colegio, la página lo explica y ofrece entrar con otro correo.
+    - El profesor de un colegio va a su aula, y el particular va a la solicitud de profesor.
+    - El estudiante va a elegir prueba.
+  - La ventana «Mi cuenta» se sigue usando cuando ya hay sesión y en los avisos que piden iniciar sesión (unirse a un curso, descargar el libro).
+- **Movimiento**:
+  - Solo se animan opacidad y transform, con ease-out, entre 160 y 300 ms.
+  - La entrada de la portada se escalona una sola vez.
+  - Botones y tarjetas se achican un poco al presionarlos.
+  - El hover solo aplica con mouse.
+  - Con «reducir movimiento» del sistema, todo se reduce a fundidos.
+
 ## Colegios
 
 Plan para vender Jitaku a colegios (`js/school.js` y secciones 2b y 13 de `supabase/schema.sql`). Convive con los profesores independientes.

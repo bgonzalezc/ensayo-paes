@@ -17,7 +17,7 @@ const AULA_MAX_BYTES = 10 * 1024 * 1024;
 const AULA_STUDENT_MODE_KEY = "jitaku-modo-estudiante";
 const AULA_ROLE_KEY = "jitaku-rol";
 const AULA_WANTS_TEACHER_KEY = "jitaku-quiero-profe";
-const AULA_TEACHER_ROUTES = ["teacher", "admin", "legal", "book", "school"];
+const AULA_TEACHER_ROUTES = ["teacher", "admin", "legal", "book", "school", "login"];
 const AULA_MIME = {
   pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", gif: "image/gif",
   ppt: "application/vnd.ms-powerpoint", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
