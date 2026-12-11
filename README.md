@@ -79,7 +79,7 @@ Rangos: Aprendiz (menos de 900), Estudiante (900), Avanzado (1100), Sabio (1300)
 
 ## Panel del profesor
 
-Las cuentas de profesor (`profiles.role = 'teacher'`) ven «Panel del profesor» en la portada de cada prueba y en «Mi cuenta». Está en `js/teacher.js` y usa las direcciones `#/profe`, `#/profe/CODIGO` y `#/profe/CODIGO/ALUMNO`.
+Las cuentas de profesor (`profiles.role = 'teacher'`, aprobadas como se explica en «Aula virtual») entran directo a su aula. Está en `js/teacher.js` y usa las direcciones `#/profe`, `#/profe/CODIGO` y `#/profe/CODIGO/ALUMNO`.
 
 - **Mis cursos:** cada código es un curso con nombre. El profesor crea cursos (`teacher_create_course`, códigos `JTK-XXXXXX`), y para cada uno ve sus alumnos, cuántos practicaron esta semana, el nivel promedio y cuántos necesitan atención.
 - **Curso:** indicadores, código y enlace de invitación (`?unirse=CODIGO`), alumnos que necesitan atención (7 días sin practicar, sin práctica, un eje bajo o una caída de 80 puntos o más en el último ensayo), una tabla que se puede ordenar y filtrar, los errores comunes del curso con un enlace a la teoría del libro, una planilla CSV para Excel, y opciones para renombrar o cerrar el curso.
@@ -98,6 +98,36 @@ Privacidad: el estudiante se une con su nombre (`join_course`) desde «Mi cuenta
 - **Alumno**: tarjeta «Tareas de tu profesor» en la portada de la prueba, con botón para empezar y aviso de las tareas de otras pruebas.
 - **Profesor**: sección «Tareas» del curso, con cuántos la hicieron, quién falta y un formulario para crear tareas.
 - Si el servidor todavía no tiene la sección 11, la función simplemente no aparece.
+
+## Aula virtual
+
+Un espacio tipo aula virtual para cada curso (`js/aula.js`, sección 12 de `supabase/schema.sql`).
+
+- **Cuenta de profesor con aprobación**:
+  - Al iniciar sesión se elige «Soy estudiante» o «Soy profesor».
+  - Quien elige profesor llena una solicitud en `#/soy-profe` (nombre, colegio, asignatura), con `request_teacher`. También puede pedirla desde «Mi cuenta».
+  - El administrador (`profiles.is_admin`) aprueba o rechaza en `#/admin` (`admin_teacher_requests`, `admin_decide_teacher`). Nadie puede darse el rol a sí mismo.
+- **Espacio del profesor**:
+  - Por defecto el profesor solo ve su aula (`#/profe`): cualquier otra dirección lo devuelve ahí.
+  - El botón «Modo estudiante» de la barra superior le permite practicar como alumno (se recuerda en el navegador), y «Volver al aula» lo regresa.
+- **Pestañas de cada curso**:
+  - **Resumen**: alumnos, alertas, tareas y errores comunes.
+  - **Anuncios** (`#/profe/CODIGO/anuncios`): con título, texto, enlaces y opción de fijarlos arriba.
+  - **Material** (`/material`):
+    - Archivos de hasta 10 MB (PDF, imágenes, PowerPoint, Word, Excel o texto) en el espacio privado `material` de Storage, en la carpeta del curso.
+    - Enlaces `https://` (YouTube, Drive u otros).
+    - Todo se ordena por unidad.
+  - **Notas** (`/notas`):
+    - Libro de notas de 1,0 a 7,0 que el profesor escribe a mano. Se guarda solo; «55» cuenta como 5,5, y Enter baja al siguiente alumno.
+    - Muestra el promedio por alumno y por evaluación; las notas bajo 4,0 aparecen en rojo.
+    - Se pueden renombrar o eliminar evaluaciones y descargar la planilla en CSV.
+- **Alumno**:
+  - «Mi curso» (`#/curso`, tarjeta en la portada y botón en «Mi cuenta») muestra las tareas, los anuncios, el material (descarga con enlace temporal) y **solo sus propias notas**, con su promedio.
+  - Todo viene de `my_course_space`.
+- **Seguridad**:
+  - Las tablas (`teacher_requests`, `course_posts`, `course_materials`, `grade_items`, `grades`) no se leen directo; todo pasa por funciones que revisan quién llama.
+  - En Storage, solo el profesor dueño sube o borra archivos de su curso, y solo él y sus alumnos los descargan.
+  - Las pruebas están en `supabase/tests/06_aula_test.sql`.
 
 ## ¿Estoy listo?
 

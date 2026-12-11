@@ -98,6 +98,10 @@ const JitakuCloud = (function () {
   let course = null;
   let profileReady = null;
   let pendingJoin = "";
+  const WANTS_TEACHER_KEY = "jitaku-quiero-profe";
+  function wantsTeacher() {
+    try { return window.localStorage.getItem(WANTS_TEACHER_KEY) === "1"; } catch (_) { return false; }
+  }
   let leaveArmed = false;
 
   function setStatus(text) {
@@ -149,7 +153,12 @@ const JitakuCloud = (function () {
       </div>` : `
       <div class="account-card">
         <h2 id="account-title">Inicia sesión en Jitaku</h2>
-        <p>${escapeHtml(loginIntro || "Guarda tu avance en la nube y continúa desde cualquier dispositivo.")}</p>
+        <div class="account-role" role="radiogroup" aria-label="¿Cómo usarás Jitaku?">
+          <button type="button" role="radio" data-role="student" aria-checked="${wantsTeacher() ? "false" : "true"}">Soy estudiante</button>
+          <button type="button" role="radio" data-role="teacher" aria-checked="${wantsTeacher() ? "true" : "false"}">Soy profesor</button>
+        </div>
+        <p data-role-text="student"${wantsTeacher() ? " hidden" : ""}>${escapeHtml(loginIntro || "Guarda tu avance en la nube y continúa desde cualquier dispositivo.")}</p>
+        <p data-role-text="teacher"${wantsTeacher() ? "" : " hidden"}>Entra con tu correo y luego completa una solicitud corta. Revisamos cada cuenta de profesor antes de activarla, para cuidar los datos de los alumnos.</p>
         ${cfg.googleLogin ? '<button type="button" class="action-btn is-accent account-google" id="btn-google">Continuar con Google</button>' : ""}
         ${otpEmail ? `
         <form id="otp-form" class="account-form">
@@ -175,6 +184,16 @@ const JitakuCloud = (function () {
 
     modal.addEventListener("click", e => {
       if (e.target === modal || e.target.closest("[data-close]")) closeModal();
+      const role = e.target.closest("[data-role]");
+      if (role) {
+        const teacher = role.getAttribute("data-role") === "teacher";
+        try {
+          if (teacher) window.localStorage.setItem(WANTS_TEACHER_KEY, "1");
+          else window.localStorage.removeItem(WANTS_TEACHER_KEY);
+        } catch (_) {}
+        modal.querySelectorAll("[data-role]").forEach(b => b.setAttribute("aria-checked", String(b === role)));
+        modal.querySelectorAll("[data-role-text]").forEach(p => { p.hidden = p.getAttribute("data-role-text") !== (teacher ? "teacher" : "student"); });
+      }
     });
     modal.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
     document.body.appendChild(modal);
@@ -307,8 +326,9 @@ const JitakuCloud = (function () {
       return `
         <div class="account-course is-teacher">
           <p class="account-course-kicker">Cuenta de profesor</p>
-          <p>Crea cursos, comparte su código y sigue el avance de tus alumnos.</p>
-          <a class="action-btn is-accent" href="#/profe" data-route="" data-close>Abrir el panel del profesor</a>
+          <p>Tus cursos, anuncios, material y notas están en tu aula. Con «Modo estudiante» (arriba) puedes practicar como alumno.</p>
+          <a class="action-btn is-accent" href="#/profe" data-route="" data-close>Abrir mi aula</a>
+          ${adminLinkHtml()}
         </div>`;
     }
     if (course) {
@@ -316,9 +336,10 @@ const JitakuCloud = (function () {
         <div class="account-course">
           <p class="account-course-kicker">Tu curso</p>
           <p><strong>${escapeHtml(course.label || course.code)}</strong>${course.teacher_name ? ` · prof. ${escapeHtml(course.teacher_name)}` : ""}</p>
-          <p class="account-note">Tu profesor puede ver tu nombre y tu progreso en Jitaku, pero no tu correo.</p>
+          <a class="action-btn is-accent account-course-open" href="#/curso" data-route="" data-close>Abrir mi curso</a>
+          <p class="account-note">Tu profesor puede ver tu nombre, tu progreso en Jitaku y las notas que te pone, pero no tu correo.</p>
           <button type="button" class="link-btn" id="btn-leave-course">Salir del curso</button>
-        </div>`;
+        </div>${adminLinkHtml()}`;
     }
     const name = profile && profile.display_name && profile.course_code ? profile.display_name : "";
     return `
@@ -330,7 +351,12 @@ const JitakuCloud = (function () {
         <input id="code-input" name="code" autocomplete="off" autocapitalize="characters" placeholder="Ej: JTK-7QK2MP" maxlength="32" required value="${escapeHtml(pendingJoin)}">
         <p class="account-note">Al unirte, tu profesor podrá ver tu nombre y tu progreso (no tu correo). Puedes salir cuando quieras. El curso también te da descuento en los pases. <a href="#/privacidad" data-route="" data-close>Más sobre tu privacidad</a>.</p>
         <button type="submit" class="action-btn">Unirme al curso</button>
-      </form>`;
+      </form>
+      <p class="account-note account-teacher-link">¿Haces clases? <a href="#/soy-profe" data-route="" data-close>Pide una cuenta de profesor</a>.</p>${adminLinkHtml()}`;
+  }
+
+  function adminLinkHtml() {
+    return profile && profile.is_admin ? '<p class="account-note"><a href="#/admin" data-route="" data-close>Solicitudes de profesor (administración)</a></p>' : "";
   }
 
   async function loadProfile() {
@@ -341,7 +367,7 @@ const JitakuCloud = (function () {
       window.dispatchEvent(new CustomEvent("jitaku:profile"));
       return;
     }
-    const { data } = await client.from("profiles").select("role,display_name,course_code").eq("id", user.id).maybeSingle();
+    const { data } = await client.from("profiles").select("role,display_name,course_code,is_admin").eq("id", user.id).maybeSingle();
     profile = data || null;
     course = null;
     if (profile && profile.course_code && profile.role !== "teacher") {
@@ -549,6 +575,9 @@ const JitakuCloud = (function () {
     enabled, init, scheduleSync, mergeStores, downloadProtected, openModal, whenProfile,
     db: () => client,
     getUser: () => user,
+    getCourse: () => course,
+    reloadProfile: () => (profileReady = loadProfile()),
+    isAdmin: () => Boolean(profile && profile.is_admin),
     isTeacher: () => Boolean(profile && profile.role === "teacher")
   };
 })();

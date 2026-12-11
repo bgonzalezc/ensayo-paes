@@ -275,14 +275,15 @@ async function renderTeacherView(path) {
   if (!cloud.isTeacher()) {
     mainContainer.innerHTML = tpMessage("Panel del profesor", `
       <p>Esta sección es para profesores. Tu cuenta es de estudiante.</p>
-      <p>Si haces clases y quieres seguir a tu curso en Jitaku, pide una cuenta de profesor al equipo de Jitaku.</p>`,
-      '<a class="action-btn" href="#/prueba" data-route="">Volver a practicar</a>');
+      <p>Si haces clases y quieres seguir a tu curso en Jitaku, pide una cuenta de profesor: la revisamos y te avisamos.</p>`,
+      '<a class="action-btn is-accent" href="#/soy-profe" data-route="">Pedir cuenta de profesor</a><a class="action-btn" href="#/prueba" data-route="">Volver a practicar</a>');
     return;
   }
 
   try {
     if (!code) await tpRenderCourses(stale);
     else if (!studentId) await tpRenderCourse(code, stale);
+    else if (typeof AULA_SECTIONS !== "undefined" && AULA_SECTIONS.includes(parts[1])) await aulaRenderTeacherSection(code, parts[1], stale);
     else await tpRenderStudent(code, studentId, stale);
   } catch (err) {
     if (stale()) return;
@@ -474,7 +475,7 @@ async function tpRenderCourse(code, stale) {
       kicker: `Curso${course.active ? "" : " cerrado"}`,
       title: label,
       lede: `${rows.length} alumno${rows.length === 1 ? "" : "s"} · datos de ${escapeHtml(EXAM.shortName || EXAM.name)}`,
-      extra: tpExamSwitcher("/" + encodeURIComponent(code))
+      extra: (typeof aulaTabsHtml === "function" ? aulaTabsHtml(code, "") : "") + tpExamSwitcher("/" + encodeURIComponent(code))
     }),
     `
     ${rows.length ? `<div class="kpi-grid">
@@ -711,8 +712,8 @@ function teacherEntryCardHtml(i) {
   return `
     <a class="mode-card is-teacher reveal" style="--i:${i}" href="#/profe" data-route="">
       <span class="mode-card-kicker">Profesor</span>
-      <strong>Panel del profesor</strong>
-      <span>Tus cursos y el avance de tus alumnos</span>
+      <strong>Mi aula</strong>
+      <span>Volver a tus cursos, notas y material</span>
       ${ARROW}
     </a>`;
 }

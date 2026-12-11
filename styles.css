@@ -1620,3 +1620,121 @@ body[data-route="book"] .legal-links{display:none}
 .welcome.is-compact>summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:14px 16px;cursor:pointer;color:var(--ink);font-weight:600}
 .welcome.is-compact[open]{padding-bottom:12px}
 .welcome.is-compact>:not(summary){margin-left:16px;margin-right:16px}
+
+/* ============================================================================
+   AULA VIRTUAL (profesor, alumno, solicitudes)
+   ============================================================================ */
+.mode-btn{background:transparent;color:var(--ink)}
+.mode-btn:active{transform:scale(.97)}
+@media (max-width:520px){.mode-btn{padding:0 12px;font-size:13px}}
+body[data-teacher-mode] .teacher-view .back-link[href="#/prueba"]{display:none}
+
+.account-role{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 14px;padding:4px;border:1px solid var(--hair-strong);border-radius:14px;background:var(--paper-2)}
+.account-role button{min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:15px;cursor:pointer;transition:background-color 160ms ease,color 160ms ease,transform 160ms var(--ease-out)}
+.account-role button:active{transform:scale(.97)}
+.account-role button[aria-checked="true"]{background:#FFFDF7;color:var(--ink);box-shadow:0 1px 0 var(--hair-strong)}
+.account-course-open{display:inline-flex;width:100%;margin:4px 0 10px;text-decoration:none}
+.account-teacher-link{margin:-6px 0 14px}
+
+.aula-tabs{display:flex;gap:4px;margin:14px 0 0;padding:4px;overflow-x:auto;border:1px solid var(--hair-strong);border-radius:14px;background:var(--paper-2);scrollbar-width:none}
+.aula-tabs::-webkit-scrollbar{display:none}
+.aula-tab{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 16px;border-radius:10px;color:var(--muted);font-size:15px;text-decoration:none;white-space:nowrap;transition:background-color 160ms ease,color 160ms ease,transform 160ms var(--ease-out)}
+.aula-tab:hover{color:var(--ink)}
+.aula-tab:active{transform:scale(.97)}
+.aula-tab.is-current{background:#FFFDF7;color:var(--ink);box-shadow:0 1px 0 var(--hair-strong)}
+.teacher-view .view-head .aula-tabs+.tp-exams{margin-top:12px}
+
+.aula-form{display:grid;gap:10px;max-width:680px;margin:18px 0 8px;padding:18px;border:1px solid var(--hair-strong);border-radius:18px;background:#FFFDF7}
+.aula-form>label:first-child{color:var(--ink);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.aula-form>label:not(:first-child){margin-top:4px;color:var(--text);font-size:14px}
+.aula-form input:not([type=checkbox]):not([type=radio]):not([type=file]),.aula-form textarea,.aula-item-edit input{
+  width:100%;min-height:44px;padding:10px 14px;border:1px solid var(--hair-strong);border-radius:12px;background:#fff;color:var(--text);font:inherit;font-size:16px}
+.aula-form textarea{resize:vertical;line-height:1.5}
+.aula-form input:focus,.aula-form textarea:focus,.aula-item-edit input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.aula-form.is-inline{padding:0;border:0;background:none}
+.aula-form.is-inline .tp-create-row input[type=date]{flex:0 1 170px}
+.aula-form-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.aula-form .form-message:empty{display:none}
+.aula-seg{display:inline-grid;grid-auto-flow:column;gap:4px;justify-self:start;padding:4px;border:1px solid var(--hair-strong);border-radius:12px;background:var(--paper-2)}
+.aula-seg label{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:9px;color:var(--muted);font-size:15px;cursor:pointer;transition:background-color 160ms ease,color 160ms ease}
+.aula-seg input{position:absolute;opacity:0;pointer-events:none}
+.aula-seg label:has(input:checked){background:#FFFDF7;color:var(--ink);box-shadow:0 1px 0 var(--hair-strong)}
+.aula-seg label:has(input:focus-visible){outline:2px solid var(--ink)}
+.aula-file{display:grid;gap:6px;padding:14px;border:1px dashed var(--hair-strong);border-radius:12px}
+.aula-file small,.aula-hint{color:var(--muted);font-size:13px}
+.aula-hint{margin:10px 0 0}
+.aula-form [hidden],.account-card [hidden]{display:none!important}
+
+.aula-posts{display:grid;gap:12px;margin-top:14px}
+.aula-post{padding:16px 18px;border:1px solid var(--hair);border-radius:16px;background:#FFFDF7}
+.aula-post.is-pinned{border-color:var(--ink);background:var(--tint)}
+.aula-post header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.aula-post h4{margin:0;color:var(--ink);font-family:var(--display);font-size:22px;font-weight:600;line-height:1.2}
+.aula-post header>span{color:var(--muted);font-size:13px;white-space:nowrap}
+.aula-post p{margin:8px 0 0;color:var(--text);line-height:1.55;overflow-wrap:anywhere}
+.aula-post p a{color:var(--ink)}
+.aula-post .link-btn{margin-top:10px}
+
+.aula-unit{margin-top:16px}
+.aula-unit h4{margin:0 0 6px;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.aula-mat-list{display:grid;margin:0;padding:0;list-style:none}
+.aula-mat{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.aula-mat-icon{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--tint);color:var(--ink);font-size:11px;font-weight:600;letter-spacing:.06em}
+.aula-mat-icon.is-pdf,.aula-mat-icon.is-video{background:var(--seal-tint);color:var(--seal)}
+.aula-mat-icon.is-ppt{background:#F6E6D4;color:#8A4B12}
+.aula-mat-icon.is-xls{background:#E2F1E6;color:#1F6B3A}
+.aula-mat-body{flex:1 1 auto;display:grid;gap:2px;min-width:0}
+.aula-mat-body strong{color:var(--ink);overflow-wrap:anywhere}
+.aula-mat-body small{color:var(--muted);font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.aula-mat-actions{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px}
+.aula-mat-actions .action-btn{min-height:38px;padding:0 14px;font-size:14px}
+@media (max-width:520px){.aula-mat{flex-wrap:wrap}.aula-mat-actions{width:100%;justify-content:flex-start;padding-left:56px}}
+
+.aula-grid-wrap{margin-top:12px;overflow-x:auto;border:1px solid var(--hair);border-radius:14px;background:#FFFDF7}
+.aula-grid{border-collapse:separate;border-spacing:0;min-width:100%;font-size:15px}
+.aula-grid th,.aula-grid td{padding:6px 8px;border-bottom:1px solid var(--hair);text-align:center;vertical-align:middle}
+.aula-grid thead th{padding:10px 8px;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:.06em;white-space:nowrap}
+.aula-grid thead th span{display:block;max-width:140px;margin:0 auto;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-size:13px;letter-spacing:0}
+.aula-grid thead th small{display:block;margin-top:2px;font-size:11px}
+.aula-grid tbody th,.aula-grid tfoot th,.aula-grid thead th:first-child{position:sticky;left:0;z-index:1;min-width:150px;max-width:220px;background:#FFFDF7;text-align:left;font-weight:400;box-shadow:1px 0 0 var(--hair)}
+.aula-grid tbody th{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aula-grid tfoot th,.aula-grid tfoot td{border-bottom:0;background:var(--paper-2);color:var(--muted);font-size:13px}
+.aula-grid tfoot th{background:var(--paper-2)}
+.aula-avg{background:var(--paper-2)}
+.aula-cell{width:58px;min-height:38px;padding:0 4px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:16px;text-align:center;font-variant-numeric:tabular-nums;transition:background-color 200ms ease,border-color 160ms ease}
+.aula-cell:hover{border-color:var(--hair-strong)}
+.aula-cell:focus{outline:none;border-color:var(--ink);background:#fff;box-shadow:0 0 0 2px var(--tint)}
+.aula-cell.is-low,.aula-grade.is-low{color:var(--seal)}
+.aula-cell.is-saving{background:var(--paper-2)}
+.aula-cell.is-saved{background:#E2F1E6}
+.aula-cell.is-error{border-color:var(--seal);background:var(--seal-tint)}
+.aula-grade{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.aula-grade.is-big{font-family:var(--display);font-size:26px;line-height:1}
+.aula-item-edit{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.aula-item-edit input[name=title]{flex:1 1 200px;width:auto}
+.aula-item-edit input[type=date]{flex:0 1 170px;width:auto}
+
+.aula-mygrades{display:grid;margin:8px 0 0;padding:0;list-style:none}
+.aula-mygrades li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.aula-mygrades li>span:first-child{display:grid;gap:2px}
+.aula-mygrades strong{color:var(--ink)}
+.aula-mygrades small{color:var(--muted);font-size:13px}
+
+.aula-status{max-width:680px;margin:18px 0 0;padding:16px 18px;border:1px solid var(--ink);border-radius:16px;background:var(--tint)}
+.aula-status strong{color:var(--ink)}
+.aula-status p{margin:6px 0 0;color:var(--text)}
+.aula-status.is-rejected{border-color:var(--seal);background:var(--seal-tint)}
+.aula-status.is-rejected strong{color:var(--seal)}
+.aula-perks{max-width:680px;margin:18px 0 0;padding-left:20px;color:var(--text);line-height:1.7}
+
+.aula-reqs{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.aula-req{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px;border:1px solid var(--hair-strong);border-radius:16px;background:#FFFDF7}
+.aula-req.is-pending{border-color:var(--ink)}
+.aula-req.is-rejected{opacity:.72}
+.aula-req-main{display:grid;gap:2px;min-width:0;flex:1 1 280px}
+.aula-req-main strong{color:var(--ink);font-family:var(--display);font-size:22px;font-weight:600}
+.aula-req-main span{color:var(--text)}
+.aula-req-main small{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.aula-req-main p{margin:6px 0 0;color:var(--text);font-size:15px}
+.aula-req-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.aula-req-status{color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
