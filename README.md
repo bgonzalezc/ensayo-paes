@@ -129,6 +129,21 @@ Un espacio tipo aula virtual para cada curso (`js/aula.js`, sección 12 de `supa
   - En Storage, solo el profesor dueño sube o borra archivos de su curso, y solo él y sus alumnos los descargan.
   - Las pruebas están en `supabase/tests/06_aula_test.sql`.
 
+## Lenguaje claro para estudiantes (NNA)
+
+`js/friendly.js`. Lo que ve el estudiante usa palabras y frecuencias simples. El panel del profesor mantiene los números exactos.
+
+- **Aciertos**: se muestran como frecuencia. Por ejemplo, «Aciertas 2 de cada 3» en vez de «66 %». Lo visto se muestra como «Has visto 36 de 85 preguntas».
+- **Niveles**:
+  - Se muestran con su nombre y una barra, sin el número interno: «A mitad de camino a Sabio», «Muy cerca de…», «Te estamos ubicando…».
+  - Al responder solo se avisa cuando el nivel sube («↑ Sube tu nivel»). Al fallar no aparece un número negativo.
+  - En el resumen de la sesión: «Vas subiendo», «Bajó un poco», «Se mantiene».
+- **Mi progreso**:
+  - Empieza por «Lo que te conviene ahora»: una sola sugerencia con su botón, sin comparar con nadie.
+  - Siguen las cifras con nombres claros («Último ensayo», «Respuestas correctas»), el avance por eje, lo que conviene reforzar y los ensayos. Después vienen nivel, racha y las otras pruebas.
+- **Palabras**: «comodines» en vez de «protectores», «día sin práctica» en vez de «se cortó» y «ya las dominas / por repasar» en vez de «aprendidas / en repaso». El calendario de la racha queda recogido.
+- **Anillo de las tarjetas de eje**: es solo un dibujo de cuánto se ha visto, sin número, para que no compita con el de aciertos.
+
 ## Barra de navegación inferior
 
 `js/nav.js`. En el celular (hasta 760 px de ancho) hay una cápsula de vidrio flotante abajo, con íconos y la cuenta a la derecha.

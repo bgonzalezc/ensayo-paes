@@ -1996,3 +1996,10 @@ body[data-teacher-mode] .teacher-view .back-link[href="#/prueba"]{display:none}
   .tabbar,.tabbar-ind{transition:opacity 160ms ease}
   .tabbar.is-hidden{transform:translateX(-50%)}
 }
+
+/* ---- Lenguaje claro: sugerencia de «Mi progreso» y etiqueta del anillo ---- */
+.pg-next{margin:18px 0 6px;padding:18px 20px;border:1px solid var(--ink);border-radius:20px;background:var(--tint)}
+.pg-next-kicker{display:block;margin-bottom:6px;color:var(--ink);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.pg-next h3{margin:0 0 6px;color:var(--ink);font-family:var(--display);font-size:clamp(24px,5vw,30px);font-weight:600;line-height:1.1}
+.pg-next p{margin:0 0 14px;color:var(--text);font-size:16px;line-height:1.5}
+.elo-delta.is-up{white-space:nowrap}

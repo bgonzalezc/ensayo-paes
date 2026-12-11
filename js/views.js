@@ -410,7 +410,7 @@ function renderSimulationView() {
           <p>Cada ficha incluye su explicación paso a paso.</p>
           <div class="simulation-result">
             <div class="paes-badge">
-              <strong>Puntaje estimado ${escapeHtml(EXAM.name)}: ~${paesEst} puntos</strong> (${lastRec.score}/${lastRec.total} correctas · ${avgSeconds} s/pregunta)
+              <strong>Puntaje estimado ${escapeHtml(EXAM.name)}: ~${paesEst} puntos</strong> (${lastRec.score} de ${lastRec.total} correctas · ${avgSeconds} segundos por pregunta)
               <small>Estimación referencial en escala 100–1.000${EXAM.scale ? ` proporcional a las ${EXAM.scale.length - 1} preguntas puntuables DEMRE` : ""}.</small>
             </div>
             ${axisBreakdown}

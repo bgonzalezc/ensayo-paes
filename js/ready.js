@@ -112,7 +112,7 @@ function readiness() {
     {
       key: "axes", ok: !weakAxes.length,
       title: "Todos tus ejes en «Avanzado» o más",
-      detail: !weakAxes.length ? "Ningún eje te frena." : weakAxes.map(a => `${a.name}: ${a.n < LEVEL_PROVISIONAL ? "nivel por confirmar" : `${rankFor(a.r).name} ${a.r}`}`).join(" · "),
+      detail: !weakAxes.length ? "Ningún eje te frena." : weakAxes.map(a => `${a.name}: ${a.n < LEVEL_PROVISIONAL ? "nivel por confirmar" : `nivel ${rankFor(a.r).name}`}`).join(" · "),
       action: weakAxes.length ? { href: `#/eje/${weakAxes.slice().sort((a, b) => a.r - b.r)[0].idx}`, label: `Practicar ${weakAxes.slice().sort((a, b) => a.r - b.r)[0].name}` } : null
     },
     {
@@ -201,7 +201,7 @@ function renderReadyView() {
     <li style="--axis:${TOPICS[a.idx].color}">
       <span class="rb-name">${escapeHtml(a.name)}</span>
       <span class="rb-meter" aria-hidden="true"><span style="width:${Math.round(a.p * 100)}%"></span></span>
-      <span class="rb-note">${a.n ? `~${Math.round(a.missed)} de ${a.quota} por fallar` : "sin nivel aún"}</span>
+      <span class="rb-note">${a.n ? `Hoy aciertas ~${Math.max(0, a.quota - Math.round(a.missed))} de ${a.quota}` : "Sin nivel aún"}</span>
       <a class="chip-link" href="#/eje/${a.idx}" data-route="">Practicar</a>
     </li>`).join("");
 

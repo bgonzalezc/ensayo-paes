@@ -198,7 +198,7 @@ function streakBarHtml() {
       ${flameSvg()}
       <span class="streak-count"><strong>${s.current}</strong><span>${s.current === 1 ? "día" : "días"}</span></span>
       <span class="streak-msg">${escapeHtml(msg)}</span>
-      ${s.freezes ? `<span class="streak-freezes" title="Protectores de racha">${shieldMiniSvg()}${s.freezes}</span>` : ""}
+      ${s.freezes ? `<span class="streak-freezes" title="Comodines de racha">${shieldMiniSvg()}${s.freezes}</span>` : ""}
     </a>`;
 }
 
@@ -209,10 +209,10 @@ function streakPanelHtml() {
   const start = addDays(monday, -28);
   const labels = {
     active: "Estudiaste",
-    earned: "Estudiaste y ganaste un protector",
+    earned: "Estudiaste y ganaste un comodín",
     rest: "Descanso del plan",
-    freeze: "Se usó un protector",
-    missed: "Se cortó la racha",
+    freeze: "Se usó un comodín",
+    missed: "Día sin práctica",
     pending: "Hoy, todavía sin práctica",
     none: "Sin práctica"
   };
@@ -234,18 +234,21 @@ function streakPanelHtml() {
       <div class="kpi-grid is-three">
         ${kpi("Racha actual", streakDaysText(s.current), s.todayDone ? "Hoy ya sumaste" : s.todayRest ? "Hoy descansas" : s.current ? "Practica hoy para mantenerla" : "Empieza hoy")}
         ${kpi("Mejor racha", streakDaysText(s.best), `${s.total} ${s.total === 1 ? "día" : "días"} con práctica`)}
-        ${kpi("Protectores", `${s.freezes} de ${STREAK_MAX_FREEZES}`, `Ganas uno cada ${STREAK_FREEZE_EVERY} días seguidos`)}
+        ${kpi("Comodines", `${s.freezes} de ${STREAK_MAX_FREEZES}`, "Cuidan tu racha si un día no puedes")}
       </div>
-      <div class="streak-cal" role="img" aria-label="Calendario de las últimas 5 semanas">${head}${cells.join("")}</div>
-      <ul class="streak-legend">
-        <li>${flameSvg("is-mini")} Estudiaste</li>
-        <li><span class="sc-dot is-rest"></span> Descanso del plan</li>
-        <li>${shieldMiniSvg()} Protector usado</li>
-        <li><span class="sc-dot is-missed"></span> Se cortó</li>
-      </ul>
+      <details class="streak-how streak-cal-box">
+        <summary>Ver mi calendario</summary>
+        <div class="streak-cal" role="img" aria-label="Calendario de las últimas 5 semanas">${head}${cells.join("")}</div>
+        <ul class="streak-legend">
+          <li>${flameSvg("is-mini")} Estudiaste</li>
+          <li><span class="sc-dot is-rest"></span> Descanso del plan</li>
+          <li>${shieldMiniSvg()} Comodín usado</li>
+          <li><span class="sc-dot is-missed"></span> Día sin práctica</li>
+        </ul>
+      </details>
       <details class="streak-how">
         <summary>¿Cómo funciona la racha?</summary>
-        <p>Un día suma cuando terminas una práctica, un ensayo o el diagnóstico, en cualquier prueba. Si un día no puedes, se usa un protector y la racha sigue; ganas uno cada ${STREAK_FREEZE_EVERY} días seguidos (máximo ${STREAK_MAX_FREEZES}). Si tienes un plan de estudio, tus días de descanso no la cortan. Descansar también es parte de prepararse.</p>
+        <p>Un día suma cuando terminas una práctica, un ensayo o el diagnóstico, en cualquier prueba. Si un día no puedes, se usa un comodín y la racha sigue; ganas uno cada ${STREAK_FREEZE_EVERY} días seguidos (máximo ${STREAK_MAX_FREEZES}). Si tienes un plan de estudio, tus días de descanso no la cortan. Descansar también es parte de prepararse.</p>
       </details>
     </section>`;
 }
