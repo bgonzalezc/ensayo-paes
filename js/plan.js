@@ -277,7 +277,7 @@ function renderDiagnosticResult(diag) {
         ${rankSealHtml(lv.r)}
         <div>
           <strong>${escapeHtml(t.name)}</strong>
-          <span>${b.total ? `${b.correct} de ${b.total} correctas` : "Sin preguntas en este diagnóstico"} · ${escapeHtml(rk.name)} ${lv.r}${lv.n < LEVEL_PROVISIONAL ? "?" : ""}</span>
+          <span>${b.total ? `${b.correct} de ${b.total} correctas` : "Sin preguntas en este diagnóstico"} · nivel ${escapeHtml(rk.name)}</span>
         </div>
       </li>`;
   }).join("");
@@ -762,7 +762,7 @@ function renderPlanView() {
   const weights = topicWeights().sort((a, b) => a.r - b.r);
   const why = weights.map(w => {
     const n = week.tasks.filter(t => t.type !== "sim" && t.topicIdx === w.idx).length;
-    return `<li>${rankSealHtml(w.r, "is-small")}<span><strong>${escapeHtml(TOPICS[w.idx].name)}</strong> · ${escapeHtml(rankFor(w.r).name)} ${w.r}${w.n < LEVEL_PROVISIONAL ? "?" : ""}</span><em>${n} ${n === 1 ? "sesión" : "sesiones"}</em></li>`;
+    return `<li>${rankSealHtml(w.r, "is-small")}<span><strong>${escapeHtml(TOPICS[w.idx].name)}</strong> · nivel ${escapeHtml(rankFor(w.r).name)}</span><em>${n} ${n === 1 ? "sesión" : "sesiones"}</em></li>`;
   }).join("");
 
   const lastSim = (appStore.history.simulation || []).filter(r => r && r.total).slice(-1)[0];

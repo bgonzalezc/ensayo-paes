@@ -123,14 +123,13 @@ function levelChipHtml(topicKey) {
   const lv = getLevel(topicKey);
   const rk = rankFor(lv.r);
   const provisional = lv.n < LEVEL_PROVISIONAL;
-  const nextText = rk.next ? `${rk.next.min - lv.r} para ${rk.next.name}` : "Rango máximo";
   return `
     <div class="level-chip" id="level-chip" data-topic="${escapeHtml(topicKey)}">
       ${rankSealHtml(lv.r)}
       <div class="level-chip-body">
-        <span class="level-chip-name">${escapeHtml(rk.name)} <strong>${levelValueText(lv)}</strong></span>
-        <span class="level-bar" role="img" aria-label="Avance hacia el siguiente rango: ${Math.round(rk.progress * 100)} %"><span style="transform:scaleX(${rk.progress.toFixed(3)})"></span></span>
-        <span class="level-chip-note">${provisional ? `Nivel provisional · ${LEVEL_PROVISIONAL - lv.n} preguntas para fijarlo` : escapeHtml(nextText)}</span>
+        <span class="level-chip-name">Nivel <strong>${escapeHtml(rk.name)}</strong></span>
+        <span class="level-bar" role="img" aria-label="${escapeHtml(rankStepText(lv))}"><span style="transform:scaleX(${(provisional ? 0 : rk.progress).toFixed(3)})"></span></span>
+        <span class="level-chip-note">${escapeHtml(rankStepText(lv))}</span>
       </div>
     </div>`;
 }
@@ -146,8 +145,8 @@ function deltaText(d) {
 }
 
 function deltaBadgeHtml(d) {
-  if (d === undefined || d === null) return "";
-  return `<span class="elo-delta ${d > 0 ? "is-up" : d < 0 ? "is-down" : ""}" title="Cambio en tu nivel">${deltaText(d)}</span>`;
+  if (d === undefined || d === null || d <= 0) return "";
+  return `<span class="elo-delta is-up" title="Tu nivel en este eje subió">↑ Sube tu nivel</span>`;
 }
 
 // Muestra el cambio junto a la pregunta, actualiza la insignia y avisa si subió de rango.
@@ -186,8 +185,10 @@ function levelSummaryHtml(session) {
     const lv = getLevel(t.key);
     const d = lv.r - start[t.key];
     const before = rankFor(start[t.key]), after = rankFor(lv.r);
-    const moved = after.idx !== before.idx ? ` · ${after.idx > before.idx ? "subiste a" : "bajaste a"} ${escapeHtml(after.name)}` : "";
-    return `<li>${rankSealHtml(lv.r, "is-small")}<span>${escapeHtml(t.name)}</span><strong>${levelValueText(lv)}</strong>${deltaBadgeHtml(d)}<em>${escapeHtml(after.name)}${moved}</em></li>`;
+    const trend = after.idx > before.idx ? `¡Subiste a ${escapeHtml(after.name)}!`
+      : after.idx < before.idx ? `Ahora en ${escapeHtml(after.name)}: con práctica vuelves a subir`
+      : d > 0 ? "Vas subiendo" : d < 0 ? "Bajó un poco" : "Se mantiene";
+    return `<li>${rankSealHtml(lv.r, "is-small")}<span>${escapeHtml(t.name)}</span><strong>${escapeHtml(after.name)}</strong><em>${trend}</em></li>`;
   }).join("");
   return rows ? `<ul class="level-summary">${rows}</ul>` : "";
 }
@@ -203,28 +204,28 @@ function levelPanelHtml() {
         ${rankSealHtml(lv.r)}
         <span class="level-card-body">
           <span class="level-card-topic">${escapeHtml(t.name)}</span>
-          <strong>${lv.n ? `${escapeHtml(rk.name)} · ${levelValueText(lv)}` : "Sin nivel aún"}</strong>
+          <strong>${lv.n ? escapeHtml(rk.name) : "Sin nivel aún"}</strong>
           <span class="level-bar"><span style="transform:scaleX(${(lv.n ? rk.progress : 0).toFixed(3)})"></span></span>
-          <span class="level-card-note">${lv.n ? (rk.next ? `${rk.next.min - lv.r} para ${escapeHtml(rk.next.name)}` : "Rango máximo") : "Practica este eje para ubicarte"}</span>
+          <span class="level-card-note">${escapeHtml(rankStepText(lv))}</span>
         </span>
       </button>`;
   }).join("");
   const ladder = RANKS.map((rk, i) => {
     const current = ov && rankFor(ov.r).idx === i;
-    return `<li class="${current ? "is-current" : ""}">${rankSealHtml(i === 0 ? 800 : rk.min, "is-small")}<span>${escapeHtml(rk.name)}<small>${i === 0 ? "menos de 900" : rk.min + (RANKS[i + 1] ? `–${RANKS[i + 1].min - 1}` : " o más")}</small></span></li>`;
+    return `<li class="${current ? "is-current" : ""}">${rankSealHtml(i === 0 ? 800 : rk.min, "is-small")}<span>${escapeHtml(rk.name)}${current ? "<small>Estás aquí</small>" : ""}</span></li>`;
   }).join("");
   const head = ov
-    ? `<div class="level-overall">${rankSealHtml(ov.r, "is-big")}<div><span class="kpi-label">Nivel general</span><strong>${escapeHtml(rankFor(ov.r).name)} · ${ov.r}</strong><span class="kpi-note">Promedio de tus ${TOPICS.length} ejes · ${ov.n} preguntas con nivel</span></div></div>`
-    : `<p class="empty-stat">Todos parten en ${LEVEL_START} (Estudiante). Responde preguntas en las prácticas o en un ensayo y tu nivel se ajusta solo: acertar una difícil sube mucho, fallar una fácil baja.</p>`;
+    ? `<div class="level-overall">${rankSealHtml(ov.r, "is-big")}<div><span class="kpi-label">Nivel general</span><strong>${escapeHtml(rankFor(ov.r).name)}</strong><span class="kpi-note">Junta tus ${TOPICS.length} ejes · ${escapeHtml(rankStepText(ov))}</span></div></div>`
+    : `<p class="empty-stat">Todos parten como «${escapeHtml(RANKS[0].name)}». Responde preguntas y tu nivel se ajusta solo.</p>`;
   return `
     <section class="file-folder level-panel">
-      <h3 class="file-heading"><span>Tu nivel</span><span>Como en el ajedrez</span></h3>
+      <h3 class="file-heading"><span>Tu nivel</span><span>Por eje</span></h3>
       ${head}
       <div class="level-grid">${cards}</div>
       <details class="level-ladder">
-        <summary>Rangos y cómo funciona</summary>
+        <summary>¿Cómo funcionan los niveles?</summary>
         <ol>${ladder}</ol>
-        <p>Cada pregunta tiene una dificultad: básica ${ITEM_RATING["básica"]}, intermedia ${ITEM_RATING["intermedia"]} y alta ${ITEM_RATING["alta"]}. Si aciertas una más difícil que tu nivel, sube harto; si fallas una más fácil, baja harto. Tus primeras ${LEVEL_PROVISIONAL} preguntas de cada eje mueven mucho el nivel (aparece con «?») para ubicarte rápido; después los cambios son de pocos puntos.</p>
+        <p>Cada pregunta es básica, intermedia o difícil. Si aciertas una difícil, subes harto; si fallas una fácil, bajas un poco. Al principio el nivel se mueve rápido para ubicarte, y después cambia de a poco. Equivocarse es parte de aprender: cada error te muestra qué repasar.</p>
       </details>
     </section>`;
 }

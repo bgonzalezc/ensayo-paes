@@ -77,6 +77,32 @@ function summarizeAllExams() {
   });
 }
 
+// «Lo que te conviene ahora»: una sola sugerencia clara, sin comparar con nadie.
+function progressNextStepHtml(p) {
+  const played = p.topics.filter(t => t.accuracy !== null);
+  let title, text, btn;
+  if (!played.length) {
+    title = "Empieza por una práctica corta";
+    text = "Elige cualquier eje y responde unas preguntas. Aquí verás cómo te va.";
+    btn = `<button type="button" class="action-btn is-accent" data-go-topic="0">Practicar ${escapeHtml(TOPICS[0].name)}</button>`;
+  } else {
+    const weak = played.slice().sort((a, b) => a.accuracy - b.accuracy)[0];
+    const strong = played.slice().sort((a, b) => b.accuracy - a.accuracy)[0];
+    title = `Te conviene practicar ${weak.name}`;
+    text = `Ahí ${friendlyAccuracy(weak.accuracy).toLowerCase()}.` +
+      (strong !== weak && strong.accuracy > weak.accuracy ? ` ${strong.name} es donde mejor te va.` : "") +
+      (!p.sims.length ? " Cuando quieras, rinde un ensayo para ver tu puntaje." : "");
+    btn = `<button type="button" class="action-btn is-accent" data-go-topic="${weak.idx}">Practicar ${escapeHtml(weak.name)}</button>`;
+  }
+  return `
+    <section class="pg-next" aria-labelledby="pg-next-title">
+      <span class="pg-next-kicker">Lo que te conviene ahora</span>
+      <h3 id="pg-next-title">${escapeHtml(title)}</h3>
+      <p>${escapeHtml(text)}</p>
+      ${btn}
+    </section>`;
+}
+
 function renderProgressView() {
   focusedQuestionId = null;
   const p = computeProgress();
@@ -93,20 +119,20 @@ function renderProgressView() {
       <div class="axis-name"><span class="axis-num">${pad(t.idx + 1)} //</span><span>${escapeHtml(t.name)}</span></div>
       <div class="axis-meters">
         <div class="meter-line">
-          <span>${t.accuracy === null ? "Sin respuestas aún" : `${t.accuracy} % de aciertos`}</span>
+          <span>${escapeHtml(friendlyAccuracy(t.accuracy, "Sin respuestas aún"))}</span>
         </div>
-        <div class="meter" role="img" aria-label="${t.accuracy === null ? "Sin datos de aciertos" : `${t.accuracy} por ciento de aciertos`}">
+        <div class="meter" role="img" aria-label="${escapeHtml(friendlyAccuracy(t.accuracy, "Sin respuestas aún"))}">
           <span style="width:${t.accuracy || 0}%"></span>
         </div>
         <div class="meter-line meter-line-sub">
-          <span>${t.seen} de ${t.bankSize} fichas vistas</span><span>${t.coverage} %</span>
+          <span>${escapeHtml(friendlySeen(t.seen, t.bankSize))}</span>
         </div>
-        <div class="meter is-thin" role="img" aria-label="${t.coverage} por ciento del banco visto">
+        <div class="meter is-thin" role="img" aria-label="${escapeHtml(friendlySeen(t.seen, t.bankSize))}">
           <span style="width:${t.coverage}%"></span>
         </div>
         ${typeof srsTopicSummary === "function" ? (() => {
           const m = srsTopicSummary(TOPICS[t.idx].key);
-          return m.seen ? `<p class="srs-line">${m.mastered} ${m.mastered === 1 ? "aprendida" : "aprendidas"} · ${m.review} en repaso${m.due ? ` · <strong>${m.due} para hoy</strong>` : ""}</p>` : "";
+          return m.seen ? `<p class="srs-line">${m.mastered} ya ${m.mastered === 1 ? "la dominas" : "las dominas"} · ${m.review} por repasar${m.due ? ` · <strong>${m.due} ${m.due === 1 ? "toca" : "tocan"} hoy</strong>` : ""}</p>` : "";
         })() : ""}
       </div>
       <button type="button" class="action-btn" data-go-topic="${t.idx}">Practicar</button>
@@ -118,7 +144,7 @@ function renderProgressView() {
   if (p.sims.length) {
     const rows = p.sims.slice(-5).reverse().map((rec, i) => {
       const n = p.sims.length - i;
-      return `<li><span>Ensayo ${n} · ${new Date(rec.date).toLocaleDateString("es-CL")}</span><strong>~${p.estimates[n - 1]} pts · ${rec.score}/${rec.total}</strong></li>`;
+      return `<li><span>Ensayo ${n} · ${new Date(rec.date).toLocaleDateString("es-CL")}</span><strong>~${p.estimates[n - 1]} pts · ${rec.score} de ${rec.total} bien</strong></li>`;
     }).join("");
     simsHtml = `<ul class="attempt-list">${rows}</ul>${buildTrendChartSvg(p.sims)}`;
   }
@@ -129,7 +155,7 @@ function renderProgressView() {
   } else if (p.weak.length) {
     weakHtml = '<ul class="weak-list">' + p.weak.map(s => `
       <li>
-        <div><strong>${escapeHtml(s.skill)}</strong><span>${escapeHtml(TOPICS[s.topicIdx].name)} · ${s.wrong} de ${s.attempts} con error</span></div>
+        <div><strong>${escapeHtml(s.skill)}</strong><span>${escapeHtml(TOPICS[s.topicIdx].name)} · fallaste ${s.wrong} de ${s.attempts}</span></div>
         <button type="button" class="action-btn" data-go-topic="${s.topicIdx}" data-drill="1">Repasar</button>
       </li>`).join("") + "</ul>";
   }
@@ -142,21 +168,34 @@ function renderProgressView() {
         lede: `${escapeHtml(EXAM.shortName || EXAM.name)} · lo que has practicado${window.JitakuCloud && window.JitakuCloud.enabled ? "" : " en este dispositivo"}`
       })}
 
+      ${progressNextStepHtml(p)}
+
       <div class="kpi-grid">
-        ${kpi("Puntaje estimado", p.lastEstimate === null ? "—" : `~${p.lastEstimate}`, p.bestEstimate === null ? "Rinde un ensayo para calcularlo" : `Último ensayo · mejor ~${p.bestEstimate}`)}
-        ${kpi("Aciertos", p.accuracy === null ? "—" : `${p.accuracy} %`, `${p.attempts} respuestas en total`)}
-        ${kpi("Prácticas", String(p.practiceSessions), "Sesiones por eje terminadas")}
-        ${kpi("Ensayos", String(p.sims.length), "Simulaciones completas")}
+        ${kpi("Último ensayo", p.lastEstimate === null ? "—" : `~${p.lastEstimate} pts`, p.bestEstimate === null ? "Rinde un ensayo para ver tu puntaje" : p.sims.length === 1 ? "Tu primer ensayo" : `Tu mejor: ~${p.bestEstimate} pts`)}
+        ${kpi("Respuestas correctas", p.accuracy === null ? "—" : `${p.accuracy} %`, p.accuracy === null ? "Aún sin responder" : `${escapeHtml(friendlyAccuracy(p.accuracy))} · ${p.attempts} respuestas`)}
+        ${kpi("Prácticas", String(p.practiceSessions), "Terminadas, por eje")}
+        ${kpi("Ensayos", String(p.sims.length), "Completos, con tiempo")}
       </div>
 
-      ${typeof streakPanelHtml === "function" ? streakPanelHtml() : ""}
+      <section class="file-folder">
+        <h3 class="file-heading"><span>Avance por eje</span><span>Correctas · vistas</span></h3>
+        ${axisRows}
+      </section>
+
+      <section class="stats-panel progress-panel">
+        <div>
+          <h3>Para reforzar</h3>
+          ${weakHtml}
+        </div>
+        <div>
+          <h3>Ensayos</h3>
+          ${simsHtml}
+        </div>
+      </section>
 
       ${typeof levelPanelHtml === "function" ? levelPanelHtml() : ""}
 
-      <section class="file-folder">
-        <h3 class="file-heading"><span>Avance por eje</span><span>Aciertos · banco visto</span></h3>
-        ${axisRows}
-      </section>
+      ${typeof streakPanelHtml === "function" ? streakPanelHtml() : ""}
 
       <section class="file-folder">
         <h3 class="file-heading"><span>Todas tus pruebas</span><span>Último ensayo</span></h3>
@@ -169,17 +208,6 @@ function renderProgressView() {
               ${r.active ? '<span class="exam-summary-tag">Viendo ahora</span>' : `<a class="action-btn" href="?prueba=${r.exam.key}#/progreso">Abrir</a>`}
             </li>`).join("")}
         </ul>
-      </section>
-
-      <section class="stats-panel progress-panel">
-        <div>
-          <h3>Ensayos</h3>
-          ${simsHtml}
-        </div>
-        <div>
-          <h3>Para reforzar</h3>
-          ${weakHtml}
-        </div>
       </section>
     </section>`;
 

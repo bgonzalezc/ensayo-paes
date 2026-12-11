@@ -13,7 +13,8 @@ function examTitle(exam) {
 }
 
 // Anillo de avance (0–100). Se dibuja con pathLength=100 para animarlo con CSS.
-function ringSvg(pct, label) {
+// bare: solo el dibujo (sin número), cuando el texto al lado ya lo dice.
+function ringSvg(pct, label, bare = false) {
   const value = Math.max(0, Math.min(100, Math.round(pct || 0)));
   return `
     <span class="ring" role="img" aria-label="${escapeHtml(label)}: ${value} %">
@@ -21,7 +22,7 @@ function ringSvg(pct, label) {
         <circle class="ring-track" cx="22" cy="22" r="18" pathLength="100"/>
         <circle class="ring-fill" cx="22" cy="22" r="18" pathLength="100" style="--p:${value}"/>
       </svg>
-      <span class="ring-value">${value}<small>%</small></span>
+      ${bare ? "" : `<span class="ring-value">${value}<small>%</small></span>`}
     </span>`;
 }
 
@@ -74,9 +75,9 @@ function renderExamView() {
 
   const axisCards = TOPICS.map((topic, idx) => {
     const t = p.topics[idx];
-    const accuracy = t.accuracy === null ? "Aún sin responder" : `${t.accuracy} % de aciertos`;
+    const accuracy = friendlyAccuracy(t.accuracy);
     const lv = typeof getLevel === "function" ? getLevel(topic.key) : null;
-    const levelLine = lv && lv.n ? `<span class="axis-card-level">${rankSealHtml(lv.r, "is-small")}${escapeHtml(rankFor(lv.r).name)} · ${levelValueText(lv)}</span>` : "";
+    const levelLine = lv && lv.n ? `<span class="axis-card-level">${rankSealHtml(lv.r, "is-small")}Nivel ${escapeHtml(rankFor(lv.r).name)}</span>` : "";
     return `
       <a class="axis-card reveal" style="--i:${idx + 1};--axis:${topic.color}" href="#/eje/${idx}" data-route="">
         <span class="axis-card-num">${pad2(idx + 1)} //</span>
@@ -85,8 +86,8 @@ function renderExamView() {
         ${levelLine}
         ${typeof srsDueCount === "function" && srsDueCount(topic.key) ? `<span class="axis-card-due">${srsDueCount(topic.key)} para repasar hoy</span>` : ""}
         <span class="axis-card-foot">
-          <span class="axis-card-stats"><strong>${t.bankSize} preguntas</strong><span>${escapeHtml(accuracy)}</span></span>
-          ${ringSvg(t.coverage, `Banco visto de ${topic.name}`)}
+          <span class="axis-card-stats"><strong>${escapeHtml(accuracy)}</strong><span>${escapeHtml(friendlySeen(t.seen, t.bankSize))}</span></span>
+          ${ringSvg(t.coverage, friendlySeen(t.seen, t.bankSize), true)}
         </span>
       </a>`;
   }).join("");
@@ -98,7 +99,7 @@ function renderExamView() {
     simNote = `En curso · quedan ${formatTime(left)}`;
   }
   const progressNote = p.lastEstimate !== null ? `Último ensayo ~${p.lastEstimate} pts`
-    : p.accuracy !== null ? `${p.accuracy} % de aciertos`
+    : p.accuracy !== null ? friendlyAccuracy(p.accuracy)
     : "Tu avance por eje";
 
   mainContainer.innerHTML = `
