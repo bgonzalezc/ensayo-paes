@@ -5,7 +5,8 @@
    Una cápsula de vidrio flotante con 4 destinos y el avatar de la cuenta.
    El destino activo lleva una pastilla clara detrás que se desliza entre
    pestañas (solo transform). Cambia según quién usa la app:
-     · estudiante o visitante: Inicio · Prueba · Progreso · Libro/Mi curso · cuenta
+     · estudiante o visitante: Inicio · Prueba · (Practicar) · Progreso · Libro/Mi curso · cuenta
+       Practicar es el botón redondo del centro: abre el eje que más conviene.
      · profesor (modo aula):   Aula · Colegio/Libro · Libro/Admin · … · cuenta
    Se esconde en los ensayos con cronómetro y dentro del lector del libro.
    ============================================================================ */
@@ -18,8 +19,22 @@ const NAV_ICONS = {
   course: "M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19a5 5 0 0 1 10 0M15.5 11a2.5 2.5 0 1 0 0-5M17 14.5a4.5 4.5 0 0 1 3.5 4.5",
   class: "M4 6h16v10H4zM9 20h6M12 16v4M8 10h5",
   school: "M3 20h18M5 20V10l7-5 7 5v10M9.5 20v-5h5v5",
-  admin: "M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6zM9 12l2 2 4-4"
+  admin: "M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6zM9 12l2 2 4-4",
+  play: "M8.5 5.8v12.4a.8.8 0 0 0 1.2.7l9.6-6.2a.8.8 0 0 0 0-1.4L9.7 5.1a.8.8 0 0 0-1.2.7z"
 };
+
+// Botón redondo del centro: practicar el eje que más conviene ahora
+// (el de menos aciertos entre los ya practicados; si no hay, el primero).
+function navPracticeTarget() {
+  try {
+    if (typeof computeProgress !== "function" || typeof TOPICS === "undefined" || !TOPICS.length) return null;
+    const played = computeProgress().topics.filter(t => t.accuracy !== null);
+    const idx = played.length ? played.slice().sort((a, b) => a.accuracy - b.accuracy)[0].idx : 0;
+    return { href: `#/eje/${idx}`, label: `Practicar ${TOPICS[idx].name}` };
+  } catch (_) {
+    return null;
+  }
+}
 
 function navItems() {
   const cloud = window.JitakuCloud;
@@ -42,6 +57,8 @@ function navItems() {
   ];
   if (course) items.push({ key: "curso", label: "Mi curso", icon: "course", href: "#/curso" });
   else if (hasBook) items.push({ key: "libro", label: "Libro", icon: "book", href: "#/libro" });
+  const go = navPracticeTarget();
+  if (go) items.splice(2, 0, { key: "practicar", label: go.label, icon: "play", href: go.href, fab: true });
   return items;
 }
 
@@ -89,7 +106,9 @@ function navRender() {
       if (!acc) return;
       e.preventDefault();
       const cloud = window.JitakuCloud;
-      if (cloud && cloud.getUser && cloud.getUser()) cloud.openModal();
+      if (cloud && cloud.getUser && cloud.getUser()) {
+        if (!(typeof accountMenuOpen === "function" && accountMenuOpen(acc))) cloud.openModal();
+      }
       else if (typeof selectTab === "function") selectTab("login");
     });
   }
@@ -103,8 +122,11 @@ function navRender() {
   bar.dataset.keys = all.map(i => i.key).join(",");
   bar.innerHTML = `
     <span class="tabbar-ind${pos < 0 ? " is-off" : ""}" style="transform:translateX(${Math.max(0, pos) * 100}%)" aria-hidden="true"></span>
-    ${all.map(i => i.account ? `
-      <a class="tabbar-item${i.key === active ? " is-active" : ""}" href="${user ? "#" : "#/ingresar"}" data-tab-account aria-label="${i.label}"${i.key === active ? ' aria-current="page"' : ""}>${navAvatarHtml()}</a>` : `
+    ${all.map(i => i.fab ? `
+      <a class="tabbar-item tabbar-fab-slot" href="${i.href}" data-route="" aria-label="${escapeHtml(i.label)}" title="${escapeHtml(i.label)}">
+        <span class="tabbar-fab"><svg class="tabbar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${NAV_ICONS[i.icon]}"/></svg></span>
+      </a>` : i.account ? `
+      <a class="tabbar-item${i.key === active ? " is-active" : ""}" href="${user ? "#" : "#/ingresar"}" data-tab-account aria-label="${i.label}"${user ? ' aria-haspopup="menu" aria-expanded="false"' : ""}${i.key === active ? ' aria-current="page"' : ""}>${navAvatarHtml()}</a>` : `
       <a class="tabbar-item${i.key === active ? " is-active" : ""}" href="${i.href}" data-route="" aria-label="${escapeHtml(i.label)}" title="${escapeHtml(i.label)}"${i.key === active ? ' aria-current="page"' : ""}>
         <svg class="tabbar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${NAV_ICONS[i.icon]}"/></svg>
       </a>`).join("")}`;

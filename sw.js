@@ -4,7 +4,7 @@
    (stale-while-revalidate). Al cambiar VERSION se limpia la caché anterior. */
 "use strict";
 
-const VERSION = "jitaku-v51";
+const VERSION = "jitaku-v52";
 const CORE = [
   "./",
   "index.html",
@@ -12,6 +12,9 @@ const CORE = [
   "manifest.webmanifest",
   "js/exams.js",
   "js/config.js",
+  "js/theme.js",
+  "js/orb.js",
+  "js/rail.js",
   "js/core.js",
   "js/store.js",
   "js/access.js",
@@ -33,6 +36,7 @@ const CORE = [
   "js/school.js",
   "js/landing.js",
   "js/nav.js",
+  "js/account-menu.js",
   "js/legal.js",
   "js/welcome.js",
   "data/libro/m1.js",
@@ -62,11 +66,10 @@ const CORE = [
   "assets/jitaku-marca.svg",
   "assets/paisaje.svg",
   "assets/icons/icon-192.png",
-  "assets/fonts/eb-garamond-latin-500-normal.woff2",
-  "assets/fonts/eb-garamond-latin-600-normal.woff2",
-  "assets/fonts/source-serif-4-latin-400-normal.woff2",
-  "assets/fonts/source-serif-4-latin-400-italic.woff2",
-  "assets/fonts/source-serif-4-latin-600-normal.woff2"
+  "assets/fonts/geist-sans-latin-400-normal.woff2",
+  "assets/fonts/geist-sans-latin-500-normal.woff2",
+  "assets/fonts/geist-sans-latin-600-normal.woff2",
+  "assets/fonts/geist-sans-latin-700-normal.woff2"
 ];
 // Recursos externos que también conviene guardar (fórmulas matemáticas).
 const CDN_HOSTS = ["cdnjs.cloudflare.com"];

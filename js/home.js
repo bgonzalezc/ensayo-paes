@@ -41,30 +41,33 @@ function renderHomeView() {
     if (r.rank) status = `${r.rank}${r.estimate !== null ? ` · ~${r.estimate} pts` : ""}`;
     const href = r.active ? "#/prueba" : `?prueba=${exam.key}#/prueba`;
     return `
-      <a class="exam-card reveal${r.active ? " is-active" : ""}" style="--i:${i}" href="${href}" data-exam="${exam.key}"${r.active ? ' data-route=""' : ""}>
-        <span class="exam-code" aria-hidden="true">${escapeHtml(exam.code || exam.key.toUpperCase())}</span>
+      <a class="exam-card rail-card${r.active ? " is-active" : ""}" style="--hue:${railExamHue(exam)}" href="${href}" data-exam="${exam.key}"${r.active ? ' data-route=""' : ""}>
+        <span class="rail-art" aria-hidden="true"><span class="exam-code rail-glyph">${escapeHtml(exam.code || exam.key.toUpperCase())}</span></span>
         <span class="exam-card-body">
           <strong>${escapeHtml(examTitle(exam))}</strong>
           <span class="exam-card-blurb">${escapeHtml(exam.blurb || "")}</span>
-          <span class="exam-card-meta">${exam.topics.length} ejes · ensayo de ${minutes} min · <em>${escapeHtml(status)}</em></span>
+          <span class="exam-card-meta">${exam.topics.length} ejes, ensayo de ${minutes} min</span>
+          <em class="exam-card-status">${escapeHtml(status)}</em>
         </span>
         ${r.active && (r.practices || r.sims) ? '<span class="exam-card-tag">Continuar</span>' : ""}
-        ${ARROW}
+        <span class="rail-pill">${r.active && (r.practices || r.sims) ? "Seguir" : "Elegir"}${ARROW}</span>
       </a>`;
   }).join("");
 
   mainContainer.innerHTML = `
     <section class="view home-view" aria-labelledby="home-title">
       ${typeof streakBarHtml === "function" ? streakBarHtml() : ""}
-      <div class="section-rule reveal" style="--i:0"><span>02 //</span><span id="home-title">Elige tu prueba</span></div>
-      <div class="exam-grid">${cards}</div>
+      <section class="rail rail-exams" aria-labelledby="home-title">
+        <h2 class="rail-title" id="home-title">Elige tu prueba</h2>
+        <div class="rail-track exam-grid">${cards}</div>
+      </section>
       <ol class="how-steps reveal" style="--i:6" aria-label="Cómo funciona">
         <li><span>01</span>Elige una prueba</li>
         <li><span>02</span>Practica eje por eje</li>
         <li><span>03</span>Rinde un ensayo y mira tu avance</li>
       </ol>
       ${typeof welcomeHtml === "function" ? welcomeHtml() : ""}
-    </section>`;
+    </section>`;  if (typeof mountRails === "function") mountRails(mainContainer);
 }
 
 function renderExamView() {
@@ -79,8 +82,8 @@ function renderExamView() {
     const lv = typeof getLevel === "function" ? getLevel(topic.key) : null;
     const levelLine = lv && lv.n ? `<span class="axis-card-level">${rankSealHtml(lv.r, "is-small")}Nivel ${escapeHtml(rankFor(lv.r).name)}</span>` : "";
     return `
-      <a class="axis-card reveal" style="--i:${idx + 1};--axis:${topic.color}" href="#/eje/${idx}" data-route="">
-        <span class="axis-card-num">${pad2(idx + 1)} //</span>
+      <a class="axis-card rail-card" style="--axis:${topic.color};--hue:color-mix(in oklab, ${topic.color} 55%, #fff)" href="#/eje/${idx}" data-route="">
+        <span class="rail-art" aria-hidden="true"><span class="rail-glyph">${railTopicGlyph(topic)}</span></span>
         <h3>${escapeHtml(topic.name)}</h3>
         <p>${escapeHtml(topic.desc || "")}</p>
         ${levelLine}
@@ -89,6 +92,7 @@ function renderExamView() {
           <span class="axis-card-stats"><strong>${escapeHtml(accuracy)}</strong><span>${escapeHtml(friendlySeen(t.seen, t.bankSize))}</span></span>
           ${ringSvg(t.coverage, friendlySeen(t.seen, t.bankSize), true)}
         </span>
+        <span class="rail-pill">Practicar${ARROW}</span>
       </a>`;
   }).join("");
 
@@ -106,7 +110,7 @@ function renderExamView() {
     <section class="view exam-view">
       <header class="view-head reveal" style="--i:0">
         <a class="back-link" href="#/" data-route="">${backArrow()}Inicio</a>
-        <p class="view-kicker">${escapeHtml(EXAM.code || "")} // ${TOPICS.length} ejes</p>
+        <p class="view-kicker">${escapeHtml(EXAM.code || "")} · ${TOPICS.length} ejes</p>
         <h2>${escapeHtml(examTitle(EXAM))}</h2>
         <p class="view-lede">Elige un eje para practicar, o rinde un ensayo completo con cronómetro.</p>
       </header>
@@ -115,7 +119,10 @@ function renderExamView() {
       ${typeof assignmentsCardHtml === "function" ? assignmentsCardHtml() : ""}
       ${typeof todayCardHtml === "function" ? todayCardHtml() : ""}
 
-      <div class="axis-grid">${axisCards}</div>
+      <section class="rail rail-axes" aria-labelledby="axes-title">
+        <h2 class="rail-title" id="axes-title">Elige un eje</h2>
+        <div class="rail-track axis-grid">${axisCards}</div>
+      </section>
 
       ${typeof getBook === "function" && getBook() ? bookCardHtml(TOPICS.length + 1) : ""}
 
@@ -143,7 +150,7 @@ function renderExamView() {
         ${typeof courseEntryCardHtml === "function" ? courseEntryCardHtml(TOPICS.length + 4) : ""}
       </div>
       ${typeof planStripHtml === "function" ? planStripHtml() : ""}
-    </section>`;
+    </section>`;  if (typeof mountRails === "function") mountRails(mainContainer);
 }
 
 function bookCardHtml(i) {

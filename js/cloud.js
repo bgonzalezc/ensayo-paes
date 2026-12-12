@@ -568,10 +568,11 @@ const JitakuCloud = (function () {
       btn.id = "account-btn";
       btn.className = "theme-toggle account-btn";
       btn.textContent = "Iniciar sesión";
-      // Sin sesión lleva a la página de ingreso; con sesión abre «Mi cuenta».
+      // Sin sesión lleva a la página de ingreso; con sesión abre el menú de la cuenta.
+      btn.setAttribute("aria-haspopup", "menu");
       btn.addEventListener("click", () => {
         if (!user && typeof selectTab === "function" && typeof renderLoginView === "function") selectTab("login");
-        else openModal();
+        else if (!(typeof accountMenuOpen === "function" && accountMenuOpen(btn))) openModal();
       });
       bar.appendChild(btn);
     }

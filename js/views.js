@@ -17,15 +17,15 @@ function buildTrendChartSvg(records) {
     return { x: x.toFixed(1), y: y.toFixed(1), pct: Math.round(pct * 100) };
   });
   const polyline = pts.map(p => `${p.x},${p.y}`).join(" ");
-  const dots = pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="3.2" fill="#1D3A9A"><title>${p.pct}%</title></circle>`).join("");
+  const dots = pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="3.2" class="trend-dot"><title>${p.pct}%</title></circle>`).join("");
 
   return `
     <div class="trend-chart">
       <span class="trend-chart-title">Evolución de aciertos (últimos ${recent.length} intentos)</span>
       <svg viewBox="0 0 ${w} ${h}" width="100%" height="76" role="img" aria-label="Gráfico de evolución de puntajes">
-        <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="rgba(29,58,154,.3)" stroke-width="1"/>
-        <line x1="${padX}" y1="${padY}" x2="${w - padX}" y2="${padY}" stroke="rgba(29,58,154,.3)" stroke-width="1" stroke-dasharray="3 3"/>
-        <polyline fill="none" stroke="#1D3A9A" stroke-width="1.6" points="${polyline}"/>
+        <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" class="trend-axis" stroke-width="1"/>
+        <line x1="${padX}" y1="${padY}" x2="${w - padX}" y2="${padY}" class="trend-axis" stroke-width="1" stroke-dasharray="3 3"/>
+        <polyline class="trend-line" fill="none" stroke-width="1.6" points="${polyline}"/>
         ${dots}
       </svg>
     </div>`;
@@ -159,7 +159,7 @@ function renderTopicView(topicIndex) {
   if (!peekTopicSession(topicIndex) && typeof Access !== "undefined" && !Access.canStartPractice(topic.key)) {
     mainContainer.innerHTML = `
       <section class="archive-board view topic-view" style="--axis:${topic.color}">
-        ${viewHeadHtml({ kicker: `${pad2(topicIndex + 1)} // Eje`, title: topic.name })}
+        ${viewHeadHtml({ kicker: "Eje", title: topic.name })}
         ${Access.paywallHtml("practice", topic.name)}
       </section>`;
     return;
@@ -253,7 +253,7 @@ function renderTopicView(topicIndex) {
   mainContainer.innerHTML = `
     <section class="archive-board view topic-view" style="--folder-color:${topic.color};--axis:${topic.color}">
       ${viewHeadHtml({
-        kicker: `${pad2(topicIndex + 1)} // Eje`,
+        kicker: "Practicar un eje",
         title: topic.name,
         lede: escapeHtml(ledeBits.join(" · ")),
         extra: `${typeof levelChipHtml === "function" ? levelChipHtml(topic.key) : ""}<div class="head-actions">${chapter ? `<a class="chip-link" href="#/libro/${chapter.units[0].sections[0].id}" data-route="">Leer la teoría en el libro</a>` : ""}${failedQuestionsCount && !session.isErrorDrill
