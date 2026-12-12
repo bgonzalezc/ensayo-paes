@@ -723,13 +723,7 @@ async function tpRenderStudent(code, studentId, stale) {
 // Tarjeta de acceso al panel en la portada de la prueba (solo profesores).
 function teacherEntryCardHtml(i) {
   if (!window.JitakuCloud || !window.JitakuCloud.isTeacher || !window.JitakuCloud.isTeacher()) return "";
-  return `
-    <a class="mode-card is-teacher reveal" style="--i:${i}" href="#/profe" data-route="">
-      <span class="mode-card-kicker">Profesor</span>
-      <strong>Mi aula</strong>
-      <span>Volver a tus cursos, notas y material</span>
-      ${ARROW}
-    </a>`;
+  return rowLinkHtml("#/profe", "M4 6h16v10H4zM9 20h6M12 16v4M8 10h5", "Mi aula", "Tus cursos, notas y material", " is-teacher");
 }
 
 window.addEventListener("jitaku:profile", () => {

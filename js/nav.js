@@ -1,14 +1,13 @@
 "use strict";
 
 /* ============================================================================
-   BARRA DE NAVEGACIÓN INFERIOR (celular)
-   Una cápsula de vidrio flotante con 4 destinos y el avatar de la cuenta.
-   El destino activo lleva una pastilla clara detrás que se desliza entre
-   pestañas (solo transform). Cambia según quién usa la app:
-     · estudiante o visitante: Inicio · Prueba · (Practicar) · Progreso · Libro/Mi curso · cuenta
-       Practicar es el botón redondo del centro: abre el eje que más conviene.
-     · profesor (modo aula):   Aula · Colegio/Libro · Libro/Admin · … · cuenta
-   Se esconde en los ensayos con cronómetro y dentro del lector del libro.
+   NAVEGACIÓN PRINCIPAL
+   Como YouTube o Instagram: en el celular, una barra abajo con íconos y
+   nombre; en pantallas anchas, una columna a la izquierda con lo mismo.
+   La pestaña activa lleva el ícono marcado y una pastilla suave detrás.
+     · estudiante o visitante: Inicio · Ensayo · Progreso · Libro/Mi curso · Tú
+     · profesor (modo aula):   Aula · Colegio · Libro · Admin · Tú
+   Se esconde mientras corre un ensayo con cronómetro y dentro del lector.
    ============================================================================ */
 
 const NAV_ICONS = {
@@ -20,21 +19,8 @@ const NAV_ICONS = {
   class: "M4 6h16v10H4zM9 20h6M12 16v4M8 10h5",
   school: "M3 20h18M5 20V10l7-5 7 5v10M9.5 20v-5h5v5",
   admin: "M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6zM9 12l2 2 4-4",
-  play: "M8.5 5.8v12.4a.8.8 0 0 0 1.2.7l9.6-6.2a.8.8 0 0 0 0-1.4L9.7 5.1a.8.8 0 0 0-1.2.7z"
+  timer: "M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2.5M9.5 2.5h5M19 6l1.5-1.5"
 };
-
-// Botón redondo del centro: practicar el eje que más conviene ahora
-// (el de menos aciertos entre los ya practicados; si no hay, el primero).
-function navPracticeTarget() {
-  try {
-    if (typeof computeProgress !== "function" || typeof TOPICS === "undefined" || !TOPICS.length) return null;
-    const played = computeProgress().topics.filter(t => t.accuracy !== null);
-    const idx = played.length ? played.slice().sort((a, b) => a.accuracy - b.accuracy)[0].idx : 0;
-    return { href: `#/eje/${idx}`, label: `Practicar ${TOPICS[idx].name}` };
-  } catch (_) {
-    return null;
-  }
-}
 
 function navItems() {
   const cloud = window.JitakuCloud;
@@ -51,14 +37,12 @@ function navItems() {
   }
   const course = user && cloud.getCourse ? cloud.getCourse() : null;
   const items = [
-    { key: "inicio", label: "Inicio", icon: "home", href: "#/" },
-    { key: "prueba", label: "Prueba", icon: "test", href: "#/prueba" },
-    { key: "progreso", label: "Mi progreso", icon: "progress", href: "#/progreso" }
+    { key: "inicio", label: "Inicio", icon: "home", href: "#/prueba" },
+    { key: "ensayo", label: "Ensayo", icon: "timer", href: "#/ensayo" },
+    { key: "progreso", label: "Progreso", icon: "progress", href: "#/progreso" }
   ];
   if (course) items.push({ key: "curso", label: "Mi curso", icon: "course", href: "#/curso" });
   else if (hasBook) items.push({ key: "libro", label: "Libro", icon: "book", href: "#/libro" });
-  const go = navPracticeTarget();
-  if (go) items.splice(2, 0, { key: "practicar", label: go.label, icon: "play", href: go.href, fab: true });
   return items;
 }
 
@@ -66,7 +50,8 @@ function navItems() {
 function navActiveKey(mode, idx) {
   return {
     home: "inicio", landing: "inicio",
-    exam: "prueba", topic: "prueba", plan: "prueba", plans: "prueba", diagnostic: "prueba", ready: "prueba",
+    exam: "inicio", topic: "inicio", plan: "inicio", plans: "inicio", diagnostic: "inicio", ready: "inicio",
+    simulation: "ensayo",
     progress: "progreso", book: "libro", course: "curso",
     teacher: "aula", school: "colegio", admin: "admin",
     login: "cuenta", teacherRequest: "cuenta"
@@ -74,7 +59,10 @@ function navActiveKey(mode, idx) {
 }
 
 function navHidden(mode, idx) {
-  if (mode === "simulation") return true;                 // ensayo con cronómetro
+  if (mode === "simulation") {                          // solo mientras corre el cronómetro
+    const sim = typeof peekSimulationSession === "function" ? peekSimulationSession() : null;
+    return Boolean(sim && !sim.completed);
+  }
   if (mode === "book" && idx) return true;                // dentro del lector
   if (mode === "diagnostic" && typeof appStore !== "undefined" && appStore.diagnostic && appStore.diagnostic.started && !appStore.diagnostic.done) return true;
   return false;
@@ -87,7 +75,7 @@ function navAvatarHtml() {
     return `<svg class="tabbar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0"/></svg>`;
   }
   const name = (cloud.getName && cloud.getName()) || user.email || "?";
-  const initial = name.trim().charAt(0).toUpperCase() || "?";
+  const initial = (Array.from(name.trim())[0] || "?").toUpperCase();
   return `<span class="tabbar-avatar" aria-hidden="true">${escapeHtml(initial)}</span>`;
 }
 
@@ -98,7 +86,7 @@ function navRender() {
   if (!bar) {
     bar = document.createElement("nav");
     bar.id = "tabbar";
-    bar.className = "tabbar glass";
+    bar.className = "tabbar";
     bar.setAttribute("aria-label", "Navegación principal");
     document.body.appendChild(bar);
     bar.addEventListener("click", e => {
@@ -116,20 +104,23 @@ function navRender() {
   const active = navActiveKey(navState.mode, navState.idx);
   const cloud = window.JitakuCloud;
   const user = cloud && cloud.getUser ? cloud.getUser() : null;
-  const all = items.concat([{ key: "cuenta", label: user ? "Mi cuenta" : "Ingresar", account: true }]);
-  const pos = all.findIndex(i => i.key === active);
+  const all = items.concat([{ key: "cuenta", label: user ? "Tú" : "Ingresar", account: true }]);
   bar.style.setProperty("--tabs", all.length);
   bar.dataset.keys = all.map(i => i.key).join(",");
-  bar.innerHTML = `
-    <span class="tabbar-ind${pos < 0 ? " is-off" : ""}" style="transform:translateX(${Math.max(0, pos) * 100}%)" aria-hidden="true"></span>
-    ${all.map(i => i.fab ? `
-      <a class="tabbar-item tabbar-fab-slot" href="${i.href}" data-route="" aria-label="${escapeHtml(i.label)}" title="${escapeHtml(i.label)}">
-        <span class="tabbar-fab"><svg class="tabbar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${NAV_ICONS[i.icon]}"/></svg></span>
-      </a>` : i.account ? `
-      <a class="tabbar-item${i.key === active ? " is-active" : ""}" href="${user ? "#" : "#/ingresar"}" data-tab-account aria-label="${i.label}"${user ? ' aria-haspopup="menu" aria-expanded="false"' : ""}${i.key === active ? ' aria-current="page"' : ""}>${navAvatarHtml()}</a>` : `
-      <a class="tabbar-item${i.key === active ? " is-active" : ""}" href="${i.href}" data-route="" aria-label="${escapeHtml(i.label)}" title="${escapeHtml(i.label)}"${i.key === active ? ' aria-current="page"' : ""}>
-        <svg class="tabbar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${NAV_ICONS[i.icon]}"/></svg>
-      </a>`).join("")}`;
+  bar.innerHTML = all.map(i => {
+    const on = i.key === active;
+    const cur = on ? ' aria-current="page"' : "";
+    if (i.account) {
+      return `
+      <a class="tabbar-item${on ? " is-active" : ""}" href="${user ? "#" : "#/ingresar"}" data-tab-account aria-label="${user ? "Tú, mi cuenta" : "Ingresar"}"${user ? ' aria-haspopup="menu" aria-expanded="false"' : ""}${cur}>
+        <span class="tabbar-pill">${navAvatarHtml()}</span><span class="tabbar-label">${escapeHtml(i.label)}</span>
+      </a>`;
+    }
+    return `
+      <a class="tabbar-item${on ? " is-active" : ""}" href="${i.href}" data-route="" aria-label="${escapeHtml(i.label)}"${cur}>
+        <span class="tabbar-pill"><svg class="tabbar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${NAV_ICONS[i.icon]}"/></svg></span><span class="tabbar-label">${escapeHtml(i.label)}</span>
+      </a>`;
+  }).join("");
   const hidden = navHidden(navState.mode, navState.idx);
   bar.hidden = false;
   bar.classList.toggle("is-hidden", hidden);
@@ -138,8 +129,8 @@ function navRender() {
   document.body.toggleAttribute("data-tabbar", !hidden);
 }
 
-// main.js avisa cada cambio de pantalla. Solo se mueve la pastilla si la
-// lista de pestañas no cambió, para que se deslice en vez de saltar.
+// main.js avisa cada cambio de pantalla. Si la lista de pestañas no cambió,
+// solo se marca la activa (sin volver a dibujar la barra).
 function navUpdate(mode, idx) {
   const prev = navState;
   navState = { mode, idx: idx || "" };
@@ -154,9 +145,6 @@ function navUpdate(mode, idx) {
     a.classList.toggle("is-active", i === pos);
     if (i === pos) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
-  const ind = bar.querySelector(".tabbar-ind");
-  ind.classList.toggle("is-off", pos < 0);
-  if (pos >= 0) ind.style.transform = `translateX(${pos * 100}%)`;
   const hidden = navHidden(mode, idx);
   bar.classList.toggle("is-hidden", hidden);
   bar.setAttribute("aria-hidden", hidden ? "true" : "false");

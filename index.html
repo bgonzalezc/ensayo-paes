@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#000000" id="theme-meta">
-  <script>/* tema guardado antes de pintar (oscuro por defecto) */try{var t=localStorage.getItem("jitaku-tema")==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);document.getElementById("theme-meta").setAttribute("content",t==="light"?"#F2F2F4":"#000000")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#FFFFFF" id="theme-meta">
+  <meta name="color-scheme" content="light dark">
+  <script>/* apariencia antes de pintar: la guardada o la del celular */try{var p=localStorage.getItem("jitaku-tema"),t=p==="light"||p==="dark"?p:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);document.getElementById("theme-meta").setAttribute("content",t==="dark"?"#000000":"#FFFFFF")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
   <meta name="description" content="Jitaku: prepara la PAES practicando por eje, rindiendo ensayos completos con cronómetro y subiendo de nivel. M1, M2, Competencia Lectora, Ciencias e Historia.">
   <title>Jitaku · Preparación PAES</title>
   <link rel="canonical" href="https://bgonzalezc.github.io/ensayo-paes/">
@@ -55,7 +56,7 @@
   <meta name="twitter:title" content="Jitaku · Prepara la PAES">
   <meta name="twitter:description" content="Practica por eje, rinde ensayos con cronómetro y sube de nivel.">
   <meta name="twitter:image" content="https://bgonzalezc.github.io/ensayo-paes/assets/og.jpg">
-  <link rel="icon" type="image/svg+xml" href="assets/jitaku-marca.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/jitaku-mono.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -65,20 +66,20 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preload" href="assets/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/geist-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=52">
+  <link rel="stylesheet" href="styles.css?v=53">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
   <!-- exams.js elige la prueba activa y carga sus datos y los módulos de js/ -->
-  <script defer src="js/exams.js?v=52"></script>
+  <script defer src="js/exams.js?v=53"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-container">Saltar al contenido</a>
 
-  <!-- Barra superior flotante (Liquid Glass) -->
-  <div class="scroll-progress glass" aria-label="Progreso de lectura">
-    <a class="topbar-brand" href="#/" data-route="" aria-label="Jitaku, inicio">
-      <img src="assets/jitaku-marca.svg" alt="" width="30" height="30">
+  <!-- Barra superior: logo, título de la pantalla y avance al recorrer -->
+  <div class="scroll-progress app-bar" aria-label="Barra superior">
+    <a class="topbar-brand" href="#/" data-route="" aria-label="Jitaku, elegir prueba">
+      <svg class="brand-mark" viewBox="0 0 400 400" aria-hidden="true"><rect class="bm-b" width="400" height="400" rx="96"/><path class="bm-f" d="M200,40L207.8,66.2L234,74L207.8,81.8L200,108L192.2,81.8L166,74L192.2,66.2Z"/><path class="bm-f" d="M0,262 C70,250 120,196 200,190 C280,196 330,250 400,262 L400,400 L0,400Z" clip-path="inset(0 round 96px)"/><path class="bm-bs" d="M0,318 C90,300 140,282 210,286 C290,292 340,318 400,322" stroke-width="12"/><path class="bm-bs" d="M0,370 C110,352 190,346 260,352 C320,358 360,368 400,372" stroke-width="12"/><path class="bm-bs" d="M226,400 C250,360 170,346 196,302 C214,270 186,246 200,212" stroke-width="24"/><path class="bm-fs" d="M226,400 C250,360 170,346 196,302 C214,270 186,246 200,212" stroke-width="9"/><path class="bm-f" d="M134,140 L200,104 L266,140Z"/><path class="bm-f" d="M138 146h124v12H138zM146 164h16v30h-16zM174 164h16v30h-16zM210 164h16v30h-16zM238 164h16v30h-16zM130 194h140v10H130z"/></svg>
       <span>Jitaku</span>
     </a>
     <span id="scroll-label" class="topbar-label">Preparación PAES</span>
@@ -87,26 +88,6 @@
     </div>
   </div>
 
-  <header class="hero">
-    <div class="hero-rule">
-      <span>01 //</span>
-      <span>Preparación PAES</span>
-    </div>
-    <div class="hero-main">
-      <img class="hero-emblem" src="assets/emblema.svg" alt="Emblema de Jitaku: una casa en la cima de un camino, bajo una estrella" width="132" height="132">
-      <div class="hero-copy">
-        <h1>Jitaku</h1>
-        <p class="hero-lede">Practica la PAES eje por eje, rinde ensayos con cronómetro y mira cómo avanzas.</p>
-        <button type="button" class="hero-cta" id="hero-cta">
-          Empezar
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 13l6 6 6-6"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <img src="assets/paisaje.svg" alt="" width="1200" height="330">
-    </div>
-  </header>
 
   <main id="main-container">
     <!-- Contenido para buscadores y para quien abre la página sin JavaScript. La app lo reemplaza al cargar. -->

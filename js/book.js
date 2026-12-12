@@ -266,7 +266,7 @@ function buildBookAtoms(book, narrow = false, print = false) {
     });
     add("credits", `
       <div class="pg-end">
-        <img src="assets/jitaku-marca.svg" alt="" width="64" height="64">
+        <img src="assets/jitaku-mono.svg" alt="" width="64" height="64">
         <h2>${escapeHtml(book.title)}</h2>
         <p>© ${new Date().getFullYear()} ${escapeHtml(book.author || "Jitaku")}. Todos los derechos reservados.</p>
         <p class="pg-legal">Material de uso personal. Se prohíbe su reproducción, distribución o venta, total o parcial, sin autorización escrita del autor.</p>
@@ -276,7 +276,7 @@ function buildBookAtoms(book, narrow = false, print = false) {
 
   add("end", `
     <div class="pg-end">
-      <img src="assets/jitaku-marca.svg" alt="" width="64" height="64">
+      <img src="assets/jitaku-mono.svg" alt="" width="64" height="64">
       <h2>Fin del libro</h2>
       <p>Leíste ${all.filter(x => isRead(x.sec.id)).length} de ${all.length} secciones.${book.author ? ` Un libro de ${escapeHtml(book.author)}.` : ""}</p>
       <a class="submit-button" href="#/prueba" data-route="">Volver a ${escapeHtml(EXAM.shortName || EXAM.name)}</a>
