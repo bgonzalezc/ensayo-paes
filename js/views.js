@@ -136,7 +136,7 @@ function buildQuestionCardHtml(item, displayIndex, session, allowInstantCheck) {
   return `
     <article class="question-card${isReviewed ? " is-reviewed" : ""}" id="card-${escapeHtml(item.id)}" data-qid="${escapeHtml(item.id)}" data-step="${displayIndex + 1}">
       <h3>
-        <span class="question-number">${("0" + (displayIndex + 1)).slice(-2)}</span>
+        <span class="question-number">${displayIndex + 1}</span>
         <span>${qData.q}</span>
       </h3>
       ${diagramHtml}
@@ -237,7 +237,7 @@ function renderTopicView(topicIndex) {
     const folderColor = TOPICS[(topicIndex + gIdx) % TOPICS.length].color;
     foldersHtml += `
       <section class="file-folder" id="folder-${topicIndex}-${gIdx}" style="--folder-color:${folderColor}">
-        <h3 class="file-heading"><span>${escapeHtml(group.name)}</span><span>${group.entries.length} FICHAS</span></h3>
+        <h3 class="file-heading"><span>${escapeHtml(group.name)}</span><span>${group.entries.length} ${group.entries.length === 1 ? "pregunta" : "preguntas"}</span></h3>
         ${group.passage ? buildPassageHtml(group.passage) : ""}
         ${group.entries.map(e => buildQuestionCardHtml(e.item, e.idx, session, true)).join("")}
       </section>`;
@@ -384,6 +384,8 @@ function renderSimulationStart() {
 }
 
 function renderSimulationView() {
+  // La barra de navegación se esconde solo mientras corre el cronómetro.
+  if (typeof navUpdate === "function" && currentMode === "simulation") navUpdate("simulation", 0);
   if (!peekSimulationSession()) {
     renderSimulationStart();
     return;
@@ -444,7 +446,7 @@ function renderSimulationView() {
     groupSessionItems(sim.items, it => QUESTION_BY_ID[it.id].passage).forEach((group, gIdx) => {
       bodyHtml += `
         <section class="file-folder" id="sim-folder-${gIdx}">
-          <h3 class="file-heading"><span>${escapeHtml(group.name)}</span><span>${group.entries.length} PREGUNTAS</span></h3>
+          <h3 class="file-heading"><span>${escapeHtml(group.name)}</span><span>${group.entries.length} ${group.entries.length === 1 ? "pregunta" : "preguntas"}</span></h3>
           ${buildPassageHtml(group.passage)}
           ${group.entries.map(e => buildQuestionCardHtml(e.item, e.idx, sim, false)).join("")}
         </section>`;
@@ -458,7 +460,7 @@ function renderSimulationView() {
       if (!entries.length) return;
       bodyHtml += `
         <section class="file-folder" id="sim-folder-${tIdx}" style="--folder-color:${topic.color}">
-          <h3 class="file-heading"><span>${escapeHtml(topic.name)}</span><span>${entries.length} PREGUNTAS</span></h3>
+          <h3 class="file-heading"><span>${escapeHtml(topic.name)}</span><span>${entries.length} ${entries.length === 1 ? "pregunta" : "preguntas"}</span></h3>
           ${entries.map(e => buildQuestionCardHtml(e.item, e.idx, sim, false)).join("")}
         </section>`;
     });

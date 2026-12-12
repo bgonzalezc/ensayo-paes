@@ -742,13 +742,8 @@ function courseEntryCardHtml(i) {
   const cloud = aulaCloud();
   const course = cloud && cloud.getCourse ? cloud.getCourse() : null;
   if (!course || (cloud.isTeacher && cloud.isTeacher())) return "";
-  return `
-    <a class="mode-card reveal" style="--i:${i}" href="#/curso" data-route="">
-      <span class="mode-card-kicker">Tu curso</span>
-      <strong>Mi curso</strong>
-      <span>Anuncios, material y notas${course.label ? ` de ${escapeHtml(course.label)}` : ""}</span>
-      ${ARROW}
-    </a>`;
+  return rowLinkHtml("#/curso", "M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19a5 5 0 0 1 10 0M15.5 11a2.5 2.5 0 1 0 0-5M17 14.5a4.5 4.5 0 0 1 3.5 4.5",
+    "Mi curso", `Anuncios, material y notas${course.label ? ` de ${course.label}` : ""}`);
 }
 
 /* ------------------------- Solicitud de profesor --------------------------- */

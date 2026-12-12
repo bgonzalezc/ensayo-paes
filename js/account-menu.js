@@ -31,7 +31,6 @@ function amenuItemsHtml(cloud) {
   const course = cloud.getCourse ? cloud.getCourse() : null;
   const schools = cloud.getSchools ? cloud.getSchools().filter(s => s.role === "admin") : [];
   const teacher = cloud.isTeacher && cloud.isTeacher();
-  const light = document.documentElement.getAttribute("data-theme") === "light";
   const link = (href, icon, text) => `<a class="amenu-item" role="menuitem" href="${href}" data-route="">${amenuIcon(icon)}<span>${escapeHtml(text)}</span></a>`;
   return [
     `<button type="button" class="amenu-item" role="menuitem" data-menu-account>${amenuIcon("user")}<span>Mi cuenta</span><small>Curso, plan y datos</small></button>`,
@@ -41,9 +40,19 @@ function amenuItemsHtml(cloud) {
     schools.length ? link(`#/colegio/${encodeURIComponent(schools[0].school_id)}`, "school", schools[0].name || "Mi colegio") : "",
     link("#/planes", "plans", "Planes y pases"),
     `<hr class="amenu-sep">`,
-    `<button type="button" class="amenu-item" role="menuitemcheckbox" aria-checked="${light}" data-menu-theme>${amenuIcon(light ? "sun" : "moon")}<span>Modo claro</span><span class="amenu-switch" aria-hidden="true"></span></button>`,
     `<button type="button" class="amenu-item is-quiet" role="menuitem" data-menu-logout>${amenuIcon("out")}<span>Cerrar sesión</span></button>`
   ].join("");
+}
+
+// Apariencia: Automática (la del celular), Clara u Oscura.
+function amenuThemeHtml() {
+  const pref = typeof themePref === "function" ? themePref() : "auto";
+  const opt = (v, text) => `<button type="button" role="radio" aria-checked="${pref === v}" data-theme-pref="${v}">${text}</button>`;
+  return `
+    <p class="amenu-theme-label" id="amenu-theme-label">Apariencia</p>
+    <div class="amenu-theme" role="radiogroup" aria-labelledby="amenu-theme-label">
+      ${opt("auto", "Automática")}${opt("light", "Clara")}${opt("dark", "Oscura")}
+    </div>`;
 }
 
 function accountMenuClose(returnFocus = true) {
@@ -71,7 +80,7 @@ function amenuOnRoute() { accountMenuClose(false); }
 
 function amenuKeys(e) {
   if (!amenuEl) return;
-  const items = [...amenuEl.querySelectorAll(".amenu-item")];
+  const items = [...amenuEl.querySelectorAll(".amenu-item, [data-theme-pref]")];
   const i = items.indexOf(document.activeElement);
   if (e.key === "Escape") { e.preventDefault(); accountMenuClose(); return; }
   if (e.key === "Tab") { accountMenuClose(false); return; }
@@ -89,7 +98,7 @@ function accountMenuOpen(trigger) {
   if (!user) return false;
   if (amenuEl) { accountMenuClose(); return true; }
   const name = (cloud.getName && cloud.getName()) || "";
-  const initial = (name || user.email || "?").trim().charAt(0).toUpperCase() || "?";
+  const initial = (Array.from((name || user.email || "?").trim())[0] || "?").toUpperCase();
   const up = Boolean(trigger.closest(".tabbar"));
   const el = document.createElement("div");
   el.className = `amenu glass${up ? " is-up" : ""}`;
@@ -101,16 +110,25 @@ function accountMenuOpen(trigger) {
       <span class="amenu-avatar" aria-hidden="true">${escapeHtml(initial)}</span>
       <span class="amenu-who"><strong>${escapeHtml(name || "Tu cuenta")}</strong><small>${escapeHtml(user.email || "")}</small></span>
     </div>
-    <div class="amenu-list">${amenuItemsHtml(cloud)}</div>`;
+    <div class="amenu-list">${amenuItemsHtml(cloud)}</div>
+    ${amenuThemeHtml()}`;
   document.body.appendChild(el);
 
   // Se ancla al botón que lo abrió: abajo a la derecha del avatar de arriba,
   // o encima del avatar de la barra inferior.
   const r = trigger.getBoundingClientRect();
-  const right = Math.max(10, window.innerWidth - r.right);
-  el.style.right = `${right}px`;
-  if (up) el.style.bottom = `${window.innerHeight - r.top + 10}px`;
-  else el.style.top = `${r.bottom + 10}px`;
+  const rail = up && window.innerWidth >= 761;
+  if (rail) {
+    // Columna de la izquierda: el menú sale a la derecha del avatar.
+    el.classList.remove("is-up");
+    el.classList.add("is-side");
+    el.style.left = `${r.right + 8}px`;
+    el.style.bottom = `${Math.max(10, window.innerHeight - r.bottom)}px`;
+  } else {
+    el.style.right = `${Math.max(10, window.innerWidth - r.right)}px`;
+    if (up) el.style.bottom = `${window.innerHeight - r.top + 10}px`;
+    else el.style.top = `${r.bottom + 10}px`;
+  }
 
   amenuEl = el;
   amenuTrigger = trigger;
@@ -119,12 +137,10 @@ function accountMenuOpen(trigger) {
 
   el.addEventListener("click", async e => {
     if (e.target.closest("[data-menu-account]")) { accountMenuClose(false); cloud.openModal(); return; }
-    if (e.target.closest("[data-menu-theme]")) {
-      if (typeof toggleTheme === "function") toggleTheme();
-      const b = el.querySelector("[data-menu-theme]");
-      const light = document.documentElement.getAttribute("data-theme") === "light";
-      b.setAttribute("aria-checked", String(light));
-      b.querySelector(".amenu-icon").outerHTML = amenuIcon(light ? "sun" : "moon");
+    const themeBtn = e.target.closest("[data-theme-pref]");
+    if (themeBtn) {
+      if (typeof setThemePref === "function") setThemePref(themeBtn.dataset.themePref);
+      el.querySelectorAll("[data-theme-pref]").forEach(b => b.setAttribute("aria-checked", String(b === themeBtn)));
       return;
     }
     if (e.target.closest("[data-menu-logout]")) {

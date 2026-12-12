@@ -177,6 +177,8 @@ function renderProgressView() {
         ${kpi("Ensayos", String(p.sims.length), "Completos, con tiempo")}
       </div>
 
+      ${typeof streakPanelHtml === "function" ? streakPanelHtml() : ""}
+
       <section class="file-folder">
         <h3 class="file-heading"><span>Avance por eje</span><span>Correctas · vistas</span></h3>
         ${axisRows}
@@ -194,8 +196,6 @@ function renderProgressView() {
       </section>
 
       ${typeof levelPanelHtml === "function" ? levelPanelHtml() : ""}
-
-      ${typeof streakPanelHtml === "function" ? streakPanelHtml() : ""}
 
       <section class="file-folder">
         <h3 class="file-heading"><span>Todas tus pruebas</span><span>Último ensayo</span></h3>

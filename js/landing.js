@@ -263,12 +263,8 @@ function renderLoginView(role) {
   mainContainer.innerHTML = `
     <section class="view login-view" aria-labelledby="ld-login-title">
       <div class="lg-shell">
-        <aside class="lg-side" aria-hidden="true">
-          <span class="lg-brand">Jitaku</span>
-          <canvas data-orb="on-dark"></canvas>
-          <p class="lg-side-note">Prepara la PAES con un plan, no a ciegas.</p>
-        </aside>
         <div class="lg-card">
+          <span class="lg-mark" aria-hidden="true">${document.querySelector(".brand-mark") ? document.querySelector(".brand-mark").outerHTML : ""}</span>
           <a class="back-link" href="${key && !user ? "#/ingresar" : "#/"}" data-route="">${backArrow()}${key && !user ? "Cambiar" : "Inicio"}</a>
           <h2 id="ld-login-title" class="lg-title">${user ? "Ya entraste" : "Ingresar"}</h2>
           ${lede ? `<p class="lg-lede">${lede}</p>` : ""}
@@ -277,7 +273,6 @@ function renderLoginView(role) {
         </div>
       </div>
     </section>`;
-  if (typeof mountOrbs === "function") mountOrbs(mainContainer);
   if (!user && key) loginBind();
 }
 

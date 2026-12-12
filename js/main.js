@@ -7,6 +7,7 @@ function updateReadingProgress() {
   const track = fill && fill.parentNode;
   if (!fill || !label) return;
 
+  document.body.classList.toggle("is-scrolled", window.scrollY > 4);
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
   const percent = maxScroll > 0 ? Math.max(0, Math.min(100, (window.scrollY / maxScroll) * 100)) : 0;
   fill.style.transform = `scaleX(${percent / 100})`;
@@ -196,16 +197,6 @@ function playViewEntrance() {
 }
 
 document.title = `Jitaku · ${EXAM.shortName || EXAM.name}`;
-
-// Botón del inicio: baja suavemente hasta las pruebas.
-(function setupHeroCta() {
-  const cta = document.getElementById("hero-cta");
-  if (!cta) return;
-  cta.addEventListener("click", () => {
-    const target = document.getElementById("main-container");
-    target.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
-  });
-})();
 
 // App instalable: caché sin conexión y botón «Instalar».
 (function setupInstallableApp() {
