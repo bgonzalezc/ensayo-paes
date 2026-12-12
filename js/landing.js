@@ -134,9 +134,8 @@ function renderLandingView() {
             <a class="ld-btn" href="#/pruebas" data-route="">Probar sin cuenta</a>
           </div>
         </div>
-        <img class="ld-emblem" src="assets/emblema.svg" alt="" width="180" height="180">
+        <div class="ld-orb" aria-hidden="true"><canvas data-orb></canvas></div>
       </header>
-      <div class="ld-art" aria-hidden="true"><img src="assets/paisaje.svg" alt="" width="1200" height="330"></div>
 
       <ul class="ld-proof" aria-label="Jitaku en números">
         <li><strong>1.100+</strong><span>preguntas originales con explicación</span></li>
@@ -177,6 +176,7 @@ function renderLandingView() {
         </div>
       </section>
     </section>`;
+  if (typeof mountOrbs === "function") mountOrbs(mainContainer);
 }
 
 /* ---------------------------------- Ingreso -------------------------------- */
@@ -211,7 +211,7 @@ function loginPanelBodyHtml() {
       <form class="account-form ld-form" id="ld-code-form" novalidate>
         <label for="ld-code">Escribe el código de ${len} dígitos que enviamos a <strong>${escapeHtml(loginState.email)}</strong></label>
         <input id="ld-code" class="otp-input" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="${len}" placeholder="${"0".repeat(len)}" aria-describedby="ld-status">
-        <button type="submit" class="ld-btn is-primary is-block">Entrar</button>
+        <button type="submit" class="ld-btn is-primary is-block lg-go"><span>Entrar</span><span class="lg-go-dot" aria-hidden="true">${ARROW}</span></button>
       </form>
       ${status}
       <div class="otp-links">
@@ -224,7 +224,7 @@ function loginPanelBodyHtml() {
     <form class="account-form ld-form" id="ld-email-form" novalidate>
       <label for="ld-email">${loginState.role === "colegio" ? "Correo de la administración" : "Tu correo"}</label>
       <input id="ld-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="${loginState.role === "estudiante" ? "tu@correo.cl" : "nombre@colegio.cl"}" value="${escapeHtml(loginState.email)}" aria-describedby="ld-status">
-      <button type="submit" class="ld-btn is-primary is-block">Enviarme un código</button>
+      <button type="submit" class="ld-btn is-primary is-block lg-go"><span>Enviarme un código</span><span class="lg-go-dot" aria-hidden="true">${ARROW}</span></button>
     </form>
     ${status}
     ${cloud && cloud.googleEnabled ? `<div class="ld-or"><span>o</span></div><button type="button" class="ld-btn is-block" id="ld-google">Continuar con Google</button>` : ""}
@@ -257,17 +257,27 @@ function renderLoginView(role) {
       </section>`;
   }
 
+  const lede = user ? "" : key
+    ? "Entras con tu correo: te enviamos un código, sin contraseñas."
+    : "¿Cómo usarás Jitaku? Elige tu camino y entras con tu correo, sin contraseñas.";
   mainContainer.innerHTML = `
     <section class="view login-view" aria-labelledby="ld-login-title">
-      <header class="view-head is-compact">
-        <a class="back-link" href="${key && !user ? "#/ingresar" : "#/"}" data-route="">${backArrow()}${key && !user ? "Cambiar" : "Inicio"}</a>
-        <p class="view-kicker">Ingresar</p>
-        <h2 id="ld-login-title">${user ? "Ya entraste" : key ? LOGIN_ROLES[key].title : "¿Cómo usarás Jitaku?"}</h2>
-        ${!user && !key ? '<p class="view-lede">Elige tu camino. Entras con tu correo: te enviamos un código de 6 dígitos, sin contraseñas.</p>' : ""}
-      </header>
-      ${user ? "" : loginRoleCardsHtml(key)}
-      ${panel}
+      <div class="lg-shell">
+        <aside class="lg-side" aria-hidden="true">
+          <span class="lg-brand">Jitaku</span>
+          <canvas data-orb="on-dark"></canvas>
+          <p class="lg-side-note">Prepara la PAES con un plan, no a ciegas.</p>
+        </aside>
+        <div class="lg-card">
+          <a class="back-link" href="${key && !user ? "#/ingresar" : "#/"}" data-route="">${backArrow()}${key && !user ? "Cambiar" : "Inicio"}</a>
+          <h2 id="ld-login-title" class="lg-title">${user ? "Ya entraste" : "Ingresar"}</h2>
+          ${lede ? `<p class="lg-lede">${lede}</p>` : ""}
+          ${user ? "" : loginRoleCardsHtml(key)}
+          ${panel}
+        </div>
+      </div>
     </section>`;
+  if (typeof mountOrbs === "function") mountOrbs(mainContainer);
   if (!user && key) loginBind();
 }
 

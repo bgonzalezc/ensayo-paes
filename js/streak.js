@@ -223,10 +223,14 @@ function streakPanelHtml() {
     const st = future ? "future" : (s.states[d] || "none");
     const date = parseDay(d);
     const title = future ? "" : `${date.toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long" })}: ${labels[st] || ""}`;
-    cells.push(`<span class="sc-day is-${st}${d === s.today ? " is-today" : ""}"${title ? ` title="${escapeHtml(title)}"` : ""}>${
-      st === "active" || st === "earned" ? flameSvg("is-mini") : st === "freeze" ? shieldMiniSvg() : `<em>${date.getDate()}</em>`}</span>`);
+    const mark = st === "active" || st === "earned" ? flameSvg("is-mini") : st === "freeze" ? shieldMiniSvg() : "";
+    cells.push(`<span class="sc-day is-${st}${d === s.today ? " is-today" : ""}"${title ? ` title="${escapeHtml(title)}"` : ""}><em>${date.getDate()}</em>${mark}</span>`);
   }
   const head = WEEKDAYS_SHORT.map(d => `<span class="sc-head">${d}</span>`).join("");
+  const monthName = (() => {
+    const m = parseDay(s.today).toLocaleDateString("es-CL", { month: "long", year: "numeric" }).replace(" de ", " ");
+    return m.charAt(0).toUpperCase() + m.slice(1);
+  })();
   const kpi = (label, value, note) => `<div class="kpi"><span class="kpi-label">${label}</span><strong class="kpi-value">${value}</strong><span class="kpi-note">${note}</span></div>`;
   return `
     <section class="file-folder streak-panel" id="racha">
@@ -236,16 +240,16 @@ function streakPanelHtml() {
         ${kpi("Mejor racha", streakDaysText(s.best), `${s.total} ${s.total === 1 ? "día" : "días"} con práctica`)}
         ${kpi("Comodines", `${s.freezes} de ${STREAK_MAX_FREEZES}`, "Cuidan tu racha si un día no puedes")}
       </div>
-      <details class="streak-how streak-cal-box">
-        <summary>Ver mi calendario</summary>
-        <div class="streak-cal" role="img" aria-label="Calendario de las últimas 5 semanas">${head}${cells.join("")}</div>
+      <div class="streak-cal-box">
+        <div class="streak-cal-top"><strong>${escapeHtml(monthName)}</strong><span>Últimas 5 semanas</span></div>
+        <div class="streak-cal" role="img" aria-label="Calendario de las últimas 5 semanas: ${s.total} ${s.total === 1 ? "día" : "días"} con práctica">${head}${cells.join("")}</div>
         <ul class="streak-legend">
           <li>${flameSvg("is-mini")} Estudiaste</li>
           <li><span class="sc-dot is-rest"></span> Descanso del plan</li>
           <li>${shieldMiniSvg()} Comodín usado</li>
           <li><span class="sc-dot is-missed"></span> Día sin práctica</li>
         </ul>
-      </details>
+      </div>
       <details class="streak-how">
         <summary>¿Cómo funciona la racha?</summary>
         <p>Un día suma cuando terminas una práctica, un ensayo o el diagnóstico, en cualquier prueba. Si un día no puedes, se usa un comodín y la racha sigue; ganas uno cada ${STREAK_FREEZE_EVERY} días seguidos (máximo ${STREAK_MAX_FREEZES}). Si tienes un plan de estudio, tus días de descanso no la cortan. Descansar también es parte de prepararse.</p>
