@@ -111,7 +111,80 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let hasRendered = false;
 let inTransition = false;
 
+/* ----------------------------------------------------------------------------
+   CUENTA OBLIGATORIA
+   Para usar Jitaku hay que tener cuenta. Sin sesión solo se ven la portada,
+   el ingreso, los planes y las páginas legales; cualquier otra pantalla lleva
+   a «Ingresar» y, al entrar, vuelve a la pantalla que se quería abrir.
+   Mientras se revisa si hay sesión, se muestra una espera breve. Si el
+   servicio de cuentas no carga (sin conexión), no se bloquea: el avance
+   guardado en el celular sigue disponible.
+   -------------------------------------------------------------------------- */
+const PUBLIC_MODES = ["landing", "login", "legal", "plans"];
+const AFTER_LOGIN_KEY = "jitaku-despues";
+
+function authGate(mode) {
+  if (PUBLIC_MODES.includes(mode)) return "";
+  const cloud = window.JitakuCloud;
+  if (!cloud) {
+    // cloud.js aún no carga: si hay cuentas configuradas, se espera.
+    const cfg = typeof JITAKU_CONFIG !== "undefined" ? JITAKU_CONFIG : null;
+    return cfg && cfg.supabaseUrl && cfg.supabaseAnonKey ? "wait" : "";
+  }
+  if (!cloud.enabled) return "";
+  if (!cloud.authResolved()) return "wait";
+  if (!cloud.available()) return "";
+  return cloud.getUser() ? "" : "login";
+}
+
+function accountRequired() {
+  const cloud = window.JitakuCloud;
+  return Boolean(cloud && cloud.enabled && cloud.authResolved() && cloud.available() && !cloud.getUser());
+}
+
+function rememberAfterLogin(hash) {
+  try {
+    if (hash && hash !== "#/" && hash !== "#") window.sessionStorage.setItem(AFTER_LOGIN_KEY, hash);
+  } catch (_) {}
+}
+
+// La pantalla que se quería abrir antes de ingresar (se usa una sola vez).
+function takeAfterLogin() {
+  try {
+    const h = window.sessionStorage.getItem(AFTER_LOGIN_KEY);
+    window.sessionStorage.removeItem(AFTER_LOGIN_KEY);
+    return h || "";
+  } catch (_) {
+    return "";
+  }
+}
+
+function renderAuthWait() {
+  currentMode = "wait";   // así ningún módulo redibuja otra pantalla mientras tanto
+  document.body.setAttribute("data-route", "wait");
+  mainContainer.innerHTML = `<section class="view gate-wait" aria-busy="true" aria-live="polite"><span class="gate-spinner" aria-hidden="true"></span><span class="sr-only">Revisando tu sesión…</span></section>`;
+}
+
 function renderRoute(mode, idx = 0) {
+  const gate = authGate(mode);
+  if (gate === "wait") {
+    const hash = window.location.hash;
+    renderAuthWait();
+    const again = () => { if (window.location.hash === hash) renderRoute(mode, idx); };
+    if (window.JitakuCloud) window.JitakuCloud.whenAuth().then(again);
+    else setTimeout(again, 60);
+    return;
+  }
+  if (gate === "login") {
+    // La raíz lleva a la portada; lo demás, a ingresar (y luego de vuelta).
+    const root = mode === "home" && (!window.location.hash || window.location.hash === "#/");
+    if (!root) rememberAfterLogin(window.location.hash);
+    const to = root ? "#/inicio" : "#/ingresar";
+    history.replaceState(null, "", to);
+    const r = parseRoute(to);
+    mode = r.mode;
+    idx = r.idx;
+  }
   const run = () => {
     // El profesor ve solo su aula, salvo que active «Modo estudiante».
     // Se revisa al dibujar (no antes) por si el perfil llegó mientras tanto.
@@ -173,6 +246,12 @@ function selectTab(mode, topicIdx = 0) {
   }
   renderRoute(mode, topicIdx);
 }
+
+// Al cerrar sesión dentro de la app, vuelve a la portada.
+window.addEventListener("jitaku:profile", () => {
+  if (typeof currentMode === "undefined" || PUBLIC_MODES.includes(currentMode)) return;
+  if (accountRequired()) selectTab("landing");
+});
 
 window.addEventListener("popstate", () => {
   const r = parseRoute(window.location.hash);

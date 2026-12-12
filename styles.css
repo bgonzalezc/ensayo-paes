@@ -2502,3 +2502,10 @@ main .file-heading span:last-child{color:var(--muted);font-size:13px;font-weight
 .kpi-grid>.kpi,.kpi-grid>.kpi:first-child,.kpi-grid>.kpi:nth-child(n){padding:16px;border:0}
 @media (min-width:900px){.axis-grid .pin-art{aspect-ratio:4/3}}
 @media (min-width:761px){.streak-cal-box{max-width:520px}}
+
+/* Espera breve mientras se revisa la sesión (aparece solo si tarda). */
+.gate-wait{display:grid;place-items:center;min-height:50vh}
+.gate-spinner{width:28px;height:28px;border:2.5px solid var(--hair-strong);border-top-color:var(--ink);border-radius:50%;
+  opacity:0;animation:fade-in 200ms ease 400ms forwards,gate-spin 700ms linear infinite}
+@keyframes gate-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.gate-spinner{animation:fade-in 200ms ease 400ms forwards}}

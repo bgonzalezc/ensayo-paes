@@ -98,6 +98,7 @@ const JitakuCloud = (function () {
   let course = null;
   let schools = []; // colegios de la cuenta: [{school_id, name, role}]
   let profileReady = null;
+  let resolved = !enabled;   // ¿ya se sabe si hay sesión?
   let pendingJoin = "";
   const WANTS_TEACHER_KEY = "jitaku-quiero-profe";
   function wantsTeacher() {
@@ -559,8 +560,9 @@ const JitakuCloud = (function () {
         history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
       }
     } catch (_) {}
-    let markReady;
-    ready = new Promise(res => { markReady = res; });
+    let markReadyRaw;
+    ready = new Promise(res => { markReadyRaw = res; });
+    const markReady = () => { resolved = true; markReadyRaw(); window.dispatchEvent(new CustomEvent("jitaku:auth")); };
     const bar = document.querySelector(".scroll-progress");
     if (bar && !document.getElementById("account-btn")) {
       const btn = document.createElement("button");
@@ -618,6 +620,10 @@ const JitakuCloud = (function () {
   return {
     enabled, init, scheduleSync, mergeStores, downloadProtected, openModal, whenProfile,
     db: () => client,
+    // Para exigir cuenta: se sabe si hay sesión, y el servicio de cuentas cargó.
+    authResolved: () => resolved,
+    whenAuth: () => ready || Promise.resolve(),
+    available: () => Boolean(client),
     getUser: () => user,
     getCourse: () => course,
     getName: () => (profile && profile.display_name) || "",
