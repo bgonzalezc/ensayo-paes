@@ -59,6 +59,7 @@ function navActiveKey(mode, idx) {
 }
 
 function navHidden(mode, idx) {
+  if (typeof accountRequired === "function" && accountRequired()) return true; // sin cuenta no hay app que navegar
   if (mode === "simulation") {                          // solo mientras corre el cronómetro
     const sim = typeof peekSimulationSession === "function" ? peekSimulationSession() : null;
     return Boolean(sim && !sim.completed);
@@ -153,4 +154,5 @@ function navUpdate(mode, idx) {
 }
 
 window.addEventListener("jitaku:profile", navRender);
+window.addEventListener("jitaku:auth", () => { if (document.getElementById("tabbar")) navRender(); });
 window.addEventListener("jitaku:assignments", navRender);

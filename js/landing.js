@@ -130,8 +130,8 @@ function renderLandingView() {
           <h1 id="ld-title" class="reveal" style="--i:1">Prepara la PAES con un plan, no a ciegas.</h1>
           <p class="ld-lede reveal" style="--i:2">Jitaku reúne práctica por eje, ensayos con cronómetro y un plan de estudio que se adapta a ti. Para estudiantes, profesores y colegios.</p>
           <div class="ld-ctas reveal" style="--i:3">
-            <a class="ld-btn is-primary" href="#/ingresar" data-route="">Ingresar</a>
-            <a class="ld-btn" href="#/pruebas" data-route="">Probar sin cuenta</a>
+            <a class="ld-btn is-primary" href="#/ingresar" data-route="">Crear cuenta gratis</a>
+            <a class="ld-btn" href="#/ingresar" data-route="">Ya tengo cuenta</a>
           </div>
         </div>
         <div class="ld-orb" aria-hidden="true"><canvas data-orb></canvas></div>
@@ -171,8 +171,8 @@ function renderLandingView() {
       <section class="ld-final">
         <h2>Empieza hoy. El primer ensayo es gratis.</h2>
         <div class="ld-ctas">
-          <a class="ld-btn is-primary is-light" href="#/ingresar" data-route="">Ingresar</a>
-          <a class="ld-btn is-ghost" href="#/pruebas" data-route="">Probar sin cuenta</a>
+          <a class="ld-btn is-primary is-light" href="#/ingresar" data-route="">Crear cuenta gratis</a>
+          <a class="ld-btn is-ghost" href="#/ingresar" data-route="">Ya tengo cuenta</a>
         </div>
       </section>
     </section>`;
@@ -229,7 +229,7 @@ function loginPanelBodyHtml() {
     ${status}
     ${cloud && cloud.googleEnabled ? `<div class="ld-or"><span>o</span></div><button type="button" class="ld-btn is-block" id="ld-google">Continuar con Google</button>` : ""}
     ${loginState.role === "colegio" ? `<p class="ld-hint">¿Tu colegio aún no usa Jitaku? <a href="${landingContactHref("Jitaku para mi colegio")}">Escríbenos</a> y te mostramos cómo funciona.</p>` : ""}
-    ${loginState.role === "estudiante" ? `<p class="ld-hint">¿Solo quieres mirar? <a href="#/pruebas" data-route="">Prueba sin cuenta</a>: tu avance queda en este dispositivo.</p>` : ""}
+
     <p class="ld-legal">Al continuar aceptas los <a href="#/terminos" data-route="">Términos y condiciones</a> y la <a href="#/privacidad" data-route="">Política de privacidad</a>.</p>`;
 }
 
@@ -258,15 +258,15 @@ function renderLoginView(role) {
   }
 
   const lede = user ? "" : key
-    ? "Entras con tu correo: te enviamos un código, sin contraseñas."
-    : "¿Cómo usarás Jitaku? Elige tu camino y entras con tu correo, sin contraseñas.";
+    ? "Te enviamos un código a tu correo, sin contraseñas. Si es tu primera vez, tu cuenta se crea al entrar."
+    : "Para usar Jitaku necesitas una cuenta. Elige tu camino: entras con tu correo y, si es tu primera vez, la cuenta se crea sola.";
   mainContainer.innerHTML = `
     <section class="view login-view" aria-labelledby="ld-login-title">
       <div class="lg-shell">
         <div class="lg-card">
           <span class="lg-mark" aria-hidden="true">${document.querySelector(".brand-mark") ? document.querySelector(".brand-mark").outerHTML : ""}</span>
           <a class="back-link" href="${key && !user ? "#/ingresar" : "#/"}" data-route="">${backArrow()}${key && !user ? "Cambiar" : "Inicio"}</a>
-          <h2 id="ld-login-title" class="lg-title">${user ? "Ya entraste" : "Ingresar"}</h2>
+          <h2 id="ld-login-title" class="lg-title">${user ? "Ya entraste" : "Ingresa o crea tu cuenta"}</h2>
           ${lede ? `<p class="lg-lede">${lede}</p>` : ""}
           ${user ? "" : loginRoleCardsHtml(key)}
           ${panel}
@@ -416,8 +416,17 @@ window.addEventListener("jitaku:profile", () => {
     }
     if (intent === "profesor") { selectTab(cloud.isTeacher() ? "teacher" : "teacherRequest"); return; }
     if (cloud.isTeacher()) { selectTab("teacher"); return; }
+    const after = typeof takeAfterLogin === "function" ? takeAfterLogin() : "";
+    const r = after ? parseRoute(after) : null;
+    if (r && !["landing", "login"].includes(r.mode)) { history.pushState(null, "", after); renderRoute(r.mode, r.idx); return; }
     selectTab("home");
     return;
+  }
+  // Entró sin haber elegido camino (sesión que ya existía): vuelve a donde iba.
+  if (user && currentMode === "login") {
+    const after = typeof takeAfterLogin === "function" ? takeAfterLogin() : "";
+    const r = after ? parseRoute(after) : null;
+    if (r && !["landing", "login"].includes(r.mode)) { history.replaceState(null, "", after); renderRoute(r.mode, r.idx); return; }
   }
   if (currentMode === "login") renderLoginView(loginState.role);
   else if (user && currentMode === "landing" && (window.location.hash === "" || window.location.hash === "#/")) renderRoute("home");

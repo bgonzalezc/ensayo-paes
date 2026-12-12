@@ -200,6 +200,7 @@ function aulaTeacherMode() { return aulaIsTeacher() && !aulaStudentMode(); }
 
 // Lo usa main.js antes de mostrar cada pantalla.
 function aulaRedirect(mode) {
+  if (mode === "wait") return "";   // todavía se revisa la sesión
   // Volver al aula desde «Modo estudiante» (p. ej., con la tarjeta «Mi aula»).
   if (mode === "teacher" && aulaIsTeacher() && aulaStudentMode()) {
     aulaStore(AULA_STUDENT_MODE_KEY, null);
